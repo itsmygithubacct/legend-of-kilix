@@ -11,18 +11,25 @@ include $(KILIX_GAME_KIT_DIR)/mk/game-kit.mk
 KILIX_TOP_DOWN_DIR ?= third_party/kilix-top-down-engine
 include $(KILIX_TOP_DOWN_DIR)/mk/kilix-top-down.mk
 
+KILIX_ASSETS_DIR ?= third_party/kilix-assets
+include $(KILIX_ASSETS_DIR)/mk/kilix-assets.mk
+
+KILIX_UI_DIR ?= third_party/kilix-ui
+include $(KILIX_UI_DIR)/mk/kilix-ui.mk
+
 SOUND_GENERATOR_DIR ?= ../../python_sound_generator
 AUDIO_MANIFEST := assets/audio/manifest.json
 GRAPHICS_MANIFEST := assets/graphics/manifest.json
 GRAPHICS_RUNTIME_INDEX := assets/graphics/runtime/index.json
 
 CPPFLAGS += -D_DEFAULT_SOURCE -D_POSIX_C_SOURCE=200809L \
-	$(KILIX_GAME_KIT_CPPFLAGS) $(KILIX_TD_CPPFLAGS) -Isrc
+	$(KILIX_GAME_KIT_CPPFLAGS) $(KILIX_TD_CPPFLAGS) \
+	$(KILIX_ASSETS_CPPFLAGS) $(KILIX_UI_CPPFLAGS) -Isrc
 WARNINGS := -Wall -Wextra -Wpedantic -Wconversion -Wshadow \
 	-Wstrict-prototypes -Wmissing-prototypes -Wformat=2
 CFLAGS ?= -O2 -g
 override CFLAGS += -std=c11 -pthread $(WARNINGS) -MMD -MP
-LDLIBS := $(KILIX_GAME_KIT_LDLIBS)
+LDLIBS := $(KILIX_ASSETS_LDLIBS) $(KILIX_GAME_KIT_LDLIBS)
 
 BIN := legend-of-kilix
 BUILD_DIR := build
@@ -39,17 +46,21 @@ DEPENDENCIES := $(GAME_OBJECTS:.o=.d) $(TEST_OBJECTS:.o=.d)
 
 all: $(BIN)
 
-$(BIN): $(GAME_OBJECTS) $(GRAPHICS_RUNTIME_INDEX) $(KILIX_TD_LIBS) \
-	$(KILIX_GAME_KIT_LIB)
-	$(CC) $(LDFLAGS) -o $@ $(GAME_OBJECTS) $(KILIX_TD_LIBS) \
-		$(KILIX_GAME_KIT_LIB) $(LDLIBS)
+$(BIN): $(GAME_OBJECTS) $(GRAPHICS_RUNTIME_INDEX) $(KILIX_UI_LIB) \
+	$(KILIX_TD_LIBS) $(KILIX_ASSETS_LIB) $(KILIX_GAME_KIT_LIB)
+	$(CC) $(LDFLAGS) -o $@ $(GAME_OBJECTS) $(KILIX_UI_LIB) \
+		$(KILIX_TD_LIBS) $(KILIX_ASSETS_LIB) $(KILIX_GAME_KIT_LIB) \
+		$(LDLIBS)
 
-$(TEST_BIN): $(TEST_OBJECTS) $(GRAPHICS_RUNTIME_INDEX) $(KILIX_TD_LIBS) \
-	$(KILIX_GAME_KIT_LIB)
-	$(CC) $(LDFLAGS) -o $@ $(TEST_OBJECTS) $(KILIX_TD_LIBS) \
-		$(KILIX_GAME_KIT_LIB) $(LDLIBS)
+$(TEST_BIN): $(TEST_OBJECTS) $(GRAPHICS_RUNTIME_INDEX) $(KILIX_UI_LIB) \
+	$(KILIX_TD_LIBS) $(KILIX_ASSETS_LIB) $(KILIX_GAME_KIT_LIB)
+	$(CC) $(LDFLAGS) -o $@ $(TEST_OBJECTS) $(KILIX_UI_LIB) \
+		$(KILIX_TD_LIBS) $(KILIX_ASSETS_LIB) $(KILIX_GAME_KIT_LIB) \
+		$(LDLIBS)
 
-$(BUILD_DIR)/%.o: src/%.c src/legend_of_kilix.h
+$(BUILD_DIR)/%.o: src/%.c src/legend_of_kilix.h \
+	$(KILIX_ASSETS_ROOT)/include/kilix_assets.h \
+	$(KILIX_UI_ROOT)/include/kilix_ui.h
 	@mkdir -p $(dir $@)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 
@@ -86,6 +97,10 @@ verify-graphics:
 test-deps:
 	$(MAKE) -C $(KILIX_GAME_KIT_ROOT) test
 	$(MAKE) -C $(KILIX_TOP_DOWN_ROOT) \
+		SOFT_RASTER_DIR="$(SOFT_RASTER_DIR)" test
+	$(MAKE) -C $(KILIX_ASSETS_ROOT) test
+	$(MAKE) -C $(KILIX_UI_ROOT) \
+		KILIX_TOP_DOWN_DIR="$(KILIX_TOP_DOWN_ROOT)" \
 		SOFT_RASTER_DIR="$(SOFT_RASTER_DIR)" test
 
 snapshot: $(BIN)

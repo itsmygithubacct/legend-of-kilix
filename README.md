@@ -41,16 +41,19 @@ and menus remain future production work.
 
 ## Dependencies
 
-Two direct recursive Git submodules live under `third_party/`:
+Four pinned Git submodules live under `third_party/`:
 
 | Project | Pinned commit | Provides |
 | --- | --- | --- |
-| `kilix-game-kit` | `d99c3bee1845d4437875122ac43c34530e8b9853` | Fixed-step clock, terminal session, framebuffer, input/keyboard, software raster, audio mixer, and state library |
-| `kilix-top-down-engine` | `755d54e55ce0448bc9fb0f0de1f47744c0f322b3` | Logical view fitting, owned renderer, deterministic shake, primitives, and RGBA sprite paths |
+| `kilix-game-kit` | `b35adba067a46f6c75cb84b8e84b08928aec17f7` | Fixed-step clock, terminal session, framebuffer, input/keyboard, software raster, audio mixer, state, runtime, and audio services |
+| `kilix-top-down-engine` | `b4f4d06fe0454febd9c43dae362e574b816b32dc` | Logical view fitting, owned renderer, deterministic shake, primitives, atlases, layers, and RGBA sprite paths |
+| `kilix-assets` | `860297bd198a19c43e035b2bceb6bf15a8680af5` | Validated PNG/raw-RGBA loading, asset roots, manifests, image caching, atlas regions, and animation clips |
+| `kilix-ui` | `0b6c56122f8158f7a513d2556a941e352b4881e0` | Reusable navigation, menus, panels, dialogue, meters, prompts, and atlas-backed UI drawing |
 
 Game-kit recursively pins the terminal, input, keyboard, framebuffer,
-`soft-raster`, `pcm-mixer`, and `kilix-state` projects. The Makefile includes
-game-kit first and points the top-down adapter at game-kit's `soft-raster`, so
+`soft-raster`, `pcm-mixer`, and `kilix-state` projects. Kilix UI recursively
+pins the top-down engine for standalone testing. The game Makefile includes
+game-kit first and points its top-down adapter at game-kit's `soft-raster`, so
 the executable links exactly one raster implementation.
 
 Initialize an existing checkout with:

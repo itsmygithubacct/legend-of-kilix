@@ -18,6 +18,10 @@ require_one_definition()
 require_one_definition ki_td_soft_renderer_init
 require_one_definition sr_canvas_init
 require_one_definition kilix_game_clock_init
+require_one_definition kilix_game_audio_init
+require_one_definition kilix_game_signals_install
 require_one_definition kittyts_start
+require_one_definition kilix_asset_manifest_load_json
+require_one_definition kilix_ui_draw_panel
 
-printf '%s\n' 'PASS: one top-down renderer, rasterizer, game clock, and terminal session linked'
+printf '%s\n' 'PASS: one assets, UI, renderer, rasterizer, game runtime, audio runtime, and terminal session linked'

@@ -1,5 +1,100 @@
 {
   "schema_version": 1,
+  "game": "legend-of-kilix",
+  "atlases": [
+    {
+      "id": "player",
+      "path": "assets/graphics/atlases/player.png",
+      "alpha_required": true,
+      "grid": {
+        "columns": 16,
+        "rows": 8,
+        "width": 1024,
+        "height": 512,
+        "cell_width": 64,
+        "cell_height": 64
+      }
+    },
+    {
+      "id": "hearthside-overworld",
+      "path": "assets/graphics/tilesets/hearthside-overworld.png",
+      "alpha_required": false,
+      "grid": {
+        "columns": 8,
+        "rows": 8,
+        "width": 256,
+        "height": 256,
+        "cell_width": 32,
+        "cell_height": 32
+      }
+    },
+    {
+      "id": "world-props",
+      "path": "assets/graphics/atlases/world-props.png",
+      "alpha_required": true,
+      "grid": {
+        "columns": 6,
+        "rows": 6,
+        "width": 384,
+        "height": 384,
+        "cell_width": 64,
+        "cell_height": 64
+      }
+    },
+    {
+      "id": "npcs",
+      "path": "assets/graphics/atlases/npcs.png",
+      "alpha_required": true,
+      "grid": {
+        "columns": 4,
+        "rows": 4,
+        "width": 256,
+        "height": 256,
+        "cell_width": 64,
+        "cell_height": 64
+      }
+    },
+    {
+      "id": "enemies",
+      "path": "assets/graphics/atlases/enemies.png",
+      "alpha_required": true,
+      "grid": {
+        "columns": 6,
+        "rows": 4,
+        "width": 384,
+        "height": 256,
+        "cell_width": 64,
+        "cell_height": 64
+      }
+    },
+    {
+      "id": "items",
+      "path": "assets/graphics/atlases/items.png",
+      "alpha_required": true,
+      "grid": {
+        "columns": 8,
+        "rows": 6,
+        "width": 256,
+        "height": 192,
+        "cell_width": 32,
+        "cell_height": 32
+      }
+    },
+    {
+      "id": "vfx",
+      "path": "assets/graphics/effects/vfx.png",
+      "alpha_required": true,
+      "grid": {
+        "columns": 8,
+        "rows": 6,
+        "width": 512,
+        "height": 384,
+        "cell_width": 64,
+        "cell_height": 64
+      }
+    }
+  ],
+  "bitmaps": [],
   "art_direction": "original native-2x Kilix pixel art",
   "clean_room": {
     "commercial_reference_images_used_as_generation_inputs": false,

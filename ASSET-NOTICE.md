@@ -16,8 +16,9 @@ generation. Chroma keying used the installed image-generation skill helper;
 assembly.
 
 `assets/graphics/manifest.json` records dimensions, formats, roles, content
-totals, and SHA-256 for 34 runtime images, 46 retained source masters, and seven
-directly loadable `LOKRGBA1` renderer packages.
+totals, and SHA-256 for 34 runtime images, 46 retained source masters, and the
+seven PNG atlases loaded through `kilix-assets`. Seven deterministic
+`LOKRGBA1` interoperability exports are also retained and verified.
 `assets/graphics/PROVENANCE.md` records visual inputs, prompt families,
 processing, and the clean-room boundary. `tools/verify_graphics.py` validates the
 records, exact alpha/dimensions, all atlas indexes, every player frame, and

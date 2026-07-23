@@ -30,25 +30,30 @@ The current baseline establishes:
   minigame playfields;
 - a complete generated production-audio bank with deterministic variations,
   regional ambience, and an original adaptive scene-score motif;
+- semantic runtime playback for rifle-butt, laser, hurt, emitter, and refill
+  events through the shared game audio buses;
 - a headless smoke test, render snapshot command, unit tests, dependency-pin
   checks, and single-raster linkage verification.
 
-The runtime renderer now loads a deterministic seven-image straight-alpha RGBA
-bundle derived byte-for-byte from the production PNGs. Rendering performs no
-image decoding or allocation per frame. Expanded gameplay content, audio
-playback wiring, saves, world loading, actor simulation, lairs, minigame rules,
+The runtime renderer now resolves seven production PNG atlases through the
+versioned graphics manifest and a bounded `kilix-assets` cache. Decoding and
+allocation happen once during renderer initialization, never per frame.
+Expanded gameplay content, audio
+scenes, saves, world loading, actor simulation, lairs, minigame rules,
 and menus remain future production work.
 
 ## Dependencies
 
-Four pinned Git submodules live under `third_party/`:
+Six pinned Git submodules live under `third_party/`:
 
 | Project | Pinned commit | Provides |
 | --- | --- | --- |
-| `kilix-game-kit` | `b35adba067a46f6c75cb84b8e84b08928aec17f7` | Fixed-step clock, terminal session, framebuffer, input/keyboard, software raster, audio mixer, state, runtime, and audio services |
+| `kilix-game-kit` | `1bcd352a73c075ce4b4e667a6cdfd3cbae568608` | Fixed-step clock, terminal session, framebuffer, input/keyboard, software raster, audio mixer, state codecs, runtime, and audio services |
 | `kilix-top-down-engine` | `b4f4d06fe0454febd9c43dae362e574b816b32dc` | Logical view fitting, owned renderer, deterministic shake, primitives, atlases, layers, and RGBA sprite paths |
-| `kilix-assets` | `860297bd198a19c43e035b2bceb6bf15a8680af5` | Validated PNG/raw-RGBA loading, asset roots, manifests, image caching, atlas regions, and animation clips |
-| `kilix-ui` | `0b6c56122f8158f7a513d2556a941e352b4881e0` | Reusable navigation, menus, panels, dialogue, meters, prompts, and atlas-backed UI drawing |
+| `kilix-assets` | `db347356644ac4e403d2df6993a2a2998e7cb51f` | Validated PNG/raw-RGBA loading, stable cached image handles, asset roots, manifests, atlas regions, and animation clips |
+| `kilix-ui` | `b7289c238aad08f39d4b531ac59388ee8491e677` | Reusable navigation, menus, panels, dialogue, meters, prompts, RPG composites, and atlas-backed UI drawing |
+| `kilix-content` | `014456a4c5a36dcd1384334b3b4605bf73e8b9b9` | Validated immutable content-catalog and unprivileged installation contract |
+| `kilix-game-tools` | `b2457b97e43ea92617ca08c08a85c41d42f1b9b8` | Shared graphics and content-catalog validation used by release gates |
 
 Game-kit recursively pins the terminal, input, keyboard, framebuffer,
 `soft-raster`, `pcm-mixer`, and `kilix-state` projects. Kilix UI recursively
@@ -72,7 +77,9 @@ make test
 The resulting executable is `./legend-of-kilix`. `make test` runs the local
 simulation/render tests, validates the production JSON, verifies every
 recursive submodule and its locked commit, and checks the final executable's
-shared-library symbols.
+shared-library symbols. The release gate also validates
+`packaging/kilix-content.json` through the authoritative content model and
+cross-checks the production graphics manifest with `kilix-game-tools`.
 
 `make test` also audits every shipped WAV, cue mapping, checksum, loop seam,
 and embedded CC0/public-domain provenance ledger. It decodes and hashes every
@@ -104,6 +111,7 @@ Optional commands:
 
 ```sh
 ./legend-of-kilix --smoke-test
+./legend-of-kilix --audio-test
 ./legend-of-kilix --snapshot build/skeleton.ppm
 make test-deps
 ```
@@ -132,9 +140,9 @@ Controls in the skeleton:
 
 Set `KILIX_MAX_W` and `KILIX_MAX_H` to cap framebuffer dimensions. Set
 `KILIX_SKIP_PROBE=1` only when intentionally bypassing the graphics capability
-probe. The game loads `assets/graphics/runtime` relative to its working
-directory by default; set `LOK_GRAPHICS_RUNTIME_DIR` to an alternate packaged
-graphics directory.
+probe. The game resolves `assets/graphics/manifest.json` and its PNG paths
+relative to the working directory by default; set `LOK_ASSET_ROOT` to an
+alternate project/package root.
 
 ## Production layout
 
@@ -142,7 +150,7 @@ graphics directory.
 legend-of-kilix/
   assets/audio/           44.1 kHz mono PCM16 cue bank and provenance
   assets/graphics/        source masters, runtime atlases/scenes, indexes, provenance
-    runtime/              seven directly loadable straight-alpha RGBA packages
+    runtime/              optional verified LOKRGBA1 interoperability exports
   content/world.json      initial world/schema contract
   src/                    game, renderer, terminal, and entry point
   tests/                  deterministic local tests
@@ -167,12 +175,12 @@ The graphics library currently contains:
 - a modular HUD/menu/minigame kit, separate wordmark, title background, and
   composited title screen.
 
-The live room renderer consumes seven `LOKRGBA1` packages under
-`assets/graphics/runtime/`: player, Hearthside terrain, props, NPCs, enemies,
-items, and effects. Each file has a fixed 16-byte header followed by tight
-straight-alpha RGBA8 pixels. `runtime/index.json` records dimensions, source
-PNGs, byte counts, and hashes; the graphics verifier proves every packaged
-pixel matches its PNG source.
+The live room renderer uses the shared schema in `manifest.json` to select
+seven PNG atlases: player, Hearthside terrain, props, NPCs, enemies, items, and
+effects. `kilix-assets` validates dimensions and grids, owns their decoded
+straight-alpha RGBA8 pixels, and exposes atlas regions to the renderer.
+`runtime/index.json` and the seven `LOKRGBA1` files remain deterministic,
+verified interoperability exports; the game no longer depends on them.
 
 The high-resolution image-generation masters remain in `assets/graphics/source/`
 or as `*-master.png`; deterministic runtime derivatives use the short filenames.

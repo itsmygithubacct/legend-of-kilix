@@ -29,25 +29,30 @@ durations, direction rows, and the `[32, 60]` foot anchor are in
 `atlases/player.json`. Simulation and collision must not derive state from
 sprite pixels.
 
-## Live renderer bundle
+## Live renderer inputs
 
-The C renderer directly consumes these deterministic packages from `runtime/`:
+The C renderer resolves these production PNGs from `manifest.json` through
+`kilix-assets`:
 
-- `player.lokrgba`
-- `hearthside-overworld.lokrgba`
-- `world-props.lokrgba`
-- `npcs.lokrgba`
-- `enemies.lokrgba`
-- `items.lokrgba`
-- `vfx.lokrgba`
+- `atlases/player.png`
+- `tilesets/hearthside-overworld.png`
+- `atlases/world-props.png`
+- `atlases/npcs.png`
+- `atlases/enemies.png`
+- `atlases/items.png`
+- `effects/vfx.png`
 
-`LOKRGBA1` is deliberately small: an eight-byte magic value, little-endian
-32-bit width and height, then tightly packed straight-alpha RGBA8 pixels. This
-keeps PNG decoding out of the game loop and requires no additional platform
-image library. `runtime/index.json` records each package and its source PNG.
-The verifier compares every packaged pixel with a fresh RGBA decode of that
-source. Set `LOK_GRAPHICS_RUNTIME_DIR` when the bundle is installed somewhere
-other than the default `assets/graphics/runtime`.
+PNG decoding and allocation happen once during renderer initialization; frames
+borrow stable cache-owned pixels and atlas regions. Set `LOK_ASSET_ROOT` when
+the manifest and its project-relative PNG paths are installed under another
+root.
+
+`runtime/` remains an optional deterministic interoperability export.
+`LOKRGBA1` uses an eight-byte magic value, little-endian 32-bit width and
+height, then tightly packed straight-alpha RGBA8 pixels. `runtime/index.json`
+records each export and its source PNG, and the verifier compares every
+packaged pixel with a fresh decode. The live game does not depend on these
+exports.
 
 ## Source and compiled assets
 

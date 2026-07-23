@@ -1,6 +1,7 @@
 #ifndef LEGEND_OF_KILIX_ASSETS_H
 #define LEGEND_OF_KILIX_ASSETS_H
 
+#include "kilix_assets.h"
 #include "kilix_top_down.h"
 
 #include <stdbool.h>
@@ -8,13 +9,13 @@
 #include <stdint.h>
 
 typedef struct lok_rgba_asset {
-    uint8_t *pixels;
-    int width;
-    int height;
-    size_t stride;
+    const kilix_asset_image *image;
+    kilix_asset_atlas atlas;
 } lok_rgba_asset;
 
 typedef struct lok_runtime_assets {
+    kilix_asset_cache cache;
+    kilix_asset_manifest manifest;
     lok_rgba_asset player;
     lok_rgba_asset hearthside_tiles;
     lok_rgba_asset world_props;
@@ -23,6 +24,7 @@ typedef struct lok_runtime_assets {
     lok_rgba_asset items;
     lok_rgba_asset vfx;
     char root[4096];
+    bool cache_ready;
     bool ready;
 } lok_runtime_assets;
 

@@ -3,34 +3,15 @@
 #include "kilix_game_kit.h"
 
 #include <errno.h>
-#include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <unistd.h>
-
-static void lok_signal_handler(int signal_number)
-{
-    lok_terminal_emergency_restore();
-    _exit(128 + signal_number);
-}
-
-static void lok_install_signal_handlers(void)
-{
-    struct sigaction action;
-
-    (void)memset(&action, 0, sizeof action);
-    action.sa_handler = lok_signal_handler;
-    (void)sigemptyset(&action.sa_mask);
-    (void)sigaction(SIGINT, &action, NULL);
-    (void)sigaction(SIGTERM, &action, NULL);
-    (void)sigaction(SIGHUP, &action, NULL);
-}
 
 static void lok_print_usage(FILE *stream, const char *program)
 {
     (void)fprintf(stream,
-                  "usage: %s [--help | --smoke-test | --snapshot FILE]\n",
+                  "usage: %s [--help | --smoke-test | --audio-test | "
+                  "--snapshot FILE]\n",
                   program);
 }
 
@@ -94,7 +75,9 @@ static void lok_consume_edge_input(lok_input *input)
 
 static int lok_interactive_run(void)
 {
+    kilix_game_signal_scope signals;
     lok_game game;
+    lok_audio audio;
     lok_renderer renderer;
     lok_input current_input;
     lok_input pending_input;
@@ -105,19 +88,34 @@ static int lok_interactive_run(void)
     uint64_t last_presented_step = UINT64_MAX;
     int width;
     int height;
+    bool stopped_by_signal;
 
+    (void)memset(&signals, 0, sizeof signals);
+    (void)memset(&audio, 0, sizeof audio);
     if (!lok_terminal_start(&width, &height)) {
         (void)fprintf(stderr, "legend-of-kilix: terminal start failed: %s\n",
                       strerror(errno));
         return 1;
     }
-    lok_install_signal_handlers();
+    if (!kilix_game_signals_install(&signals)) {
+        lok_terminal_stop();
+        (void)fprintf(stderr, "legend-of-kilix: signal scope failed\n");
+        return 1;
+    }
     if (!lok_renderer_init(&renderer, width, height)) {
         lok_terminal_stop();
+        kilix_game_signals_restore(&signals);
         (void)fprintf(
             stderr, "legend-of-kilix: renderer initialization failed%s%s\n",
             lok_renderer_asset_error(&renderer)[0] != '\0' ? ": " : "",
             lok_renderer_asset_error(&renderer));
+        return 1;
+    }
+    if (!lok_audio_init(&audio, true)) {
+        lok_renderer_destroy(&renderer);
+        lok_terminal_stop();
+        kilix_game_signals_restore(&signals);
+        (void)fprintf(stderr, "legend-of-kilix: audio initialization failed\n");
         return 1;
     }
 
@@ -127,13 +125,15 @@ static int lok_interactive_run(void)
     clock_options.step_ns = KILIX_GAME_NANOSECONDS_PER_SECOND /
                             LOK_SIMULATION_HZ;
     if (!kilix_game_clock_init(&clock, &clock_options)) {
+        lok_audio_shutdown(&audio);
         lok_renderer_destroy(&renderer);
         lok_terminal_stop();
+        kilix_game_signals_restore(&signals);
         (void)fprintf(stderr, "legend-of-kilix: clock initialization failed\n");
         return 1;
     }
 
-    while (!quit_requested) {
+    while (!quit_requested && !kilix_game_signals_requested(&signals)) {
         kilix_game_frame frame;
         uint32_t step;
         int resized_width;
@@ -145,19 +145,30 @@ static int lok_interactive_run(void)
         }
         if (current_input.toggle_emitter_pressed) {
             lok_game_toggle_emitter(&game);
+            lok_audio_play(&audio, LOK_AUDIO_EMITTER);
         }
         if (current_input.damage_pressed) {
             lok_game_toggle_demo_damage(&game);
+            lok_audio_play(&audio, game.vitality < game.maximum_vitality ?
+                                   LOK_AUDIO_HURT : LOK_AUDIO_REFILL);
         }
         if (current_input.refill_pressed) {
             lok_game_refill(&game);
+            lok_audio_play(&audio, LOK_AUDIO_REFILL);
         }
         lok_merge_pending_input(&pending_input, &current_input);
 
         now = kilix_game_monotonic_ns();
         frame = kilix_game_clock_advance(&clock, now);
         for (step = 0u; step < frame.steps; ++step) {
+            bool attack_ready = pending_input.attack_pressed &&
+                                game.attack_cooldown <= LOK_TICK_SECONDS;
             lok_game_update(&game, &pending_input, LOK_TICK_SECONDS);
+            if (attack_ready)
+                lok_audio_play(&audio,
+                    game.last_attack == LOK_ATTACK_LASER ?
+                    LOK_AUDIO_LASER : LOK_AUDIO_RIFLE_BUTT);
+            lok_audio_update(&audio, LOK_TICK_SECONDS);
             lok_consume_edge_input(&pending_input);
         }
 
@@ -190,9 +201,12 @@ static int lok_interactive_run(void)
         }
     }
 
+    stopped_by_signal = kilix_game_signals_requested(&signals);
+    lok_audio_shutdown(&audio);
     lok_renderer_destroy(&renderer);
     lok_terminal_stop();
-    return quit_requested ? 0 : 1;
+    kilix_game_signals_restore(&signals);
+    return quit_requested || stopped_by_signal ? 0 : 1;
 }
 
 int main(int argc, char **argv)
@@ -206,6 +220,14 @@ int main(int argc, char **argv)
     }
     if (argc == 2 && strcmp(argv[1], "--smoke-test") == 0) {
         return lok_headless_run(NULL);
+    }
+    if (argc == 2 && strcmp(argv[1], "--audio-test") == 0) {
+        size_t cues = 0u;
+        size_t variants = 0u;
+        if (!lok_audio_selftest(&cues, &variants)) return 1;
+        (void)printf("PASS: semantic-audio cues=%zu variants=%zu\n",
+                     cues, variants);
+        return 0;
     }
     if (argc == 3 && strcmp(argv[1], "--snapshot") == 0) {
         return lok_headless_run(argv[2]);

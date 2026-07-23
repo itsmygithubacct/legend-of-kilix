@@ -1,6 +1,7 @@
 #include "legend_of_kilix.h"
 
 #include "assets.h"
+#include "kilix_ui.h"
 
 #include <math.h>
 #include <stdio.h>
@@ -195,23 +196,30 @@ static void lok_draw_foot_sprite(lok_renderer *renderer,
 static void lok_draw_hud(lok_renderer *renderer, const lok_game *game)
 {
     ki_td_view view = lok_hud_view(renderer);
-    int index;
+    kilix_ui_style style;
 
     ki_td_soft_fill_rect_px(&renderer->backend, 0.0f, 0.0f,
                             (float)renderer->width,
                             (float)renderer->hud_height, 0x0d141cu, 1.0f);
-    ki_td_soft_fill_rect_px(&renderer->backend, 0.0f,
-                            (float)renderer->hud_height - 2.0f,
-                            (float)renderer->width, 2.0f, 0xe77c29u, 0.9f);
+    kilix_ui_style_init(&style);
+    style.panel_color = 0x0d141cu;
+    style.border_color = 0xe77c29u;
+    style.text_color = 0xf4ead5u;
+    style.muted_color = 0x4a4f57u;
+    style.accent_color = 0xe77c29u;
+    style.meter_color = 0xff8b2fu;
+    style.panel_alpha = 1.0f;
+    kilix_ui_draw_panel(&renderer->backend, &view,
+                        (ki_td_rect){0, 0, LOK_ROOM_WIDTH,
+                                     (int)LOK_HUD_LOGICAL_HEIGHT},
+                        &style, NULL);
 
     lok_draw_cell(renderer, &view, &renderer->assets->items, 32, 32, 40, 8,
                   8.0f, 8.0f, 1.0f);
-    for (index = 0; index < game->maximum_vitality; ++index) {
-        uint32_t color = index < game->vitality ? 0xff8b2fu : 0x3b2930u;
-        ki_td_soft_fill_circle(&renderer->backend, &view,
-                               48.0f + (float)index * 16.0f, 24.0f, 5.0f,
-                               color, 1.0f);
-    }
+    kilix_ui_draw_meter(&renderer->backend, &view,
+                        (ki_td_rect){48, 19, 150, 11}, &style,
+                        (float)game->vitality,
+                        (float)game->maximum_vitality, NULL);
 
     lok_draw_cell(renderer, &view, &renderer->assets->items, 32, 32, 1, 8,
                   240.0f, 8.0f,
@@ -223,12 +231,12 @@ static void lok_draw_hud(lok_renderer *renderer, const lok_game *game)
 
     lok_draw_cell(renderer, &view, &renderer->assets->items, 32, 32, 41, 8,
                   336.0f, 8.0f, 1.0f);
-    for (index = 0; index < game->maximum_rifle_charge; ++index) {
-        uint32_t color = index < game->rifle_charge ? 0x66eaffu : 0x173847u;
-        ki_td_soft_fill_rect(&renderer->backend, &view,
-                             376.0f + (float)index * 15.0f, 19.0f,
-                             9.0f, 10.0f, color, 1.0f);
-    }
+    style.border_color = 0x2c798bu;
+    style.meter_color = 0x66eaffu;
+    kilix_ui_draw_meter(&renderer->backend, &view,
+                        (ki_td_rect){376, 19, 112, 11}, &style,
+                        (float)game->rifle_charge,
+                        (float)game->maximum_rifle_charge, NULL);
 }
 
 static int lok_room_tile_index(int column, int row)

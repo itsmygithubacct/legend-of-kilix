@@ -1,6 +1,7 @@
 #ifndef LEGEND_OF_KILIX_H
 #define LEGEND_OF_KILIX_H
 
+#include "kilix_game_kit.h"
 #include "kilix_top_down.h"
 
 #include <stdbool.h>
@@ -35,6 +36,19 @@ typedef enum lok_attack_kind {
     LOK_ATTACK_RIFLE_BUTT = 1,
     LOK_ATTACK_LASER = 2
 } lok_attack_kind;
+
+typedef enum lok_audio_cue {
+    LOK_AUDIO_RIFLE_BUTT = 0,
+    LOK_AUDIO_LASER,
+    LOK_AUDIO_HURT,
+    LOK_AUDIO_EMITTER,
+    LOK_AUDIO_REFILL,
+    LOK_AUDIO_CUE_COUNT
+} lok_audio_cue;
+
+typedef struct lok_audio {
+    kilix_game_audio runtime;
+} lok_audio;
 
 typedef struct lok_input {
     int move_x;
@@ -90,6 +104,12 @@ void lok_game_toggle_emitter(lok_game *game);
 void lok_game_toggle_demo_damage(lok_game *game);
 void lok_game_refill(lok_game *game);
 bool lok_game_validate(const lok_game *game, char *error, size_t error_size);
+
+bool lok_audio_init(lok_audio *audio, bool live);
+void lok_audio_play(lok_audio *audio, lok_audio_cue cue);
+void lok_audio_update(lok_audio *audio, float seconds);
+void lok_audio_shutdown(lok_audio *audio);
+bool lok_audio_selftest(size_t *loaded_cues, size_t *loaded_variants);
 
 bool lok_renderer_init(lok_renderer *renderer, int width, int height);
 bool lok_renderer_resize(lok_renderer *renderer, int width, int height);

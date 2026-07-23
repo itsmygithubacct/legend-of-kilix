@@ -679,8 +679,99 @@ def write_manifest(
         set(SOURCE.rglob("*.png"))
         | set(GRAPHICS.glob("**/*-master.png"))
     )
+    shared_runtime_atlases = [
+        {
+            "id": asset_id,
+            "path": path,
+            "alpha_required": alpha_required,
+            "grid": {
+                "columns": columns,
+                "rows": rows,
+                "width": width,
+                "height": height,
+                "cell_width": width // columns,
+                "cell_height": height // rows,
+            },
+        }
+        for (
+            asset_id,
+            path,
+            alpha_required,
+            columns,
+            rows,
+            width,
+            height,
+        ) in (
+            (
+                "player",
+                "assets/graphics/atlases/player.png",
+                True,
+                16,
+                8,
+                1024,
+                512,
+            ),
+            (
+                "hearthside-overworld",
+                "assets/graphics/tilesets/hearthside-overworld.png",
+                False,
+                8,
+                8,
+                256,
+                256,
+            ),
+            (
+                "world-props",
+                "assets/graphics/atlases/world-props.png",
+                True,
+                6,
+                6,
+                384,
+                384,
+            ),
+            (
+                "npcs",
+                "assets/graphics/atlases/npcs.png",
+                True,
+                4,
+                4,
+                256,
+                256,
+            ),
+            (
+                "enemies",
+                "assets/graphics/atlases/enemies.png",
+                True,
+                6,
+                4,
+                384,
+                256,
+            ),
+            (
+                "items",
+                "assets/graphics/atlases/items.png",
+                True,
+                8,
+                6,
+                256,
+                192,
+            ),
+            (
+                "vfx",
+                "assets/graphics/effects/vfx.png",
+                True,
+                8,
+                6,
+                512,
+                384,
+            ),
+        )
+    ]
     manifest = {
         "schema_version": 1,
+        "game": "legend-of-kilix",
+        "atlases": shared_runtime_atlases,
+        "bitmaps": [],
         "art_direction": "original native-2x Kilix pixel art",
         "clean_room": {
             "commercial_reference_images_used_as_generation_inputs": False,

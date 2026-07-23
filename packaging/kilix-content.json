@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "content": [
+    {
+      "id": "legend-of-kilix",
+      "label": "Legend of Kilix",
+      "kind": "game",
+      "icon": "",
+      "description": "An original firekitten top-down action adventure.",
+      "source": {
+        "type": "git",
+        "repository": "https://github.com/itsmygithubacct/legend-of-kilix",
+        "ref": "c0345774c6abc3ca3203a828a58e4a12931713f1"
+      },
+      "binary": "legend-of-kilix",
+      "build": [
+        "make"
+      ],
+      "dependency_hint": "needs a C compiler, make, and zlib",
+      "capabilities": [
+        "kitty-graphics",
+        "kitty-keyboard",
+        "audio"
+      ],
+      "launch": {
+        "mode": "terminal",
+        "preferred_size": "100x35"
+      }
+    }
+  ]
+}

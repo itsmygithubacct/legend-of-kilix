@@ -17,10 +17,16 @@ include $(KILIX_ASSETS_DIR)/mk/kilix-assets.mk
 KILIX_UI_DIR ?= third_party/kilix-ui
 include $(KILIX_UI_DIR)/mk/kilix-ui.mk
 
+KILIX_CONTENT_DIR ?= third_party/kilix-content
+KILIX_GAME_TOOLS_DIR ?= third_party/kilix-game-tools
+KILIX_GAME_TOOLS_ROOT := $(abspath $(KILIX_GAME_TOOLS_DIR))
+KILIX_GAME_TOOLS_PYTHONPATH := $(KILIX_GAME_TOOLS_ROOT)/src:$(abspath $(KILIX_CONTENT_DIR))/src
+
 SOUND_GENERATOR_DIR ?= ../../python_sound_generator
 AUDIO_MANIFEST := assets/audio/manifest.json
 GRAPHICS_MANIFEST := assets/graphics/manifest.json
 GRAPHICS_RUNTIME_INDEX := assets/graphics/runtime/index.json
+CONTENT_CATALOG := packaging/kilix-content.json
 
 CPPFLAGS += -D_DEFAULT_SOURCE -D_POSIX_C_SOURCE=200809L \
 	$(KILIX_GAME_KIT_CPPFLAGS) $(KILIX_TD_CPPFLAGS) \
@@ -35,24 +41,25 @@ BIN := legend-of-kilix
 BUILD_DIR := build
 TEST_BIN := $(BUILD_DIR)/test-game
 
-GAME_SOURCES := src/main.c src/game.c src/render.c src/assets.c src/terminal.c
+GAME_SOURCES := src/main.c src/game.c src/render.c src/assets.c src/audio.c \
+	src/terminal.c
 GAME_OBJECTS := $(patsubst src/%.c,$(BUILD_DIR)/%.o,$(GAME_SOURCES))
 TEST_OBJECTS := $(BUILD_DIR)/tests/test_game.o $(BUILD_DIR)/game.o \
-	$(BUILD_DIR)/render.o $(BUILD_DIR)/assets.o
+	$(BUILD_DIR)/render.o $(BUILD_DIR)/assets.o $(BUILD_DIR)/audio.o
 DEPENDENCIES := $(GAME_OBJECTS:.o=.d) $(TEST_OBJECTS:.o=.d)
 
 .PHONY: all audio clean graphics snapshot test test-deps verify-audio \
-	verify-graphics
+	verify-catalog verify-graphics
 
 all: $(BIN)
 
-$(BIN): $(GAME_OBJECTS) $(GRAPHICS_RUNTIME_INDEX) $(KILIX_UI_LIB) \
+$(BIN): $(GAME_OBJECTS) $(GRAPHICS_MANIFEST) $(KILIX_UI_LIB) \
 	$(KILIX_TD_LIBS) $(KILIX_ASSETS_LIB) $(KILIX_GAME_KIT_LIB)
 	$(CC) $(LDFLAGS) -o $@ $(GAME_OBJECTS) $(KILIX_UI_LIB) \
 		$(KILIX_TD_LIBS) $(KILIX_ASSETS_LIB) $(KILIX_GAME_KIT_LIB) \
 		$(LDLIBS)
 
-$(TEST_BIN): $(TEST_OBJECTS) $(GRAPHICS_RUNTIME_INDEX) $(KILIX_UI_LIB) \
+$(TEST_BIN): $(TEST_OBJECTS) $(GRAPHICS_MANIFEST) $(KILIX_UI_LIB) \
 	$(KILIX_TD_LIBS) $(KILIX_ASSETS_LIB) $(KILIX_GAME_KIT_LIB)
 	$(CC) $(LDFLAGS) -o $@ $(TEST_OBJECTS) $(KILIX_UI_LIB) \
 		$(KILIX_TD_LIBS) $(KILIX_ASSETS_LIB) $(KILIX_GAME_KIT_LIB) \
@@ -76,6 +83,7 @@ $(GRAPHICS_RUNTIME_INDEX):
 test: $(BIN) $(TEST_BIN)
 	$(TEST_BIN)
 	$(PYTHON) -m json.tool content/world.json >/dev/null
+	$(MAKE) verify-catalog
 	$(MAKE) verify-audio
 	$(MAKE) verify-graphics
 	tools/check-dependencies.sh
@@ -93,6 +101,12 @@ graphics:
 
 verify-graphics:
 	$(PYTHON) tools/verify_graphics.py $(GRAPHICS_MANIFEST)
+	PYTHONPATH="$(KILIX_GAME_TOOLS_PYTHONPATH)" $(PYTHON) \
+		-m kilix_game_tools validate-graphics $(GRAPHICS_MANIFEST)
+
+verify-catalog:
+	PYTHONPATH="$(KILIX_GAME_TOOLS_PYTHONPATH)" $(PYTHON) \
+		-m kilix_game_tools validate-catalog $(CONTENT_CATALOG) $(BIN)
 
 test-deps:
 	$(MAKE) -C $(KILIX_GAME_KIT_ROOT) test
@@ -102,6 +116,8 @@ test-deps:
 	$(MAKE) -C $(KILIX_UI_ROOT) \
 		KILIX_TOP_DOWN_DIR="$(KILIX_TOP_DOWN_ROOT)" \
 		SOFT_RASTER_DIR="$(SOFT_RASTER_DIR)" test
+	cd $(KILIX_CONTENT_DIR) && $(PYTHON) -m unittest discover -s tests -v
+	$(MAKE) -C $(KILIX_GAME_TOOLS_ROOT) test
 
 snapshot: $(BIN)
 	@mkdir -p $(BUILD_DIR)

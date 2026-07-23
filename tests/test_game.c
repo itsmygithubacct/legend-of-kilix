@@ -140,11 +140,24 @@ static void test_render_is_deterministic_and_pure(void)
     lok_renderer_destroy(&renderer);
 }
 
+static void test_semantic_audio(void)
+{
+    size_t cues = 0u;
+    size_t variants = 0u;
+    CHECK(lok_audio_selftest(&cues, &variants),
+          "semantic audio bank did not mix");
+    CHECK(cues == LOK_AUDIO_CUE_COUNT,
+          "semantic audio cue count is incomplete");
+    CHECK(variants == 18u,
+          "semantic audio variation count is incomplete");
+}
+
 int main(void)
 {
     test_attack_decision_table();
     test_movement_and_validation();
     test_render_is_deterministic_and_pure();
+    test_semantic_audio();
 
     if (failures != 0) {
         (void)fprintf(stderr, "FAIL: %d Legend of Kilix skeleton test(s)\n",
@@ -153,6 +166,6 @@ int main(void)
     }
     (void)printf("PASS: attack matrix, movement bounds, state validation, "
                  "runtime graphics, atlas animation, render purity, "
-                 "deterministic frame, and resize\n");
+                 "deterministic frame, resize, and semantic audio\n");
     return 0;
 }

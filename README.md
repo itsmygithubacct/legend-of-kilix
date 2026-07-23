@@ -44,12 +44,13 @@ and menus remain future production work.
 
 ## Dependencies
 
-Six pinned Git submodules live under `third_party/`:
+Seven pinned Git submodules live under `third_party/`:
 
 | Project | Pinned commit | Provides |
 | --- | --- | --- |
 | `kilix-game-kit` | `1bcd352a73c075ce4b4e667a6cdfd3cbae568608` | Fixed-step clock, terminal session, framebuffer, input/keyboard, software raster, audio mixer, state codecs, runtime, and audio services |
-| `kilix-top-down-engine` | `b4f4d06fe0454febd9c43dae362e574b816b32dc` | Logical view fitting, owned renderer, deterministic shake, primitives, atlases, layers, and RGBA sprite paths |
+| `kilix-top-down-engine` | `37b3ade5ac6d2fe6f7f8a25c7d43160169c5c206` | Logical and inverse view transforms, visible-cell culling, owned renderer, deterministic shake, primitives, atlases, layers, and RGBA sprite paths |
+| `kilix-world` | `551297aa413d4eed453602cee821aca413162b61` | Projection-independent room grids, navigation queries, and rectangular top-down cell mapping |
 | `kilix-assets` | `db347356644ac4e403d2df6993a2a2998e7cb51f` | Validated PNG/raw-RGBA loading, stable cached image handles, asset roots, manifests, atlas regions, and animation clips |
 | `kilix-ui` | `b7289c238aad08f39d4b531ac59388ee8491e677` | Reusable navigation, menus, panels, dialogue, meters, prompts, RPG composites, and atlas-backed UI drawing |
 | `kilix-content` | `014456a4c5a36dcd1384334b3b4605bf73e8b9b9` | Validated immutable content-catalog and unprivileged installation contract |

@@ -3,6 +3,8 @@
 
 #include "kilix_game_kit.h"
 #include "kilix_top_down.h"
+#include "kilix_world.h"
+#include "kilix_world_top_down.h"
 
 #include <stdbool.h>
 #include <stddef.h>

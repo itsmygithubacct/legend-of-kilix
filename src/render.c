@@ -261,11 +261,24 @@ static int lok_room_tile_index(int column, int row)
 
 static void lok_draw_room_tiles(lok_renderer *renderer)
 {
+    ki_td_cell_bounds visible = {
+        0, 0, LOK_ROOM_COLUMNS, LOK_ROOM_ROWS
+    };
     int row;
     int column;
 
-    for (row = 0; row < LOK_ROOM_ROWS; ++row) {
-        for (column = 0; column < LOK_ROOM_COLUMNS; ++column) {
+    (void)ki_td_view_visible_cells(
+        &renderer->world_view,
+        (ki_td_rect){
+            0, renderer->hud_height, renderer->width,
+            renderer->height - renderer->hud_height
+        },
+        0.0f, 0.0f, LOK_TILE_SIZE, LOK_TILE_SIZE,
+        LOK_ROOM_COLUMNS, LOK_ROOM_ROWS, 1, &visible);
+    for (row = visible.first_row;
+         row < visible.first_row + visible.row_count; ++row) {
+        for (column = visible.first_column;
+             column < visible.first_column + visible.column_count; ++column) {
             int index = lok_room_tile_index(column, row);
             lok_draw_cell(
                 renderer, &renderer->world_view,

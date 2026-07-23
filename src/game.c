@@ -11,6 +11,23 @@
 #define LOK_RIFLE_BUTT_DURATION 0.13f
 #define LOK_MUZZLE_FLASH_DURATION 0.07f
 
+static bool lok_room_point_walkable(float x, float y)
+{
+    kilix_world_grid grid;
+    kilix_world_td_layout layout;
+    kilix_world_cell cell;
+
+    return kilix_world_grid_init(
+               &grid, LOK_ROOM_COLUMNS, LOK_ROOM_ROWS, NULL,
+               NULL, NULL, NULL) == KILIX_WORLD_OK &&
+           kilix_world_td_layout_init(
+               &layout, 0.0f, 0.0f,
+               (float)LOK_TILE_SIZE, (float)LOK_TILE_SIZE) &&
+           kilix_world_td_point_cell(
+               &grid, &layout, x, y, &cell) == KILIX_WORLD_OK &&
+           kilix_world_cell_walkable(&grid, cell);
+}
+
 static float lok_clampf(float value, float minimum, float maximum)
 {
     if (value < minimum) {
@@ -99,10 +116,15 @@ lok_attack_kind lok_game_try_attack(lok_game *game)
 
 void lok_game_update(lok_game *game, const lok_input *input, float seconds)
 {
+    float previous_x;
+    float previous_y;
+
     if (game == NULL || input == NULL || !isfinite(seconds) ||
         seconds <= 0.0f || seconds > 0.25f) {
         return;
     }
+    previous_x = game->player_x;
+    previous_y = game->player_y;
 
     game->attack_cooldown = lok_timer_advance(game->attack_cooldown, seconds);
     game->rifle_butt_timer = lok_timer_advance(game->rifle_butt_timer, seconds);
@@ -136,6 +158,11 @@ void lok_game_update(lok_game *game, const lok_input *input, float seconds)
                                 (float)LOK_ROOM_WIDTH - LOK_PLAYER_MARGIN);
     game->player_y = lok_clampf(game->player_y, LOK_PLAYER_MARGIN,
                                 (float)LOK_ROOM_HEIGHT - LOK_PLAYER_MARGIN);
+    if (!lok_room_point_walkable(game->player_x, game->player_y)) {
+        game->player_x = previous_x;
+        game->player_y = previous_y;
+        game->player_moving = false;
+    }
 
     if (input->attack_pressed) {
         (void)lok_game_try_attack(game);
@@ -193,6 +220,8 @@ bool lok_game_validate(const lok_game *game, char *error, size_t error_size)
         message = "game state is null";
     } else if (!isfinite(game->player_x) || !isfinite(game->player_y)) {
         message = "player position is not finite";
+    } else if (!lok_room_point_walkable(game->player_x, game->player_y)) {
+        message = "player position is outside the room grid";
     } else if (game->vitality < 0 ||
                game->vitality > game->maximum_vitality) {
         message = "vitality is outside its capacity";

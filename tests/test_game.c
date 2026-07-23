@@ -85,6 +85,10 @@ static void test_movement_and_validation(void)
     game.rifle_charge = game.maximum_rifle_charge + 1;
     CHECK(!lok_game_validate(&game, error, sizeof error),
           "invalid charge capacity was accepted");
+    game.rifle_charge = game.maximum_rifle_charge;
+    game.player_x = -1.0f;
+    CHECK(!lok_game_validate(&game, error, sizeof error),
+          "position outside the shared room grid was accepted");
 }
 
 static void test_render_is_deterministic_and_pure(void)

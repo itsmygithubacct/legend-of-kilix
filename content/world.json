@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "logical_room": {
+    "width": 512,
+    "height": 352,
+    "tile_size": 32,
+    "columns": 16,
+    "rows": 11
+  },
+  "address_grid": {
+    "columns": 16,
+    "rows": 8
+  },
+  "layers": [
+    "hearthside",
+    "echo"
+  ],
+  "start": {
+    "layer": "hearthside",
+    "x": 8,
+    "y": 4,
+    "room": "hearthmarket-crossroads"
+  },
+  "regions": [
+    "embercross-basin",
+    "sootbloom-canopy",
+    "copperwash-delta",
+    "glasswind-mesa",
+    "cinderrail-barrens",
+    "frostline-crown"
+  ],
+  "rooms": [
+    {
+      "id": "hearthmarket-crossroads",
+      "layer": "hearthside",
+      "address": [8, 4],
+      "region": "embercross-basin",
+      "status": "runtime-art-baseline",
+      "exits": []
+    }
+  ]
+}

@@ -1,0 +1,760 @@
+{
+  "schema_version": 1,
+  "image": "player.png",
+  "dimensions": {
+    "width": 1024,
+    "height": 512
+  },
+  "grid": {
+    "columns": 16,
+    "rows": 8,
+    "cell_width": 64,
+    "cell_height": 64
+  },
+  "direction_order": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "direction_rows": {
+    "down": [
+      0,
+      1
+    ],
+    "left": [
+      2,
+      3
+    ],
+    "right": [
+      4,
+      5
+    ],
+    "up": [
+      6,
+      7
+    ]
+  },
+  "foot_anchor": [
+    32,
+    60
+  ],
+  "clips": {
+    "down": {
+      "idle": [
+        {
+          "column": 0,
+          "row": 0,
+          "duration_ms": 180
+        },
+        {
+          "column": 1,
+          "row": 0,
+          "duration_ms": 180
+        },
+        {
+          "column": 2,
+          "row": 0,
+          "duration_ms": 180
+        },
+        {
+          "column": 3,
+          "row": 0,
+          "duration_ms": 180
+        }
+      ],
+      "walk": [
+        {
+          "column": 4,
+          "row": 0,
+          "duration_ms": 80
+        },
+        {
+          "column": 5,
+          "row": 0,
+          "duration_ms": 80
+        },
+        {
+          "column": 6,
+          "row": 0,
+          "duration_ms": 80
+        },
+        {
+          "column": 7,
+          "row": 0,
+          "duration_ms": 80
+        },
+        {
+          "column": 8,
+          "row": 0,
+          "duration_ms": 80
+        },
+        {
+          "column": 9,
+          "row": 0,
+          "duration_ms": 80
+        },
+        {
+          "column": 10,
+          "row": 0,
+          "duration_ms": 80
+        },
+        {
+          "column": 11,
+          "row": 0,
+          "duration_ms": 80
+        }
+      ],
+      "rifle_butt": [
+        {
+          "column": 12,
+          "row": 0,
+          "duration_ms": 70
+        },
+        {
+          "column": 13,
+          "row": 0,
+          "duration_ms": 70
+        },
+        {
+          "column": 14,
+          "row": 0,
+          "duration_ms": 55
+        },
+        {
+          "column": 15,
+          "row": 0,
+          "duration_ms": 55
+        },
+        {
+          "column": 0,
+          "row": 1,
+          "duration_ms": 80
+        },
+        {
+          "column": 1,
+          "row": 1,
+          "duration_ms": 110
+        }
+      ],
+      "rifle_fire": [
+        {
+          "column": 2,
+          "row": 1,
+          "duration_ms": 50
+        },
+        {
+          "column": 3,
+          "row": 1,
+          "duration_ms": 45
+        },
+        {
+          "column": 4,
+          "row": 1,
+          "duration_ms": 45
+        },
+        {
+          "column": 5,
+          "row": 1,
+          "duration_ms": 65
+        },
+        {
+          "column": 6,
+          "row": 1,
+          "duration_ms": 80
+        },
+        {
+          "column": 7,
+          "row": 1,
+          "duration_ms": 100
+        }
+      ],
+      "hurt": [
+        {
+          "column": 8,
+          "row": 1,
+          "duration_ms": 90
+        },
+        {
+          "column": 9,
+          "row": 1,
+          "duration_ms": 110
+        }
+      ],
+      "item_raise": [
+        {
+          "column": 10,
+          "row": 1,
+          "duration_ms": 160
+        },
+        {
+          "column": 11,
+          "row": 1,
+          "duration_ms": 160
+        }
+      ],
+      "death": [
+        {
+          "column": 12,
+          "row": 1,
+          "duration_ms": 240
+        },
+        {
+          "column": 13,
+          "row": 1,
+          "duration_ms": 520
+        }
+      ],
+      "spare": [
+        {
+          "column": 14,
+          "row": 1,
+          "duration_ms": 180
+        },
+        {
+          "column": 15,
+          "row": 1,
+          "duration_ms": 180
+        }
+      ]
+    },
+    "left": {
+      "idle": [
+        {
+          "column": 0,
+          "row": 2,
+          "duration_ms": 180
+        },
+        {
+          "column": 1,
+          "row": 2,
+          "duration_ms": 180
+        },
+        {
+          "column": 2,
+          "row": 2,
+          "duration_ms": 180
+        },
+        {
+          "column": 3,
+          "row": 2,
+          "duration_ms": 180
+        }
+      ],
+      "walk": [
+        {
+          "column": 4,
+          "row": 2,
+          "duration_ms": 80
+        },
+        {
+          "column": 5,
+          "row": 2,
+          "duration_ms": 80
+        },
+        {
+          "column": 6,
+          "row": 2,
+          "duration_ms": 80
+        },
+        {
+          "column": 7,
+          "row": 2,
+          "duration_ms": 80
+        },
+        {
+          "column": 8,
+          "row": 2,
+          "duration_ms": 80
+        },
+        {
+          "column": 9,
+          "row": 2,
+          "duration_ms": 80
+        },
+        {
+          "column": 10,
+          "row": 2,
+          "duration_ms": 80
+        },
+        {
+          "column": 11,
+          "row": 2,
+          "duration_ms": 80
+        }
+      ],
+      "rifle_butt": [
+        {
+          "column": 12,
+          "row": 2,
+          "duration_ms": 70
+        },
+        {
+          "column": 13,
+          "row": 2,
+          "duration_ms": 70
+        },
+        {
+          "column": 14,
+          "row": 2,
+          "duration_ms": 55
+        },
+        {
+          "column": 15,
+          "row": 2,
+          "duration_ms": 55
+        },
+        {
+          "column": 0,
+          "row": 3,
+          "duration_ms": 80
+        },
+        {
+          "column": 1,
+          "row": 3,
+          "duration_ms": 110
+        }
+      ],
+      "rifle_fire": [
+        {
+          "column": 2,
+          "row": 3,
+          "duration_ms": 50
+        },
+        {
+          "column": 3,
+          "row": 3,
+          "duration_ms": 45
+        },
+        {
+          "column": 4,
+          "row": 3,
+          "duration_ms": 45
+        },
+        {
+          "column": 5,
+          "row": 3,
+          "duration_ms": 65
+        },
+        {
+          "column": 6,
+          "row": 3,
+          "duration_ms": 80
+        },
+        {
+          "column": 7,
+          "row": 3,
+          "duration_ms": 100
+        }
+      ],
+      "hurt": [
+        {
+          "column": 8,
+          "row": 3,
+          "duration_ms": 90
+        },
+        {
+          "column": 9,
+          "row": 3,
+          "duration_ms": 110
+        }
+      ],
+      "item_raise": [
+        {
+          "column": 10,
+          "row": 3,
+          "duration_ms": 160
+        },
+        {
+          "column": 11,
+          "row": 3,
+          "duration_ms": 160
+        }
+      ],
+      "death": [
+        {
+          "column": 12,
+          "row": 3,
+          "duration_ms": 240
+        },
+        {
+          "column": 13,
+          "row": 3,
+          "duration_ms": 520
+        }
+      ],
+      "spare": [
+        {
+          "column": 14,
+          "row": 3,
+          "duration_ms": 180
+        },
+        {
+          "column": 15,
+          "row": 3,
+          "duration_ms": 180
+        }
+      ]
+    },
+    "right": {
+      "idle": [
+        {
+          "column": 0,
+          "row": 4,
+          "duration_ms": 180
+        },
+        {
+          "column": 1,
+          "row": 4,
+          "duration_ms": 180
+        },
+        {
+          "column": 2,
+          "row": 4,
+          "duration_ms": 180
+        },
+        {
+          "column": 3,
+          "row": 4,
+          "duration_ms": 180
+        }
+      ],
+      "walk": [
+        {
+          "column": 4,
+          "row": 4,
+          "duration_ms": 80
+        },
+        {
+          "column": 5,
+          "row": 4,
+          "duration_ms": 80
+        },
+        {
+          "column": 6,
+          "row": 4,
+          "duration_ms": 80
+        },
+        {
+          "column": 7,
+          "row": 4,
+          "duration_ms": 80
+        },
+        {
+          "column": 8,
+          "row": 4,
+          "duration_ms": 80
+        },
+        {
+          "column": 9,
+          "row": 4,
+          "duration_ms": 80
+        },
+        {
+          "column": 10,
+          "row": 4,
+          "duration_ms": 80
+        },
+        {
+          "column": 11,
+          "row": 4,
+          "duration_ms": 80
+        }
+      ],
+      "rifle_butt": [
+        {
+          "column": 12,
+          "row": 4,
+          "duration_ms": 70
+        },
+        {
+          "column": 13,
+          "row": 4,
+          "duration_ms": 70
+        },
+        {
+          "column": 14,
+          "row": 4,
+          "duration_ms": 55
+        },
+        {
+          "column": 15,
+          "row": 4,
+          "duration_ms": 55
+        },
+        {
+          "column": 0,
+          "row": 5,
+          "duration_ms": 80
+        },
+        {
+          "column": 1,
+          "row": 5,
+          "duration_ms": 110
+        }
+      ],
+      "rifle_fire": [
+        {
+          "column": 2,
+          "row": 5,
+          "duration_ms": 50
+        },
+        {
+          "column": 3,
+          "row": 5,
+          "duration_ms": 45
+        },
+        {
+          "column": 4,
+          "row": 5,
+          "duration_ms": 45
+        },
+        {
+          "column": 5,
+          "row": 5,
+          "duration_ms": 65
+        },
+        {
+          "column": 6,
+          "row": 5,
+          "duration_ms": 80
+        },
+        {
+          "column": 7,
+          "row": 5,
+          "duration_ms": 100
+        }
+      ],
+      "hurt": [
+        {
+          "column": 8,
+          "row": 5,
+          "duration_ms": 90
+        },
+        {
+          "column": 9,
+          "row": 5,
+          "duration_ms": 110
+        }
+      ],
+      "item_raise": [
+        {
+          "column": 10,
+          "row": 5,
+          "duration_ms": 160
+        },
+        {
+          "column": 11,
+          "row": 5,
+          "duration_ms": 160
+        }
+      ],
+      "death": [
+        {
+          "column": 12,
+          "row": 5,
+          "duration_ms": 240
+        },
+        {
+          "column": 13,
+          "row": 5,
+          "duration_ms": 520
+        }
+      ],
+      "spare": [
+        {
+          "column": 14,
+          "row": 5,
+          "duration_ms": 180
+        },
+        {
+          "column": 15,
+          "row": 5,
+          "duration_ms": 180
+        }
+      ]
+    },
+    "up": {
+      "idle": [
+        {
+          "column": 0,
+          "row": 6,
+          "duration_ms": 180
+        },
+        {
+          "column": 1,
+          "row": 6,
+          "duration_ms": 180
+        },
+        {
+          "column": 2,
+          "row": 6,
+          "duration_ms": 180
+        },
+        {
+          "column": 3,
+          "row": 6,
+          "duration_ms": 180
+        }
+      ],
+      "walk": [
+        {
+          "column": 4,
+          "row": 6,
+          "duration_ms": 80
+        },
+        {
+          "column": 5,
+          "row": 6,
+          "duration_ms": 80
+        },
+        {
+          "column": 6,
+          "row": 6,
+          "duration_ms": 80
+        },
+        {
+          "column": 7,
+          "row": 6,
+          "duration_ms": 80
+        },
+        {
+          "column": 8,
+          "row": 6,
+          "duration_ms": 80
+        },
+        {
+          "column": 9,
+          "row": 6,
+          "duration_ms": 80
+        },
+        {
+          "column": 10,
+          "row": 6,
+          "duration_ms": 80
+        },
+        {
+          "column": 11,
+          "row": 6,
+          "duration_ms": 80
+        }
+      ],
+      "rifle_butt": [
+        {
+          "column": 12,
+          "row": 6,
+          "duration_ms": 70
+        },
+        {
+          "column": 13,
+          "row": 6,
+          "duration_ms": 70
+        },
+        {
+          "column": 14,
+          "row": 6,
+          "duration_ms": 55
+        },
+        {
+          "column": 15,
+          "row": 6,
+          "duration_ms": 55
+        },
+        {
+          "column": 0,
+          "row": 7,
+          "duration_ms": 80
+        },
+        {
+          "column": 1,
+          "row": 7,
+          "duration_ms": 110
+        }
+      ],
+      "rifle_fire": [
+        {
+          "column": 2,
+          "row": 7,
+          "duration_ms": 50
+        },
+        {
+          "column": 3,
+          "row": 7,
+          "duration_ms": 45
+        },
+        {
+          "column": 4,
+          "row": 7,
+          "duration_ms": 45
+        },
+        {
+          "column": 5,
+          "row": 7,
+          "duration_ms": 65
+        },
+        {
+          "column": 6,
+          "row": 7,
+          "duration_ms": 80
+        },
+        {
+          "column": 7,
+          "row": 7,
+          "duration_ms": 100
+        }
+      ],
+      "hurt": [
+        {
+          "column": 8,
+          "row": 7,
+          "duration_ms": 90
+        },
+        {
+          "column": 9,
+          "row": 7,
+          "duration_ms": 110
+        }
+      ],
+      "item_raise": [
+        {
+          "column": 10,
+          "row": 7,
+          "duration_ms": 160
+        },
+        {
+          "column": 11,
+          "row": 7,
+          "duration_ms": 160
+        }
+      ],
+      "death": [
+        {
+          "column": 12,
+          "row": 7,
+          "duration_ms": 240
+        },
+        {
+          "column": 13,
+          "row": 7,
+          "duration_ms": 520
+        }
+      ],
+      "spare": [
+        {
+          "column": 14,
+          "row": 7,
+          "duration_ms": 180
+        },
+        {
+          "column": 15,
+          "row": 7,
+          "duration_ms": 180
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Frames are atlas-authored; collision never derives from alpha.",
+    "Columns 30-31 in each direction pair are reserved polish frames."
+  ]
+}

@@ -1,0 +1,3200 @@
+{
+  "authoritative_ledgers": {
+    "generators/aircraft_spacecraft_generator/sources/provenance.json": {
+      "collections": [
+        {
+          "author": "Kenney",
+          "files": [
+            {
+              "bundled": "kenney_impact_metal_light_000.wav",
+              "original": "impactMetal_light_000.ogg"
+            },
+            {
+              "bundled": "kenney_impact_metal_light_001.wav",
+              "original": "impactMetal_light_001.ogg"
+            },
+            {
+              "bundled": "kenney_impact_metal_light_002.wav",
+              "original": "impactMetal_light_002.ogg"
+            },
+            {
+              "bundled": "kenney_impact_metal_light_003.wav",
+              "original": "impactMetal_light_003.ogg"
+            },
+            {
+              "bundled": "kenney_impact_metal_light_004.wav",
+              "original": "impactMetal_light_004.ogg"
+            },
+            {
+              "bundled": "kenney_impact_metal_medium_000.wav",
+              "original": "impactMetal_medium_000.ogg"
+            },
+            {
+              "bundled": "kenney_impact_metal_medium_001.wav",
+              "original": "impactMetal_medium_001.ogg"
+            },
+            {
+              "bundled": "kenney_impact_metal_medium_002.wav",
+              "original": "impactMetal_medium_002.ogg"
+            },
+            {
+              "bundled": "kenney_impact_metal_medium_003.wav",
+              "original": "impactMetal_medium_003.ogg"
+            },
+            {
+              "bundled": "kenney_impact_metal_medium_004.wav",
+              "original": "impactMetal_medium_004.ogg"
+            },
+            {
+              "bundled": "kenney_impact_metal_heavy_000.wav",
+              "original": "impactMetal_heavy_000.ogg"
+            },
+            {
+              "bundled": "kenney_impact_metal_heavy_001.wav",
+              "original": "impactMetal_heavy_001.ogg"
+            },
+            {
+              "bundled": "kenney_impact_metal_heavy_002.wav",
+              "original": "impactMetal_heavy_002.ogg"
+            },
+            {
+              "bundled": "kenney_impact_metal_heavy_003.wav",
+              "original": "impactMetal_heavy_003.ogg"
+            },
+            {
+              "bundled": "kenney_impact_metal_heavy_004.wav",
+              "original": "impactMetal_heavy_004.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plate_light_000.wav",
+              "original": "impactPlate_light_000.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plate_light_001.wav",
+              "original": "impactPlate_light_001.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plate_light_002.wav",
+              "original": "impactPlate_light_002.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plate_light_003.wav",
+              "original": "impactPlate_light_003.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plate_light_004.wav",
+              "original": "impactPlate_light_004.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plate_medium_000.wav",
+              "original": "impactPlate_medium_000.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plate_medium_001.wav",
+              "original": "impactPlate_medium_001.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plate_medium_002.wav",
+              "original": "impactPlate_medium_002.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plate_medium_003.wav",
+              "original": "impactPlate_medium_003.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plate_medium_004.wav",
+              "original": "impactPlate_medium_004.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plate_heavy_000.wav",
+              "original": "impactPlate_heavy_000.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plate_heavy_001.wav",
+              "original": "impactPlate_heavy_001.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plate_heavy_002.wav",
+              "original": "impactPlate_heavy_002.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plate_heavy_003.wav",
+              "original": "impactPlate_heavy_003.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plate_heavy_004.wav",
+              "original": "impactPlate_heavy_004.ogg"
+            },
+            {
+              "bundled": "kenney_impact_tin_medium_000.wav",
+              "original": "impactTin_medium_000.ogg"
+            },
+            {
+              "bundled": "kenney_impact_tin_medium_001.wav",
+              "original": "impactTin_medium_001.ogg"
+            },
+            {
+              "bundled": "kenney_impact_tin_medium_002.wav",
+              "original": "impactTin_medium_002.ogg"
+            },
+            {
+              "bundled": "kenney_impact_tin_medium_003.wav",
+              "original": "impactTin_medium_003.ogg"
+            },
+            {
+              "bundled": "kenney_impact_tin_medium_004.wav",
+              "original": "impactTin_medium_004.ogg"
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "Impact Sounds",
+          "note": "Metal, plate and tin impacts: the closest CC0 material to a stressed-skin airframe being struck.",
+          "original_archive": "kenney_impact-sounds.zip",
+          "original_archive_sha256": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8",
+          "source_page": "https://kenney.nl/assets/impact-sounds"
+        },
+        {
+          "author": "rubberduck",
+          "files": [
+            {
+              "bundled": "rubberduck_metal_sheet_01.wav",
+              "original": "metal_sheet_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_metal_sheet_02.wav",
+              "original": "metal_sheet_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_metal_sheet_03.wav",
+              "original": "metal_sheet_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_metal_sheet_04.wav",
+              "original": "metal_sheet_04.ogg"
+            },
+            {
+              "bundled": "rubberduck_metal_sheet_05.wav",
+              "original": "metal_sheet_05.ogg"
+            },
+            {
+              "bundled": "rubberduck_metal_sheet_06.wav",
+              "original": "metal_sheet_06.ogg"
+            },
+            {
+              "bundled": "rubberduck_metal_slam_01.wav",
+              "original": "metal_slam_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_metal_hit_01.wav",
+              "original": "metal_hit_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_metal_hit_02.wav",
+              "original": "metal_hit_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_metal_hit_03.wav",
+              "original": "metal_hit_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_metal_hit_04.wav",
+              "original": "metal_hit_04.ogg"
+            },
+            {
+              "bundled": "rubberduck_metal_hit_05.wav",
+              "original": "metal_hit_05.ogg"
+            },
+            {
+              "bundled": "rubberduck_metal_falling_01.wav",
+              "original": "metal_falling_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_metal_falling_02.wav",
+              "original": "metal_falling_02.ogg"
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "100 CC0 metal and wood SFX",
+          "note": "metal_sheet_* is the tearing material: a large thin panel flexing and rending, which is what an airframe actually does.",
+          "original_archive": "100-CC0-wood-metal-SFX.zip",
+          "original_archive_sha256": "be6eba63b03409ac0c77787a956b1503a7c186403d04aef9725c52644a4b7878",
+          "source_page": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx"
+        },
+        {
+          "author": "rubberduck",
+          "files": [
+            {
+              "bundled": "rubberduck_sfx2_stones_01.wav",
+              "original": "sfx100v2_stones_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_sfx2_stones_02.wav",
+              "original": "sfx100v2_stones_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_sfx2_stones_03.wav",
+              "original": "sfx100v2_stones_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_sfx2_metal_01.wav",
+              "original": "sfx100v2_metal_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_sfx2_metal_02.wav",
+              "original": "sfx100v2_metal_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_sfx2_metal_03.wav",
+              "original": "sfx100v2_metal_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_sfx2_metal_04.wav",
+              "original": "sfx100v2_metal_04.ogg"
+            },
+            {
+              "bundled": "rubberduck_sfx2_metal_05.wav",
+              "original": "sfx100v2_metal_05.ogg"
+            },
+            {
+              "bundled": "rubberduck_sfx2_metal_06.wav",
+              "original": "sfx100v2_metal_06.ogg"
+            },
+            {
+              "bundled": "rubberduck_sfx2_metal_hit_01.wav",
+              "original": "sfx100v2_metal_hit_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_sfx2_metal_hit_02.wav",
+              "original": "sfx100v2_metal_hit_02.ogg"
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "100 CC0 SFX #2",
+          "note": "Stones for a footpad arriving on regolith; metal for debris.",
+          "original_archive": "sfx_100_v2.zip",
+          "original_archive_sha256": "0fc61b4494e2e893c0c015ced4877b3f689c7d84a48cb61daecd7ddb52db797b",
+          "source_page": "https://opengameart.org/content/100-cc0-sfx-2"
+        },
+        {
+          "author": "rubberduck",
+          "files": [
+            {
+              "bundled": "rubberduck_break_metal_falling_01.wav",
+              "original": "bfh1_metal_falling_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_metal_falling_02.wav",
+              "original": "bfh1_metal_falling_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_metal_falling_03.wav",
+              "original": "bfh1_metal_falling_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_metal_falling_04.wav",
+              "original": "bfh1_metal_falling_04.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_metal_falling_05.wav",
+              "original": "bfh1_metal_falling_05.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_metal_hit_01.wav",
+              "original": "bfh1_metal_hit_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_metal_hit_02.wav",
+              "original": "bfh1_metal_hit_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_metal_hit_03.wav",
+              "original": "bfh1_metal_hit_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_metal_hit_04.wav",
+              "original": "bfh1_metal_hit_04.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_metal_hit_05.wav",
+              "original": "bfh1_metal_hit_05.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_metal_hit_06.wav",
+              "original": "bfh1_metal_hit_06.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_rock_falling_01.wav",
+              "original": "bfh1_rock_falling_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_rock_falling_02.wav",
+              "original": "bfh1_rock_falling_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_rock_falling_03.wav",
+              "original": "bfh1_rock_falling_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_rock_falling_04.wav",
+              "original": "bfh1_rock_falling_04.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_rock_falling_05.wav",
+              "original": "bfh1_rock_falling_05.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_rock_breaking_01.wav",
+              "original": "bfh1_rock_breaking_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_rock_breaking_02.wav",
+              "original": "bfh1_rock_breaking_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_rock_breaking_03.wav",
+              "original": "bfh1_rock_breaking_03.ogg"
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "75 CC0 breaking / falling / hit SFX",
+          "note": "Debris. The same archive creature_foley_generator vetted; its recorded SHA-256 was re-verified against a fresh download.",
+          "original_archive": "sfx_breaking_and_falling.zip",
+          "original_archive_sha256": "e6ee04d91c5f4d30cfda1260d2c9d1faf96fda36319287215fbd07bcb1a80451",
+          "source_page": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx"
+        },
+        {
+          "author": "egomassive",
+          "files": [
+            {
+              "bundled": "egomassive_tire.wav",
+              "original": "536769__egomassive__tire.ogg"
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "Tire.ogg",
+          "note": "Rubber losing grip on tarmac. Derived by its author from RutgerMuller's CC0 'Tires Squeaking' and released CC0 in turn. Freesound requires a login to download, so this file was fetched by hand rather than by script.",
+          "original_archive": "536769__egomassive__tire.ogg",
+          "original_archive_sha256": "6a6ddbb1b27059bc661aed73f0fbc1bed1ae1828427470cb692a8298805a029e",
+          "source_page": "https://freesound.org/people/egomassive/sounds/536769/"
+        }
+      ],
+      "conversion": "Decoded with FFmpeg to mono 44100 Hz signed 16-bit PCM WAV; no content processing was applied to the bundled source files.",
+      "excluded": [
+        {
+          "name": "Car tire squeal skid loop",
+          "reason": "CC-BY 3.0 (Tom Haigh / audible-edge), not CC0. It is the best-matching tire recording found and requires attribution, which this policy does not accept.",
+          "source_page": "https://opengameart.org/content/car-tire-squeal-skid-loop"
+        },
+        {
+          "name": "Freesound results for tire / skid / crash generally",
+          "reason": "Freesound mixes CC0, CC-BY and Sampling+ per sound. Only 536769 was confirmed CC0 on its own page and used; the rest were not checked and must not be assumed CC0.",
+          "source_page": "https://freesound.org/"
+        }
+      ],
+      "retrieved_utc": "2026-07-15",
+      "source_audio_policy": "CC0 or public domain only",
+      "verification": "Every collection's license was read from its own source page rather than from search results, and each archive's SHA-256 is recorded as downloaded."
+    },
+    "generators/computer_sounds_generator/sources/provenance.json": {
+      "collections": [
+        {
+          "author": "conath",
+          "files": [
+            {
+              "file": "drive_idle_cc0.wav",
+              "sha256": "0a377611ec263356da4f4565f6188e9a3a128e9857edc9eb8cb87e9859302526",
+              "source_duration_seconds": 12.0,
+              "source_start_seconds": 8.0
+            },
+            {
+              "file": "drive_spin_up_cc0.wav",
+              "sha256": "7d00bae66b135cec4cda645b46e9fc0b1d4444995c66667a736497e2cd341bfc",
+              "source_duration_seconds": 8.0,
+              "source_start_seconds": 0.0
+            },
+            {
+              "file": "drive_spin_down_cc0.wav",
+              "sha256": "269efd6781a23480a68f8c49f1202296d4a8f55087160a07728bba70462e4af5",
+              "source_duration_seconds": 9.0,
+              "source_start_seconds": 20.5
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "Hard Drive 7200RPM Spin Up, Idle and Spin Down",
+          "original_file": "465592__conath__hard-drive-7200rpm-spin-up-idle-and-spin-down-wav.wav",
+          "original_sha256": "abf9c2f20f10e10ed26b9773cbe4d64b40d686cc871038c73bce67e8f2bf436d",
+          "selection": "Approved by ear 2026-07-17 for the drive idle, spin-up, and spin-down cues.",
+          "source_page": "https://freesound.org/s/465592/"
+        },
+        {
+          "author": "Crinkem",
+          "files": [
+            {
+              "file": "seek_cc0.wav",
+              "sha256": "3caf462d35d71df1fef41d61c81453e39bab036e50a5a4947e55bb23f96be3b8",
+              "source_duration_seconds": 6.0,
+              "source_start_seconds": 0.0
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "Vintage Hard Drive Read and Idle",
+          "original_file": "493891__crinkem__vintage-hard-drive-read-and-idle.wav",
+          "original_sha256": "55769ca5e5a1fe275046fb45f87a6088e7ebe1df60ea7f52702e9b4804bc70c9",
+          "selection": "Approved by ear 2026-07-17 for hard-drive read and seek activity.",
+          "source_page": "https://freesound.org/s/493891/"
+        },
+        {
+          "author": "alpinemesh",
+          "files": [
+            {
+              "file": "key_cc0.wav",
+              "sha256": "e9de4698b3487ba9e84308b76e03aab1824530c51ad758bd1b1c0468c3681c6b",
+              "source_duration_seconds": 0.18275,
+              "source_start_seconds": 0.0
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "Enter Key Press Mechanical Keyboard",
+          "original_file": "627647__alpinemesh__enter-key-press-mechanical-keyboard.wav",
+          "original_sha256": "6bd2ee414d9c1a53c508fdb3fb76422acc73fd06d0a55ea1a52c52290ad1c708",
+          "selection": "Approved by ear 2026-07-17 for the physical key cue.",
+          "source_page": "https://freesound.org/s/627647/"
+        },
+        {
+          "author": "wtermini",
+          "files": [
+            {
+              "file": "modem_cc0.wav",
+              "sha256": "a13f45cbf901ff099c4735307f56f475f46d13526df050177dba0a3d24dfa00f",
+              "source_duration_seconds": 28.6735,
+              "source_start_seconds": 0.0
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "The Sound of dial-up Internet",
+          "original_file": "546450__wtermini__the-sound-of-dial-up-internet.mp3",
+          "original_sha256": "5b9046307ddee967ab673a5a5ea50b719da2eb811d34ef0655d36bed4670f9de",
+          "selection": "Approved by ear 2026-07-17 as the real dial-up modem handshake.",
+          "source_page": "https://freesound.org/s/546450/"
+        },
+        {
+          "author": "nakkivene66",
+          "files": [
+            {
+              "file": "pc_startup_cc0.wav",
+              "sha256": "b2b0f74c5ecd15fa69acf8d43d87ad451b18609c12a0a8a5de77ab2609af3106",
+              "source_duration_seconds": 20.5,
+              "source_start_seconds": 2.8
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "Old PC startup, idle & shutdown",
+          "original_file": "551405__nakkivene66__old-pc-startup-idle-shutdown.wav",
+          "original_sha256": "688528214f32588d5e88d5922d93d3505aa1dc17566e0e211c69669b17f17896",
+          "selection": "Approved by ear 2026-07-17 for power-on and boot. The excerpt starts just before the physical switch and ends after the disk-drive checks.",
+          "source_page": "https://freesound.org/s/551405/"
+        },
+        {
+          "author": "laleksic",
+          "files": [
+            {
+              "file": "switch_cc0.wav",
+              "original_bundled_file": "laleksic_lock.wav",
+              "sha256": "106ce2dd59976cc2c954eb06e69976dd8827e5c1aa129cc2a4466d915f1beca9"
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "Various Sound Effects",
+          "selection": "The existing physical latching switch passed the 2026-07-17 audition unchanged.",
+          "source_page": "https://opengameart.org/content/various-sound-effects",
+          "upstream_provenance": "../door_sound_generator/sources/provenance.json"
+        }
+      ],
+      "conversion": "Approved masters are preserved outside the generator. Bundled excerpts were decoded with FFmpeg, downmixed to mono, resampled to 44100 Hz, and written as signed 16-bit PCM WAV with metadata removed. No synthetic coloration or replacement transients were added.",
+      "retrieved_utc": "2026-07-17",
+      "source_audio_policy": "CC0 or public domain only"
+    },
+    "generators/creature_foley_generator/sources/provenance.json": {
+      "collections": [
+        {
+          "author": "rubberduck",
+          "files": [
+            {
+              "bundled": "rubberduck_creature_breath.wav",
+              "original": "breath.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_bug_01.wav",
+              "original": "bug_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_bug_03.wav",
+              "original": "bug_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_burble_01.wav",
+              "original": "burble_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_burble_02.wav",
+              "original": "burble_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_cute_01.wav",
+              "original": "cute_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_cute_03.wav",
+              "original": "cute_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_cute_05.wav",
+              "original": "cute_05.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_cute_08.wav",
+              "original": "cute_08.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_eat_01.wav",
+              "original": "eat_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_eat_03.wav",
+              "original": "eat_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_grunt_01.wav",
+              "original": "grunt_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_grunt_04.wav",
+              "original": "grunt_04.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_howl.wav",
+              "original": "howl.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_hurt_01.wav",
+              "original": "hurt_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_hurt_02.wav",
+              "original": "hurt_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_hurt_03.wav",
+              "original": "hurt_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_hurt_05.wav",
+              "original": "hurt_05.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_monster_01.wav",
+              "original": "monster_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_monster_03.wav",
+              "original": "monster_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_monster_06.wav",
+              "original": "monster_06.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_roar_01.wav",
+              "original": "roar_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_roar_02.wav",
+              "original": "roar_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_roar_03.wav",
+              "original": "roar_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_scream_01.wav",
+              "original": "scream_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_scream_02.wav",
+              "original": "scream_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_snore.wav",
+              "original": "snore.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_troll_01.wav",
+              "original": "troll_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_troll_03.wav",
+              "original": "troll_03.ogg"
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "80 CC0 creature SFX",
+          "original_archive": "80-CC0-creature-SFX.zip",
+          "original_archive_sha256": "5d4002eea42f278e76543bb36e8ddd2cb978588a13271984191d8228f5d26768",
+          "source_page": "https://opengameart.org/content/80-cc0-creature-sfx"
+        },
+        {
+          "author": "rubberduck",
+          "files": [
+            {
+              "bundled": "rubberduck_creature_alien_08.wav",
+              "original": "alien_08.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_alien_12.wav",
+              "original": "alien_12.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_attack_01.wav",
+              "original": "attack_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_attack_02.wav",
+              "original": "attack_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_attack_03.wav",
+              "original": "attack_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_attack_05.wav",
+              "original": "attack_05.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_breath_02.wav",
+              "original": "breath_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_bug_05.wav",
+              "original": "bug_05.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_bug_09.wav",
+              "original": "bug_09.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_die_01.wav",
+              "original": "die_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_die_02.wav",
+              "original": "die_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_die_03.wav",
+              "original": "die_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_die_04.wav",
+              "original": "die_04.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_grunt_06.wav",
+              "original": "grunt_06.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_monster_08.wav",
+              "original": "monster_08.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_monster_12.wav",
+              "original": "monster_12.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_monster_18.wav",
+              "original": "monster_18.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_roar_04.wav",
+              "original": "roar_04.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_roar_05.wav",
+              "original": "roar_05.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_slime_01.wav",
+              "original": "slime_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_slime_05.wav",
+              "original": "slime_05.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_snore_02.wav",
+              "original": "snore_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_creature_stomp_01.wav",
+              "original": "stomp_01.ogg"
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "80 CC0 creature SFX #2",
+          "original_archive": "80-CC0-creature-sfx-2.zip",
+          "original_archive_sha256": "6d251aeaaaa9c2fffed8fc2f64bab3104725ceabf9259a8441994e7a20cfe22f",
+          "source_page": "https://opengameart.org/content/80-cc0-creture-sfx-2"
+        },
+        {
+          "author": "rubberduck",
+          "files": [
+            {
+              "bundled": "rubberduck_break_glass_breaking_01.wav",
+              "original": "bfh1_glass_breaking_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_glass_breaking_03.wav",
+              "original": "bfh1_glass_breaking_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_hit_01.wav",
+              "original": "bfh1_hit_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_hit_03.wav",
+              "original": "bfh1_hit_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_hit_05.wav",
+              "original": "bfh1_hit_05.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_rock_breaking_01.wav",
+              "original": "bfh1_rock_breaking_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_rock_breaking_02.wav",
+              "original": "bfh1_rock_breaking_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_rock_falling_01.wav",
+              "original": "bfh1_rock_falling_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_rock_falling_03.wav",
+              "original": "bfh1_rock_falling_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_wood_breaking_01.wav",
+              "original": "bfh1_wood_breaking_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_wood_breaking_02.wav",
+              "original": "bfh1_wood_breaking_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_wood_breaking_03.wav",
+              "original": "bfh1_wood_breaking_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_wood_falling_01.wav",
+              "original": "bfh1_wood_falling_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_wood_hit_01.wav",
+              "original": "bfh1_wood_hit_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_wood_hit_02.wav",
+              "original": "bfh1_wood_hit_02.ogg"
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "75 CC0 breaking / falling / hit SFX",
+          "original_archive": "sfx_breaking_and_falling.zip",
+          "original_archive_sha256": "e6ee04d91c5f4d30cfda1260d2c9d1faf96fda36319287215fbd07bcb1a80451",
+          "source_page": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx"
+        },
+        {
+          "author": "artisticdude",
+          "files": [
+            {
+              "bundled": "artisticdude_armor_light.wav",
+              "original": "armor-light.wav"
+            },
+            {
+              "bundled": "artisticdude_bite_small_01.wav",
+              "original": "bite-small.wav"
+            },
+            {
+              "bundled": "artisticdude_bite_small_02.wav",
+              "original": "bite-small2.wav"
+            },
+            {
+              "bundled": "artisticdude_bite_small_03.wav",
+              "original": "bite-small3.wav"
+            },
+            {
+              "bundled": "artisticdude_chainmail.wav",
+              "original": "chainmail1.wav"
+            },
+            {
+              "bundled": "artisticdude_cloth.wav",
+              "original": "cloth.wav"
+            },
+            {
+              "bundled": "artisticdude_cloth_heavy.wav",
+              "original": "cloth-heavy.wav"
+            },
+            {
+              "bundled": "artisticdude_giant1.wav",
+              "original": "giant1.wav"
+            },
+            {
+              "bundled": "artisticdude_giant2.wav",
+              "original": "giant2.wav"
+            },
+            {
+              "bundled": "artisticdude_giant4.wav",
+              "original": "giant4.wav"
+            },
+            {
+              "bundled": "artisticdude_mnstr1.wav",
+              "original": "mnstr1.wav"
+            },
+            {
+              "bundled": "artisticdude_mnstr12.wav",
+              "original": "mnstr12.wav"
+            },
+            {
+              "bundled": "artisticdude_mnstr3.wav",
+              "original": "mnstr3.wav"
+            },
+            {
+              "bundled": "artisticdude_mnstr5.wav",
+              "original": "mnstr5.wav"
+            },
+            {
+              "bundled": "artisticdude_mnstr7.wav",
+              "original": "mnstr7.wav"
+            },
+            {
+              "bundled": "artisticdude_mnstr9.wav",
+              "original": "mnstr9.wav"
+            },
+            {
+              "bundled": "artisticdude_ogre1.wav",
+              "original": "ogre1.wav"
+            },
+            {
+              "bundled": "artisticdude_ogre3.wav",
+              "original": "ogre3.wav"
+            },
+            {
+              "bundled": "artisticdude_shade1.wav",
+              "original": "shade1.wav"
+            },
+            {
+              "bundled": "artisticdude_shade7.wav",
+              "original": "shade7.wav"
+            },
+            {
+              "bundled": "artisticdude_slime1.wav",
+              "original": "slime1.wav"
+            },
+            {
+              "bundled": "artisticdude_slime5.wav",
+              "original": "slime5.wav"
+            },
+            {
+              "bundled": "artisticdude_wolfman.wav",
+              "original": "wolfman.wav"
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "RPG Sound Pack",
+          "original_archive": "rpg_sound_pack.zip",
+          "original_archive_sha256": "f80754a9c04854e30c9da89d0186540ad097309d98b41387b6e83029e2601421",
+          "source_page": "https://opengameart.org/content/rpg-sound-pack"
+        },
+        {
+          "author": "AntumDeluge",
+          "files": [
+            {
+              "bundled": "antum_wings_flap_large.wav",
+              "original": "wings_flap_large.flac"
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "Large Wings Flap",
+          "original_archive": "wings_flap_large.zip",
+          "original_archive_sha256": "f0907c3639f1cc828ac54c9527e8e458d0ca173626d050a8eb8df54a9e36c1b5",
+          "source_page": "https://opengameart.org/content/large-wings-flap",
+          "upstream_source": {
+            "author": "dave.des",
+            "license": "CC0 1.0",
+            "name": "fast simple chop 5.aif",
+            "note": "The bundled flap is AntumDeluge's CC0 derivative of this CC0 Freesound recording; both links were checked before bundling because a CC0 badge on a derivative is only valid when the upstream permits it.",
+            "source_page": "https://freesound.org/s/127197/"
+          }
+        }
+      ],
+      "conversion": "Decoded with FFmpeg to mono 44100 Hz signed 16-bit PCM WAV; no content processing was applied to the bundled source files.",
+      "excluded": [
+        {
+          "name": "Animal Sounds",
+          "reason": "An OpenGameArt collection that curates other submitters' work under mixed per-item licenses with no single license on the collection page.",
+          "source_page": "https://opengameart.org/content/animal-sounds"
+        },
+        {
+          "name": "Proprietary commercial-game creature audio",
+          "reason": "Proprietary shipped game assets are never usable as source.",
+          "source_page": "not applicable (rejected proprietary reference)"
+        }
+      ],
+      "retrieved_utc": "2026-07-15",
+      "source_audio_policy": "CC0 or public domain only",
+      "verification": "Every collection's license was read from its source page rather than from search results, and each archive's SHA-256 is recorded as downloaded."
+    },
+    "generators/door_sound_generator/sources/provenance.json": {
+      "collections": [
+        {
+          "author": "Iwan Gabovitch",
+          "bundled_files": "iwan_door-*.wav",
+          "license": "CC0 1.0",
+          "name": "Door open, door close",
+          "original_archive": "door.7z",
+          "original_sha256": "81e87d4f7ea2227076b25dc6e595378d3a35ae7e6a45817a051cfbcd17b13ea1",
+          "source_page": "https://opengameart.org/content/door-open-door-close"
+        },
+        {
+          "author": "rubberduck",
+          "bundled_files": "rubberduck_*.wav",
+          "license": "CC0 1.0",
+          "name": "100 CC0 SFX",
+          "original_archive": "100-CC0-SFX_0.zip",
+          "original_sha256": "a5c135878c132f1c59cca54e60061c296cd0ac27ad031ca2c41b8cd5cab3c706",
+          "source_page": "https://opengameart.org/content/100-cc0-sfx"
+        },
+        {
+          "author": "laleksic",
+          "bundled_files": "laleksic_*.wav",
+          "license": "CC0 1.0",
+          "name": "Various Sound Effects",
+          "original_archive": "sounds_8.zip",
+          "original_sha256": "82c945e5f3c97e4d38dbf18fa27bcea78dbed73b4078c5bbafc04ad89b4096db",
+          "source_page": "https://opengameart.org/content/various-sound-effects"
+        },
+        {
+          "author": "leonmire",
+          "bundled_files": "leonmire_squeaky_door.wav",
+          "license": "Public domain",
+          "name": "Squeaky door",
+          "original_file": "Squeaky_door.ogg",
+          "original_sha256": "b60b97c3f73c9754fc36b58cea4862d50ff800f12632c9b55bc6f8132e93d9c5",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Squeaky_door.ogg"
+        },
+        {
+          "author": "MKFI",
+          "bundled_files": "mkfi_squeaky_hinge.wav",
+          "license": "Public domain",
+          "name": "Squeaky door hinge",
+          "original_file": "Squeaky_door_hinge.ogg",
+          "original_sha256": "7263bddb13deb0d03b04ffd6cb07d9ba1edb1066354c3ee8d0bf7f32917684f3",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Squeaky_door_hinge.ogg"
+        }
+      ],
+      "conversion": "Decoded with FFmpeg to mono 44100 Hz signed 16-bit PCM WAV; no content processing was applied to the bundled source files.",
+      "retrieved_utc": "2026-07-14",
+      "source_audio_policy": "CC0 or public domain only"
+    },
+    "generators/fire_sound_generator/sources/provenance.json": {
+      "collections": [
+        {
+          "author": "PagDev",
+          "files": [
+            {
+              "file": "pagdev_fireplace.wav",
+              "original": "fire.wav"
+            }
+          ],
+          "license": "CC0",
+          "name": "Fireplace Sound loop",
+          "note": "29 s of wood burning, and the only long stationary bed here. Every sustained cue is built from it.",
+          "original_file": "fire.wav",
+          "original_sha256": "85ca0cc60d0c037fff8b185e31ad1fcdbda6ce45eee17c3ee1318d1b8f59e330",
+          "source_page": "https://opengameart.org/content/fireplace-sound-loop"
+        },
+        {
+          "author": "Julien Matthey",
+          "files": [
+            {
+              "file": "julien_matthey_fireball.wav",
+              "original": "105016__julien-matthey__jm-fx-fireball-01.wav"
+            }
+          ],
+          "license": "CC0",
+          "name": "Fireball",
+          "original_file": "105016__julien-matthey__jm-fx-fireball-01.wav",
+          "original_sha256": "3992598c814de25c318780e506aeda673a7e410b7b3c4f0793883483ff9766b8",
+          "source_page": "https://opengameart.org/content/fireball-1",
+          "upstream_source": {
+            "author": "Julien Matthey",
+            "license": "CC0",
+            "name": "JM_FX_Fireball 01",
+            "source_page": "https://freesound.org/s/105016/"
+          }
+        },
+        {
+          "author": "rubberduck",
+          "files": [
+            {
+              "file": "rubberduck_bang_02.wav",
+              "original": "bang_02.ogg"
+            },
+            {
+              "file": "rubberduck_bang_05.wav",
+              "original": "bang_05.ogg"
+            },
+            {
+              "file": "rubberduck_bang_08.wav",
+              "original": "bang_08.ogg"
+            },
+            {
+              "file": "rubberduck_cannon_01.wav",
+              "original": "cannon_01.ogg"
+            },
+            {
+              "file": "rubberduck_cannon_03.wav",
+              "original": "cannon_03.ogg"
+            }
+          ],
+          "license": "CC0",
+          "name": "25 CC0 bang / firework SFX",
+          "original_archive": "25-CC0-bang-sfx.zip",
+          "original_archive_sha256": "c0c9ecc11e2dc0d190f0cced755569858234b8528286bc83becb6314c663407f",
+          "selection": "Five of 25: three bangs and two cannons, chosen by ear as the blast body under a fire explosion. The shots and fireworks were left out; a firework is a crack in the air and a fuel explosion is a whoomp.",
+          "source_page": "https://opengameart.org/content/25-cc0-bang-firework-sfx"
+        },
+        {
+          "author": "rubberduck",
+          "files": [
+            {
+              "file": "rubberduck_mud_01.wav",
+              "original": "mud_01.ogg"
+            },
+            {
+              "file": "rubberduck_mud_02.wav",
+              "original": "mud_02.ogg"
+            },
+            {
+              "file": "rubberduck_mud_03.wav",
+              "original": "mud_03.ogg"
+            },
+            {
+              "file": "rubberduck_mud_04.wav",
+              "original": "mud_04.ogg"
+            },
+            {
+              "file": "rubberduck_mud_05.wav",
+              "original": "mud_05.ogg"
+            },
+            {
+              "file": "rubberduck_mud_06.wav",
+              "original": "mud_06.ogg"
+            },
+            {
+              "file": "rubberduck_mud_07.wav",
+              "original": "mud_07.ogg"
+            },
+            {
+              "file": "rubberduck_mud_08.wav",
+              "original": "mud_08.ogg"
+            },
+            {
+              "file": "rubberduck_mud_09.wav",
+              "original": "mud_09.ogg"
+            },
+            {
+              "file": "rubberduck_mud_10.wav",
+              "original": "mud_10.ogg"
+            },
+            {
+              "file": "rubberduck_mud_11.wav",
+              "original": "mud_11.ogg"
+            },
+            {
+              "file": "rubberduck_mud_12.wav",
+              "original": "mud_12.ogg"
+            },
+            {
+              "file": "rubberduck_mud_13.wav",
+              "original": "mud_13.ogg"
+            },
+            {
+              "file": "rubberduck_mud_14.wav",
+              "original": "mud_14.ogg"
+            },
+            {
+              "file": "rubberduck_mud_15.wav",
+              "original": "mud_15.ogg"
+            },
+            {
+              "file": "rubberduck_mud_16.wav",
+              "original": "mud_16.ogg"
+            },
+            {
+              "file": "rubberduck_mud_17.wav",
+              "original": "mud_17.ogg"
+            },
+            {
+              "file": "rubberduck_mud_18.wav",
+              "original": "mud_18.ogg"
+            },
+            {
+              "file": "rubberduck_mud_19.wav",
+              "original": "mud_19.ogg"
+            },
+            {
+              "file": "rubberduck_mud_20.wav",
+              "original": "mud_20.ogg"
+            },
+            {
+              "file": "rubberduck_mud_21.wav",
+              "original": "mud_21.ogg"
+            },
+            {
+              "file": "rubberduck_mud_22.wav",
+              "original": "mud_22.ogg"
+            },
+            {
+              "file": "rubberduck_mud_23.wav",
+              "original": "mud_23.ogg"
+            },
+            {
+              "file": "rubberduck_mud_24.wav",
+              "original": "mud_24.ogg"
+            },
+            {
+              "file": "rubberduck_mud_25.wav",
+              "original": "mud_25.ogg"
+            }
+          ],
+          "license": "CC0",
+          "name": "25 CC0 mud sfx",
+          "original_archive": "25-CC0-mud-sfx.zip",
+          "original_archive_sha256": "3f3dccc202c0a010053e1775ec257d0038b69291fc10fc49e8488a9355d4cfdf",
+          "selection": "All 25 compact mud events are bundled. Slowed to roughly 0.45x and low-passed, the thick impacts and bubbles become the physical body of the lava splash; the fire recording supplies only the heat hiss.",
+          "source_page": "https://opengameart.org/content/25-cc0-mud-sfx"
+        }
+      ],
+      "conversion": "Decoded with FFmpeg to mono 44100 Hz signed 16-bit PCM WAV; no content processing was applied to the bundled source files. Trimming, retuning, filtering, and looping happen at render time in engine.py so the bundled files stay comparable to what each source page serves.",
+      "excluded": [
+        {
+          "name": "Punches, hits, swords and squishes",
+          "reason": "Considered for the fire-explosion blast. CC-BY-SA 3.0 and assembled from ~35 Freesound uploads under a mix of CC-BY and CC0; fails the CC0-only policy twice over. Recorded here as well as in unarmed_foley_generator because its name is exactly what someone would search for.",
+          "source_page": "https://opengameart.org/content/punches-hits-swords-and-squishes"
+        },
+        {
+          "name": "environment_ambience_generator's procedural fire and lava",
+          "reason": "Not a licensing exclusion. The synthesized fire bed was listened to on 2026-07-15 and rejected outright. Its lava left with it and is now replaced by the recorded mud Foley in this generator. Kept here so nobody re-derives either chaotic source from oscillators.",
+          "source_page": "local: ../environment_ambience_generator"
+        },
+        {
+          "name": "Fire Crackling (AntumDeluge)",
+          "reason": "CC0 and licensing-clean, and it was bundled and built into a `crackle` cue -- pops with no roar, for layering under a scene. The cue was listened to on 2026-07-15 and cut, which orphaned this recording, so it was unbundled rather than left in sources/ unused. Reach for it first if a layerable crackle bed is ever wanted.",
+          "source_page": "https://opengameart.org/content/fire-crackling"
+        }
+      ],
+      "retrieved_utc": "2026-07-15",
+      "source_audio_policy": "CC0 or public domain only",
+      "verification": "Every collection's license was read from its source page rather than from search results, and each download's SHA-256 is recorded as retrieved."
+    },
+    "generators/projectile_sounds/sources/provenance.json": {
+      "collections": [
+        {
+          "author": "Kenney",
+          "files": [
+            {
+              "bundled": "kenney_impact_metal_light_000.wav",
+              "original": "impactMetal_light_000.ogg"
+            },
+            {
+              "bundled": "kenney_impact_metal_light_001.wav",
+              "original": "impactMetal_light_001.ogg"
+            },
+            {
+              "bundled": "kenney_impact_metal_light_002.wav",
+              "original": "impactMetal_light_002.ogg"
+            },
+            {
+              "bundled": "kenney_impact_metal_light_003.wav",
+              "original": "impactMetal_light_003.ogg"
+            },
+            {
+              "bundled": "kenney_impact_metal_light_004.wav",
+              "original": "impactMetal_light_004.ogg"
+            },
+            {
+              "bundled": "kenney_impact_metal_medium_000.wav",
+              "original": "impactMetal_medium_000.ogg"
+            },
+            {
+              "bundled": "kenney_impact_metal_medium_001.wav",
+              "original": "impactMetal_medium_001.ogg"
+            },
+            {
+              "bundled": "kenney_impact_metal_medium_002.wav",
+              "original": "impactMetal_medium_002.ogg"
+            },
+            {
+              "bundled": "kenney_impact_metal_medium_003.wav",
+              "original": "impactMetal_medium_003.ogg"
+            },
+            {
+              "bundled": "kenney_impact_metal_medium_004.wav",
+              "original": "impactMetal_medium_004.ogg"
+            },
+            {
+              "bundled": "kenney_impact_metal_heavy_000.wav",
+              "original": "impactMetal_heavy_000.ogg"
+            },
+            {
+              "bundled": "kenney_impact_metal_heavy_001.wav",
+              "original": "impactMetal_heavy_001.ogg"
+            },
+            {
+              "bundled": "kenney_impact_metal_heavy_002.wav",
+              "original": "impactMetal_heavy_002.ogg"
+            },
+            {
+              "bundled": "kenney_impact_metal_heavy_003.wav",
+              "original": "impactMetal_heavy_003.ogg"
+            },
+            {
+              "bundled": "kenney_impact_metal_heavy_004.wav",
+              "original": "impactMetal_heavy_004.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plate_light_000.wav",
+              "original": "impactPlate_light_000.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plate_light_001.wav",
+              "original": "impactPlate_light_001.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plate_light_002.wav",
+              "original": "impactPlate_light_002.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plate_light_003.wav",
+              "original": "impactPlate_light_003.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plate_light_004.wav",
+              "original": "impactPlate_light_004.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plate_medium_000.wav",
+              "original": "impactPlate_medium_000.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plate_medium_001.wav",
+              "original": "impactPlate_medium_001.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plate_medium_002.wav",
+              "original": "impactPlate_medium_002.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plate_medium_003.wav",
+              "original": "impactPlate_medium_003.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plate_medium_004.wav",
+              "original": "impactPlate_medium_004.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plate_heavy_000.wav",
+              "original": "impactPlate_heavy_000.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plate_heavy_001.wav",
+              "original": "impactPlate_heavy_001.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plate_heavy_002.wav",
+              "original": "impactPlate_heavy_002.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plate_heavy_003.wav",
+              "original": "impactPlate_heavy_003.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plate_heavy_004.wav",
+              "original": "impactPlate_heavy_004.ogg"
+            },
+            {
+              "bundled": "kenney_impact_tin_medium_000.wav",
+              "original": "impactTin_medium_000.ogg"
+            },
+            {
+              "bundled": "kenney_impact_tin_medium_001.wav",
+              "original": "impactTin_medium_001.ogg"
+            },
+            {
+              "bundled": "kenney_impact_tin_medium_002.wav",
+              "original": "impactTin_medium_002.ogg"
+            },
+            {
+              "bundled": "kenney_impact_tin_medium_003.wav",
+              "original": "impactTin_medium_003.ogg"
+            },
+            {
+              "bundled": "kenney_impact_tin_medium_004.wav",
+              "original": "impactTin_medium_004.ogg"
+            },
+            {
+              "bundled": "kenney_impact_wood_light_000.wav",
+              "original": "impactWood_light_000.ogg"
+            },
+            {
+              "bundled": "kenney_impact_wood_light_001.wav",
+              "original": "impactWood_light_001.ogg"
+            },
+            {
+              "bundled": "kenney_impact_wood_light_002.wav",
+              "original": "impactWood_light_002.ogg"
+            },
+            {
+              "bundled": "kenney_impact_wood_light_003.wav",
+              "original": "impactWood_light_003.ogg"
+            },
+            {
+              "bundled": "kenney_impact_wood_light_004.wav",
+              "original": "impactWood_light_004.ogg"
+            },
+            {
+              "bundled": "kenney_impact_wood_medium_000.wav",
+              "original": "impactWood_medium_000.ogg"
+            },
+            {
+              "bundled": "kenney_impact_wood_medium_001.wav",
+              "original": "impactWood_medium_001.ogg"
+            },
+            {
+              "bundled": "kenney_impact_wood_medium_002.wav",
+              "original": "impactWood_medium_002.ogg"
+            },
+            {
+              "bundled": "kenney_impact_wood_medium_003.wav",
+              "original": "impactWood_medium_003.ogg"
+            },
+            {
+              "bundled": "kenney_impact_wood_medium_004.wav",
+              "original": "impactWood_medium_004.ogg"
+            },
+            {
+              "bundled": "kenney_impact_wood_heavy_000.wav",
+              "original": "impactWood_heavy_000.ogg"
+            },
+            {
+              "bundled": "kenney_impact_wood_heavy_001.wav",
+              "original": "impactWood_heavy_001.ogg"
+            },
+            {
+              "bundled": "kenney_impact_wood_heavy_002.wav",
+              "original": "impactWood_heavy_002.ogg"
+            },
+            {
+              "bundled": "kenney_impact_wood_heavy_003.wav",
+              "original": "impactWood_heavy_003.ogg"
+            },
+            {
+              "bundled": "kenney_impact_wood_heavy_004.wav",
+              "original": "impactWood_heavy_004.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plank_medium_000.wav",
+              "original": "impactPlank_medium_000.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plank_medium_001.wav",
+              "original": "impactPlank_medium_001.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plank_medium_002.wav",
+              "original": "impactPlank_medium_002.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plank_medium_003.wav",
+              "original": "impactPlank_medium_003.ogg"
+            },
+            {
+              "bundled": "kenney_impact_plank_medium_004.wav",
+              "original": "impactPlank_medium_004.ogg"
+            },
+            {
+              "bundled": "kenney_impact_soft_medium_000.wav",
+              "original": "impactSoft_medium_000.ogg"
+            },
+            {
+              "bundled": "kenney_impact_soft_medium_001.wav",
+              "original": "impactSoft_medium_001.ogg"
+            },
+            {
+              "bundled": "kenney_impact_soft_medium_002.wav",
+              "original": "impactSoft_medium_002.ogg"
+            },
+            {
+              "bundled": "kenney_impact_soft_medium_003.wav",
+              "original": "impactSoft_medium_003.ogg"
+            },
+            {
+              "bundled": "kenney_impact_soft_medium_004.wav",
+              "original": "impactSoft_medium_004.ogg"
+            },
+            {
+              "bundled": "kenney_impact_soft_heavy_000.wav",
+              "original": "impactSoft_heavy_000.ogg"
+            },
+            {
+              "bundled": "kenney_impact_soft_heavy_001.wav",
+              "original": "impactSoft_heavy_001.ogg"
+            },
+            {
+              "bundled": "kenney_impact_soft_heavy_002.wav",
+              "original": "impactSoft_heavy_002.ogg"
+            },
+            {
+              "bundled": "kenney_impact_soft_heavy_003.wav",
+              "original": "impactSoft_heavy_003.ogg"
+            },
+            {
+              "bundled": "kenney_impact_soft_heavy_004.wav",
+              "original": "impactSoft_heavy_004.ogg"
+            },
+            {
+              "bundled": "kenney_impact_mining_000.wav",
+              "original": "impactMining_000.ogg"
+            },
+            {
+              "bundled": "kenney_impact_mining_001.wav",
+              "original": "impactMining_001.ogg"
+            },
+            {
+              "bundled": "kenney_impact_mining_002.wav",
+              "original": "impactMining_002.ogg"
+            },
+            {
+              "bundled": "kenney_impact_mining_003.wav",
+              "original": "impactMining_003.ogg"
+            },
+            {
+              "bundled": "kenney_impact_mining_004.wav",
+              "original": "impactMining_004.ogg"
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "Impact Sounds",
+          "note": "The contact layer for four of the six materials. Metal, plate and tin for metal; wood and plank for wood; soft for dirt; mining for stone and dirt. Close-mic'd and dry, which is what a contact layer wants.",
+          "original_archive": "kenney_impact-sounds.zip",
+          "original_archive_sha256": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8",
+          "source_page": "https://kenney.nl/assets/impact-sounds"
+        },
+        {
+          "author": "rubberduck",
+          "files": [
+            {
+              "bundled": "rubberduck_metal_hit_01.wav",
+              "original": "metal_hit_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_metal_hit_02.wav",
+              "original": "metal_hit_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_metal_hit_03.wav",
+              "original": "metal_hit_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_metal_hit_04.wav",
+              "original": "metal_hit_04.ogg"
+            },
+            {
+              "bundled": "rubberduck_metal_hit_05.wav",
+              "original": "metal_hit_05.ogg"
+            },
+            {
+              "bundled": "rubberduck_metal_falling_01.wav",
+              "original": "metal_falling_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_metal_falling_02.wav",
+              "original": "metal_falling_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_wood_hit_01.wav",
+              "original": "wood_hit_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_wood_hit_02.wav",
+              "original": "wood_hit_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_wood_hit_03.wav",
+              "original": "wood_hit_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_wood_hit_04.wav",
+              "original": "wood_hit_04.ogg"
+            },
+            {
+              "bundled": "rubberduck_wood_hit_05.wav",
+              "original": "wood_hit_05.ogg"
+            },
+            {
+              "bundled": "rubberduck_wood_hit_06.wav",
+              "original": "wood_hit_06.ogg"
+            },
+            {
+              "bundled": "rubberduck_wood_hit_07.wav",
+              "original": "wood_hit_07.ogg"
+            },
+            {
+              "bundled": "rubberduck_wood_hit_08.wav",
+              "original": "wood_hit_08.ogg"
+            },
+            {
+              "bundled": "rubberduck_wood_hit_09.wav",
+              "original": "wood_hit_09.ogg"
+            },
+            {
+              "bundled": "rubberduck_wood_cracking_01.wav",
+              "original": "wood_cracking_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_wood_cracking_02.wav",
+              "original": "wood_cracking_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_wood_cracking_03.wav",
+              "original": "wood_cracking_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_wood_cracking_04.wav",
+              "original": "wood_cracking_04.ogg"
+            },
+            {
+              "bundled": "rubberduck_wood_falling_01.wav",
+              "original": "wood_falling_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_wood_falling_02.wav",
+              "original": "wood_falling_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_wood_falling_03.wav",
+              "original": "wood_falling_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_wood_falling_04.wav",
+              "original": "wood_falling_04.ogg"
+            },
+            {
+              "bundled": "rubberduck_wood_falling_05.wav",
+              "original": "wood_falling_05.ogg"
+            },
+            {
+              "bundled": "rubberduck_wood_falling_06.wav",
+              "original": "wood_falling_06.ogg"
+            },
+            {
+              "bundled": "rubberduck_wood_slam_01.wav",
+              "original": "wood_slam_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_wood_slam_02.wav",
+              "original": "wood_slam_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_wood_slam_03.wav",
+              "original": "wood_slam_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_wood_slam_04.wav",
+              "original": "wood_slam_04.ogg"
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "100 CC0 metal and wood SFX",
+          "note": "Wood with more body than Kenney's, and the cracking and breaking a struck plank answers with.",
+          "original_archive": "100-CC0-wood-metal-SFX.zip",
+          "original_archive_sha256": "be6eba63b03409ac0c77787a956b1503a7c186403d04aef9725c52644a4b7878",
+          "source_page": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx"
+        },
+        {
+          "author": "rubberduck",
+          "files": [
+            {
+              "bundled": "rubberduck_sfx2_stones_01.wav",
+              "original": "sfx100v2_stones_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_sfx2_stones_02.wav",
+              "original": "sfx100v2_stones_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_sfx2_stones_03.wav",
+              "original": "sfx100v2_stones_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_sfx2_metal_01.wav",
+              "original": "sfx100v2_metal_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_sfx2_metal_02.wav",
+              "original": "sfx100v2_metal_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_sfx2_metal_03.wav",
+              "original": "sfx100v2_metal_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_sfx2_metal_04.wav",
+              "original": "sfx100v2_metal_04.ogg"
+            },
+            {
+              "bundled": "rubberduck_sfx2_metal_05.wav",
+              "original": "sfx100v2_metal_05.ogg"
+            },
+            {
+              "bundled": "rubberduck_sfx2_metal_06.wav",
+              "original": "sfx100v2_metal_06.ogg"
+            },
+            {
+              "bundled": "rubberduck_sfx2_metal_hit_01.wav",
+              "original": "sfx100v2_metal_hit_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_sfx2_metal_hit_02.wav",
+              "original": "sfx100v2_metal_hit_02.ogg"
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "100 CC0 SFX #2",
+          "note": "Stone contact and loose metal.",
+          "original_archive": "sfx_100_v2.zip",
+          "original_archive_sha256": "0fc61b4494e2e893c0c015ced4877b3f689c7d84a48cb61daecd7ddb52db797b",
+          "source_page": "https://opengameart.org/content/100-cc0-sfx-2"
+        },
+        {
+          "author": "rubberduck",
+          "files": [
+            {
+              "bundled": "rubberduck_break_rock_breaking_01.wav",
+              "original": "bfh1_rock_breaking_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_rock_breaking_02.wav",
+              "original": "bfh1_rock_breaking_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_rock_breaking_03.wav",
+              "original": "bfh1_rock_breaking_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_rock_falling_01.wav",
+              "original": "bfh1_rock_falling_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_rock_falling_02.wav",
+              "original": "bfh1_rock_falling_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_rock_falling_03.wav",
+              "original": "bfh1_rock_falling_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_rock_falling_04.wav",
+              "original": "bfh1_rock_falling_04.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_rock_falling_05.wav",
+              "original": "bfh1_rock_falling_05.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_rock_falling_06.wav",
+              "original": "bfh1_rock_falling_06.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_rock_falling_07.wav",
+              "original": "bfh1_rock_falling_07.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_rock_falling_08.wav",
+              "original": "bfh1_rock_falling_08.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_rock_falling_09.wav",
+              "original": "bfh1_rock_falling_09.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_metal_falling_01.wav",
+              "original": "bfh1_metal_falling_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_metal_falling_02.wav",
+              "original": "bfh1_metal_falling_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_metal_falling_03.wav",
+              "original": "bfh1_metal_falling_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_metal_falling_04.wav",
+              "original": "bfh1_metal_falling_04.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_metal_falling_05.wav",
+              "original": "bfh1_metal_falling_05.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_metal_hit_01.wav",
+              "original": "bfh1_metal_hit_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_metal_hit_02.wav",
+              "original": "bfh1_metal_hit_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_metal_hit_03.wav",
+              "original": "bfh1_metal_hit_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_metal_hit_04.wav",
+              "original": "bfh1_metal_hit_04.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_metal_hit_05.wav",
+              "original": "bfh1_metal_hit_05.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_metal_hit_06.wav",
+              "original": "bfh1_metal_hit_06.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_wood_breaking_01.wav",
+              "original": "bfh1_wood_breaking_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_wood_breaking_02.wav",
+              "original": "bfh1_wood_breaking_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_wood_breaking_03.wav",
+              "original": "bfh1_wood_breaking_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_wood_breaking_04.wav",
+              "original": "bfh1_wood_breaking_04.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_wood_falling_01.wav",
+              "original": "bfh1_wood_falling_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_wood_falling_02.wav",
+              "original": "bfh1_wood_falling_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_wood_hit_01.wav",
+              "original": "bfh1_wood_hit_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_wood_hit_02.wav",
+              "original": "bfh1_wood_hit_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_break_wood_hit_03.wav",
+              "original": "bfh1_wood_hit_03.ogg"
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "75 CC0 breaking / falling / hit SFX",
+          "note": "Debris. The archive creature_foley_generator and aircraft_spacecraft_generator both vetted; its SHA-256 was re-verified against a fresh download here too.",
+          "original_archive": "sfx_breaking_and_falling.zip",
+          "original_archive_sha256": "e6ee04d91c5f4d30cfda1260d2c9d1faf96fda36319287215fbd07bcb1a80451",
+          "source_page": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx"
+        },
+        {
+          "author": "rubberduck",
+          "files": [
+            {
+              "bundled": "rubberduck_splash_01.wav",
+              "original": "splash_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_splash_02.wav",
+              "original": "splash_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_splash_03.wav",
+              "original": "splash_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_splash_04.wav",
+              "original": "splash_04.ogg"
+            },
+            {
+              "bundled": "rubberduck_splash_05.wav",
+              "original": "splash_05.ogg"
+            },
+            {
+              "bundled": "rubberduck_splash_06.wav",
+              "original": "splash_06.ogg"
+            },
+            {
+              "bundled": "rubberduck_splash_07.wav",
+              "original": "splash_07.ogg"
+            },
+            {
+              "bundled": "rubberduck_splash_08.wav",
+              "original": "splash_08.ogg"
+            },
+            {
+              "bundled": "rubberduck_splash_09.wav",
+              "original": "splash_09.ogg"
+            },
+            {
+              "bundled": "rubberduck_splash_10.wav",
+              "original": "splash_10.ogg"
+            },
+            {
+              "bundled": "rubberduck_splash_11.wav",
+              "original": "splash_11.ogg"
+            },
+            {
+              "bundled": "rubberduck_splash_12.wav",
+              "original": "splash_12.ogg"
+            },
+            {
+              "bundled": "rubberduck_splash_13.wav",
+              "original": "splash_13.ogg"
+            },
+            {
+              "bundled": "rubberduck_splash_14.wav",
+              "original": "splash_14.ogg"
+            },
+            {
+              "bundled": "rubberduck_splash_15.wav",
+              "original": "splash_15.ogg"
+            },
+            {
+              "bundled": "rubberduck_bubble_01.wav",
+              "original": "bubble_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_bubble_02.wav",
+              "original": "bubble_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_bubble_03.wav",
+              "original": "bubble_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_slime_01.wav",
+              "original": "slime_01.ogg"
+            },
+            {
+              "bundled": "rubberduck_slime_02.wav",
+              "original": "slime_02.ogg"
+            },
+            {
+              "bundled": "rubberduck_slime_03.wav",
+              "original": "slime_03.ogg"
+            },
+            {
+              "bundled": "rubberduck_slime_04.wav",
+              "original": "slime_04.ogg"
+            },
+            {
+              "bundled": "rubberduck_slime_05.wav",
+              "original": "slime_05.ogg"
+            },
+            {
+              "bundled": "rubberduck_slime_06.wav",
+              "original": "slime_06.ogg"
+            },
+            {
+              "bundled": "rubberduck_slime_07.wav",
+              "original": "slime_07.ogg"
+            },
+            {
+              "bundled": "rubberduck_slime_08.wav",
+              "original": "slime_08.ogg"
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "40 CC0 water / splash / slime SFX",
+          "note": "The water column, which nothing else on this machine had. The slime is the wet layer under a flesh impact -- its author recorded it from real slime, which is exactly the kind of thing no oscillator gets to.",
+          "original_archive": "water-splash-slime-sfx.zip",
+          "original_archive_sha256": "7cd39abb49d4362a37ba18dc0e454c7dc1d08029d4e5b683149046bc237b2eba",
+          "source_page": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx"
+        },
+        {
+          "author": "Independent.nu",
+          "files": [
+            {
+              "bundled": "independent_nu_hit02.wav",
+              "original": "hits/hit02.mp3.flac"
+            },
+            {
+              "bundled": "independent_nu_hit07.wav",
+              "original": "hits/hit07.mp3.flac"
+            },
+            {
+              "bundled": "independent_nu_hit08.wav",
+              "original": "hits/hit08.mp3.flac"
+            },
+            {
+              "bundled": "independent_nu_hit20.wav",
+              "original": "hits/hit20.mp3.flac"
+            },
+            {
+              "bundled": "independent_nu_hit29.wav",
+              "original": "hits/hit29.mp3.flac"
+            },
+            {
+              "bundled": "independent_nu_hit34.wav",
+              "original": "hits/hit34.mp3.flac"
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "37 hits/punches",
+          "note": "The flesh column. The archive holds 37 hits; these six are unarmed_foley_generator's selection -- the low-end-heaviest of the set, measured by spectral balance from the onset and signed off by ear there. Re-extracted from the archive here rather than copied, and the archive's SHA-256 matches the one that generator recorded.",
+          "original_archive": "independent_nu_ljudbank-hits_and_punches.7z",
+          "original_archive_sha256": "641c65d2e1a00002171c23e2c6fa14e925ae4c12db09d3f79d130a4538916032",
+          "source_page": "https://opengameart.org/content/37-hitspunches",
+          "submitted_by": "qubodup"
+        }
+      ],
+      "conversion": "Decoded with FFmpeg to mono 44100 Hz signed 16-bit PCM WAV; no content processing was applied to the bundled source files.",
+      "excluded": [
+        {
+          "name": "Car tire squeal skid loop",
+          "reason": "CC-BY 3.0, not CC0. Reads as CC0-adjacent in search results, which is why licences are read on the page.",
+          "source_page": "https://opengameart.org/content/car-tire-squeal-skid-loop"
+        },
+        {
+          "name": "Punches, hits, swords and squishes",
+          "reason": "CC-BY-SA 3.0 over mixed CC-BY/CC0 upstreams. Fails the CC0-only policy twice over. It is also the pack whose name most invites reaching for it; unarmed_foley_generator rejected it first, on the same grounds.",
+          "source_page": "https://opengameart.org/content/punches-hits-swords-and-squishes"
+        },
+        {
+          "name": "Freesound generally",
+          "reason": "Per-sound licensing mixes CC0, CC-BY and Sampling+. Nothing there may be assumed CC0 without reading its own page.",
+          "source_page": "https://freesound.org/"
+        }
+      ],
+      "lossy_at_source": "The Independent.nu hits are FLAC wrapped around already-MP3 audio, so they carry MP3 artefacts no re-encode can remove. Kept anyway, by ear, exactly as unarmed_foley_generator kept them.",
+      "retrieved_utc": "2026-07-15",
+      "shared_source_bank": {
+        "file_count": 32,
+        "license": "CC0 1.0",
+        "ownership": "General rubberduck wood contact, cracking, falling, slam, breaking, and hit recordings are owned by the material generator. Projectile-specific Kenney impactWood light/medium/heavy masters remain local to projectile_sounds.",
+        "package": "wood_noise_generator",
+        "provenance": "wood_noise_generator/sources/provenance.json"
+      },
+      "source_audio_policy": "CC0 or public domain only",
+      "verification": "Every collection's license was read on its own source page rather than from search results, and every archive was downloaded here and its SHA-256 recorded from the bytes received. The 32 rubberduck wood files named in shared_source_bank are resolved from the byte-identical wood_noise_generator bank instead of being stored twice."
+    },
+    "generators/rpg_sound_generator/sources/provenance.json": {
+      "collections": [
+        {
+          "author": "dvdfu",
+          "files": [
+            {
+              "file": "dvdfu_coin_bag_01.wav",
+              "sha256": "b8c3acb428050d1c89860045b7c4ce7380b93c6293dd22331dc18d1aa32729df",
+              "source_duration_seconds": 0.3,
+              "source_start_seconds": 0.155
+            },
+            {
+              "file": "dvdfu_coin_bag_02.wav",
+              "sha256": "ea48c5cd2be05b30ea1b92845162fb42e199419096edfaa962b8ba85e4027266",
+              "source_duration_seconds": 0.32,
+              "source_start_seconds": 1.165
+            },
+            {
+              "file": "dvdfu_coin_bag_03.wav",
+              "sha256": "cc6542382f9da4e54e83448069a0c76b2a068c9c6763f673585b5d296e8b3a8d",
+              "source_duration_seconds": 0.43,
+              "source_start_seconds": 3.66
+            },
+            {
+              "file": "dvdfu_coin_bag_04.wav",
+              "sha256": "7b8c5a767e5e320f0befb6487a8beb20c9fe15dcdd7feb65ffc2a3b67608e4a6",
+              "source_duration_seconds": 0.5,
+              "source_start_seconds": 4.37
+            },
+            {
+              "file": "dvdfu_coin_floor_01.wav",
+              "sha256": "4509df8203d98038a42f5d8b2d89b3de7ef8f778269ede126d4d9864e67b02f9",
+              "source_duration_seconds": 0.74,
+              "source_start_seconds": 7.66
+            },
+            {
+              "file": "dvdfu_coin_floor_02.wav",
+              "sha256": "9748be65448c6272b09caf6b807e6154e8bd628efc1280ad2b9d4a2605c0a9e0",
+              "source_duration_seconds": 0.86,
+              "source_start_seconds": 8.55
+            },
+            {
+              "file": "dvdfu_coin_floor_03.wav",
+              "sha256": "89d6fa61a0326e14e09da413dc42e760614161b3cdf487e693901441966856e6",
+              "source_duration_seconds": 1.04,
+              "source_start_seconds": 9.6
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "Coins",
+          "original_file": "565799__dvdfu__coins.wav",
+          "original_sha256": "6c3e0726dfca126c33d20de4fbb58970d45a75275b93b28218ed1ef20a7d1a8a",
+          "rpg_use": "coin pickup, purchase, and coin/material drop variations",
+          "source_page": "https://freesound.org/people/dvdfu/sounds/565799/"
+        },
+        {
+          "author": "mfearnley",
+          "files": [
+            {
+              "file": "mfearnley_cork_pop_01.wav",
+              "sha256": "385669dae58f16f6b2231f309543eba47605901013d1da1753f1d1dfd7be5d2b",
+              "source_duration_seconds": 0.62,
+              "source_start_seconds": 0.64
+            },
+            {
+              "file": "mfearnley_cork_pop_02.wav",
+              "sha256": "7211776062a38e0dc817167a18ad95ea43b6f38a1dee2dce7cacea6582269559",
+              "source_duration_seconds": 0.64,
+              "source_start_seconds": 2.04
+            },
+            {
+              "file": "mfearnley_cork_pop_03.wav",
+              "sha256": "bb8825bcfa1708b6abd9b12fba60cb0e9b02f4ac2893dc5a07e771923c83a2a4",
+              "source_duration_seconds": 0.68,
+              "source_start_seconds": 3.4
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "Cork pop.wav",
+          "original_file": "434143__mfearnley__cork-pop.wav",
+          "original_sha256": "7b28a2964dde3e79c76a2d53d150ce95049e1442dddfa687e30b7bce0fa6af78",
+          "rpg_use": "dry physical cork variations for potion drinking",
+          "source_page": "https://freesound.org/people/mfearnley/sounds/434143/"
+        },
+        {
+          "author": "The_Frisbee_of_Peace",
+          "files": [
+            {
+              "file": "frisbee_wooden_chest_open.wav",
+              "sha256": "9263825db0997bdff65d3086d64ce30b54c709e53086a098b1d57d5adfe4495e",
+              "source_duration_seconds": 1.64,
+              "source_start_seconds": 0.02
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "Wooden Chest Open.wav",
+          "original_file": "573654__the_frisbee_of_peace__wooden-chest-open.wav",
+          "original_sha256": "5d79f7f8bbd3e61a4cf0068f75549520cc8058d3e4d5c842233d3f0dfef52deb",
+          "rpg_use": "wooden lid, hinge, and opening movement beneath the treasure motif",
+          "source_page": "https://freesound.org/people/The_Frisbee_of_Peace/sounds/573654/"
+        },
+        {
+          "author": "AndersHolm",
+          "files": [
+            {
+              "file": "andersholm_gulp.wav",
+              "sha256": "5dec2fc48124578c74f8d19a3a1060e68ce92b684069bcf4e4f3d141d7d3f599",
+              "source_duration_seconds": 0.55,
+              "source_start_seconds": 1.46
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "Drink and gulp",
+          "original_file": "411219__andersholm__drink-and-gulp.wav",
+          "original_sha256": "550f06f69d068efb23e5b78572a124fa94720bcca151e693e002e6346dfc7fa5",
+          "rpg_use": "isolated swallow beneath the procedural potion bubbles",
+          "source_page": "https://freesound.org/people/AndersHolm/sounds/411219/"
+        },
+        {
+          "author": "artisticdude",
+          "license": "CC0 1.0",
+          "logical_files": [
+            "creature_foley_generator/sources/artisticdude_cloth.wav",
+            "creature_foley_generator/sources/artisticdude_cloth_heavy.wav",
+            "creature_foley_generator/sources/artisticdude_armor_light.wav",
+            "creature_foley_generator/sources/artisticdude_chainmail.wav"
+          ],
+          "name": "RPG Sound Pack",
+          "owner_provenance": "generators/creature_foley_generator/sources/provenance.json",
+          "rpg_use": "item equipment cloth, armor, and carried-gear movement",
+          "source_page": "https://opengameart.org/content/rpg-sound-pack"
+        },
+        {
+          "author": "rubberduck",
+          "license": "CC0 1.0",
+          "logical_files": [
+            "wood_noise_generator/sources/rubberduck_wood_hit_01.wav",
+            "wood_noise_generator/sources/rubberduck_wood_hit_04.wav",
+            "wood_noise_generator/sources/rubberduck_wood_hit_07.wav"
+          ],
+          "name": "100 CC0 metal and wood SFX",
+          "owner_provenance": "generators/wood_noise_generator/sources/provenance.json",
+          "rpg_use": "wooden item-drop contact variations",
+          "source_page": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx"
+        },
+        {
+          "author": "Kenney",
+          "license": "CC0 1.0",
+          "logical_files": [
+            "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_000.wav through kenney_impact_metal_light_004.wav"
+          ],
+          "name": "Impact Sounds",
+          "owner_provenance": "generators/aircraft_spacecraft_generator/sources/provenance.json",
+          "rpg_use": "light metal item-drop contact variations",
+          "source_page": "https://kenney.nl/assets/impact-sounds"
+        },
+        {
+          "author": "laleksic",
+          "license": "CC0 1.0",
+          "logical_files": [
+            "door_sound_generator/sources/laleksic_lock.wav"
+          ],
+          "name": "Various Sound Effects",
+          "owner_provenance": "generators/door_sound_generator/sources/provenance.json",
+          "rpg_use": "door-unlock mechanism",
+          "source_page": "https://opengameart.org/content/various-sound-effects"
+        }
+      ],
+      "conversion": "Original Freesound masters are preserved outside the runtime package. Approved regions were decoded with FFmpeg, downmixed to mono, resampled to 44100 Hz, edge-faded, and written as signed 16-bit PCM WAV with metadata removed. No synthetic replacement transients were added.",
+      "retrieved_utc": "2026-07-22",
+      "schema_version": 1,
+      "selection_policy": "Recordings reinforce only physical edges: dropped objects, carried gear, coins, a cork and swallow, a wooden chest, and a lock. Musical, progression, dialogue, encounter, save, and rest identities remain procedural.",
+      "source_audio_policy": "CC0 1.0 or public domain only",
+      "storage_policy": "Unique approved excerpts remain in this provider; reused recordings resolve through their provenance-owning provider or the shared content-addressed asset catalog."
+    },
+    "generators/stone_noise_generator/sources/provenance.json": {
+      "collections": [
+        {
+          "author": "Kenney",
+          "files": [
+            {
+              "file": "kenney_impact_mining_000.wav",
+              "original": "impactMining_000.ogg"
+            },
+            {
+              "file": "kenney_impact_mining_001.wav",
+              "original": "impactMining_001.ogg"
+            },
+            {
+              "file": "kenney_impact_mining_002.wav",
+              "original": "impactMining_002.ogg"
+            },
+            {
+              "file": "kenney_impact_mining_003.wav",
+              "original": "impactMining_003.ogg"
+            },
+            {
+              "file": "kenney_impact_mining_004.wav",
+              "original": "impactMining_004.ogg"
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "Impact Sounds",
+          "note": "A tool going into rock, and the only recording of stone here with any weight in it. Peaks at 59-98 Hz against the rubberduck stones' 3.5-4.2 kHz, which is why the two are always layered rather than chosen between: mining is all body and no crack, stones are all crack and no body, and a struck rock is both. The same archive aircraft_spacecraft_generator and projectile_sounds both vetted; item 11 uses these for stone and dirt contact.",
+          "original_archive": "kenney_impact-sounds.zip",
+          "original_archive_sha256": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8",
+          "source_page": "https://kenney.nl/assets/impact-sounds"
+        },
+        {
+          "author": "rubberduck",
+          "files": [
+            {
+              "file": "rubberduck_sfx2_stones_01.wav",
+              "original": "sfx100v2_stones_01.ogg"
+            },
+            {
+              "file": "rubberduck_sfx2_stones_02.wav",
+              "original": "sfx100v2_stones_02.ogg"
+            },
+            {
+              "file": "rubberduck_sfx2_stones_03.wav",
+              "original": "sfx100v2_stones_03.ogg"
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "100 CC0 SFX #2",
+          "note": "Loose stones knocking together. The closest thing here to bare contact -- stone touching stone without breaking -- so these carry `strike` and the grains `grind` is built from.",
+          "original_archive": "sfx_100_v2.zip",
+          "original_archive_sha256": "0fc61b4494e2e893c0c015ced4877b3f689c7d84a48cb61daecd7ddb52db797b",
+          "source_page": "https://opengameart.org/content/100-cc0-sfx-2"
+        },
+        {
+          "author": "rubberduck",
+          "files": [
+            {
+              "file": "rubberduck_break_rock_breaking_01.wav",
+              "original": "bfh1_rock_breaking_01.ogg"
+            },
+            {
+              "file": "rubberduck_break_rock_breaking_02.wav",
+              "original": "bfh1_rock_breaking_02.ogg"
+            },
+            {
+              "file": "rubberduck_break_rock_breaking_03.wav",
+              "original": "bfh1_rock_breaking_03.ogg"
+            },
+            {
+              "file": "rubberduck_break_rock_falling_01.wav",
+              "original": "bfh1_rock_falling_01.ogg"
+            },
+            {
+              "file": "rubberduck_break_rock_falling_02.wav",
+              "original": "bfh1_rock_falling_02.ogg"
+            },
+            {
+              "file": "rubberduck_break_rock_falling_03.wav",
+              "original": "bfh1_rock_falling_03.ogg"
+            },
+            {
+              "file": "rubberduck_break_rock_falling_04.wav",
+              "original": "bfh1_rock_falling_04.ogg"
+            },
+            {
+              "file": "rubberduck_break_rock_falling_05.wav",
+              "original": "bfh1_rock_falling_05.ogg"
+            },
+            {
+              "file": "rubberduck_break_rock_falling_06.wav",
+              "original": "bfh1_rock_falling_06.ogg"
+            },
+            {
+              "file": "rubberduck_break_rock_falling_07.wav",
+              "original": "bfh1_rock_falling_07.ogg"
+            },
+            {
+              "file": "rubberduck_break_rock_falling_08.wav",
+              "original": "bfh1_rock_falling_08.ogg"
+            },
+            {
+              "file": "rubberduck_break_rock_falling_09.wav",
+              "original": "bfh1_rock_falling_09.ogg"
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "75 CC0 breaking / falling / hit SFX",
+          "note": "The fracture and the debris. rock_breaking_* is stone failing and rock_falling_* is the pieces afterwards, which is exactly the split a material generator needs: one owns `crack` and `shatter`, the other owns `fall`, `scatter` and `rockfall`. The same archive creature_foley_generator, aircraft_spacecraft_generator and projectile_sounds all vetted; item 6 took five of the nine rock_falling takes and item 11 took all nine, which is the count kept here.",
+          "original_archive": "sfx_breaking_and_falling.zip",
+          "original_archive_sha256": "e6ee04d91c5f4d30cfda1260d2c9d1faf96fda36319287215fbd07bcb1a80451",
+          "source_page": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx"
+        }
+      ],
+      "conversion": "Decoded with FFmpeg to mono 44100 Hz signed 16-bit PCM WAV; no content processing was applied to the bundled source files. Trimming, retuning, darkening and layering happen at render time in engine.py so the bundled files stay comparable to what the source page serves.",
+      "coverage_note": "Twenty recordings span four families: struck (Kenney mining), loose contact (Rubberduck stones), fracture (rock breaking), and debris (rock falling). Fifteen are small and bright, with measured centroids of 1.3-7.1 kHz and under 15 percent of their energy below 500 Hz. The five kenney_impact_mining recordings are a useful exception: they peak at 59-98 Hz with 22-85 percent of their energy below 80 Hz. Two modeled gaps remain: no source was recorded from a large mass, so scale still uses varispeed, and no source contains sustained stone-on-stone grinding, so the grind cue is granular.",
+      "excluded": [
+        {
+          "name": "felixblume_roll_gravel.wav / erwil_gravel_turn.wav",
+          "reason": "Already bundled and vetted CC0 on this machine, and gravel is squarely this generator's material. Not used anyway: both are recordings of a tire on gravel, and vehicle_foley_generator's own provenance records that engine bleed is audible in six of its twelve files. A material library has to ship the material and not the vehicle that happened to be driving over it. Revisit only if a gravel bed is ever wanted that is allowed to have a car in it.",
+          "source_page": "see vehicle_foley_generator/sources/provenance.json"
+        },
+        {
+          "name": "Freesound results for rock / stone / rubble generally",
+          "reason": "Freesound mixes CC0, CC-BY and Sampling+ per sound, and a search result is not a licence. Nothing was taken from it here. If the large-mass and grind gaps are ever filled from Freesound, read each sound's own page, audition the public HQ preview first, and download second -- the order vehicle_foley_generator worked out.",
+          "source_page": "https://freesound.org/"
+        }
+      ],
+      "provenance_note": "These twenty files are not a fresh download. Each is byte-identical to the corresponding file in the copied projectile source bank, and the archive SHA-256 values below are the ones recorded when that vetted bank was fetched. Provider-local copies preserve legacy source-relative loading; package checks keep the files and their provenance together.",
+      "retrieved_utc": "2026-07-15",
+      "source_audio_policy": "CC0 or public domain only",
+      "verification": "Every collection's license was read from its own source page rather than from search results, and each archive's SHA-256 is recorded as downloaded."
+    },
+    "generators/unarmed_foley_generator/sources/provenance.json": {
+      "audio_quality_note": "The bundled files are named hitNN.mp3.flac upstream: the author distributed FLAC wrapped around audio that had already been through MP3. They are lossy-sourced and no decoding here can undo that. Kept anyway, by ear: for a sub-second impact under a game mix the artifacts are inaudible, and this pack had the dry boxing character that the lossless alternatives did not.",
+      "collections": [
+        {
+          "author": "Independent.nu",
+          "files": [
+            {
+              "file": "independent_nu_hit_02.wav",
+              "original": "hits/hit02.mp3.flac"
+            },
+            {
+              "file": "independent_nu_hit_07.wav",
+              "original": "hits/hit07.mp3.flac"
+            },
+            {
+              "file": "independent_nu_hit_08.wav",
+              "original": "hits/hit08.mp3.flac"
+            },
+            {
+              "file": "independent_nu_hit_20.wav",
+              "original": "hits/hit20.mp3.flac"
+            },
+            {
+              "file": "independent_nu_hit_29.wav",
+              "original": "hits/hit29.mp3.flac"
+            },
+            {
+              "file": "independent_nu_hit_34.wav",
+              "original": "hits/hit34.mp3.flac"
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "37 hits/punches",
+          "original_archive": "independent_nu_ljudbank-hits_and_punches.7z",
+          "original_archive_sha256": "641c65d2e1a00002171c23e2c6fa14e925ae4c12db09d3f79d130a4538916032",
+          "selection": "The archive holds 37 hits. Six are bundled: the low-end-heaviest of the set, chosen by measuring each one's spectral balance from its onset and keeping those with the most energy below 1 kHz. The brighter, slappier hits in the archive were left out by ear -- a block's sharpness is better reached by filtering a thud than by mixing in a recording that fights it.",
+          "source_page": "https://opengameart.org/content/37-hitspunches",
+          "submitted": "2009-08-13",
+          "submitted_by": "qubodup"
+        }
+      ],
+      "conversion": "Decoded with FFmpeg to mono 44100 Hz signed 16-bit PCM WAV; no content processing was applied to the bundled source files. Trimming, retuning, and filtering happen at render time in engine.py so the bundled files stay comparable to what the source page serves.",
+      "excluded": [
+        {
+          "name": "Punches, hits, swords and squishes",
+          "reason": "CC-BY-SA 3.0, and assembled from ~35 Freesound uploads whose per-item licenses are a mix of CC-BY 3.0 and CC0. Fails the CC0-only policy twice over: the collection license is share-alike, and the parts are not uniformly licensed.",
+          "source_page": "https://opengameart.org/content/punches-hits-swords-and-squishes"
+        },
+        {
+          "name": "Impact (qubodup)",
+          "reason": "CC0 and licensing-clean, but rejected on character after listening: qubodupImpactMeat01/02 are wet flesh squishes. They are right for gore or a gib and wrong for boxing, where the hit is a dry thud. Reconsider these if a gore cue is ever wanted.",
+          "source_page": "https://opengameart.org/content/impact"
+        },
+        {
+          "name": "Punch (qubodup)",
+          "reason": "CC0 and licensing-clean, with the cleanest chain of anything considered (qubodup's own punching-bag recording, CC0 on both OpenGameArt and Freesound, true FLAC rather than transcoded). Rejected on character in favour of the pack below, which sounded closer to a fistfight. Worth revisiting first if the bundled sources ever need replacing.",
+          "source_page": "https://opengameart.org/content/punch"
+        }
+      ],
+      "retrieved_utc": "2026-07-15",
+      "source_audio_policy": "CC0 or public domain only",
+      "verification": "Every collection's license was read from its source page rather than from search results, and each archive's SHA-256 is recorded as downloaded."
+    },
+    "generators/water_sounds_generator/sources/provenance.json": {
+      "collections": [
+        {
+          "author": "rubberduck",
+          "files": [
+            {
+              "bundled_in": "here",
+              "carries": "the water body under every entry; aquarium; surface; pour",
+              "file": "rubberduck_loop_water_01.wav",
+              "original": "loop_water_01.ogg"
+            },
+            {
+              "bundled_in": "here",
+              "carries": "as above; the lowest of the three (0.44 of its energy below 500 Hz)",
+              "file": "rubberduck_loop_water_02.wav",
+              "original": "loop_water_02.ogg"
+            },
+            {
+              "bundled_in": "here",
+              "carries": "as above; the brightest of the three",
+              "file": "rubberduck_loop_water_03.wav",
+              "original": "loop_water_03.ogg"
+            },
+            {
+              "bundled_in": "here",
+              "carries": "the bubbles bed; the aquarium's airstone",
+              "file": "rubberduck_loop_bubbles_01.wav",
+              "original": "loop_bubbles_1.ogg"
+            },
+            {
+              "bundled_in": "here",
+              "carries": "as above",
+              "file": "rubberduck_loop_bubbles_02.wav",
+              "original": "loop_bubbles_02.ogg"
+            },
+            {
+              "bundled_in": "here",
+              "carries": "rain, entire. The whole cue is this one recording retuned",
+              "file": "rubberduck_loop_rain.wav",
+              "original": "loop_rain.ogg"
+            },
+            {
+              "bundled_in": "projectile_sounds",
+              "carries": "entry, light (centroid 5.8 kHz)",
+              "file": "rubberduck_splash_01.wav",
+              "original": "splash_01.ogg"
+            },
+            {
+              "bundled_in": "projectile_sounds",
+              "carries": "entry, mid",
+              "file": "rubberduck_splash_02.wav",
+              "original": "splash_02.ogg"
+            },
+            {
+              "bundled_in": "projectile_sounds",
+              "carries": "entry, heavy (peaks 132 Hz)",
+              "file": "rubberduck_splash_03.wav",
+              "original": "splash_03.ogg"
+            },
+            {
+              "bundled_in": "projectile_sounds",
+              "carries": "entry, heavy -- the largest. Peaks 92 Hz, 0.86 below 500 Hz",
+              "file": "rubberduck_splash_04.wav",
+              "original": "splash_04.ogg"
+            },
+            {
+              "bundled_in": "projectile_sounds",
+              "carries": "entry, mid",
+              "file": "rubberduck_splash_05.wav",
+              "original": "splash_05.ogg"
+            },
+            {
+              "bundled_in": "projectile_sounds",
+              "carries": "entry, light",
+              "file": "rubberduck_splash_06.wav",
+              "original": "splash_06.ogg"
+            },
+            {
+              "bundled_in": "projectile_sounds",
+              "carries": "entry, heavy",
+              "file": "rubberduck_splash_07.wav",
+              "original": "splash_07.ogg"
+            },
+            {
+              "bundled_in": "projectile_sounds",
+              "carries": "entry, light -- the smallest. Peaks 8.6 kHz; the drip is built from it",
+              "file": "rubberduck_splash_08.wav",
+              "original": "splash_08.ogg"
+            },
+            {
+              "bundled_in": "projectile_sounds",
+              "carries": "entry, heavy",
+              "file": "rubberduck_splash_09.wav",
+              "original": "splash_09.ogg"
+            },
+            {
+              "bundled_in": "projectile_sounds",
+              "carries": "entry, mid",
+              "file": "rubberduck_splash_10.wav",
+              "original": "splash_10.ogg"
+            },
+            {
+              "bundled_in": "projectile_sounds",
+              "carries": "entry, mid",
+              "file": "rubberduck_splash_11.wav",
+              "original": "splash_11.ogg"
+            },
+            {
+              "bundled_in": "projectile_sounds",
+              "carries": "entry, mid",
+              "file": "rubberduck_splash_12.wav",
+              "original": "splash_12.ogg"
+            },
+            {
+              "bundled_in": "projectile_sounds",
+              "carries": "entry, light",
+              "file": "rubberduck_splash_13.wav",
+              "original": "splash_13.ogg"
+            },
+            {
+              "bundled_in": "projectile_sounds",
+              "carries": "entry, light",
+              "file": "rubberduck_splash_14.wav",
+              "original": "splash_14.ogg"
+            },
+            {
+              "bundled_in": "projectile_sounds",
+              "carries": "entry, light",
+              "file": "rubberduck_splash_15.wav",
+              "original": "splash_15.ogg"
+            },
+            {
+              "bundled_in": "projectile_sounds",
+              "carries": "bubble events: a pop, a burst",
+              "file": "rubberduck_bubble_01.wav",
+              "original": "bubble_01.ogg"
+            },
+            {
+              "bundled_in": "projectile_sounds",
+              "carries": "as above",
+              "file": "rubberduck_bubble_02.wav",
+              "original": "bubble_02.ogg"
+            },
+            {
+              "bundled_in": "projectile_sounds",
+              "carries": "as above",
+              "file": "rubberduck_bubble_03.wav",
+              "original": "bubble_03.ogg"
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "40 CC0 water / splash / slime SFX",
+          "note": "The whole water column. The six loop_* files are bundled here and were previously unused by anything; the splash and bubble files are read from projectile_sounds/sources/ rather than copied. Same archive, same hash, one licence.",
+          "original_archive": "water-splash-slime-sfx.zip",
+          "original_archive_sha256": "7cd39abb49d4362a37ba18dc0e454c7dc1d08029d4e5b683149046bc237b2eba",
+          "source_page": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx"
+        }
+      ],
+      "conversion": "Decoded with FFmpeg to mono 44100 Hz signed 16-bit PCM WAV; no content processing was applied to the bundled source files. Trimming, retuning, filtering and layering happen at render time in engine.py so the bundled files stay comparable to what the source page serves.",
+      "coverage_note": "The projectile provider selected 26 of the archive's 40 files for arrival impacts. Among the remaining files were loop_rain, loop_water_01-03 and loop_bubbles_1/_02: the six beds used by sustained water cues here. 'Already vetted' describes a licence, not a complete selection. Two modeled gaps remain: there is no dedicated drip recording, so engine.drip retunes a small splash, and there is no bundled CC0 surf, so environment_ambience_generator retains its approved procedural ocean cue.",
+      "excluded": [
+        {
+          "name": "rubberduck_slime_01-08 (and slime_09-16 in the archive)",
+          "reason": "CC0 and already bundled in projectile_sounds/sources/, so free to use. Not used: slime is not water. Its author recorded it from real slime and item 11 uses it correctly as the wet layer under a flesh impact. A water generator reaching for it would be borrowing a different material because it happened to be adjacent in the zip. The eight untaken slime takes in the archive are left there for the same reason.",
+          "source_page": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx"
+        },
+        {
+          "name": "environment_ambience_generator's ocean",
+          "reason": "Not replaced, because it passed its audition on 2026-07-15 when the other five water cues did not. It is also the cue this generator could least improve: its 90 s default exists so its wave sets do not repeat audibly, and nothing here is 90 s of CC0 surf. Item 4 keeps it.",
+          "source_page": "n/a -- procedural, in this repository"
+        },
+        {
+          "name": "Freesound results for drip / water generally",
+          "reason": "Freesound mixes CC0, CC-BY and Sampling+ per sound, and a search result is not a licence. Nothing was taken from it. A real drip recording is the one source this generator genuinely lacks; if it is ever fetched from there, read the sound's own page, audition the public HQ preview first, and download second.",
+          "source_page": "https://freesound.org/"
+        }
+      ],
+      "provenance_note": "This provider deliberately reads recordings from two locations. Its six loop beds are bundled locally because no other runtime provider owns them. Its eighteen splash and bubble files come from projectile_sounds/sources at render time so the vetted bank is not duplicated. Run `sources` to inspect the resolution of each file. This cross-provider dependency is explicit in engine.py and checked by the unified package diagnostics.",
+      "retrieved_utc": "2026-07-15",
+      "source_audio_policy": "CC0 or public domain only",
+      "verification": "The collection's licence was read from its own source page on 2026-07-15 (https://opengameart.org/content/40-cc0-water-splash-slime-sfx, CC0, author rubberduck). The archive was re-downloaded from that page and its SHA-256 recomputed: 7cd39abb49d4362a37ba18dc0e454c7dc1d08029d4e5b683149046bc237b2eba, byte-identical to the hash projectile_sounds recorded when it fetched the same archive. The provenance chain therefore verifies end to end rather than being taken on trust from a sibling generator."
+    },
+    "generators/wood_noise_generator/sources/provenance.json": {
+      "collections": [
+        {
+          "author": "rubberduck",
+          "files": [
+            {
+              "file": "rubberduck_wood_breaking_01.wav",
+              "original": "wood_breaking_01.ogg"
+            },
+            {
+              "file": "rubberduck_wood_breaking_02.wav",
+              "original": "wood_breaking_02.ogg"
+            },
+            {
+              "file": "rubberduck_wood_cracking_01.wav",
+              "original": "wood_cracking_01.ogg"
+            },
+            {
+              "file": "rubberduck_wood_cracking_02.wav",
+              "original": "wood_cracking_02.ogg"
+            },
+            {
+              "file": "rubberduck_wood_cracking_03.wav",
+              "original": "wood_cracking_03.ogg"
+            },
+            {
+              "file": "rubberduck_wood_cracking_04.wav",
+              "original": "wood_cracking_04.ogg"
+            },
+            {
+              "file": "rubberduck_wood_falling_01.wav",
+              "original": "wood_falling_01.ogg"
+            },
+            {
+              "file": "rubberduck_wood_falling_02.wav",
+              "original": "wood_falling_02.ogg"
+            },
+            {
+              "file": "rubberduck_wood_falling_03.wav",
+              "original": "wood_falling_03.ogg"
+            },
+            {
+              "file": "rubberduck_wood_falling_04.wav",
+              "original": "wood_falling_04.ogg"
+            },
+            {
+              "file": "rubberduck_wood_falling_05.wav",
+              "original": "wood_falling_05.ogg"
+            },
+            {
+              "file": "rubberduck_wood_falling_06.wav",
+              "original": "wood_falling_06.ogg"
+            },
+            {
+              "file": "rubberduck_wood_hammer_01.wav",
+              "original": "wood_hammer_01.ogg"
+            },
+            {
+              "file": "rubberduck_wood_hammer_02.wav",
+              "original": "wood_hammer_02.ogg"
+            },
+            {
+              "file": "rubberduck_wood_hit_01.wav",
+              "original": "wood_hit_01.ogg"
+            },
+            {
+              "file": "rubberduck_wood_hit_02.wav",
+              "original": "wood_hit_02.ogg"
+            },
+            {
+              "file": "rubberduck_wood_hit_03.wav",
+              "original": "wood_hit_03.ogg"
+            },
+            {
+              "file": "rubberduck_wood_hit_04.wav",
+              "original": "wood_hit_04.ogg"
+            },
+            {
+              "file": "rubberduck_wood_hit_05.wav",
+              "original": "wood_hit_05.ogg"
+            },
+            {
+              "file": "rubberduck_wood_hit_06.wav",
+              "original": "wood_hit_06.ogg"
+            },
+            {
+              "file": "rubberduck_wood_hit_07.wav",
+              "original": "wood_hit_07.ogg"
+            },
+            {
+              "file": "rubberduck_wood_hit_08.wav",
+              "original": "wood_hit_08.ogg"
+            },
+            {
+              "file": "rubberduck_wood_hit_09.wav",
+              "original": "wood_hit_09.ogg"
+            },
+            {
+              "file": "rubberduck_wood_slam_01.wav",
+              "original": "wood_slam_01.ogg"
+            },
+            {
+              "file": "rubberduck_wood_slam_02.wav",
+              "original": "wood_slam_02.ogg"
+            },
+            {
+              "file": "rubberduck_wood_slam_03.wav",
+              "original": "wood_slam_03.ogg"
+            },
+            {
+              "file": "rubberduck_wood_slam_04.wav",
+              "original": "wood_slam_04.ogg"
+            },
+            {
+              "file": "rubberduck_wood_squeak_01.wav",
+              "original": "wood_squeak_01.ogg"
+            },
+            {
+              "file": "rubberduck_wood_squeak_02.wav",
+              "original": "wood_squeak_02.ogg"
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "100 CC0 metal and wood SFX",
+          "original_archive": "100-CC0-wood-metal-SFX.zip",
+          "original_archive_sha256": "be6eba63b03409ac0c77787a956b1503a7c186403d04aef9725c52644a4b7878",
+          "selection": "Every wood recording in the archive except wood_close_* and wood_misc_*. The metal half is aircraft_spacecraft_generator's and is not duplicated here.",
+          "source_page": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx"
+        },
+        {
+          "author": "rubberduck",
+          "files": [
+            {
+              "file": "rubberduck_break_wood_breaking_01.wav",
+              "original": "bfh1_wood_breaking_01.ogg"
+            },
+            {
+              "file": "rubberduck_break_wood_breaking_02.wav",
+              "original": "bfh1_wood_breaking_02.ogg"
+            },
+            {
+              "file": "rubberduck_break_wood_breaking_03.wav",
+              "original": "bfh1_wood_breaking_03.ogg"
+            },
+            {
+              "file": "rubberduck_break_wood_breaking_04.wav",
+              "original": "bfh1_wood_breaking_04.ogg"
+            },
+            {
+              "file": "rubberduck_break_wood_falling_01.wav",
+              "original": "bfh1_wood_falling_01.ogg"
+            },
+            {
+              "file": "rubberduck_break_wood_falling_02.wav",
+              "original": "bfh1_wood_falling_02.ogg"
+            },
+            {
+              "file": "rubberduck_break_wood_hit_01.wav",
+              "original": "bfh1_wood_hit_01.ogg"
+            },
+            {
+              "file": "rubberduck_break_wood_hit_02.wav",
+              "original": "bfh1_wood_hit_02.ogg"
+            },
+            {
+              "file": "rubberduck_break_wood_hit_03.wav",
+              "original": "bfh1_wood_hit_03.ogg"
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "75 CC0 breaking / falling / hit SFX",
+          "original_archive": "sfx_breaking_and_falling.zip",
+          "original_archive_sha256": "e6ee04d91c5f4d30cfda1260d2c9d1faf96fda36319287215fbd07bcb1a80451",
+          "selection": "The archive's nine wood recordings. Its rock and metal are aircraft_spacecraft_generator's, and its glass belongs to whatever generator claims glass.",
+          "source_page": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx"
+        },
+        {
+          "author": "AntumDeluge",
+          "files": [
+            {
+              "file": "antumdeluge_tree_creak.wav",
+              "original": "tree_creak.flac"
+            }
+          ],
+          "licence_chain_note": "AntumDeluge's page credits Department64 and releases CC0; the upstream Freesound original (95262, tree_creak_04.wav) was checked on its own page and is CC0 as well. That check is not a formality: vehicle_foley_generator's tire squeals are CC-BY on OpenGameArt and CC0 on Freesound, so a derived work's licence says nothing about its source's. Clean at both ends. The OGA FLAC is bundled rather than the Freesound original because it is lossless, already normalised, and needs no login.",
+          "license": "CC0 1.0",
+          "name": "Tree Creaking",
+          "original_archive": "tree_creak.flac",
+          "original_archive_sha256": "9bab7c7f68850136c43fb91216c7c1760ac2bda22b2a31659905c559a464d422",
+          "selection": "The only sustained wood recording used here, and the reason `creak` exists as a cue rather than a 0.4 s squeak. The file runs 6.58 s and creaks for 4.46 s of that -- the tail is room tone, which engine.py trims on load, because `creak` cuts a window at random and an untrimmed bed rendered silence on about a third of seeds. Even trimmed it is six times longer than anything in the rubberduck archives, whose longest wood recording is 0.74 s. It is a tree bending in wind, which is timber under load: exactly what the cue wants.",
+          "source_page": "https://opengameart.org/content/tree-creaking",
+          "upstream": "https://freesound.org/people/Department64/sounds/95262/",
+          "upstream_license": "CC0 1.0"
+        },
+        {
+          "author": "RutgerMuller",
+          "files": [
+            {
+              "file": "rutgermuller_wood_plank_scraping.wav",
+              "original": "104013__rutgermuller__wood-plank-scraping-close-mic-long.aiff"
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "Wood Plank Scraping Close-Mic Long",
+          "original_archive": "104013__rutgermuller__wood-plank-scraping-close-mic-long.aiff",
+          "original_archive_sha256": "7e87fc0680da9a70beedd2937f70f96d6465ab372d77a1c997937652ee67888b",
+          "selection": "One of two sources for `scrape`, the only sustained-friction cue. 4.14 s of a plank dragged close-mic'd. Approved by ear on 2026-07-15 from Freesound's public HQ preview; the master arrives by hand because Freesound gates downloads behind a login, the same route egomassive_tire took into aircraft_spacecraft_generator. The lossy preview was never bundled -- this is the login-gated master, re-encoded to mono 44.1 kHz.",
+          "source_page": "https://freesound.org/people/RutgerMuller/sounds/104013/"
+        },
+        {
+          "author": "LampEight",
+          "files": [
+            {
+              "file": "lampeight_wood_panel_scrape.wav",
+              "original": "400652__lampeight__wood-panel-board-debris-pull-scrape.wav"
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "Wood panel board debris pull scrape",
+          "original_archive": "400652__lampeight__wood-panel-board-debris-pull-scrape.wav",
+          "original_archive_sha256": "6c53590b3408b745e7b22e5a56ac4baca312a5c5270831867750a996bdde612f",
+          "selection": "The other `scrape` source, and the longer of the two at 19.57 s, which gives the cue's random window somewhere to move across seeds. Approved by ear on 2026-07-15 from the public HQ preview; login-gated master fetched by hand and re-encoded to mono 44.1 kHz.",
+          "source_page": "https://freesound.org/people/LampEight/sounds/400652/"
+        }
+      ],
+      "conversion": "Decoded with FFmpeg to mono 44100 Hz signed 16-bit PCM WAV; no content processing was applied to the bundled source files. Trimming, retuning, filtering and layering happen at render time in engine.py so the bundled files stay comparable to what the source page serves.",
+      "excluded": [
+        {
+          "name": "Scrapes (AntumDeluge)",
+          "reason": "CC0 and licensing-clean, and the obvious first hit when searching OpenGameArt for a scrape. Rejected on material after reading its own page: the sounds are made by dragging an object across a cinder block. That is concrete, and bundling it would have put stone in a wood library under a wood name. This kind of mistake is only findable by reading the source page or listening, so it is recorded here.",
+          "source_page": "https://opengameart.org/content/scrapes"
+        },
+        {
+          "name": "Wood Chip Scraping On Wood Floor (Ev-Dawg)",
+          "reason": "CC0 and genuinely wood on wood. Auditioned by ear on 2026-07-15 from the HQ preview alongside the two scrapes above and rejected: at 2.09 s it is too short to give a sustained scrape's window anywhere to move, and two approved sources already cover the cue.",
+          "source_page": "https://freesound.org/people/Ev-Dawg/sounds/342941/"
+        },
+        {
+          "name": "wood_close_01/02 (rubberduck, 100 CC0 metal and wood SFX)",
+          "reason": "CC0 and in a bundled archive, so excluded by scope rather than by licence: a wooden door closing is door_sound_generator's, which already ships nine door recordings and a wood material registry. Duplicating it here would give the repository two owners of the same sound.",
+          "source_page": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx"
+        },
+        {
+          "name": "wood_misc_01..09 (rubberduck, 100 CC0 metal and wood SFX)",
+          "reason": "CC0 and in a bundled archive. Not bundled because nobody has heard them and their name says nothing: 'misc' could be a scrape, a rattle, a drawer, or a door. Bundling unheard audio and assigning it to a cue is how a wrong sound reaches a game. They are the first place to look if `scrape` ever needs a third source or a rattle cue is wanted -- audition them first.",
+          "source_page": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx"
+        }
+      ],
+      "pending": [],
+      "retrieved_utc": "2026-07-15",
+      "scope_note": "This generator owns what wood is -- contact, ring, fracture, and debris -- at the material/event boundary. Two adjacencies are deliberately not crossed: door_sound_generator owns door creaks (which are hinges: metal friction, not timber) and wooden doors closing, and footstep_generator owns a foot on a wooden floor.",
+      "source_audio_policy": "CC0 or public domain only",
+      "verification": "Every collection's license was read from its own source page rather than from search results, and each archive's SHA-256 is recorded as downloaded. The two rubberduck archives were re-downloaded for this generator and their SHA-256 matched the values aircraft_spacecraft_generator recorded on the same day, byte for byte."
+    }
+  },
+  "game": "Legend of Kilix",
+  "generator": {
+    "code_license": "MIT",
+    "name": "python-sound-generator",
+    "repository": "https://github.com/itsmygithubacct/python-sound-generator",
+    "revision": "0814dc1ee401e7fae7e5a08ae0189660950619df"
+  },
+  "policy": "Production audio uses original procedural synthesis and only the generator's catalogued CC0/public-domain recording inputs. No commercial reference-game audio is an input.",
+  "recording_sources": {
+    "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_000.wav": {
+      "bytes": 32974,
+      "provenance_ledger": "generators/aircraft_spacecraft_generator/sources/provenance.json",
+      "sha256": "ca3926ac68bef126b00dc85968c8d47be0bd34bd95eb439e056daebcbfe0a102",
+      "storage": "shared content-addressed asset catalog"
+    },
+    "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_001.wav": {
+      "bytes": 22034,
+      "provenance_ledger": "generators/aircraft_spacecraft_generator/sources/provenance.json",
+      "sha256": "f66c3fdfccddbe342209d8f7d736327ae456eab2beaed475375145de9db631a2",
+      "storage": "shared content-addressed asset catalog"
+    },
+    "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_002.wav": {
+      "bytes": 20618,
+      "provenance_ledger": "generators/aircraft_spacecraft_generator/sources/provenance.json",
+      "sha256": "6c7c06103556f9480697e44ff9608d218ef64e8986e7be3c20a733af63f69477",
+      "storage": "shared content-addressed asset catalog"
+    },
+    "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_003.wav": {
+      "bytes": 42594,
+      "provenance_ledger": "generators/aircraft_spacecraft_generator/sources/provenance.json",
+      "sha256": "db0b15fa9d87e6c15cb1f971359ce482b345c29c0f09dc2004a59d9530934a7f",
+      "storage": "shared content-addressed asset catalog"
+    },
+    "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_004.wav": {
+      "bytes": 18644,
+      "provenance_ledger": "generators/aircraft_spacecraft_generator/sources/provenance.json",
+      "sha256": "66d57ab3a4da349488303b14db08a1d1abb3728aba1719dd7655932742670ee2",
+      "storage": "shared content-addressed asset catalog"
+    },
+    "computer_sounds_generator/sources/key_cc0.wav": {
+      "bytes": 16198,
+      "provenance_ledger": "generators/computer_sounds_generator/sources/provenance.json",
+      "sha256": "e9de4698b3487ba9e84308b76e03aab1824530c51ad758bd1b1c0468c3681c6b",
+      "storage": "provider-owned source file"
+    },
+    "creature_foley_generator/sources/artisticdude_armor_light.wav": {
+      "bytes": 44178,
+      "provenance_ledger": "generators/creature_foley_generator/sources/provenance.json",
+      "sha256": "5e578d324470f8ddc86772adde4ed57874937d8041ad0c149e3c5d9cb0adadf1",
+      "storage": "provider-owned source file"
+    },
+    "creature_foley_generator/sources/artisticdude_chainmail.wav": {
+      "bytes": 51570,
+      "provenance_ledger": "generators/creature_foley_generator/sources/provenance.json",
+      "sha256": "50168cde8e1c549455dd0d23305cd9027acdce6277e33d9b98edeb9248f24251",
+      "storage": "provider-owned source file"
+    },
+    "creature_foley_generator/sources/artisticdude_cloth.wav": {
+      "bytes": 40546,
+      "provenance_ledger": "generators/creature_foley_generator/sources/provenance.json",
+      "sha256": "6e2a932497409e83155ca0220e08aa31013208cf05a5aff7fbe6c9ad0b006697",
+      "storage": "provider-owned source file"
+    },
+    "creature_foley_generator/sources/artisticdude_cloth_heavy.wav": {
+      "bytes": 36088,
+      "provenance_ledger": "generators/creature_foley_generator/sources/provenance.json",
+      "sha256": "e17b21a01726e473ca67f9a7abe33f527d9db10a3359ea1e5fbdf9ad62142bc4",
+      "storage": "provider-owned source file"
+    },
+    "door_sound_generator/sources/laleksic_lock.wav": {
+      "bytes": 81750,
+      "provenance_ledger": "generators/door_sound_generator/sources/provenance.json",
+      "sha256": "106ce2dd59976cc2c954eb06e69976dd8827e5c1aa129cc2a4466d915f1beca9",
+      "storage": "shared content-addressed asset catalog"
+    },
+    "fire_sound_generator/sources/julien_matthey_fireball.wav": {
+      "bytes": 173162,
+      "provenance_ledger": "generators/fire_sound_generator/sources/provenance.json",
+      "sha256": "73195ddcdc7462125d5278c7b15f62a7ca2552659a9fb3791d570d415242f326",
+      "storage": "provider-owned source file"
+    },
+    "fire_sound_generator/sources/pagdev_fireplace.wav": {
+      "bytes": 2581198,
+      "provenance_ledger": "generators/fire_sound_generator/sources/provenance.json",
+      "sha256": "16cfece8740d3549474fae1b2b36c5f2a0c496d11f93027790e61f353e2e7c15",
+      "storage": "shared content-addressed asset catalog"
+    },
+    "fire_sound_generator/sources/rubberduck_bang_08.wav": {
+      "bytes": 77076,
+      "provenance_ledger": "generators/fire_sound_generator/sources/provenance.json",
+      "sha256": "192a8133670027cb84ae5fdd1e27a64fa1ec8f8c58511732b54349395993620d",
+      "storage": "provider-owned source file"
+    },
+    "fire_sound_generator/sources/rubberduck_cannon_01.wav": {
+      "bytes": 109294,
+      "provenance_ledger": "generators/fire_sound_generator/sources/provenance.json",
+      "sha256": "c8fe7710176b8f6786e7bbfcd6e0a3e9d72e403b800a339176bced1df2b55b3a",
+      "storage": "provider-owned source file"
+    },
+    "fire_sound_generator/sources/rubberduck_cannon_03.wav": {
+      "bytes": 76308,
+      "provenance_ledger": "generators/fire_sound_generator/sources/provenance.json",
+      "sha256": "d2255f1897c3b523ed18872d63c9f36a510c41930331d55e5d5b2beb5328fbb9",
+      "storage": "provider-owned source file"
+    },
+    "rpg_sound_generator/sources/andersholm_gulp.wav": {
+      "bytes": 48588,
+      "provenance_ledger": "generators/rpg_sound_generator/sources/provenance.json",
+      "sha256": "5dec2fc48124578c74f8d19a3a1060e68ce92b684069bcf4e4f3d141d7d3f599",
+      "storage": "provider-owned source file"
+    },
+    "rpg_sound_generator/sources/dvdfu_coin_bag_01.wav": {
+      "bytes": 26538,
+      "provenance_ledger": "generators/rpg_sound_generator/sources/provenance.json",
+      "sha256": "b8c3acb428050d1c89860045b7c4ce7380b93c6293dd22331dc18d1aa32729df",
+      "storage": "provider-owned source file"
+    },
+    "rpg_sound_generator/sources/dvdfu_coin_bag_02.wav": {
+      "bytes": 28302,
+      "provenance_ledger": "generators/rpg_sound_generator/sources/provenance.json",
+      "sha256": "ea48c5cd2be05b30ea1b92845162fb42e199419096edfaa962b8ba85e4027266",
+      "storage": "provider-owned source file"
+    },
+    "rpg_sound_generator/sources/dvdfu_coin_bag_03.wav": {
+      "bytes": 38004,
+      "provenance_ledger": "generators/rpg_sound_generator/sources/provenance.json",
+      "sha256": "cc6542382f9da4e54e83448069a0c76b2a068c9c6763f673585b5d296e8b3a8d",
+      "storage": "provider-owned source file"
+    },
+    "rpg_sound_generator/sources/dvdfu_coin_bag_04.wav": {
+      "bytes": 44178,
+      "provenance_ledger": "generators/rpg_sound_generator/sources/provenance.json",
+      "sha256": "7b8c5a767e5e320f0befb6487a8beb20c9fe15dcdd7feb65ffc2a3b67608e4a6",
+      "storage": "provider-owned source file"
+    },
+    "rpg_sound_generator/sources/frisbee_wooden_chest_open.wav": {
+      "bytes": 144726,
+      "provenance_ledger": "generators/rpg_sound_generator/sources/provenance.json",
+      "sha256": "9263825db0997bdff65d3086d64ce30b54c709e53086a098b1d57d5adfe4495e",
+      "storage": "provider-owned source file"
+    },
+    "rpg_sound_generator/sources/mfearnley_cork_pop_02.wav": {
+      "bytes": 56526,
+      "provenance_ledger": "generators/rpg_sound_generator/sources/provenance.json",
+      "sha256": "7211776062a38e0dc817167a18ad95ea43b6f38a1dee2dce7cacea6582269559",
+      "storage": "provider-owned source file"
+    },
+    "rpg_sound_generator/sources/mfearnley_cork_pop_03.wav": {
+      "bytes": 60054,
+      "provenance_ledger": "generators/rpg_sound_generator/sources/provenance.json",
+      "sha256": "bb8825bcfa1708b6abd9b12fba60cb0e9b02f4ac2893dc5a07e771923c83a2a4",
+      "storage": "provider-owned source file"
+    },
+    "stone_noise_generator/sources/rubberduck_sfx2_stones_01.wav": {
+      "bytes": 43212,
+      "provenance_ledger": "generators/stone_noise_generator/sources/provenance.json",
+      "sha256": "fff40ec7580b7691f589aa32a4065bf224504a1df70bfb0ffc09226736b5471d",
+      "storage": "shared content-addressed asset catalog"
+    },
+    "stone_noise_generator/sources/rubberduck_sfx2_stones_02.wav": {
+      "bytes": 49064,
+      "provenance_ledger": "generators/stone_noise_generator/sources/provenance.json",
+      "sha256": "ca718c5e440247f48c8af2106a3f9139c1ddb94b3d2d3b2c35afae0c2572962a",
+      "storage": "shared content-addressed asset catalog"
+    },
+    "stone_noise_generator/sources/rubberduck_sfx2_stones_03.wav": {
+      "bytes": 47222,
+      "provenance_ledger": "generators/stone_noise_generator/sources/provenance.json",
+      "sha256": "d3bd5581e70325e953c69b9a28b18fbd62854d16d3d8989f4490fb4db565db84",
+      "storage": "shared content-addressed asset catalog"
+    },
+    "unarmed_foley_generator/sources/independent_nu_hit_02.wav": {
+      "bytes": 103852,
+      "provenance_ledger": "generators/unarmed_foley_generator/sources/provenance.json",
+      "sha256": "3e59aed4da4be8d80e13b347b31af0acb5e84c99637eafa4f7241ff5a881592d",
+      "storage": "shared content-addressed asset catalog"
+    },
+    "unarmed_foley_generator/sources/independent_nu_hit_07.wav": {
+      "bytes": 99244,
+      "provenance_ledger": "generators/unarmed_foley_generator/sources/provenance.json",
+      "sha256": "96859017e07d0299170435ae9a3e188acb14fce36bf0b46b18422f497887313f",
+      "storage": "shared content-addressed asset catalog"
+    },
+    "unarmed_foley_generator/sources/independent_nu_hit_08.wav": {
+      "bytes": 136108,
+      "provenance_ledger": "generators/unarmed_foley_generator/sources/provenance.json",
+      "sha256": "ba1ce929ba044bd525b0ee5782358f000935c6cdc365267ad20a3ed6ce3cbf74",
+      "storage": "shared content-addressed asset catalog"
+    },
+    "unarmed_foley_generator/sources/independent_nu_hit_20.wav": {
+      "bytes": 106156,
+      "provenance_ledger": "generators/unarmed_foley_generator/sources/provenance.json",
+      "sha256": "ff6b05f98464746526fdd2b25160eec7a9f76c98a5a2d10c32c9644ed8f1286c",
+      "storage": "shared content-addressed asset catalog"
+    },
+    "unarmed_foley_generator/sources/independent_nu_hit_29.wav": {
+      "bytes": 80812,
+      "provenance_ledger": "generators/unarmed_foley_generator/sources/provenance.json",
+      "sha256": "d5a7cae1028ddb748bcd012816a9f20488c6727d11984c09263bb20ef5db0f53",
+      "storage": "shared content-addressed asset catalog"
+    },
+    "unarmed_foley_generator/sources/independent_nu_hit_34.wav": {
+      "bytes": 101548,
+      "provenance_ledger": "generators/unarmed_foley_generator/sources/provenance.json",
+      "sha256": "33b0f5a03779d179cef2c0935da829532647f26b024a10ed497744163c9440e5",
+      "storage": "shared content-addressed asset catalog"
+    },
+    "water_sounds_generator/sources/rubberduck_loop_bubbles_01.wav": {
+      "bytes": 388776,
+      "provenance_ledger": "generators/water_sounds_generator/sources/provenance.json",
+      "sha256": "616d4a5c1712dddff3e93bb40c4393bb31d2b2432fb9690f2061a57b2e085178",
+      "storage": "provider-owned source file"
+    },
+    "water_sounds_generator/sources/rubberduck_loop_bubbles_02.wav": {
+      "bytes": 646896,
+      "provenance_ledger": "generators/water_sounds_generator/sources/provenance.json",
+      "sha256": "3f82514310146b133a4561c1526e9d825944cf0acd430d002639045831dd7f8d",
+      "storage": "provider-owned source file"
+    },
+    "water_sounds_generator/sources/rubberduck_loop_water_01.wav": {
+      "bytes": 298238,
+      "provenance_ledger": "generators/water_sounds_generator/sources/provenance.json",
+      "sha256": "e86335a54a11f583c859226d2cae1efe5339ca4d6ca3ff908ec60ebcf282c91f",
+      "storage": "provider-owned source file"
+    },
+    "water_sounds_generator/sources/rubberduck_loop_water_02.wav": {
+      "bytes": 618724,
+      "provenance_ledger": "generators/water_sounds_generator/sources/provenance.json",
+      "sha256": "bff4d246483e0e5fe62c1758b75a3f847601b3d891fff72d7869c27e7b7ff41c",
+      "storage": "provider-owned source file"
+    },
+    "water_sounds_generator/sources/rubberduck_loop_water_03.wav": {
+      "bytes": 312404,
+      "provenance_ledger": "generators/water_sounds_generator/sources/provenance.json",
+      "sha256": "d73a6c5339bbf6857fb2c9761140a48fb513f5581a3592e8b3b097fd4e8c0c48",
+      "storage": "provider-owned source file"
+    },
+    "water_sounds_generator/sources/rubberduck_splash_01.wav": {
+      "bytes": 121890,
+      "provenance_ledger": "generators/projectile_sounds/sources/provenance.json",
+      "sha256": "474e94769133608740e62790f009f19dda23e2c8500aefd728fddb82ffbbff2c",
+      "storage": "shared from projectile_sounds/sources/rubberduck_splash_01.wav"
+    },
+    "water_sounds_generator/sources/rubberduck_splash_02.wav": {
+      "bytes": 63394,
+      "provenance_ledger": "generators/projectile_sounds/sources/provenance.json",
+      "sha256": "82d98499cb38502fe814f01d7f6fd3892a351fc1faa12913611616d153072b9c",
+      "storage": "shared from projectile_sounds/sources/rubberduck_splash_02.wav"
+    },
+    "water_sounds_generator/sources/rubberduck_splash_05.wav": {
+      "bytes": 103906,
+      "provenance_ledger": "generators/projectile_sounds/sources/provenance.json",
+      "sha256": "1a6c0ad268b9a9d88ba1cba376ddb9a414ab4b0ea12e9c4eb4c38eeac93f17fd",
+      "storage": "shared from projectile_sounds/sources/rubberduck_splash_05.wav"
+    },
+    "water_sounds_generator/sources/rubberduck_splash_06.wav": {
+      "bytes": 40342,
+      "provenance_ledger": "generators/projectile_sounds/sources/provenance.json",
+      "sha256": "f0fd67aa4819241feffc7eb33fc81eda689309bd6d95f71fe7e9109b76e1e35f",
+      "storage": "shared from projectile_sounds/sources/rubberduck_splash_06.wav"
+    },
+    "water_sounds_generator/sources/rubberduck_splash_08.wav": {
+      "bytes": 61194,
+      "provenance_ledger": "generators/projectile_sounds/sources/provenance.json",
+      "sha256": "c443eade71df70a9a1e3e95266c0054b1f02efffa1022cb86d20d03dd72bf2ee",
+      "storage": "shared from projectile_sounds/sources/rubberduck_splash_08.wav"
+    },
+    "water_sounds_generator/sources/rubberduck_splash_10.wav": {
+      "bytes": 28144,
+      "provenance_ledger": "generators/projectile_sounds/sources/provenance.json",
+      "sha256": "2750bf5b5876468b7f6c9c00d206de027dbf19b4489ef3c7070feb00fb72ee33",
+      "storage": "shared from projectile_sounds/sources/rubberduck_splash_10.wav"
+    },
+    "water_sounds_generator/sources/rubberduck_splash_11.wav": {
+      "bytes": 99520,
+      "provenance_ledger": "generators/projectile_sounds/sources/provenance.json",
+      "sha256": "e84f9d7ab63780a9a416c66b199af07d4646dc67eb7ddcf7c0367ebc20e27698",
+      "storage": "shared from projectile_sounds/sources/rubberduck_splash_11.wav"
+    },
+    "water_sounds_generator/sources/rubberduck_splash_12.wav": {
+      "bytes": 69400,
+      "provenance_ledger": "generators/projectile_sounds/sources/provenance.json",
+      "sha256": "b2223286144ffe86e5cc5ed6ffaec547e6a26ae8a81f046ca65b97190a649b02",
+      "storage": "shared from projectile_sounds/sources/rubberduck_splash_12.wav"
+    },
+    "water_sounds_generator/sources/rubberduck_splash_13.wav": {
+      "bytes": 67424,
+      "provenance_ledger": "generators/projectile_sounds/sources/provenance.json",
+      "sha256": "e5c2bc7244b618dfaf34521db686b2e64a6bd2ffb5230ac943d40d4744df83ca",
+      "storage": "shared from projectile_sounds/sources/rubberduck_splash_13.wav"
+    },
+    "water_sounds_generator/sources/rubberduck_splash_14.wav": {
+      "bytes": 49414,
+      "provenance_ledger": "generators/projectile_sounds/sources/provenance.json",
+      "sha256": "fda4b34ef1fdfc2cf39c6b84f6e0f4a3f471a747649ab5e4c65ddcbe2f63ab88",
+      "storage": "shared from projectile_sounds/sources/rubberduck_splash_14.wav"
+    },
+    "water_sounds_generator/sources/rubberduck_splash_15.wav": {
+      "bytes": 42372,
+      "provenance_ledger": "generators/projectile_sounds/sources/provenance.json",
+      "sha256": "cd01328f27c7c7ba9ae09fc8d0af50b3b2010addc100ade1f0f53f3096d17bbd",
+      "storage": "shared from projectile_sounds/sources/rubberduck_splash_15.wav"
+    },
+    "wood_noise_generator/sources/lampeight_wood_panel_scrape.wav": {
+      "bytes": 1726190,
+      "provenance_ledger": "generators/wood_noise_generator/sources/provenance.json",
+      "sha256": "d1bbda260a6d34b61eea5ca22331261b2ace63d1f4fd1566ead2cf7778344661",
+      "storage": "provider-owned source file"
+    },
+    "wood_noise_generator/sources/rubberduck_break_wood_breaking_01.wav": {
+      "bytes": 26366,
+      "provenance_ledger": "generators/wood_noise_generator/sources/provenance.json",
+      "sha256": "57b6992167e0a3a60db23540f04a038eb88d89ecd03e11d0880d7e6601e2906e",
+      "storage": "shared content-addressed asset catalog"
+    },
+    "wood_noise_generator/sources/rubberduck_break_wood_breaking_02.wav": {
+      "bytes": 22008,
+      "provenance_ledger": "generators/wood_noise_generator/sources/provenance.json",
+      "sha256": "4af67517860de00cbe24dadf798138749eadf55e2deed97710ef8e9d330c41e8",
+      "storage": "shared content-addressed asset catalog"
+    },
+    "wood_noise_generator/sources/rubberduck_break_wood_breaking_03.wav": {
+      "bytes": 43052,
+      "provenance_ledger": "generators/wood_noise_generator/sources/provenance.json",
+      "sha256": "4533a85e0a4dfd04edfaf36e51620525640369a4d056db3d837748303ad0beac",
+      "storage": "shared content-addressed asset catalog"
+    },
+    "wood_noise_generator/sources/rubberduck_break_wood_hit_01.wav": {
+      "bytes": 21922,
+      "provenance_ledger": "generators/wood_noise_generator/sources/provenance.json",
+      "sha256": "c3797f05af0b6a11c6c54b7e33d6f0f79958fcabe8c470b9463c4898ee1ba98d",
+      "storage": "shared content-addressed asset catalog"
+    },
+    "wood_noise_generator/sources/rubberduck_wood_hit_01.wav": {
+      "bytes": 29898,
+      "provenance_ledger": "generators/wood_noise_generator/sources/provenance.json",
+      "sha256": "aafde164f5e7661eedfbd3d343b463e54d1532e1cf15c2ef40ebb00e2e29184e",
+      "storage": "provider-owned source file"
+    },
+    "wood_noise_generator/sources/rubberduck_wood_hit_03.wav": {
+      "bytes": 35980,
+      "provenance_ledger": "generators/wood_noise_generator/sources/provenance.json",
+      "sha256": "dc4ea0d81457778594004e000415ea38b8200d054ad21c22b3501c1844549b86",
+      "storage": "provider-owned source file"
+    },
+    "wood_noise_generator/sources/rubberduck_wood_hit_04.wav": {
+      "bytes": 26782,
+      "provenance_ledger": "generators/wood_noise_generator/sources/provenance.json",
+      "sha256": "8283ad25089e8ba282b3b6c5450da9429940db2b26a015d195f30e57431be284",
+      "storage": "provider-owned source file"
+    },
+    "wood_noise_generator/sources/rubberduck_wood_hit_05.wav": {
+      "bytes": 27248,
+      "provenance_ledger": "generators/wood_noise_generator/sources/provenance.json",
+      "sha256": "ac192a3633672bb94de19d7e2e5ff676c45d38fd55b5991ff56de0840349a64b",
+      "storage": "provider-owned source file"
+    },
+    "wood_noise_generator/sources/rubberduck_wood_hit_08.wav": {
+      "bytes": 32488,
+      "provenance_ledger": "generators/wood_noise_generator/sources/provenance.json",
+      "sha256": "b1ff0b12034ca33f051a9e6589aae85788d0fb24df255153f040c88123691a96",
+      "storage": "provider-owned source file"
+    },
+    "wood_noise_generator/sources/rubberduck_wood_hit_09.wav": {
+      "bytes": 22814,
+      "provenance_ledger": "generators/wood_noise_generator/sources/provenance.json",
+      "sha256": "48b38bea53bcf5f8dd640f3f26c5fb7bba8626f7e0cb762458e8846a3f5ce793",
+      "storage": "provider-owned source file"
+    },
+    "wood_noise_generator/sources/rutgermuller_wood_plank_scraping.wav": {
+      "bytes": 365240,
+      "provenance_ledger": "generators/wood_noise_generator/sources/provenance.json",
+      "sha256": "e684ac87f772a92691eb50ab30a1a4aaa0025d0b51a7bde190c11e14ba0b6719",
+      "storage": "provider-owned source file"
+    }
+  },
+  "rendered_output_licensing": "Provider-defined procedural output follows the generator author's CC0 dedication to the extent applicable. The project-authored Kilix score patterns and renders are original game production assets. Hybrid renders contain only the CC0/public-domain recordings enumerated below.",
+  "schema_version": 1
+}

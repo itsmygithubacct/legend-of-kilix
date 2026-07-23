@@ -1,0 +1,105 @@
+# Legend of Kilix graphics library
+
+This directory contains the complete first-pass visual library for the current
+Legend of Kilix scope. It covers the player, cast, enemies, bosses, inventory,
+effects, props, terrain, interiors, UI, portraits, maps, title presentation,
+minigames, and the six regions in both world layers.
+
+## Runtime contract
+
+| Family | Runtime contract | Coverage |
+| --- | --- | --- |
+| Kilix | `atlases/player.png`, 1024×512, 16×8 cells at 64×64 | 128 cells; down/left/right/up idle, walk, rifle-butt, rifle-fire, hurt, item-raise, defeat, and spare polish frames |
+| NPCs | `atlases/npcs.png`, 4×4 cells at 64×64 | 16 frontier residents and service roles |
+| Enemies | `atlases/enemies.png`, 6×4 cells at 64×64 | 18 standard archetypes and six regional elites |
+| Bosses | `atlases/bosses.png`, 3×2 cells at 192×192 | Six main-complex bosses |
+| Items | `atlases/items.png`, 8×6 cells at 32×32 | 48 equipment, tool, key, reward, and pickup icons |
+| Props | `atlases/world-props.png`, 6×6 cells at 64×64 | 36 doors, beacons, shops, natural props, machines, and minigame devices |
+| Effects | `effects/vfx.png`, 8×6 cells at 64×64 | 48 rifle, fire, scanner, tool, traversal, layer, and status effects |
+| Portraits | `portraits/dialogue-portraits.png`, 4×3 cells at 96×96 | Kilix expressions and ten recurring residents |
+| Circuit pieces | `atlases/minigames/circuit-pieces.png`, 4×4 cells at 48×48 | 16 rotatable, hot, blocked, node, and empty pieces |
+| Terrain | three 8×8 atlases at 32×32 per tile | 192 Hearthside, Echo, interior, and lair tiles |
+| Maps | two 512×352 maps | Corresponding Hearthside and Echo geography |
+| Minigames | three 512×352 playfields | Ember Range, Relay Run, and Circuit Weave |
+| Landscapes | twelve 1280×800 backgrounds | Six matched Hearthside/Echo region pairs |
+| Title/UI | 1280×800 title plates and RGBA component sheets | Separate wordmark, title background, composited title, HUD/menu/minigame kit |
+
+Runtime atlas names and indices are in `atlases/index.json`. Player clips,
+durations, direction rows, and the `[32, 60]` foot anchor are in
+`atlases/player.json`. Simulation and collision must not derive state from
+sprite pixels.
+
+## Live renderer bundle
+
+The C renderer directly consumes these deterministic packages from `runtime/`:
+
+- `player.lokrgba`
+- `hearthside-overworld.lokrgba`
+- `world-props.lokrgba`
+- `npcs.lokrgba`
+- `enemies.lokrgba`
+- `items.lokrgba`
+- `vfx.lokrgba`
+
+`LOKRGBA1` is deliberately small: an eight-byte magic value, little-endian
+32-bit width and height, then tightly packed straight-alpha RGBA8 pixels. This
+keeps PNG decoding out of the game loop and requires no additional platform
+image library. `runtime/index.json` records each package and its source PNG.
+The verifier compares every packaged pixel with a fresh RGBA decode of that
+source. Set `LOK_GRAPHICS_RUNTIME_DIR` when the bundle is installed somewhere
+other than the default `assets/graphics/runtime`.
+
+## Source and compiled assets
+
+`source/` retains the original high-resolution image-generation outputs,
+including flat chroma plates. Files ending in `-master.png` are keyed or
+otherwise prepared high-resolution authoring masters. The shorter filenames in
+`atlases/`, `effects/`, `portraits/`, `tilesets/`, `maps/`, `backgrounds/`, and
+`ui/` are deterministic runtime outputs.
+
+Recompile and verify them with:
+
+```sh
+make graphics
+make verify-graphics
+```
+
+The compiler crops each source grid independently. This matters for the tile
+masters: image generation returned visually correct 8×8 grids on a 3:2 canvas,
+so each source cell is normalized separately to a square 32×32 tile instead of
+distorting or resampling across adjacent cells. RGBA runtime sheets use binary
+straight alpha with transparent RGB cleared to black.
+
+`manifest.json` records every runtime and retained source image, the renderer
+bundle, roles, dimensions, modes, SHA-256, and the scope-level content totals. The verifier
+decodes every PNG, recomputes every hash, checks exact dimensions and alpha,
+validates all atlas indices, and proves that all 128 player cells are populated.
+
+## Visual identity
+
+Kilix combines the established sibling-game identity rather than replacing it:
+
+- Kilix Rancher supplies the expressive amber eyes, cream muzzle/chest,
+  charcoal ear tips and paws, ember runes, and flame-tail anatomy.
+- Kilix JPAK and Super Kilix establish the compact action silhouette, dark-teal
+  visor with cyan glint, cyan-soled salvage gear, and charcoal harness language.
+- Legend of Kilix adapts those traits into a small upright feline adventurer
+  with a short original gunmetal rifle, broad padded stock, cyan emitter, and
+  ember vents. Kilix remains kitten-shaped rather than human-shaped.
+
+The world uses warm orange civilization against charcoal machinery and cold
+cyan signal geometry. Hearthside regions are inhabited and materially varied;
+Echo scenes preserve recognizable geography while changing routes, hazards,
+materials, and light rather than applying a single palette swap.
+
+## Review status
+
+These assets are usable production candidates and a complete visual baseline,
+not a claim that automated generation replaces an art-direction pass. Before a
+release candidate, review every animation at 1× and 2×, adjust any pose that
+needs a stronger anticipation/contact silhouette, test tile seams in authored
+rooms, and confirm UI contrast in the 640×400 compatibility profile. The high
+resolution masters are retained specifically to support that cleanup.
+
+See `PROVENANCE.md` for generation inputs, prompt families, processing, and the
+clean-room boundary.

@@ -1,0 +1,2492 @@
+{
+  "schema_version": 1,
+  "atlases": {
+    "npcs": {
+      "image": "atlases/npcs.png",
+      "columns": 4,
+      "rows": 4,
+      "cell_width": 64,
+      "cell_height": 64,
+      "entries": [
+        {
+          "name": "ember_badger_blacksmith",
+          "index": 0,
+          "column": 0,
+          "row": 0
+        },
+        {
+          "name": "moth_beacon_keeper",
+          "index": 1,
+          "column": 1,
+          "row": 0
+        },
+        {
+          "name": "hare_courier",
+          "index": 2,
+          "column": 2,
+          "row": 0
+        },
+        {
+          "name": "pangolin_shopkeeper",
+          "index": 3,
+          "column": 3,
+          "row": 0
+        },
+        {
+          "name": "copper_otter_mechanic",
+          "index": 4,
+          "column": 0,
+          "row": 1
+        },
+        {
+          "name": "salamander_circuit_weaver",
+          "index": 5,
+          "column": 1,
+          "row": 1
+        },
+        {
+          "name": "goat_observatory_scholar",
+          "index": 6,
+          "column": 2,
+          "row": 1
+        },
+        {
+          "name": "crow_transit_conductor",
+          "index": 7,
+          "column": 3,
+          "row": 1
+        },
+        {
+          "name": "mosswire_herbalist",
+          "index": 8,
+          "column": 0,
+          "row": 2
+        },
+        {
+          "name": "tortoise_cartographer",
+          "index": 9,
+          "column": 1,
+          "row": 2
+        },
+        {
+          "name": "caravan_cook",
+          "index": 10,
+          "column": 2,
+          "row": 2
+        },
+        {
+          "name": "ember_range_operator",
+          "index": 11,
+          "column": 3,
+          "row": 2
+        },
+        {
+          "name": "vole_child",
+          "index": 12,
+          "column": 0,
+          "row": 3
+        },
+        {
+          "name": "frostline_warden",
+          "index": 13,
+          "column": 1,
+          "row": 3
+        },
+        {
+          "name": "service_clerk_robot",
+          "index": 14,
+          "column": 2,
+          "row": 3
+        },
+        {
+          "name": "lynx_echo_researcher",
+          "index": 15,
+          "column": 3,
+          "row": 3
+        }
+      ]
+    },
+    "enemies": {
+      "image": "atlases/enemies.png",
+      "columns": 6,
+      "rows": 4,
+      "cell_width": 64,
+      "cell_height": 64,
+      "entries": [
+        {
+          "name": "ash_hopper",
+          "index": 0,
+          "column": 0,
+          "row": 0
+        },
+        {
+          "name": "soot_sprig",
+          "index": 1,
+          "column": 1,
+          "row": 0
+        },
+        {
+          "name": "relay_wisp",
+          "index": 2,
+          "column": 2,
+          "row": 0
+        },
+        {
+          "name": "copperjaw_crab",
+          "index": 3,
+          "column": 3,
+          "row": 0
+        },
+        {
+          "name": "pump_leech",
+          "index": 4,
+          "column": 4,
+          "row": 0
+        },
+        {
+          "name": "current_skater",
+          "index": 5,
+          "column": 5,
+          "row": 0
+        },
+        {
+          "name": "glasswing_kite",
+          "index": 6,
+          "column": 0,
+          "row": 1
+        },
+        {
+          "name": "shard_roller",
+          "index": 7,
+          "column": 1,
+          "row": 1
+        },
+        {
+          "name": "bellows_bat",
+          "index": 8,
+          "column": 2,
+          "row": 1
+        },
+        {
+          "name": "rail_tick",
+          "index": 9,
+          "column": 3,
+          "row": 1
+        },
+        {
+          "name": "kiln_hound",
+          "index": 10,
+          "column": 4,
+          "row": 1
+        },
+        {
+          "name": "cinder_carriage",
+          "index": 11,
+          "column": 5,
+          "row": 1
+        },
+        {
+          "name": "frost_siphon",
+          "index": 12,
+          "column": 0,
+          "row": 2
+        },
+        {
+          "name": "aurora_moth",
+          "index": 13,
+          "column": 1,
+          "row": 2
+        },
+        {
+          "name": "blackfrost_ram",
+          "index": 14,
+          "column": 2,
+          "row": 2
+        },
+        {
+          "name": "echo_husk",
+          "index": 15,
+          "column": 3,
+          "row": 2
+        },
+        {
+          "name": "null_eye",
+          "index": 16,
+          "column": 4,
+          "row": 2
+        },
+        {
+          "name": "signal_mimic",
+          "index": 17,
+          "column": 5,
+          "row": 2
+        },
+        {
+          "name": "briar_bulwark_elite",
+          "index": 18,
+          "column": 0,
+          "row": 3
+        },
+        {
+          "name": "delta_coilguard_elite",
+          "index": 19,
+          "column": 1,
+          "row": 3
+        },
+        {
+          "name": "mesa_prismback_elite",
+          "index": 20,
+          "column": 2,
+          "row": 3
+        },
+        {
+          "name": "furnace_marshal_elite",
+          "index": 21,
+          "column": 3,
+          "row": 3
+        },
+        {
+          "name": "crown_howler_elite",
+          "index": 22,
+          "column": 4,
+          "row": 3
+        },
+        {
+          "name": "null_rewriter_elite",
+          "index": 23,
+          "column": 5,
+          "row": 3
+        }
+      ]
+    },
+    "bosses": {
+      "image": "atlases/bosses.png",
+      "columns": 3,
+      "rows": 2,
+      "cell_width": 192,
+      "cell_height": 192,
+      "entries": [
+        {
+          "name": "rootglass_hart",
+          "index": 0,
+          "column": 0,
+          "row": 0
+        },
+        {
+          "name": "tidecoil_leviathan",
+          "index": 1,
+          "column": 1,
+          "row": 0
+        },
+        {
+          "name": "bellows_colossus",
+          "index": 2,
+          "column": 2,
+          "row": 0
+        },
+        {
+          "name": "furnace_choir",
+          "index": 3,
+          "column": 0,
+          "row": 1
+        },
+        {
+          "name": "aurora_crown_roc",
+          "index": 4,
+          "column": 1,
+          "row": 1
+        },
+        {
+          "name": "null_hearth_sovereign",
+          "index": 5,
+          "column": 2,
+          "row": 1
+        }
+      ]
+    },
+    "items": {
+      "image": "atlases/items.png",
+      "columns": 8,
+      "rows": 6,
+      "cell_width": 32,
+      "cell_height": 32,
+      "entries": [
+        {
+          "name": "salvaged_rifle",
+          "index": 0,
+          "column": 0,
+          "row": 0
+        },
+        {
+          "name": "beam_emitter",
+          "index": 1,
+          "column": 1,
+          "row": 0
+        },
+        {
+          "name": "focusing_coil_1",
+          "index": 2,
+          "column": 2,
+          "row": 0
+        },
+        {
+          "name": "focusing_coil_2",
+          "index": 3,
+          "column": 3,
+          "row": 0
+        },
+        {
+          "name": "emberguard_plate_1",
+          "index": 4,
+          "column": 4,
+          "row": 0
+        },
+        {
+          "name": "emberguard_plate_2",
+          "index": 5,
+          "column": 5,
+          "row": 0
+        },
+        {
+          "name": "charge_capacitor",
+          "index": 6,
+          "column": 6,
+          "row": 0
+        },
+        {
+          "name": "echo_stabilizer",
+          "index": 7,
+          "column": 7,
+          "row": 0
+        },
+        {
+          "name": "currentproof_furweave",
+          "index": 8,
+          "column": 0,
+          "row": 1
+        },
+        {
+          "name": "tuner_whistle",
+          "index": 9,
+          "column": 1,
+          "row": 1
+        },
+        {
+          "name": "field_canister_empty",
+          "index": 10,
+          "column": 2,
+          "row": 1
+        },
+        {
+          "name": "field_canister_healing",
+          "index": 11,
+          "column": 3,
+          "row": 1
+        },
+        {
+          "name": "field_canister_coolant",
+          "index": 12,
+          "column": 4,
+          "row": 1
+        },
+        {
+          "name": "field_canister_utility_mote",
+          "index": 13,
+          "column": 5,
+          "row": 1
+        },
+        {
+          "name": "phase_dial",
+          "index": 14,
+          "column": 6,
+          "row": 1
+        },
+        {
+          "name": "return_ping",
+          "index": 15,
+          "column": 7,
+          "row": 1
+        },
+        {
+          "name": "echo_scanner",
+          "index": 16,
+          "column": 0,
+          "row": 2
+        },
+        {
+          "name": "cinder_charges",
+          "index": 17,
+          "column": 1,
+          "row": 2
+        },
+        {
+          "name": "forge_paws",
+          "index": 18,
+          "column": 2,
+          "row": 2
+        },
+        {
+          "name": "magline",
+          "index": 19,
+          "column": 3,
+          "row": 2
+        },
+        {
+          "name": "hearth_prism",
+          "index": 20,
+          "column": 4,
+          "row": 2
+        },
+        {
+          "name": "arcstep_soles",
+          "index": 21,
+          "column": 5,
+          "row": 2
+        },
+        {
+          "name": "scanner_upgrade",
+          "index": 22,
+          "column": 6,
+          "row": 2
+        },
+        {
+          "name": "heavy_push_upgrade",
+          "index": 23,
+          "column": 7,
+          "row": 2
+        },
+        {
+          "name": "circuit_key",
+          "index": 24,
+          "column": 0,
+          "row": 3
+        },
+        {
+          "name": "vault_seal",
+          "index": 25,
+          "column": 1,
+          "row": 3
+        },
+        {
+          "name": "site_schematic",
+          "index": 26,
+          "column": 2,
+          "row": 3
+        },
+        {
+          "name": "pulse_locator",
+          "index": 27,
+          "column": 3,
+          "row": 3
+        },
+        {
+          "name": "relay_sigil_leaf",
+          "index": 28,
+          "column": 4,
+          "row": 3
+        },
+        {
+          "name": "relay_sigil_wave",
+          "index": 29,
+          "column": 5,
+          "row": 3
+        },
+        {
+          "name": "relay_sigil_peak",
+          "index": 30,
+          "column": 6,
+          "row": 3
+        },
+        {
+          "name": "beacon_cores_pair",
+          "index": 31,
+          "column": 7,
+          "row": 3
+        },
+        {
+          "name": "hearth_core",
+          "index": 32,
+          "column": 0,
+          "row": 4
+        },
+        {
+          "name": "core_fragment",
+          "index": 33,
+          "column": 1,
+          "row": 4
+        },
+        {
+          "name": "spark_currency",
+          "index": 34,
+          "column": 2,
+          "row": 4
+        },
+        {
+          "name": "charge_cell_small",
+          "index": 35,
+          "column": 3,
+          "row": 4
+        },
+        {
+          "name": "charge_cell_large",
+          "index": 36,
+          "column": 4,
+          "row": 4
+        },
+        {
+          "name": "capacitor_shard",
+          "index": 37,
+          "column": 5,
+          "row": 4
+        },
+        {
+          "name": "charge_pouch",
+          "index": 38,
+          "column": 6,
+          "row": 4
+        },
+        {
+          "name": "beacon_core",
+          "index": 39,
+          "column": 7,
+          "row": 4
+        },
+        {
+          "name": "health_ember",
+          "index": 40,
+          "column": 0,
+          "row": 5
+        },
+        {
+          "name": "charge_pickup",
+          "index": 41,
+          "column": 1,
+          "row": 5
+        },
+        {
+          "name": "cinder_stock",
+          "index": 42,
+          "column": 2,
+          "row": 5
+        },
+        {
+          "name": "map_pin",
+          "index": 43,
+          "column": 3,
+          "row": 5
+        },
+        {
+          "name": "vault_cache",
+          "index": 44,
+          "column": 4,
+          "row": 5
+        },
+        {
+          "name": "bronze_medal",
+          "index": 45,
+          "column": 5,
+          "row": 5
+        },
+        {
+          "name": "silver_medal",
+          "index": 46,
+          "column": 6,
+          "row": 5
+        },
+        {
+          "name": "gold_medal",
+          "index": 47,
+          "column": 7,
+          "row": 5
+        }
+      ]
+    },
+    "world_props": {
+      "image": "atlases/world-props.png",
+      "columns": 6,
+      "rows": 6,
+      "cell_width": 64,
+      "cell_height": 64,
+      "entries": [
+        {
+          "name": "supply_chest",
+          "index": 0,
+          "column": 0,
+          "row": 0
+        },
+        {
+          "name": "vault_cache",
+          "index": 1,
+          "column": 1,
+          "row": 0
+        },
+        {
+          "name": "circuit_door_closed",
+          "index": 2,
+          "column": 2,
+          "row": 0
+        },
+        {
+          "name": "circuit_door_open",
+          "index": 3,
+          "column": 3,
+          "row": 0
+        },
+        {
+          "name": "brittle_wall_plug",
+          "index": 4,
+          "column": 4,
+          "row": 0
+        },
+        {
+          "name": "heavy_push_block",
+          "index": 5,
+          "column": 5,
+          "row": 0
+        },
+        {
+          "name": "beacon_active",
+          "index": 6,
+          "column": 0,
+          "row": 1
+        },
+        {
+          "name": "beacon_inactive",
+          "index": 7,
+          "column": 1,
+          "row": 1
+        },
+        {
+          "name": "echo_gate",
+          "index": 8,
+          "column": 2,
+          "row": 1
+        },
+        {
+          "name": "magline_anchor",
+          "index": 9,
+          "column": 3,
+          "row": 1
+        },
+        {
+          "name": "pressure_switch",
+          "index": 10,
+          "column": 4,
+          "row": 1
+        },
+        {
+          "name": "relay_terminal",
+          "index": 11,
+          "column": 5,
+          "row": 1
+        },
+        {
+          "name": "town_sign",
+          "index": 12,
+          "column": 0,
+          "row": 2
+        },
+        {
+          "name": "shop_sign",
+          "index": 13,
+          "column": 1,
+          "row": 2
+        },
+        {
+          "name": "market_counter",
+          "index": 14,
+          "column": 2,
+          "row": 2
+        },
+        {
+          "name": "forge_anvil",
+          "index": 15,
+          "column": 3,
+          "row": 2
+        },
+        {
+          "name": "workshop_bench",
+          "index": 16,
+          "column": 4,
+          "row": 2
+        },
+        {
+          "name": "map_table",
+          "index": 17,
+          "column": 5,
+          "row": 2
+        },
+        {
+          "name": "ember_tree",
+          "index": 18,
+          "column": 0,
+          "row": 3
+        },
+        {
+          "name": "sootbloom_mushrooms",
+          "index": 19,
+          "column": 1,
+          "row": 3
+        },
+        {
+          "name": "glass_thicket_shrub",
+          "index": 20,
+          "column": 2,
+          "row": 3
+        },
+        {
+          "name": "canal_bollard",
+          "index": 21,
+          "column": 3,
+          "row": 3
+        },
+        {
+          "name": "mesa_wind_vane",
+          "index": 22,
+          "column": 4,
+          "row": 3
+        },
+        {
+          "name": "rail_signal_mast",
+          "index": 23,
+          "column": 5,
+          "row": 3
+        },
+        {
+          "name": "frost_antenna_ruin",
+          "index": 24,
+          "column": 0,
+          "row": 4
+        },
+        {
+          "name": "blackfrost_cluster",
+          "index": 25,
+          "column": 1,
+          "row": 4
+        },
+        {
+          "name": "ceramic_pump",
+          "index": 26,
+          "column": 2,
+          "row": 4
+        },
+        {
+          "name": "kiln_furnace",
+          "index": 27,
+          "column": 3,
+          "row": 4
+        },
+        {
+          "name": "rail_cart",
+          "index": 28,
+          "column": 4,
+          "row": 4
+        },
+        {
+          "name": "transit_platform",
+          "index": 29,
+          "column": 5,
+          "row": 4
+        },
+        {
+          "name": "range_target",
+          "index": 30,
+          "column": 0,
+          "row": 5
+        },
+        {
+          "name": "occluder_plate",
+          "index": 31,
+          "column": 1,
+          "row": 5
+        },
+        {
+          "name": "relay_ember_pedestal",
+          "index": 32,
+          "column": 2,
+          "row": 5
+        },
+        {
+          "name": "timed_heat_vent",
+          "index": 33,
+          "column": 3,
+          "row": 5
+        },
+        {
+          "name": "circuit_console",
+          "index": 34,
+          "column": 4,
+          "row": 5
+        },
+        {
+          "name": "medal_cabinet",
+          "index": 35,
+          "column": 5,
+          "row": 5
+        }
+      ]
+    },
+    "vfx": {
+      "image": "effects/vfx.png",
+      "columns": 8,
+      "rows": 6,
+      "cell_width": 64,
+      "cell_height": 64,
+      "entries": [
+        {
+          "name": "laser_bolt",
+          "index": 0,
+          "column": 0,
+          "row": 0
+        },
+        {
+          "name": "laser_long",
+          "index": 1,
+          "column": 1,
+          "row": 0
+        },
+        {
+          "name": "muzzle_flash",
+          "index": 2,
+          "column": 2,
+          "row": 0
+        },
+        {
+          "name": "wall_impact",
+          "index": 3,
+          "column": 3,
+          "row": 0
+        },
+        {
+          "name": "enemy_impact",
+          "index": 4,
+          "column": 4,
+          "row": 0
+        },
+        {
+          "name": "rifle_butt_anticipation",
+          "index": 5,
+          "column": 5,
+          "row": 0
+        },
+        {
+          "name": "rifle_butt_contact",
+          "index": 6,
+          "column": 6,
+          "row": 0
+        },
+        {
+          "name": "hit_stop_flash",
+          "index": 7,
+          "column": 7,
+          "row": 0
+        },
+        {
+          "name": "single_ember",
+          "index": 8,
+          "column": 0,
+          "row": 1
+        },
+        {
+          "name": "ember_spray",
+          "index": 9,
+          "column": 1,
+          "row": 1
+        },
+        {
+          "name": "tail_flame_a",
+          "index": 10,
+          "column": 2,
+          "row": 1
+        },
+        {
+          "name": "tail_flame_b",
+          "index": 11,
+          "column": 3,
+          "row": 1
+        },
+        {
+          "name": "campfire",
+          "index": 12,
+          "column": 4,
+          "row": 1
+        },
+        {
+          "name": "heat_shimmer",
+          "index": 13,
+          "column": 5,
+          "row": 1
+        },
+        {
+          "name": "ignition_burst",
+          "index": 14,
+          "column": 6,
+          "row": 1
+        },
+        {
+          "name": "healing_swirl",
+          "index": 15,
+          "column": 7,
+          "row": 1
+        },
+        {
+          "name": "scan_ring",
+          "index": 16,
+          "column": 0,
+          "row": 2
+        },
+        {
+          "name": "scan_cone",
+          "index": 17,
+          "column": 1,
+          "row": 2
+        },
+        {
+          "name": "revealed_rune",
+          "index": 18,
+          "column": 2,
+          "row": 2
+        },
+        {
+          "name": "terminal_pulse",
+          "index": 19,
+          "column": 3,
+          "row": 2
+        },
+        {
+          "name": "linked_node_beam",
+          "index": 20,
+          "column": 4,
+          "row": 2
+        },
+        {
+          "name": "overload_sparks",
+          "index": 21,
+          "column": 5,
+          "row": 2
+        },
+        {
+          "name": "circuit_success",
+          "index": 22,
+          "column": 6,
+          "row": 2
+        },
+        {
+          "name": "static_error",
+          "index": 23,
+          "column": 7,
+          "row": 2
+        },
+        {
+          "name": "cinder_blast_small",
+          "index": 24,
+          "column": 0,
+          "row": 3
+        },
+        {
+          "name": "cinder_blast_large",
+          "index": 25,
+          "column": 1,
+          "row": 3
+        },
+        {
+          "name": "brittle_debris",
+          "index": 26,
+          "column": 2,
+          "row": 3
+        },
+        {
+          "name": "forge_ground_shock",
+          "index": 27,
+          "column": 3,
+          "row": 3
+        },
+        {
+          "name": "heavy_push_dust",
+          "index": 28,
+          "column": 4,
+          "row": 3
+        },
+        {
+          "name": "magline_hook",
+          "index": 29,
+          "column": 5,
+          "row": 3
+        },
+        {
+          "name": "magline_segment",
+          "index": 30,
+          "column": 6,
+          "row": 3
+        },
+        {
+          "name": "pull_impact",
+          "index": 31,
+          "column": 7,
+          "row": 3
+        },
+        {
+          "name": "prism_light_fan",
+          "index": 32,
+          "column": 0,
+          "row": 4
+        },
+        {
+          "name": "frost_melt_steam",
+          "index": 33,
+          "column": 1,
+          "row": 4
+        },
+        {
+          "name": "arcstep_dash",
+          "index": 34,
+          "column": 2,
+          "row": 4
+        },
+        {
+          "name": "arcstep_landing",
+          "index": 35,
+          "column": 3,
+          "row": 4
+        },
+        {
+          "name": "current_cut_wake",
+          "index": 36,
+          "column": 4,
+          "row": 4
+        },
+        {
+          "name": "echo_entry",
+          "index": 37,
+          "column": 5,
+          "row": 4
+        },
+        {
+          "name": "echo_exit",
+          "index": 38,
+          "column": 6,
+          "row": 4
+        },
+        {
+          "name": "phase_ripple",
+          "index": 39,
+          "column": 7,
+          "row": 4
+        },
+        {
+          "name": "damage_burst",
+          "index": 40,
+          "column": 0,
+          "row": 5
+        },
+        {
+          "name": "shield_ring",
+          "index": 41,
+          "column": 1,
+          "row": 5
+        },
+        {
+          "name": "invulnerability_sparks",
+          "index": 42,
+          "column": 2,
+          "row": 5
+        },
+        {
+          "name": "soot_motes",
+          "index": 43,
+          "column": 3,
+          "row": 5
+        },
+        {
+          "name": "blackfrost_crystals",
+          "index": 44,
+          "column": 4,
+          "row": 5
+        },
+        {
+          "name": "aurora_ribbon",
+          "index": 45,
+          "column": 5,
+          "row": 5
+        },
+        {
+          "name": "boss_core_pulse",
+          "index": 46,
+          "column": 6,
+          "row": 5
+        },
+        {
+          "name": "defeat_embers",
+          "index": 47,
+          "column": 7,
+          "row": 5
+        }
+      ]
+    },
+    "portraits": {
+      "image": "portraits/dialogue-portraits.png",
+      "columns": 4,
+      "rows": 3,
+      "cell_width": 96,
+      "cell_height": 96,
+      "entries": [
+        {
+          "name": "kilix_attentive",
+          "index": 0,
+          "column": 0,
+          "row": 0
+        },
+        {
+          "name": "kilix_determined",
+          "index": 1,
+          "column": 1,
+          "row": 0
+        },
+        {
+          "name": "ember_badger_blacksmith",
+          "index": 2,
+          "column": 2,
+          "row": 0
+        },
+        {
+          "name": "moth_beacon_keeper",
+          "index": 3,
+          "column": 3,
+          "row": 0
+        },
+        {
+          "name": "hare_courier",
+          "index": 4,
+          "column": 0,
+          "row": 1
+        },
+        {
+          "name": "pangolin_shopkeeper",
+          "index": 5,
+          "column": 1,
+          "row": 1
+        },
+        {
+          "name": "copper_otter_mechanic",
+          "index": 6,
+          "column": 2,
+          "row": 1
+        },
+        {
+          "name": "salamander_circuit_weaver",
+          "index": 7,
+          "column": 3,
+          "row": 1
+        },
+        {
+          "name": "goat_observatory_scholar",
+          "index": 8,
+          "column": 0,
+          "row": 2
+        },
+        {
+          "name": "crow_transit_conductor",
+          "index": 9,
+          "column": 1,
+          "row": 2
+        },
+        {
+          "name": "tortoise_cartographer",
+          "index": 10,
+          "column": 2,
+          "row": 2
+        },
+        {
+          "name": "lynx_echo_researcher",
+          "index": 11,
+          "column": 3,
+          "row": 2
+        }
+      ]
+    },
+    "circuit_pieces": {
+      "image": "atlases/minigames/circuit-pieces.png",
+      "columns": 4,
+      "rows": 4,
+      "cell_width": 48,
+      "cell_height": 48,
+      "entries": [
+        {
+          "name": "straight_cyan",
+          "index": 0,
+          "column": 0,
+          "row": 0
+        },
+        {
+          "name": "elbow_cyan",
+          "index": 1,
+          "column": 1,
+          "row": 0
+        },
+        {
+          "name": "tee_cyan",
+          "index": 2,
+          "column": 2,
+          "row": 0
+        },
+        {
+          "name": "cross_cyan",
+          "index": 3,
+          "column": 3,
+          "row": 0
+        },
+        {
+          "name": "source_node",
+          "index": 4,
+          "column": 0,
+          "row": 1
+        },
+        {
+          "name": "destination_node",
+          "index": 5,
+          "column": 1,
+          "row": 1
+        },
+        {
+          "name": "splitter_diode",
+          "index": 6,
+          "column": 2,
+          "row": 1
+        },
+        {
+          "name": "bridge_crossing",
+          "index": 7,
+          "column": 3,
+          "row": 1
+        },
+        {
+          "name": "straight_hot",
+          "index": 8,
+          "column": 0,
+          "row": 2
+        },
+        {
+          "name": "elbow_hot",
+          "index": 9,
+          "column": 1,
+          "row": 2
+        },
+        {
+          "name": "tee_hot",
+          "index": 10,
+          "column": 2,
+          "row": 2
+        },
+        {
+          "name": "blocked_broken",
+          "index": 11,
+          "column": 3,
+          "row": 2
+        },
+        {
+          "name": "bonus_node",
+          "index": 12,
+          "column": 0,
+          "row": 3
+        },
+        {
+          "name": "heat_sink",
+          "index": 13,
+          "column": 1,
+          "row": 3
+        },
+        {
+          "name": "rotatable_switch",
+          "index": 14,
+          "column": 2,
+          "row": 3
+        },
+        {
+          "name": "empty_plate",
+          "index": 15,
+          "column": 3,
+          "row": 3
+        }
+      ]
+    },
+    "hearthside_overworld": {
+      "image": "tilesets/hearthside-overworld.png",
+      "columns": 8,
+      "rows": 8,
+      "cell_width": 32,
+      "cell_height": 32,
+      "entries": [
+        {
+          "name": "embercross_0",
+          "index": 0,
+          "column": 0,
+          "row": 0
+        },
+        {
+          "name": "embercross_1",
+          "index": 1,
+          "column": 1,
+          "row": 0
+        },
+        {
+          "name": "embercross_2",
+          "index": 2,
+          "column": 2,
+          "row": 0
+        },
+        {
+          "name": "embercross_3",
+          "index": 3,
+          "column": 3,
+          "row": 0
+        },
+        {
+          "name": "embercross_4",
+          "index": 4,
+          "column": 4,
+          "row": 0
+        },
+        {
+          "name": "embercross_5",
+          "index": 5,
+          "column": 5,
+          "row": 0
+        },
+        {
+          "name": "embercross_6",
+          "index": 6,
+          "column": 6,
+          "row": 0
+        },
+        {
+          "name": "embercross_7",
+          "index": 7,
+          "column": 7,
+          "row": 0
+        },
+        {
+          "name": "sootbloom_0",
+          "index": 8,
+          "column": 0,
+          "row": 1
+        },
+        {
+          "name": "sootbloom_1",
+          "index": 9,
+          "column": 1,
+          "row": 1
+        },
+        {
+          "name": "sootbloom_2",
+          "index": 10,
+          "column": 2,
+          "row": 1
+        },
+        {
+          "name": "sootbloom_3",
+          "index": 11,
+          "column": 3,
+          "row": 1
+        },
+        {
+          "name": "sootbloom_4",
+          "index": 12,
+          "column": 4,
+          "row": 1
+        },
+        {
+          "name": "sootbloom_5",
+          "index": 13,
+          "column": 5,
+          "row": 1
+        },
+        {
+          "name": "sootbloom_6",
+          "index": 14,
+          "column": 6,
+          "row": 1
+        },
+        {
+          "name": "sootbloom_7",
+          "index": 15,
+          "column": 7,
+          "row": 1
+        },
+        {
+          "name": "copperwash_0",
+          "index": 16,
+          "column": 0,
+          "row": 2
+        },
+        {
+          "name": "copperwash_1",
+          "index": 17,
+          "column": 1,
+          "row": 2
+        },
+        {
+          "name": "copperwash_2",
+          "index": 18,
+          "column": 2,
+          "row": 2
+        },
+        {
+          "name": "copperwash_3",
+          "index": 19,
+          "column": 3,
+          "row": 2
+        },
+        {
+          "name": "copperwash_4",
+          "index": 20,
+          "column": 4,
+          "row": 2
+        },
+        {
+          "name": "copperwash_5",
+          "index": 21,
+          "column": 5,
+          "row": 2
+        },
+        {
+          "name": "copperwash_6",
+          "index": 22,
+          "column": 6,
+          "row": 2
+        },
+        {
+          "name": "copperwash_7",
+          "index": 23,
+          "column": 7,
+          "row": 2
+        },
+        {
+          "name": "glasswind_0",
+          "index": 24,
+          "column": 0,
+          "row": 3
+        },
+        {
+          "name": "glasswind_1",
+          "index": 25,
+          "column": 1,
+          "row": 3
+        },
+        {
+          "name": "glasswind_2",
+          "index": 26,
+          "column": 2,
+          "row": 3
+        },
+        {
+          "name": "glasswind_3",
+          "index": 27,
+          "column": 3,
+          "row": 3
+        },
+        {
+          "name": "glasswind_4",
+          "index": 28,
+          "column": 4,
+          "row": 3
+        },
+        {
+          "name": "glasswind_5",
+          "index": 29,
+          "column": 5,
+          "row": 3
+        },
+        {
+          "name": "glasswind_6",
+          "index": 30,
+          "column": 6,
+          "row": 3
+        },
+        {
+          "name": "glasswind_7",
+          "index": 31,
+          "column": 7,
+          "row": 3
+        },
+        {
+          "name": "cinderrail_0",
+          "index": 32,
+          "column": 0,
+          "row": 4
+        },
+        {
+          "name": "cinderrail_1",
+          "index": 33,
+          "column": 1,
+          "row": 4
+        },
+        {
+          "name": "cinderrail_2",
+          "index": 34,
+          "column": 2,
+          "row": 4
+        },
+        {
+          "name": "cinderrail_3",
+          "index": 35,
+          "column": 3,
+          "row": 4
+        },
+        {
+          "name": "cinderrail_4",
+          "index": 36,
+          "column": 4,
+          "row": 4
+        },
+        {
+          "name": "cinderrail_5",
+          "index": 37,
+          "column": 5,
+          "row": 4
+        },
+        {
+          "name": "cinderrail_6",
+          "index": 38,
+          "column": 6,
+          "row": 4
+        },
+        {
+          "name": "cinderrail_7",
+          "index": 39,
+          "column": 7,
+          "row": 4
+        },
+        {
+          "name": "frostline_0",
+          "index": 40,
+          "column": 0,
+          "row": 5
+        },
+        {
+          "name": "frostline_1",
+          "index": 41,
+          "column": 1,
+          "row": 5
+        },
+        {
+          "name": "frostline_2",
+          "index": 42,
+          "column": 2,
+          "row": 5
+        },
+        {
+          "name": "frostline_3",
+          "index": 43,
+          "column": 3,
+          "row": 5
+        },
+        {
+          "name": "frostline_4",
+          "index": 44,
+          "column": 4,
+          "row": 5
+        },
+        {
+          "name": "frostline_5",
+          "index": 45,
+          "column": 5,
+          "row": 5
+        },
+        {
+          "name": "frostline_6",
+          "index": 46,
+          "column": 6,
+          "row": 5
+        },
+        {
+          "name": "frostline_7",
+          "index": 47,
+          "column": 7,
+          "row": 5
+        },
+        {
+          "name": "shared_construction_0",
+          "index": 48,
+          "column": 0,
+          "row": 6
+        },
+        {
+          "name": "shared_construction_1",
+          "index": 49,
+          "column": 1,
+          "row": 6
+        },
+        {
+          "name": "shared_construction_2",
+          "index": 50,
+          "column": 2,
+          "row": 6
+        },
+        {
+          "name": "shared_construction_3",
+          "index": 51,
+          "column": 3,
+          "row": 6
+        },
+        {
+          "name": "shared_construction_4",
+          "index": 52,
+          "column": 4,
+          "row": 6
+        },
+        {
+          "name": "shared_construction_5",
+          "index": 53,
+          "column": 5,
+          "row": 6
+        },
+        {
+          "name": "shared_construction_6",
+          "index": 54,
+          "column": 6,
+          "row": 6
+        },
+        {
+          "name": "shared_construction_7",
+          "index": 55,
+          "column": 7,
+          "row": 6
+        },
+        {
+          "name": "transitions_0",
+          "index": 56,
+          "column": 0,
+          "row": 7
+        },
+        {
+          "name": "transitions_1",
+          "index": 57,
+          "column": 1,
+          "row": 7
+        },
+        {
+          "name": "transitions_2",
+          "index": 58,
+          "column": 2,
+          "row": 7
+        },
+        {
+          "name": "transitions_3",
+          "index": 59,
+          "column": 3,
+          "row": 7
+        },
+        {
+          "name": "transitions_4",
+          "index": 60,
+          "column": 4,
+          "row": 7
+        },
+        {
+          "name": "transitions_5",
+          "index": 61,
+          "column": 5,
+          "row": 7
+        },
+        {
+          "name": "transitions_6",
+          "index": 62,
+          "column": 6,
+          "row": 7
+        },
+        {
+          "name": "transitions_7",
+          "index": 63,
+          "column": 7,
+          "row": 7
+        }
+      ]
+    },
+    "echo_overworld": {
+      "image": "tilesets/echo-overworld.png",
+      "columns": 8,
+      "rows": 8,
+      "cell_width": 32,
+      "cell_height": 32,
+      "entries": [
+        {
+          "name": "echo_embercross_0",
+          "index": 0,
+          "column": 0,
+          "row": 0
+        },
+        {
+          "name": "echo_embercross_1",
+          "index": 1,
+          "column": 1,
+          "row": 0
+        },
+        {
+          "name": "echo_embercross_2",
+          "index": 2,
+          "column": 2,
+          "row": 0
+        },
+        {
+          "name": "echo_embercross_3",
+          "index": 3,
+          "column": 3,
+          "row": 0
+        },
+        {
+          "name": "echo_embercross_4",
+          "index": 4,
+          "column": 4,
+          "row": 0
+        },
+        {
+          "name": "echo_embercross_5",
+          "index": 5,
+          "column": 5,
+          "row": 0
+        },
+        {
+          "name": "echo_embercross_6",
+          "index": 6,
+          "column": 6,
+          "row": 0
+        },
+        {
+          "name": "echo_embercross_7",
+          "index": 7,
+          "column": 7,
+          "row": 0
+        },
+        {
+          "name": "echo_sootbloom_0",
+          "index": 8,
+          "column": 0,
+          "row": 1
+        },
+        {
+          "name": "echo_sootbloom_1",
+          "index": 9,
+          "column": 1,
+          "row": 1
+        },
+        {
+          "name": "echo_sootbloom_2",
+          "index": 10,
+          "column": 2,
+          "row": 1
+        },
+        {
+          "name": "echo_sootbloom_3",
+          "index": 11,
+          "column": 3,
+          "row": 1
+        },
+        {
+          "name": "echo_sootbloom_4",
+          "index": 12,
+          "column": 4,
+          "row": 1
+        },
+        {
+          "name": "echo_sootbloom_5",
+          "index": 13,
+          "column": 5,
+          "row": 1
+        },
+        {
+          "name": "echo_sootbloom_6",
+          "index": 14,
+          "column": 6,
+          "row": 1
+        },
+        {
+          "name": "echo_sootbloom_7",
+          "index": 15,
+          "column": 7,
+          "row": 1
+        },
+        {
+          "name": "echo_copperwash_0",
+          "index": 16,
+          "column": 0,
+          "row": 2
+        },
+        {
+          "name": "echo_copperwash_1",
+          "index": 17,
+          "column": 1,
+          "row": 2
+        },
+        {
+          "name": "echo_copperwash_2",
+          "index": 18,
+          "column": 2,
+          "row": 2
+        },
+        {
+          "name": "echo_copperwash_3",
+          "index": 19,
+          "column": 3,
+          "row": 2
+        },
+        {
+          "name": "echo_copperwash_4",
+          "index": 20,
+          "column": 4,
+          "row": 2
+        },
+        {
+          "name": "echo_copperwash_5",
+          "index": 21,
+          "column": 5,
+          "row": 2
+        },
+        {
+          "name": "echo_copperwash_6",
+          "index": 22,
+          "column": 6,
+          "row": 2
+        },
+        {
+          "name": "echo_copperwash_7",
+          "index": 23,
+          "column": 7,
+          "row": 2
+        },
+        {
+          "name": "echo_glasswind_0",
+          "index": 24,
+          "column": 0,
+          "row": 3
+        },
+        {
+          "name": "echo_glasswind_1",
+          "index": 25,
+          "column": 1,
+          "row": 3
+        },
+        {
+          "name": "echo_glasswind_2",
+          "index": 26,
+          "column": 2,
+          "row": 3
+        },
+        {
+          "name": "echo_glasswind_3",
+          "index": 27,
+          "column": 3,
+          "row": 3
+        },
+        {
+          "name": "echo_glasswind_4",
+          "index": 28,
+          "column": 4,
+          "row": 3
+        },
+        {
+          "name": "echo_glasswind_5",
+          "index": 29,
+          "column": 5,
+          "row": 3
+        },
+        {
+          "name": "echo_glasswind_6",
+          "index": 30,
+          "column": 6,
+          "row": 3
+        },
+        {
+          "name": "echo_glasswind_7",
+          "index": 31,
+          "column": 7,
+          "row": 3
+        },
+        {
+          "name": "echo_cinderrail_0",
+          "index": 32,
+          "column": 0,
+          "row": 4
+        },
+        {
+          "name": "echo_cinderrail_1",
+          "index": 33,
+          "column": 1,
+          "row": 4
+        },
+        {
+          "name": "echo_cinderrail_2",
+          "index": 34,
+          "column": 2,
+          "row": 4
+        },
+        {
+          "name": "echo_cinderrail_3",
+          "index": 35,
+          "column": 3,
+          "row": 4
+        },
+        {
+          "name": "echo_cinderrail_4",
+          "index": 36,
+          "column": 4,
+          "row": 4
+        },
+        {
+          "name": "echo_cinderrail_5",
+          "index": 37,
+          "column": 5,
+          "row": 4
+        },
+        {
+          "name": "echo_cinderrail_6",
+          "index": 38,
+          "column": 6,
+          "row": 4
+        },
+        {
+          "name": "echo_cinderrail_7",
+          "index": 39,
+          "column": 7,
+          "row": 4
+        },
+        {
+          "name": "echo_frostline_0",
+          "index": 40,
+          "column": 0,
+          "row": 5
+        },
+        {
+          "name": "echo_frostline_1",
+          "index": 41,
+          "column": 1,
+          "row": 5
+        },
+        {
+          "name": "echo_frostline_2",
+          "index": 42,
+          "column": 2,
+          "row": 5
+        },
+        {
+          "name": "echo_frostline_3",
+          "index": 43,
+          "column": 3,
+          "row": 5
+        },
+        {
+          "name": "echo_frostline_4",
+          "index": 44,
+          "column": 4,
+          "row": 5
+        },
+        {
+          "name": "echo_frostline_5",
+          "index": 45,
+          "column": 5,
+          "row": 5
+        },
+        {
+          "name": "echo_frostline_6",
+          "index": 46,
+          "column": 6,
+          "row": 5
+        },
+        {
+          "name": "echo_frostline_7",
+          "index": 47,
+          "column": 7,
+          "row": 5
+        },
+        {
+          "name": "echo_construction_0",
+          "index": 48,
+          "column": 0,
+          "row": 6
+        },
+        {
+          "name": "echo_construction_1",
+          "index": 49,
+          "column": 1,
+          "row": 6
+        },
+        {
+          "name": "echo_construction_2",
+          "index": 50,
+          "column": 2,
+          "row": 6
+        },
+        {
+          "name": "echo_construction_3",
+          "index": 51,
+          "column": 3,
+          "row": 6
+        },
+        {
+          "name": "echo_construction_4",
+          "index": 52,
+          "column": 4,
+          "row": 6
+        },
+        {
+          "name": "echo_construction_5",
+          "index": 53,
+          "column": 5,
+          "row": 6
+        },
+        {
+          "name": "echo_construction_6",
+          "index": 54,
+          "column": 6,
+          "row": 6
+        },
+        {
+          "name": "echo_construction_7",
+          "index": 55,
+          "column": 7,
+          "row": 6
+        },
+        {
+          "name": "echo_transitions_0",
+          "index": 56,
+          "column": 0,
+          "row": 7
+        },
+        {
+          "name": "echo_transitions_1",
+          "index": 57,
+          "column": 1,
+          "row": 7
+        },
+        {
+          "name": "echo_transitions_2",
+          "index": 58,
+          "column": 2,
+          "row": 7
+        },
+        {
+          "name": "echo_transitions_3",
+          "index": 59,
+          "column": 3,
+          "row": 7
+        },
+        {
+          "name": "echo_transitions_4",
+          "index": 60,
+          "column": 4,
+          "row": 7
+        },
+        {
+          "name": "echo_transitions_5",
+          "index": 61,
+          "column": 5,
+          "row": 7
+        },
+        {
+          "name": "echo_transitions_6",
+          "index": 62,
+          "column": 6,
+          "row": 7
+        },
+        {
+          "name": "echo_transitions_7",
+          "index": 63,
+          "column": 7,
+          "row": 7
+        }
+      ]
+    },
+    "interiors_lairs": {
+      "image": "tilesets/interiors-lairs.png",
+      "columns": 8,
+      "rows": 8,
+      "cell_width": 32,
+      "cell_height": 32,
+      "entries": [
+        {
+          "name": "homes_shops_0",
+          "index": 0,
+          "column": 0,
+          "row": 0
+        },
+        {
+          "name": "homes_shops_1",
+          "index": 1,
+          "column": 1,
+          "row": 0
+        },
+        {
+          "name": "homes_shops_2",
+          "index": 2,
+          "column": 2,
+          "row": 0
+        },
+        {
+          "name": "homes_shops_3",
+          "index": 3,
+          "column": 3,
+          "row": 0
+        },
+        {
+          "name": "homes_shops_4",
+          "index": 4,
+          "column": 4,
+          "row": 0
+        },
+        {
+          "name": "homes_shops_5",
+          "index": 5,
+          "column": 5,
+          "row": 0
+        },
+        {
+          "name": "homes_shops_6",
+          "index": 6,
+          "column": 6,
+          "row": 0
+        },
+        {
+          "name": "homes_shops_7",
+          "index": 7,
+          "column": 7,
+          "row": 0
+        },
+        {
+          "name": "workshops_caves_0",
+          "index": 8,
+          "column": 0,
+          "row": 1
+        },
+        {
+          "name": "workshops_caves_1",
+          "index": 9,
+          "column": 1,
+          "row": 1
+        },
+        {
+          "name": "workshops_caves_2",
+          "index": 10,
+          "column": 2,
+          "row": 1
+        },
+        {
+          "name": "workshops_caves_3",
+          "index": 11,
+          "column": 3,
+          "row": 1
+        },
+        {
+          "name": "workshops_caves_4",
+          "index": 12,
+          "column": 4,
+          "row": 1
+        },
+        {
+          "name": "workshops_caves_5",
+          "index": 13,
+          "column": 5,
+          "row": 1
+        },
+        {
+          "name": "workshops_caves_6",
+          "index": 14,
+          "column": 6,
+          "row": 1
+        },
+        {
+          "name": "workshops_caves_7",
+          "index": 15,
+          "column": 7,
+          "row": 1
+        },
+        {
+          "name": "rootglass_lair_0",
+          "index": 16,
+          "column": 0,
+          "row": 2
+        },
+        {
+          "name": "rootglass_lair_1",
+          "index": 17,
+          "column": 1,
+          "row": 2
+        },
+        {
+          "name": "rootglass_lair_2",
+          "index": 18,
+          "column": 2,
+          "row": 2
+        },
+        {
+          "name": "rootglass_lair_3",
+          "index": 19,
+          "column": 3,
+          "row": 2
+        },
+        {
+          "name": "rootglass_lair_4",
+          "index": 20,
+          "column": 4,
+          "row": 2
+        },
+        {
+          "name": "rootglass_lair_5",
+          "index": 21,
+          "column": 5,
+          "row": 2
+        },
+        {
+          "name": "rootglass_lair_6",
+          "index": 22,
+          "column": 6,
+          "row": 2
+        },
+        {
+          "name": "rootglass_lair_7",
+          "index": 23,
+          "column": 7,
+          "row": 2
+        },
+        {
+          "name": "pump_lair_0",
+          "index": 24,
+          "column": 0,
+          "row": 3
+        },
+        {
+          "name": "pump_lair_1",
+          "index": 25,
+          "column": 1,
+          "row": 3
+        },
+        {
+          "name": "pump_lair_2",
+          "index": 26,
+          "column": 2,
+          "row": 3
+        },
+        {
+          "name": "pump_lair_3",
+          "index": 27,
+          "column": 3,
+          "row": 3
+        },
+        {
+          "name": "pump_lair_4",
+          "index": 28,
+          "column": 4,
+          "row": 3
+        },
+        {
+          "name": "pump_lair_5",
+          "index": 29,
+          "column": 5,
+          "row": 3
+        },
+        {
+          "name": "pump_lair_6",
+          "index": 30,
+          "column": 6,
+          "row": 3
+        },
+        {
+          "name": "pump_lair_7",
+          "index": 31,
+          "column": 7,
+          "row": 3
+        },
+        {
+          "name": "counterweight_lair_0",
+          "index": 32,
+          "column": 0,
+          "row": 4
+        },
+        {
+          "name": "counterweight_lair_1",
+          "index": 33,
+          "column": 1,
+          "row": 4
+        },
+        {
+          "name": "counterweight_lair_2",
+          "index": 34,
+          "column": 2,
+          "row": 4
+        },
+        {
+          "name": "counterweight_lair_3",
+          "index": 35,
+          "column": 3,
+          "row": 4
+        },
+        {
+          "name": "counterweight_lair_4",
+          "index": 36,
+          "column": 4,
+          "row": 4
+        },
+        {
+          "name": "counterweight_lair_5",
+          "index": 37,
+          "column": 5,
+          "row": 4
+        },
+        {
+          "name": "counterweight_lair_6",
+          "index": 38,
+          "column": 6,
+          "row": 4
+        },
+        {
+          "name": "counterweight_lair_7",
+          "index": 39,
+          "column": 7,
+          "row": 4
+        },
+        {
+          "name": "furnace_lair_0",
+          "index": 40,
+          "column": 0,
+          "row": 5
+        },
+        {
+          "name": "furnace_lair_1",
+          "index": 41,
+          "column": 1,
+          "row": 5
+        },
+        {
+          "name": "furnace_lair_2",
+          "index": 42,
+          "column": 2,
+          "row": 5
+        },
+        {
+          "name": "furnace_lair_3",
+          "index": 43,
+          "column": 3,
+          "row": 5
+        },
+        {
+          "name": "furnace_lair_4",
+          "index": 44,
+          "column": 4,
+          "row": 5
+        },
+        {
+          "name": "furnace_lair_5",
+          "index": 45,
+          "column": 5,
+          "row": 5
+        },
+        {
+          "name": "furnace_lair_6",
+          "index": 46,
+          "column": 6,
+          "row": 5
+        },
+        {
+          "name": "furnace_lair_7",
+          "index": 47,
+          "column": 7,
+          "row": 5
+        },
+        {
+          "name": "antenna_lair_0",
+          "index": 48,
+          "column": 0,
+          "row": 6
+        },
+        {
+          "name": "antenna_lair_1",
+          "index": 49,
+          "column": 1,
+          "row": 6
+        },
+        {
+          "name": "antenna_lair_2",
+          "index": 50,
+          "column": 2,
+          "row": 6
+        },
+        {
+          "name": "antenna_lair_3",
+          "index": 51,
+          "column": 3,
+          "row": 6
+        },
+        {
+          "name": "antenna_lair_4",
+          "index": 52,
+          "column": 4,
+          "row": 6
+        },
+        {
+          "name": "antenna_lair_5",
+          "index": 53,
+          "column": 5,
+          "row": 6
+        },
+        {
+          "name": "antenna_lair_6",
+          "index": 54,
+          "column": 6,
+          "row": 6
+        },
+        {
+          "name": "antenna_lair_7",
+          "index": 55,
+          "column": 7,
+          "row": 6
+        },
+        {
+          "name": "null_hearth_0",
+          "index": 56,
+          "column": 0,
+          "row": 7
+        },
+        {
+          "name": "null_hearth_1",
+          "index": 57,
+          "column": 1,
+          "row": 7
+        },
+        {
+          "name": "null_hearth_2",
+          "index": 58,
+          "column": 2,
+          "row": 7
+        },
+        {
+          "name": "null_hearth_3",
+          "index": 59,
+          "column": 3,
+          "row": 7
+        },
+        {
+          "name": "null_hearth_4",
+          "index": 60,
+          "column": 4,
+          "row": 7
+        },
+        {
+          "name": "null_hearth_5",
+          "index": 61,
+          "column": 5,
+          "row": 7
+        },
+        {
+          "name": "null_hearth_6",
+          "index": 62,
+          "column": 6,
+          "row": 7
+        },
+        {
+          "name": "null_hearth_7",
+          "index": 63,
+          "column": 7,
+          "row": 7
+        }
+      ]
+    }
+  }
+}

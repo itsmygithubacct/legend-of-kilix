@@ -1,0 +1,9 @@
+/build/
+/build-*/
+/legend-of-kilix
+*.d
+*.o
+*.ppm
+compile_commands.json
+__pycache__/
+*.pyc

@@ -1,0 +1,48 @@
+# Production asset notice
+
+`src/render.c` now draws the live room, Kilix animation, HUD icons, laser,
+rifle-butt effects, props, residents, and enemies from the production graphics
+library under `assets/graphics/`. The library also contains the remaining
+exact-size atlases, portraits, UI, world maps, title art, minigame fields, and
+twelve regional landscapes for later gameplay screens.
+
+The raster masters were created with OpenAI's built-in image-generation tool.
+Kilix identity continuity used only the user's original Kilix Rancher, Kilix
+JPAK, Super Kilix, and Kilix brand material. Echo maps and landscapes were edited
+from the new Legend of Kilix Hearthside art. Only the recorded original
+Kilix-owned material and new Legend of Kilix masters were supplied to
+generation. Chroma keying used the installed image-generation skill helper;
+`tools/compile_graphics.py` performs deterministic local normalization and atlas
+assembly.
+
+`assets/graphics/manifest.json` records dimensions, formats, roles, content
+totals, and SHA-256 for 34 runtime images, 46 retained source masters, and seven
+directly loadable `LOKRGBA1` renderer packages.
+`assets/graphics/PROVENANCE.md` records visual inputs, prompt families,
+processing, and the clean-room boundary. `tools/verify_graphics.py` validates the
+records, exact alpha/dimensions, all atlas indexes, every player frame, and
+byte-for-byte parity between packaged RGBA pixels and their source PNGs.
+
+The production audio bank under `assets/audio/` was rendered with
+`python-sound-generator` revision
+`0814dc1ee401e7fae7e5a08ae0189660950619df`. It combines original procedural
+synthesis with 61 exact recording inputs already bundled by that project under
+CC0 1.0 or public-domain terms. No new Freesound download was required and no
+account credentials were accessed. Every audio input is enumerated in the
+production provenance ledger.
+
+Every artifact records its generator layers, deterministic seeds, exact input
+recordings, checksum, level measurements, and loop measurements in
+`assets/audio/manifest.json`. `assets/audio/provenance.json` embeds the relevant
+authoritative ledgers, including author, source page, license, and source hashes.
+Provider-defined procedural output follows the generator author's CC0
+dedication to the extent applicable. The project-authored Kilix score patterns
+and renders are original game production assets. Hybrid renders contain only
+the enumerated CC0/public-domain recordings. The generator's source code is MIT
+licensed.
+
+Future shipping assets must be original or carry a compatible, recorded
+license. Non-production research remains excluded from this repository and
+from all production asset-generation inputs.
+
+The source dependencies under `third_party/` retain their own license files.

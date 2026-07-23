@@ -1,0 +1,866 @@
+{
+  "schema_version": 1,
+  "art_direction": "original native-2x Kilix pixel art",
+  "clean_room": {
+    "commercial_reference_images_used_as_generation_inputs": false,
+    "inputs": [
+      "Kilix Rancher original character art",
+      "Kilix JPAK original screenshot",
+      "Super Kilix original screenshot",
+      "Kilix-owned firekitten brand mark",
+      "Legend of Kilix written scope and original generated masters"
+    ]
+  },
+  "counts": {
+    "player_frames": 128,
+    "npcs": 16,
+    "standard_enemies": 18,
+    "elite_enemies": 6,
+    "bosses": 6,
+    "item_icons": 48,
+    "vfx_sprites": 48,
+    "world_props": 36,
+    "circuit_pieces": 16,
+    "portraits": 12,
+    "terrain_tiles": 192,
+    "regional_landscapes": 12,
+    "minigame_playfields": 3,
+    "world_maps": 2
+  },
+  "runtime_assets": [
+    {
+      "path": "assets/graphics/atlases/player.png",
+      "role": "player animation atlas",
+      "width": 1024,
+      "height": 512,
+      "mode": "RGBA",
+      "alpha_required": true,
+      "sha256": "065f71f24064e34abca7d0827abb8f78a5390f5fc1729cfbe6c4d680ea840515"
+    },
+    {
+      "path": "assets/graphics/atlases/npcs.png",
+      "role": "NPC atlas",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha_required": true,
+      "sha256": "a320ed306b2b3ac367a08af1b1385cde6050b5ad848c7f62872fcd0625571f4a"
+    },
+    {
+      "path": "assets/graphics/atlases/enemies.png",
+      "role": "enemy and elite atlas",
+      "width": 384,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha_required": true,
+      "sha256": "aa23508d3676dc7aa195ccfab0085cd33016a00f9caa9f770034ff72e22a351d"
+    },
+    {
+      "path": "assets/graphics/atlases/bosses.png",
+      "role": "boss atlas",
+      "width": 576,
+      "height": 384,
+      "mode": "RGBA",
+      "alpha_required": true,
+      "sha256": "bd69cd33b7fe0f288005cf808d9252d872818b21a1bc27bb18b6bb986701027f"
+    },
+    {
+      "path": "assets/graphics/atlases/items.png",
+      "role": "item icon atlas",
+      "width": 256,
+      "height": 192,
+      "mode": "RGBA",
+      "alpha_required": true,
+      "sha256": "b12faca0450556f3900c2f3a88bebf4092ac8245f8e030f81984cb4ecdf3788a"
+    },
+    {
+      "path": "assets/graphics/atlases/world-props.png",
+      "role": "world prop atlas",
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "alpha_required": true,
+      "sha256": "a5293b3adbc905f3402ee3a632790fd7e72b2718466d59b371276bfcaba24705"
+    },
+    {
+      "path": "assets/graphics/atlases/minigames/circuit-pieces.png",
+      "role": "Circuit Weave pieces",
+      "width": 192,
+      "height": 192,
+      "mode": "RGBA",
+      "alpha_required": true,
+      "sha256": "6af72790da4308637b79b154f5a430b8d327f7731bcf4aeb48aa0c39d2df8a7b"
+    },
+    {
+      "path": "assets/graphics/effects/vfx.png",
+      "role": "visual-effects atlas",
+      "width": 512,
+      "height": 384,
+      "mode": "RGBA",
+      "alpha_required": true,
+      "sha256": "59be401c921917bc5ed871152df89d355d3e03ce7af08f76c2f850e3c2bd0569"
+    },
+    {
+      "path": "assets/graphics/portraits/dialogue-portraits.png",
+      "role": "dialogue portraits",
+      "width": 384,
+      "height": 288,
+      "mode": "RGBA",
+      "alpha_required": true,
+      "sha256": "d012051efcfb26246b91243bb3676e2871d1dcaaeb7b7a267945fca98a4b0ffb"
+    },
+    {
+      "path": "assets/graphics/ui/ui-kit.png",
+      "role": "HUD and menu component sheet",
+      "width": 768,
+      "height": 512,
+      "mode": "RGBA",
+      "alpha_required": true,
+      "sha256": "2873cccf997a0eba27f7ec701b949e6a430b6f0f3a25029b1fb7eda4d78a8c05"
+    },
+    {
+      "path": "assets/graphics/ui/legend-of-kilix-wordmark.png",
+      "role": "title wordmark",
+      "width": 768,
+      "height": 320,
+      "mode": "RGBA",
+      "alpha_required": true,
+      "sha256": "4cf3b20787cc965f011bcf7341dc0ddf2fc65466811198212295ca3ac2cbc93e"
+    },
+    {
+      "path": "assets/graphics/models/kilix-model-sheet.png",
+      "role": "Kilix model reference",
+      "width": 2138,
+      "height": 736,
+      "mode": "RGBA",
+      "alpha_required": true,
+      "sha256": "549d724410b2453423d31bc406a5ab6960928db519a1c89009e35590c5664069"
+    },
+    {
+      "path": "assets/graphics/tilesets/hearthside-overworld.png",
+      "role": "hearthside-overworld tiles",
+      "width": 256,
+      "height": 256,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "c3d71983794e87c10fcfff0b2685ef36792676bb507fb1d8e55514699cdf8f8c"
+    },
+    {
+      "path": "assets/graphics/tilesets/echo-overworld.png",
+      "role": "echo-overworld tiles",
+      "width": 256,
+      "height": 256,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "b5c8a9b72f7c88a9850ea503e50e20d13406ed9eb882facca2215ba2703b0119"
+    },
+    {
+      "path": "assets/graphics/tilesets/interiors-lairs.png",
+      "role": "interiors-lairs tiles",
+      "width": 256,
+      "height": 256,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "8f76448f20e8e20863028216182609112842024c517264426da2cec86c1ade97"
+    },
+    {
+      "path": "assets/graphics/maps/hearthside-world-map.png",
+      "role": "hearthside world map",
+      "width": 512,
+      "height": 352,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "390f393dad6f33546e3c79426aec8004ccb3627a3a0264262445a1cd94d9dbdf"
+    },
+    {
+      "path": "assets/graphics/maps/echo-world-map.png",
+      "role": "echo world map",
+      "width": 512,
+      "height": 352,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "dad0c200db28b12da0c88246611422e0a26f13dad7cb7945c182ca9ba39ef478"
+    },
+    {
+      "path": "assets/graphics/backgrounds/hearthside/cinderrail-barrens.png",
+      "role": "cinderrail-barrens hearthside regional landscape",
+      "width": 1280,
+      "height": 800,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "6f358a0d54a3e03546ff3a8d43e2bbf8bc4b4fd87bb66ab25720efd53cfd499b"
+    },
+    {
+      "path": "assets/graphics/backgrounds/hearthside/copperwash-delta.png",
+      "role": "copperwash-delta hearthside regional landscape",
+      "width": 1280,
+      "height": 800,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "a4264fd9ea9ee33f984f256cf561ba2cd5e0eff58f77f9037ec8640da294f255"
+    },
+    {
+      "path": "assets/graphics/backgrounds/hearthside/embercross-basin.png",
+      "role": "embercross-basin hearthside regional landscape",
+      "width": 1280,
+      "height": 800,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "e7b14011b04ecb37f397192202657875944409bed2e78fa463f06a1fde7705a1"
+    },
+    {
+      "path": "assets/graphics/backgrounds/hearthside/frostline-crown.png",
+      "role": "frostline-crown hearthside regional landscape",
+      "width": 1280,
+      "height": 800,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "57e71b3c8c902f24fa767cdc1a94bce2441e4ad5071d6b5d63d5150b02547977"
+    },
+    {
+      "path": "assets/graphics/backgrounds/hearthside/glasswind-mesa.png",
+      "role": "glasswind-mesa hearthside regional landscape",
+      "width": 1280,
+      "height": 800,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "c026e2e94668e5a5db33dbc35c1d6cdd496128ce25e4eccf6469f93937df0593"
+    },
+    {
+      "path": "assets/graphics/backgrounds/hearthside/sootbloom-canopy.png",
+      "role": "sootbloom-canopy hearthside regional landscape",
+      "width": 1280,
+      "height": 800,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "39fd2f966bc110a1e6d22b566ace95dda9542f6012953a431f1cfb8e97c26910"
+    },
+    {
+      "path": "assets/graphics/backgrounds/echo/cinderrail-barrens.png",
+      "role": "cinderrail-barrens echo regional landscape",
+      "width": 1280,
+      "height": 800,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "fd6cfd48900817c9cc8a7a50c14b6b23bb32e880af1f8ed8cfe46d008ed5dc49"
+    },
+    {
+      "path": "assets/graphics/backgrounds/echo/copperwash-delta.png",
+      "role": "copperwash-delta echo regional landscape",
+      "width": 1280,
+      "height": 800,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "0a0720e7e2d074684bdc00b8dab8c069bbdff0d0c91da716897035d30923c5ea"
+    },
+    {
+      "path": "assets/graphics/backgrounds/echo/embercross-basin.png",
+      "role": "embercross-basin echo regional landscape",
+      "width": 1280,
+      "height": 800,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "8193b59852bad3cbbda5f158e057cdbcb1b8ea67b1c52cfa1ae4461e70e36138"
+    },
+    {
+      "path": "assets/graphics/backgrounds/echo/frostline-crown.png",
+      "role": "frostline-crown echo regional landscape",
+      "width": 1280,
+      "height": 800,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "ccc1e2f7ed7f84d60d1f4a58635c7e03e1d9abce88b5df577de82d445a9e4e6c"
+    },
+    {
+      "path": "assets/graphics/backgrounds/echo/glasswind-mesa.png",
+      "role": "glasswind-mesa echo regional landscape",
+      "width": 1280,
+      "height": 800,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "4faa7e5abe1819319e76d257269e3a2bb2566d7486a829d763cc6b5915b2de08"
+    },
+    {
+      "path": "assets/graphics/backgrounds/echo/sootbloom-canopy.png",
+      "role": "sootbloom-canopy echo regional landscape",
+      "width": 1280,
+      "height": 800,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "34b1c098335ac23dee59da2739f9e66259d177583d578e084a50650adbb5392c"
+    },
+    {
+      "path": "assets/graphics/backgrounds/minigames/circuit-weave.png",
+      "role": "circuit-weave minigame playfield",
+      "width": 512,
+      "height": 352,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "70b313374083de9d1b932e31d27a1531707839b9e7c2711938d476bee0e54c3e"
+    },
+    {
+      "path": "assets/graphics/backgrounds/minigames/ember-range.png",
+      "role": "ember-range minigame playfield",
+      "width": 512,
+      "height": 352,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "c4994b6e5a2d1b40e5d55b620ba89492593b8ea075777ebaa29df2faa877f043"
+    },
+    {
+      "path": "assets/graphics/backgrounds/minigames/relay-run.png",
+      "role": "relay-run minigame playfield",
+      "width": 512,
+      "height": 352,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "43de96415747045f85e403580ed406cb3521931c41f95f9a1c052ca72e4c7042"
+    },
+    {
+      "path": "assets/graphics/backgrounds/title-background.png",
+      "role": "title background without wordmark",
+      "width": 1280,
+      "height": 800,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "05d50dd49c3dedd24eaa770b07cba7c4cbdc346fef36d5ecd002acf5c30ed6fa"
+    },
+    {
+      "path": "assets/graphics/backgrounds/title-screen.png",
+      "role": "composited title screen",
+      "width": 1280,
+      "height": 800,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "2429b585023f5d93ffdeeeaa64e7180d53a7415543915879f40ec40ca2c41b34"
+    }
+  ],
+  "renderer_bundle": {
+    "schema_version": 1,
+    "format": "LOKRGBA1",
+    "byte_order": "little-endian",
+    "pixel_format": "straight-alpha RGBA8",
+    "packages": [
+      {
+        "name": "player",
+        "path": "assets/graphics/runtime/player.lokrgba",
+        "source": "assets/graphics/atlases/player.png",
+        "format": "LOKRGBA1",
+        "pixel_format": "straight-alpha RGBA8",
+        "width": 1024,
+        "height": 512,
+        "stride": 4096,
+        "header_bytes": 16,
+        "payload_bytes": 2097152,
+        "sha256": "bf32774708a76fa605edb85272697572406bfed49068ced2be4fa50a458aca7b",
+        "source_sha256": "065f71f24064e34abca7d0827abb8f78a5390f5fc1729cfbe6c4d680ea840515"
+      },
+      {
+        "name": "hearthside-overworld",
+        "path": "assets/graphics/runtime/hearthside-overworld.lokrgba",
+        "source": "assets/graphics/tilesets/hearthside-overworld.png",
+        "format": "LOKRGBA1",
+        "pixel_format": "straight-alpha RGBA8",
+        "width": 256,
+        "height": 256,
+        "stride": 1024,
+        "header_bytes": 16,
+        "payload_bytes": 262144,
+        "sha256": "136f0cab6fc5e4634220acc1424a71e324f3be64002fb1ce272ab60045101770",
+        "source_sha256": "c3d71983794e87c10fcfff0b2685ef36792676bb507fb1d8e55514699cdf8f8c"
+      },
+      {
+        "name": "world-props",
+        "path": "assets/graphics/runtime/world-props.lokrgba",
+        "source": "assets/graphics/atlases/world-props.png",
+        "format": "LOKRGBA1",
+        "pixel_format": "straight-alpha RGBA8",
+        "width": 384,
+        "height": 384,
+        "stride": 1536,
+        "header_bytes": 16,
+        "payload_bytes": 589824,
+        "sha256": "2fddc73d333350cdab0af8b5cd581030af3c55675e110c4da7db0b32d07daa1a",
+        "source_sha256": "a5293b3adbc905f3402ee3a632790fd7e72b2718466d59b371276bfcaba24705"
+      },
+      {
+        "name": "npcs",
+        "path": "assets/graphics/runtime/npcs.lokrgba",
+        "source": "assets/graphics/atlases/npcs.png",
+        "format": "LOKRGBA1",
+        "pixel_format": "straight-alpha RGBA8",
+        "width": 256,
+        "height": 256,
+        "stride": 1024,
+        "header_bytes": 16,
+        "payload_bytes": 262144,
+        "sha256": "d767b54cba4abf0fb94b6c35f8efe283739348afc129148f38ffa1f7ff188d28",
+        "source_sha256": "a320ed306b2b3ac367a08af1b1385cde6050b5ad848c7f62872fcd0625571f4a"
+      },
+      {
+        "name": "enemies",
+        "path": "assets/graphics/runtime/enemies.lokrgba",
+        "source": "assets/graphics/atlases/enemies.png",
+        "format": "LOKRGBA1",
+        "pixel_format": "straight-alpha RGBA8",
+        "width": 384,
+        "height": 256,
+        "stride": 1536,
+        "header_bytes": 16,
+        "payload_bytes": 393216,
+        "sha256": "f1080dc2c44bd82ca384a126f9622651ff96bd39aa0faf827957f9ca8482e8f0",
+        "source_sha256": "aa23508d3676dc7aa195ccfab0085cd33016a00f9caa9f770034ff72e22a351d"
+      },
+      {
+        "name": "items",
+        "path": "assets/graphics/runtime/items.lokrgba",
+        "source": "assets/graphics/atlases/items.png",
+        "format": "LOKRGBA1",
+        "pixel_format": "straight-alpha RGBA8",
+        "width": 256,
+        "height": 192,
+        "stride": 1024,
+        "header_bytes": 16,
+        "payload_bytes": 196608,
+        "sha256": "d02efba4c77e3113f109d4fb3ba468e77522fbe4b45652b521db92a9e476f946",
+        "source_sha256": "b12faca0450556f3900c2f3a88bebf4092ac8245f8e030f81984cb4ecdf3788a"
+      },
+      {
+        "name": "vfx",
+        "path": "assets/graphics/runtime/vfx.lokrgba",
+        "source": "assets/graphics/effects/vfx.png",
+        "format": "LOKRGBA1",
+        "pixel_format": "straight-alpha RGBA8",
+        "width": 512,
+        "height": 384,
+        "stride": 2048,
+        "header_bytes": 16,
+        "payload_bytes": 786432,
+        "sha256": "b57f6b101544b7c26562c830934074b734066809024327190723c6c74a023c8b",
+        "source_sha256": "59be401c921917bc5ed871152df89d355d3e03ce7af08f76c2f850e3c2bd0569"
+      }
+    ]
+  },
+  "source_masters": [
+    {
+      "path": "assets/graphics/atlases/bosses-master.png",
+      "role": "retained authoring master",
+      "width": 1513,
+      "height": 1039,
+      "mode": "RGBA",
+      "alpha_required": true,
+      "sha256": "82ad9b8035e4e58e5b35411d3cfd49c0dc47f15618bf1cf3b291b8456adc9e24"
+    },
+    {
+      "path": "assets/graphics/atlases/enemies-master.png",
+      "role": "retained authoring master",
+      "width": 1512,
+      "height": 1040,
+      "mode": "RGBA",
+      "alpha_required": true,
+      "sha256": "4ba1c6fdd2bb4bac874e65c996368819bf74f8b230e7416c8de362d043f7ce1b"
+    },
+    {
+      "path": "assets/graphics/atlases/items-master.png",
+      "role": "retained authoring master",
+      "width": 1512,
+      "height": 1040,
+      "mode": "RGBA",
+      "alpha_required": true,
+      "sha256": "c5e4dd4c700f9dd66ae4e26cb6422acc2dd6d058d45bcd73986fc91304559ac5"
+    },
+    {
+      "path": "assets/graphics/atlases/npcs-master.png",
+      "role": "retained authoring master",
+      "width": 1512,
+      "height": 1040,
+      "mode": "RGBA",
+      "alpha_required": true,
+      "sha256": "3c69585d081392ab4906091a972ffe3bc01499a53471d769968faf022fd5bf36"
+    },
+    {
+      "path": "assets/graphics/atlases/world-props-master.png",
+      "role": "retained authoring master",
+      "width": 1511,
+      "height": 1041,
+      "mode": "RGBA",
+      "alpha_required": true,
+      "sha256": "957eba4b0ecd0723aa4c4042329b7b3a0088ac9bad414fa484cf2435bd35b39a"
+    },
+    {
+      "path": "assets/graphics/effects/vfx-master.png",
+      "role": "retained authoring master",
+      "width": 1512,
+      "height": 1040,
+      "mode": "RGBA",
+      "alpha_required": true,
+      "sha256": "f8b76b7da1e2a99ea5d1fa902e895be8c9f613cb72e505910df03956d17412d3"
+    },
+    {
+      "path": "assets/graphics/portraits/dialogue-portraits-master.png",
+      "role": "retained authoring master",
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGBA",
+      "alpha_required": true,
+      "sha256": "3b3eea73c9788fb67213cbef68dcd353db03e4fa4c54b14267bbf91af159a796"
+    },
+    {
+      "path": "assets/graphics/source/backgrounds/echo/cinderrail-barrens.png",
+      "role": "retained authoring master",
+      "width": 1586,
+      "height": 992,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "01b50c55b4352e1b7916307d63d54bc6606915f80474531b8878098e8f124bbf"
+    },
+    {
+      "path": "assets/graphics/source/backgrounds/echo/copperwash-delta.png",
+      "role": "retained authoring master",
+      "width": 1586,
+      "height": 992,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "cbcb01687c63bd731fe6603cf35664ec2769cbdcc849d70867937fef072896b9"
+    },
+    {
+      "path": "assets/graphics/source/backgrounds/echo/embercross-basin.png",
+      "role": "retained authoring master",
+      "width": 1586,
+      "height": 992,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "5f42885e88cceb488933159f56a9fcd4de67ea828f44b6774e5af7893621a501"
+    },
+    {
+      "path": "assets/graphics/source/backgrounds/echo/frostline-crown.png",
+      "role": "retained authoring master",
+      "width": 1586,
+      "height": 992,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "579a73817a0f989665187a422903a90877de59fabb515c5123db1c36ee1b957f"
+    },
+    {
+      "path": "assets/graphics/source/backgrounds/echo/glasswind-mesa.png",
+      "role": "retained authoring master",
+      "width": 1586,
+      "height": 992,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "c1a428237ff7f4f7255cdba164ac3c0c49b35a1a8750533225d17e1c4a89389d"
+    },
+    {
+      "path": "assets/graphics/source/backgrounds/echo/sootbloom-canopy.png",
+      "role": "retained authoring master",
+      "width": 1586,
+      "height": 992,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "ca0c11df90ea7875db1f8d37cdc6a3990824f63ae5b0e333aa061eddfc9920eb"
+    },
+    {
+      "path": "assets/graphics/source/backgrounds/hearthside/cinderrail-barrens.png",
+      "role": "retained authoring master",
+      "width": 1586,
+      "height": 992,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "f189648333b9a25546f54dbfc50c7535fba1fed4725425a683fbce5248e2bea6"
+    },
+    {
+      "path": "assets/graphics/source/backgrounds/hearthside/copperwash-delta.png",
+      "role": "retained authoring master",
+      "width": 1586,
+      "height": 992,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "f7d51c077ac96a828513ab8c9103af93b9c93a2e1380b29f0304a59657564f2f"
+    },
+    {
+      "path": "assets/graphics/source/backgrounds/hearthside/embercross-basin.png",
+      "role": "retained authoring master",
+      "width": 1586,
+      "height": 992,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "17d57e99893089dc4aff4fccb4692b0c17fc1711348c1ef16eabf3206989f409"
+    },
+    {
+      "path": "assets/graphics/source/backgrounds/hearthside/frostline-crown.png",
+      "role": "retained authoring master",
+      "width": 1586,
+      "height": 992,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "91a134a76c30b6e34c7a6a470387fa4f689aee75f3fe4e028d9e6de88ce7d585"
+    },
+    {
+      "path": "assets/graphics/source/backgrounds/hearthside/glasswind-mesa.png",
+      "role": "retained authoring master",
+      "width": 1586,
+      "height": 992,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "0ace25e6255ddc788d022ff5c261245d5449d4fb140c45e37726c60689a8c881"
+    },
+    {
+      "path": "assets/graphics/source/backgrounds/hearthside/sootbloom-canopy.png",
+      "role": "retained authoring master",
+      "width": 1586,
+      "height": 992,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "0b36a205baa778331eccdb65885dae16eb314872b11e85d23a37a39d682bcf3d"
+    },
+    {
+      "path": "assets/graphics/source/backgrounds/minigames/circuit-weave.png",
+      "role": "retained authoring master",
+      "width": 1512,
+      "height": 1040,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "57ba7d5c1beb6827a41908f67ff29656ef460ba5cd40303beb076f67e2e762d6"
+    },
+    {
+      "path": "assets/graphics/source/backgrounds/minigames/ember-range.png",
+      "role": "retained authoring master",
+      "width": 1512,
+      "height": 1040,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "86a88a1e79bcaefa3ceefd88073a0ebed3c6fabc99d4dcfd4efe21014b64adfa"
+    },
+    {
+      "path": "assets/graphics/source/backgrounds/minigames/relay-run.png",
+      "role": "retained authoring master",
+      "width": 1512,
+      "height": 1040,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "db3a160b195a5b1003508c27a682ba778e09e7161cf312ecab7a9414fb736385"
+    },
+    {
+      "path": "assets/graphics/source/bosses/bosses-chroma.png",
+      "role": "retained authoring master",
+      "width": 1513,
+      "height": 1039,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "f1c3b980b7ad0ecaa8b9553b173219e7330a26f4b83a7313697616bb62334aab"
+    },
+    {
+      "path": "assets/graphics/source/characters/kilix-actions-chroma.png",
+      "role": "retained authoring master",
+      "width": 948,
+      "height": 1659,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "c04b5ad54e3cd4fa116b7b7337f3d725fd5a1a90458ea92e5263878a524d0cc0"
+    },
+    {
+      "path": "assets/graphics/source/characters/kilix-actions.png",
+      "role": "retained authoring master",
+      "width": 948,
+      "height": 1659,
+      "mode": "RGBA",
+      "alpha_required": true,
+      "sha256": "0fca93db41be42468ace06f1fcfa98470f59c65fe0981b31b4219eeea81551c8"
+    },
+    {
+      "path": "assets/graphics/source/characters/kilix-combat-defeat-chroma.png",
+      "role": "retained authoring master",
+      "width": 1516,
+      "height": 1038,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "f1a0d17aee4ac699c8981260fe9bec882d48cf4c5586e94ae439392bb51f8feb"
+    },
+    {
+      "path": "assets/graphics/source/characters/kilix-combat-defeat.png",
+      "role": "retained authoring master",
+      "width": 1516,
+      "height": 1038,
+      "mode": "RGBA",
+      "alpha_required": true,
+      "sha256": "122e98bdb13b85d837eecdda10afff8a4831226fbf9917a70ebe0406e0962642"
+    },
+    {
+      "path": "assets/graphics/source/characters/kilix-model-sheet-chroma.png",
+      "role": "retained authoring master",
+      "width": 2138,
+      "height": 736,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "4aee5f576958b6127838471499a3f60837c0fb5d1b261a5f81d3ae8e7a05c62c"
+    },
+    {
+      "path": "assets/graphics/source/characters/npcs-chroma.png",
+      "role": "retained authoring master",
+      "width": 1512,
+      "height": 1040,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "09c4d42eff2a28d71665b34a6c194cd524a52feae77d58404463e129bf888297"
+    },
+    {
+      "path": "assets/graphics/source/effects/vfx-chroma.png",
+      "role": "retained authoring master",
+      "width": 1512,
+      "height": 1040,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "0db4d511fd08a77410de3926d2892131f41d56596a00afcd27ee2e175f5b10bd"
+    },
+    {
+      "path": "assets/graphics/source/enemies/enemies-elites-chroma.png",
+      "role": "retained authoring master",
+      "width": 1512,
+      "height": 1040,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "b296397fac4dd6bc4c9ac134a9e1dd87e9388c63973140ecf893641d7ac07597"
+    },
+    {
+      "path": "assets/graphics/source/items/items-chroma.png",
+      "role": "retained authoring master",
+      "width": 1512,
+      "height": 1040,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "c90d00f8b27c9fb75c7124492d673193722b9cab1e5b4a1fd82e82b695c03221"
+    },
+    {
+      "path": "assets/graphics/source/maps/echo-world-map-master.png",
+      "role": "retained authoring master",
+      "width": 1512,
+      "height": 1040,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "e094958571b4aa68f175b84b172aac2aac53e90d6f899cd2073e52c2f0a2bad7"
+    },
+    {
+      "path": "assets/graphics/source/maps/hearthside-world-map-master.png",
+      "role": "retained authoring master",
+      "width": 1513,
+      "height": 1040,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "1cfd7cb8e1ee55dbf801673b7ff449a0a6c2eb7943716d6153e1589044303d91"
+    },
+    {
+      "path": "assets/graphics/source/minigames/circuit-pieces-chroma.png",
+      "role": "retained authoring master",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "f553d20f5adfbf3a72c8122c4b1957d8641d111d72cce49080528625a100abcf"
+    },
+    {
+      "path": "assets/graphics/source/minigames/circuit-pieces.png",
+      "role": "retained authoring master",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alpha_required": true,
+      "sha256": "7a2376bdd33d548a41ff534c4bbb54347736a8292edcff1118638635306bdab1"
+    },
+    {
+      "path": "assets/graphics/source/portraits/dialogue-portraits-chroma.png",
+      "role": "retained authoring master",
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "c238dec4ca8196866e58ae568a3d6a6fdcb508592c1ac5b89650c664b96e952b"
+    },
+    {
+      "path": "assets/graphics/source/props/world-props-chroma.png",
+      "role": "retained authoring master",
+      "width": 1511,
+      "height": 1041,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "d72703d1f6c6dc9737f0c3e043cc841ad9dcf77595484c797225f18ab6dd7908"
+    },
+    {
+      "path": "assets/graphics/source/tilesets/echo-overworld-master.png",
+      "role": "retained authoring master",
+      "width": 1512,
+      "height": 1040,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "eb20c12e698d1e73454a105341482f661bafb82218b3e31fc590417dd7b04a21"
+    },
+    {
+      "path": "assets/graphics/source/tilesets/hearthside-overworld-master.png",
+      "role": "retained authoring master",
+      "width": 1514,
+      "height": 1039,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "f01f21a01aed4900e99546d7578e19ff1401d6e84889f693bd53c685f2cbebf5"
+    },
+    {
+      "path": "assets/graphics/source/tilesets/interiors-lairs-master.png",
+      "role": "retained authoring master",
+      "width": 1512,
+      "height": 1040,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "e3e503163ba3c627bcc75dff7278bf5eb7e09565369ac3e5ac9ad1e96fdb4d14"
+    },
+    {
+      "path": "assets/graphics/source/title/title-background-master.png",
+      "role": "retained authoring master",
+      "width": 1586,
+      "height": 992,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "d8fa1cb85bef5834c41db04efbe530be3dc634caf830d6e06aa893c5dee83e31"
+    },
+    {
+      "path": "assets/graphics/source/title/wordmark-chroma.png",
+      "role": "retained authoring master",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "ddef429f25db4887683ca94e2559346fa1474097bd2e5f457cb407ee4c3f0553"
+    },
+    {
+      "path": "assets/graphics/source/ui/ui-kit-chroma.png",
+      "role": "retained authoring master",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "edf621475878f4fe7caf3a53ff17375c2fa3f02488a5d540bef189538c188e9f"
+    },
+    {
+      "path": "assets/graphics/ui/legend-of-kilix-wordmark-master.png",
+      "role": "retained authoring master",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_required": true,
+      "sha256": "8bdaf0e6db3c6064760d7f10afc6a059bc9531d50a303d44c212c0f9b9e300a5"
+    },
+    {
+      "path": "assets/graphics/ui/ui-kit-master.png",
+      "role": "retained authoring master",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_required": true,
+      "sha256": "aa1ec2f1e319e4d784b121dda0fceea6b568d135370d31e16908e6efb1f85439"
+    }
+  ],
+  "indexes": {
+    "atlas_index": "assets/graphics/atlases/index.json",
+    "player_clips": "assets/graphics/atlases/player.json",
+    "renderer_bundle": "assets/graphics/runtime/index.json"
+  },
+  "compiler": "tools/compile_graphics.py"
+}

@@ -3,7 +3,8 @@
 This directory contains the complete first-pass visual library for the current
 Legend of Kilix scope. It covers the player, cast, enemies, bosses, inventory,
 effects, props, terrain, interiors, UI, portraits, maps, title presentation,
-minigames, and the six regions in both world layers.
+minigames, the six regions in both world layers, and eleven illustrated
+cinematic scenes.
 
 ## Runtime contract
 
@@ -22,6 +23,7 @@ minigames, and the six regions in both world layers.
 | Maps | two 512×352 maps | Corresponding Hearthside and Echo geography |
 | Minigames | three 512×352 playfields | Ember Range, Relay Run, and Circuit Weave |
 | Landscapes | twelve 1280×800 backgrounds | Six matched Hearthside/Echo region pairs |
+| Cinematics | eleven 1280×800 RGB plates plus `cinematics/index.json` | Opening, first Echo vision, five guardian releases, Venn rescue, final confrontation, Common Hearth, and departure |
 | Title/UI | 1280×800 title plates and RGBA component sheets | Separate wordmark, title background, composited title, HUD/menu/minigame kit |
 
 Runtime atlas names and indices are in `atlases/index.json`. Player clips,
@@ -47,6 +49,13 @@ borrow stable cache-owned pixels and atlas regions. Set `LOK_ASSET_ROOT` when
 the manifest and its project-relative PNG paths are installed under another
 root.
 
+The native cinematic player separately reads `cinematics/index.json` and
+decodes only its current 1280×800 PNG. Advancing, skipping, closing, or
+destroying the player releases that image before another plate is loaded.
+The renderer preserves 16:10 with opaque letterbox bars and draws story text,
+progress, and controls as independent software-raster UI, so no presentation
+text is baked into the illustration.
+
 `runtime/` remains an optional deterministic interoperability export.
 `LOKRGBA1` uses an eight-byte magic value, little-endian 32-bit width and
 height, then tightly packed straight-alpha RGBA8 pixels. `runtime/index.json`
@@ -57,10 +66,11 @@ exports.
 ## Source and compiled assets
 
 `source/` retains the original high-resolution image-generation outputs,
-including flat chroma plates. Files ending in `-master.png` are keyed or
-otherwise prepared high-resolution authoring masters. The shorter filenames in
-`atlases/`, `effects/`, `portraits/`, `tilesets/`, `maps/`, `backgrounds/`, and
-`ui/` are deterministic runtime outputs.
+including flat chroma plates and the 1586×992 cinematic masters. Files ending
+in `-master.png` are keyed or otherwise prepared high-resolution authoring
+masters. The shorter filenames in `atlases/`, `effects/`, `portraits/`,
+`tilesets/`, `maps/`, `backgrounds/`, `cinematics/`, and `ui/` are
+deterministic runtime outputs.
 
 Recompile and verify them with:
 
@@ -76,9 +86,11 @@ distorting or resampling across adjacent cells. RGBA runtime sheets use binary
 straight alpha with transparent RGB cleared to black.
 
 `manifest.json` records every runtime and retained source image, the renderer
-bundle, roles, dimensions, modes, SHA-256, and the scope-level content totals. The verifier
-decodes every PNG, recomputes every hash, checks exact dimensions and alpha,
-validates all atlas indices, and proves that all 128 player cells are populated.
+bundle, roles, dimensions, modes, SHA-256, and the scope-level content totals.
+`cinematics/index.json` records scene order, stable story triggers, and story
+beats. The verifier decodes every PNG, recomputes every hash, checks exact
+dimensions and alpha, validates all atlas and cinematic indices, and proves
+that all 128 player cells are populated.
 
 ## Visual identity
 
@@ -103,8 +115,9 @@ These assets are usable production candidates and a complete visual baseline,
 not a claim that automated generation replaces an art-direction pass. Before a
 release candidate, review every animation at 1× and 2×, adjust any pose that
 needs a stronger anticipation/contact silhouette, test tile seams in authored
-rooms, and confirm UI contrast in the 640×400 compatibility profile. The high
-resolution masters are retained specifically to support that cleanup.
+rooms, confirm UI contrast in the 640×400 compatibility profile, and review
+cinematic text-safe areas in the live player. The high-resolution masters are
+retained specifically to support that cleanup.
 
 See `PROVENANCE.md` for generation inputs, prompt families, processing, and the
 clean-room boundary.

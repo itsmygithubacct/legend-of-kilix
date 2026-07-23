@@ -1,6 +1,7 @@
 #ifndef LEGEND_OF_KILIX_H
 #define LEGEND_OF_KILIX_H
 
+#include "kilix_assets.h"
 #include "kilix_game_kit.h"
 #include "kilix_top_down.h"
 #include "kilix_world.h"
@@ -23,6 +24,13 @@
 #define LOK_RIFLE_BUTT_ANIMATION_SECONDS 0.44f
 #define LOK_RIFLE_FIRE_ANIMATION_SECONDS 0.385f
 #define LOK_HURT_ANIMATION_SECONDS 0.20f
+#define LOK_CINEMATIC_MAX_SCENES 32
+#define LOK_CINEMATIC_ID_SIZE 64
+#define LOK_CINEMATIC_PATH_SIZE 256
+#define LOK_CINEMATIC_TRIGGER_SIZE 96
+#define LOK_CINEMATIC_STORY_BEAT_SIZE 256
+#define LOK_CINEMATIC_FADE_SECONDS 0.35f
+#define LOK_CINEMATIC_SKIP_HOLD_SECONDS 0.75f
 
 struct lok_runtime_assets;
 
@@ -59,6 +67,12 @@ typedef struct lok_input {
     bool toggle_emitter_pressed;
     bool damage_pressed;
     bool refill_pressed;
+    bool cinematic_confirm_pressed;
+    bool cinematic_previous_pressed;
+    bool cinematic_gallery_pressed;
+    bool cinematic_cancel_pressed;
+    bool cinematic_motion_pressed;
+    bool cinematic_skip_held;
 } lok_input;
 
 typedef struct lok_laser {
@@ -89,6 +103,34 @@ typedef struct lok_game {
     uint64_t simulation_tick;
 } lok_game;
 
+typedef struct lok_cinematic_scene {
+    char id[LOK_CINEMATIC_ID_SIZE];
+    char image[LOK_CINEMATIC_PATH_SIZE];
+    char trigger_text_id[LOK_CINEMATIC_TRIGGER_SIZE];
+    char story_beat[LOK_CINEMATIC_STORY_BEAT_SIZE];
+    uint32_t order;
+    uint32_t width;
+    uint32_t height;
+} lok_cinematic_scene;
+
+typedef struct lok_cinematic {
+    lok_cinematic_scene scenes[LOK_CINEMATIC_MAX_SCENES];
+    size_t scene_count;
+    size_t current_index;
+    size_t transition_target;
+    kilix_asset_image plate;
+    uint64_t completed_mask;
+    float transition_seconds;
+    float skip_hold_seconds;
+    bool active;
+    bool sequence;
+    bool reduced_motion;
+    bool transitioning_out;
+    bool skip_latched;
+    char state_path[4096];
+    char error[256];
+} lok_cinematic;
+
 typedef struct lok_renderer {
     ki_td_soft_renderer backend;
     ki_td_view world_view;
@@ -107,6 +149,24 @@ void lok_game_toggle_demo_damage(lok_game *game);
 void lok_game_refill(lok_game *game);
 bool lok_game_validate(const lok_game *game, char *error, size_t error_size);
 
+bool lok_cinematic_init(lok_cinematic *cinematic, const char *state_path);
+void lok_cinematic_destroy(lok_cinematic *cinematic);
+bool lok_cinematic_start(lok_cinematic *cinematic, size_t scene_index,
+                         bool sequence);
+bool lok_cinematic_start_id(lok_cinematic *cinematic, const char *scene_id,
+                            bool sequence);
+bool lok_cinematic_start_trigger(lok_cinematic *cinematic,
+                                 const char *trigger_text_id);
+void lok_cinematic_update(lok_cinematic *cinematic, const lok_input *input,
+                          float seconds);
+void lok_cinematic_cancel(lok_cinematic *cinematic);
+bool lok_cinematic_is_completed(const lok_cinematic *cinematic,
+                                const char *scene_id);
+const lok_cinematic_scene *lok_cinematic_current(
+    const lok_cinematic *cinematic);
+float lok_cinematic_plate_alpha(const lok_cinematic *cinematic);
+const char *lok_cinematic_error(const lok_cinematic *cinematic);
+
 bool lok_audio_init(lok_audio *audio, bool live);
 void lok_audio_play(lok_audio *audio, lok_audio_cue cue);
 void lok_audio_update(lok_audio *audio, float seconds);
@@ -119,6 +179,8 @@ void lok_renderer_destroy(lok_renderer *renderer);
 bool lok_renderer_assets_ready(const lok_renderer *renderer);
 const char *lok_renderer_asset_error(const lok_renderer *renderer);
 void lok_render_frame(lok_renderer *renderer, const lok_game *game);
+void lok_render_cinematic(lok_renderer *renderer,
+                          const lok_cinematic *cinematic);
 const uint8_t *lok_renderer_pixels(lok_renderer *renderer);
 size_t lok_renderer_pixel_count(const lok_renderer *renderer);
 uint64_t lok_renderer_hash(lok_renderer *renderer);

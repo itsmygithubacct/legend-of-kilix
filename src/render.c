@@ -3,6 +3,7 @@
 #include "assets.h"
 #include "kilix_ui.h"
 
+#include <ctype.h>
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -554,6 +555,226 @@ void lok_render_frame(lok_renderer *renderer, const lok_game *game)
     lok_draw_room_sprites(renderer, game);
     lok_draw_laser(renderer, game);
     lok_draw_attack_effect(renderer, game);
+}
+
+static void lok_draw_cinematic_plate(lok_renderer *renderer,
+                                     const kilix_asset_image *plate,
+                                     float alpha)
+{
+    sr_canvas *canvas;
+    int destination_width;
+    int destination_height;
+    int destination_x;
+    int destination_y;
+    int y;
+
+    if (renderer == NULL || !kilix_asset_image_is_valid(plate)) {
+        return;
+    }
+    canvas = ki_td_soft_canvas(&renderer->backend);
+    if (canvas == NULL || canvas->px == NULL) {
+        return;
+    }
+    if ((int64_t)renderer->width * (int64_t)plate->height <=
+        (int64_t)renderer->height * (int64_t)plate->width) {
+        destination_width = renderer->width;
+        destination_height = (int)((int64_t)renderer->width *
+                                   (int64_t)plate->height /
+                                   (int64_t)plate->width);
+    } else {
+        destination_height = renderer->height;
+        destination_width = (int)((int64_t)renderer->height *
+                                  (int64_t)plate->width /
+                                  (int64_t)plate->height);
+    }
+    destination_x = (renderer->width - destination_width) / 2;
+    destination_y = (renderer->height - destination_height) / 2;
+    if (alpha < 0.0f) {
+        alpha = 0.0f;
+    } else if (alpha > 1.0f) {
+        alpha = 1.0f;
+    }
+    for (y = 0; y < destination_height; ++y) {
+        uint32_t source_y =
+            (uint32_t)((int64_t)y * (int64_t)plate->height /
+                       (int64_t)destination_height);
+        const uint8_t *source_row =
+            plate->pixels + (size_t)source_y * plate->stride;
+        uint32_t *destination_row =
+            canvas->px + (size_t)(destination_y + y) *
+                         (size_t)canvas->w +
+                         (size_t)destination_x;
+        int x;
+
+        for (x = 0; x < destination_width; ++x) {
+            uint32_t source_x =
+                (uint32_t)((int64_t)x * (int64_t)plate->width /
+                           (int64_t)destination_width);
+            const uint8_t *pixel = source_row + (size_t)source_x * 4u;
+            float coverage = alpha * ((float)pixel[3] / 255.0f);
+            uint32_t red = (uint32_t)lroundf((float)pixel[0] * coverage);
+            uint32_t green =
+                (uint32_t)lroundf((float)pixel[1] * coverage);
+            uint32_t blue = (uint32_t)lroundf((float)pixel[2] * coverage);
+
+            destination_row[x] = UINT32_C(0xff000000) |
+                                 (red << 16) | (green << 8) | blue;
+        }
+    }
+}
+
+static void lok_cinematic_display_name(const char *identifier,
+                                       char *output, size_t output_size)
+{
+    size_t index;
+
+    if (output_size == 0u) {
+        return;
+    }
+    for (index = 0u;
+         identifier[index] != '\0' && index + 1u < output_size;
+         ++index) {
+        unsigned char byte = (unsigned char)identifier[index];
+        output[index] = byte == '-' ? ' ' :
+                        (char)toupper(byte);
+    }
+    output[index] = '\0';
+}
+
+static void lok_cinematic_story_lines(const char *story, int maximum_chars,
+                                      char *first, size_t first_size,
+                                      char *second, size_t second_size)
+{
+    size_t length = strlen(story);
+    size_t split;
+    size_t maximum;
+
+    first[0] = '\0';
+    second[0] = '\0';
+    if (maximum_chars < 8) {
+        maximum_chars = 8;
+    }
+    maximum = (size_t)maximum_chars;
+    if (length <= maximum) {
+        (void)snprintf(first, first_size, "%s", story);
+    } else {
+        split = maximum;
+        while (split > 0u && story[split] != ' ') {
+            split -= 1u;
+        }
+        if (split == 0u) {
+            split = maximum;
+        }
+        (void)snprintf(first, first_size, "%.*s", (int)split, story);
+        while (story[split] == ' ') {
+            split += 1u;
+        }
+        (void)snprintf(second, second_size, "%.*s", maximum_chars,
+                       story + split);
+    }
+    if (first[0] != '\0') {
+        first[0] = (char)toupper((unsigned char)first[0]);
+    }
+}
+
+static void lok_draw_cinematic_ui(lok_renderer *renderer,
+                                  const lok_cinematic *cinematic,
+                                  const lok_cinematic_scene *scene,
+                                  float alpha)
+{
+    sr_canvas *canvas = ki_td_soft_canvas(&renderer->backend);
+    char display_name[LOK_CINEMATIC_ID_SIZE];
+    char title[128];
+    char first_line[LOK_CINEMATIC_STORY_BEAT_SIZE];
+    char second_line[LOK_CINEMATIC_STORY_BEAT_SIZE];
+    const char *controls =
+        "SPACE next  LEFT previous  hold S skip  M motion  C close";
+    int scale = renderer->width >= 1000 && renderer->height >= 625 ? 2 : 1;
+    int margin = 12 * scale;
+    int panel_height;
+    int panel_y;
+    int maximum_chars;
+
+    if (canvas == NULL || scene == NULL) {
+        return;
+    }
+    maximum_chars = (renderer->width - margin * 2) /
+                    (SR_FONT_W * scale);
+    lok_cinematic_story_lines(scene->story_beat, maximum_chars, first_line,
+                              sizeof first_line, second_line,
+                              sizeof second_line);
+    panel_height = (second_line[0] != '\0' ? 92 : 74) * scale;
+    if (panel_height > renderer->height / 2) {
+        panel_height = renderer->height / 2;
+    }
+    panel_y = renderer->height - panel_height;
+    lok_cinematic_display_name(scene->id, display_name,
+                               sizeof display_name);
+    (void)snprintf(title, sizeof title, "%02u / %02zu  %s",
+                   scene->order, cinematic->scene_count, display_name);
+
+    sr_fill_rect(canvas, 0.0f, (float)panel_y,
+                 (float)renderer->width, (float)panel_height,
+                 0x071017u, 0.78f * alpha);
+    sr_fill_rect(canvas, 0.0f, (float)panel_y, (float)renderer->width,
+                 (float)scale, 0xff8b2fu, alpha);
+    sr_text_shadow(canvas, (float)margin,
+                   (float)(panel_y + 9 * scale), title,
+                   0xffa64du, alpha, scale);
+    sr_text_shadow(canvas, (float)margin,
+                   (float)(panel_y + 28 * scale), first_line,
+                   0xf4ead5u, alpha, scale);
+    if (second_line[0] != '\0') {
+        sr_text_shadow(canvas, (float)margin,
+                       (float)(panel_y + 46 * scale), second_line,
+                       0xf4ead5u, alpha, scale);
+    }
+    sr_text(canvas, (float)margin,
+            (float)(renderer->height - 18 * scale), controls,
+            0xa8c9d2u, alpha, scale);
+    if (cinematic->reduced_motion) {
+        const char *label = "REDUCED MOTION";
+        int label_width = sr_text_width(label, scale);
+
+        sr_text_shadow(canvas,
+                       (float)(renderer->width - margin - label_width),
+                       (float)(9 * scale), label, 0x69eaffu,
+                       alpha, scale);
+    }
+    if (cinematic->skip_hold_seconds > 0.0f) {
+        float progress = cinematic->skip_hold_seconds /
+                         LOK_CINEMATIC_SKIP_HOLD_SECONDS;
+        float bar_width = (float)(renderer->width - margin * 2);
+
+        if (progress > 1.0f) {
+            progress = 1.0f;
+        }
+        sr_fill_rect(canvas, (float)margin, (float)(panel_y - 7 * scale),
+                     bar_width, (float)(3 * scale), 0x10242du,
+                     0.9f * alpha);
+        sr_fill_rect(canvas, (float)margin, (float)(panel_y - 7 * scale),
+                     bar_width * progress, (float)(3 * scale),
+                     0x69eaffu, alpha);
+    }
+}
+
+void lok_render_cinematic(lok_renderer *renderer,
+                          const lok_cinematic *cinematic)
+{
+    const lok_cinematic_scene *scene;
+    float alpha;
+
+    if (renderer == NULL || cinematic == NULL || !cinematic->active) {
+        return;
+    }
+    scene = lok_cinematic_current(cinematic);
+    if (scene == NULL) {
+        return;
+    }
+    alpha = lok_cinematic_plate_alpha(cinematic);
+    ki_td_soft_clear(&renderer->backend, 0x030609u);
+    lok_draw_cinematic_plate(renderer, &cinematic->plate, alpha);
+    lok_draw_cinematic_ui(renderer, cinematic, scene, alpha);
 }
 
 const uint8_t *lok_renderer_pixels(lok_renderer *renderer)

@@ -119,6 +119,7 @@
     "portraits": 12,
     "terrain_tiles": 192,
     "regional_landscapes": 12,
+    "cinematic_scenes": 11,
     "minigame_playfields": 3,
     "world_maps": 2
   },
@@ -428,6 +429,105 @@
       "mode": "RGB",
       "alpha_required": false,
       "sha256": "2429b585023f5d93ffdeeeaa64e7180d53a7415543915879f40ec40ca2c41b34"
+    },
+    {
+      "path": "assets/graphics/cinematics/01-opening-crash.png",
+      "role": "cinematic scene: Kilix crash-lands as the Hearthmarket beacon turns cold",
+      "width": 1280,
+      "height": 800,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "e4ed70d236b461dc5e69afb7661d0172b53da74b6b32087526af963c1251df1a"
+    },
+    {
+      "path": "assets/graphics/cinematics/02-cold-spark-vision.png",
+      "role": "cinematic scene: the Echo Scanner reveals Venn's fragmented warning",
+      "width": 1280,
+      "height": 800,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "e520bca1926b3c3d6544bf117c061ba6ecff02b3db3d71db98b622caa827b35f"
+    },
+    {
+      "path": "assets/graphics/cinematics/03-sootbloom-restored.png",
+      "role": "cinematic scene: the freed Rootglass Hart permits living paths to grow",
+      "width": 1280,
+      "height": 800,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "d8ea2e8a7922830dd8d7efcd0ea8348417bed800871c182be29eb0ec04dc2d33"
+    },
+    {
+      "path": "assets/graphics/cinematics/04-copperwash-restored.png",
+      "role": "cinematic scene: the Tidecoil Leviathan restores two Delta currents",
+      "width": 1280,
+      "height": 800,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "a50711da9d9c96d60fe681e563fac8a22a282e331d722330384db71ff9940702"
+    },
+    {
+      "path": "assets/graphics/cinematics/05-glasswind-restored.png",
+      "role": "cinematic scene: the Bellows Colossus settles into a sheltering windbreak",
+      "width": 1280,
+      "height": 800,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "19fda58694d20135edf9a3e8a11ff2f3d5c25a37eba290e883b5d660c885cd03"
+    },
+    {
+      "path": "assets/graphics/cinematics/06-venn-rescue.png",
+      "role": "cinematic scene: Kilix reaches the living Venn at Parallax Station",
+      "width": 1280,
+      "height": 800,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "0ef9e6cd4fe955fb20e9b88bcf2b98e94ee7f5ba7dbd0cde52a72d8c93c769e6"
+    },
+    {
+      "path": "assets/graphics/cinematics/07-cinderrail-restored.png",
+      "role": "cinematic scene: the Furnace Choir separates into six living voices",
+      "width": 1280,
+      "height": 800,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "654bacb5378af9d3b3b0b2f9ffe2c7e1ff9ec842e2e8a35fc7bf760702ca5478"
+    },
+    {
+      "path": "assets/graphics/cinematics/08-frostline-restored.png",
+      "role": "cinematic scene: the Aurora Crown Roc chooses a new flight",
+      "width": 1280,
+      "height": 800,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "be8aa7ac9a5fccdd2beea5aead42bf3c9c38734640a8e83a35644535580d5845"
+    },
+    {
+      "path": "assets/graphics/cinematics/09-null-hearth-confrontation.png",
+      "role": "cinematic scene: Kilix confronts the Null Hearth Sovereign",
+      "width": 1280,
+      "height": 800,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "3faf249a07a2426cd01689db25670789a7d1596403aea88d60521e2424396a1c"
+    },
+    {
+      "path": "assets/graphics/cinematics/10-common-hearth-ignition.png",
+      "role": "cinematic scene: Kilix shares his fire with six distinct relay rhythms",
+      "width": 1280,
+      "height": 800,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "072284861d55d2eee9b4fdf5300e20d0a316ed98949e4aab82dde60c94f46a72"
+    },
+    {
+      "path": "assets/graphics/cinematics/11-epilogue-departure.png",
+      "role": "cinematic scene: the repaired skiff departs a warm connected frontier",
+      "width": 1280,
+      "height": 800,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "ffcdee9ddef96efa75d1e0a8c6324386aa8dbc393651aeaa4016ea8bade81f05"
     }
   ],
   "renderer_bundle": {
@@ -799,6 +899,105 @@
       "sha256": "09c4d42eff2a28d71665b34a6c194cd524a52feae77d58404463e129bf888297"
     },
     {
+      "path": "assets/graphics/source/cinematics/01-opening-crash-master.png",
+      "role": "retained authoring master",
+      "width": 1586,
+      "height": 992,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "3a0792f1586d47462f4e8f27fec93bdb142168da71c48347e5418679c73222bf"
+    },
+    {
+      "path": "assets/graphics/source/cinematics/02-cold-spark-vision-master.png",
+      "role": "retained authoring master",
+      "width": 1586,
+      "height": 992,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "62cc5b19eea2b65b5bb6aa509e09fe0958db92da3929bc2523836a075bffd311"
+    },
+    {
+      "path": "assets/graphics/source/cinematics/03-sootbloom-restored-master.png",
+      "role": "retained authoring master",
+      "width": 1586,
+      "height": 992,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "29cf12c89b4c42cdade82d5f62e2a283201a049c37ffd41bbe226e2685fe00e8"
+    },
+    {
+      "path": "assets/graphics/source/cinematics/04-copperwash-restored-master.png",
+      "role": "retained authoring master",
+      "width": 1586,
+      "height": 992,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "693d6478906302e5d13e785efe042a40cf5309fc463f11d44088fc3a2473f385"
+    },
+    {
+      "path": "assets/graphics/source/cinematics/05-glasswind-restored-master.png",
+      "role": "retained authoring master",
+      "width": 1586,
+      "height": 992,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "90735c5a017f79a7c5d9dea2bf2a377914b4558c5bd9aa5ccacae47191fb4a73"
+    },
+    {
+      "path": "assets/graphics/source/cinematics/06-venn-rescue-master.png",
+      "role": "retained authoring master",
+      "width": 1586,
+      "height": 992,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "e6915e7b2f1bb2223f8443e554b3abf98bc574a3c952af42758d552c267d676a"
+    },
+    {
+      "path": "assets/graphics/source/cinematics/07-cinderrail-restored-master.png",
+      "role": "retained authoring master",
+      "width": 1586,
+      "height": 992,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "4df612f13a9120065ae94d5c91d0d3197197c461849d98a3adf01d7d1074a355"
+    },
+    {
+      "path": "assets/graphics/source/cinematics/08-frostline-restored-master.png",
+      "role": "retained authoring master",
+      "width": 1586,
+      "height": 992,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "9411005289aabea9caa0624858d52509557515ccc489e3f7341095b94156b913"
+    },
+    {
+      "path": "assets/graphics/source/cinematics/09-null-hearth-confrontation-master.png",
+      "role": "retained authoring master",
+      "width": 1586,
+      "height": 992,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "e08aed5a6b69d3383c7122947467a111bcb9d0bd7605abef58f6473c889e4c72"
+    },
+    {
+      "path": "assets/graphics/source/cinematics/10-common-hearth-ignition-master.png",
+      "role": "retained authoring master",
+      "width": 1586,
+      "height": 992,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "721e1f16a88bf8869172f704d19e8554c74f815617ed9385fc76f0d0fe0a012e"
+    },
+    {
+      "path": "assets/graphics/source/cinematics/11-epilogue-departure-master.png",
+      "role": "retained authoring master",
+      "width": 1586,
+      "height": 992,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "322c1566664c4bbcb683bd8354df231a2f16046d9b1448769bc4af2bbbc3af02"
+    },
+    {
       "path": "assets/graphics/source/effects/vfx-chroma.png",
       "role": "retained authoring master",
       "width": 1512,
@@ -955,7 +1154,8 @@
   "indexes": {
     "atlas_index": "assets/graphics/atlases/index.json",
     "player_clips": "assets/graphics/atlases/player.json",
-    "renderer_bundle": "assets/graphics/runtime/index.json"
+    "renderer_bundle": "assets/graphics/runtime/index.json",
+    "cinematic_scenes": "assets/graphics/cinematics/index.json"
   },
   "compiler": "tools/compile_graphics.py"
 }

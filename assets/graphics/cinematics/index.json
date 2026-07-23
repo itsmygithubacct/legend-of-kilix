@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 800
+  },
+  "scenes": [
+    {
+      "id": "opening-crash",
+      "order": 1,
+      "image": "cinematics/01-opening-crash.png",
+      "width": 1280,
+      "height": 800,
+      "trigger_text_id": "intro.crash.01",
+      "story_beat": "Kilix crash-lands as the Hearthmarket beacon turns cold"
+    },
+    {
+      "id": "cold-spark-vision",
+      "order": 2,
+      "image": "cinematics/02-cold-spark-vision.png",
+      "width": 1280,
+      "height": 800,
+      "trigger_text_id": "coldspark.signal.01",
+      "story_beat": "the Echo Scanner reveals Venn's fragmented warning"
+    },
+    {
+      "id": "sootbloom-restored",
+      "order": 3,
+      "image": "cinematics/03-sootbloom-restored.png",
+      "width": 1280,
+      "height": 800,
+      "trigger_text_id": "boss.rootglass.defeat.01",
+      "story_beat": "the freed Rootglass Hart permits living paths to grow"
+    },
+    {
+      "id": "copperwash-restored",
+      "order": 4,
+      "image": "cinematics/04-copperwash-restored.png",
+      "width": 1280,
+      "height": 800,
+      "trigger_text_id": "boss.tidecoil.defeat.01",
+      "story_beat": "the Tidecoil Leviathan restores two Delta currents"
+    },
+    {
+      "id": "glasswind-restored",
+      "order": 5,
+      "image": "cinematics/05-glasswind-restored.png",
+      "width": 1280,
+      "height": 800,
+      "trigger_text_id": "boss.bellows.defeat.01",
+      "story_beat": "the Bellows Colossus settles into a sheltering windbreak"
+    },
+    {
+      "id": "venn-rescue",
+      "order": 6,
+      "image": "cinematics/06-venn-rescue.png",
+      "width": 1280,
+      "height": 800,
+      "trigger_text_id": "parallax.venn.01",
+      "story_beat": "Kilix reaches the living Venn at Parallax Station"
+    },
+    {
+      "id": "cinderrail-restored",
+      "order": 7,
+      "image": "cinematics/07-cinderrail-restored.png",
+      "width": 1280,
+      "height": 800,
+      "trigger_text_id": "boss.choir.defeat.01",
+      "story_beat": "the Furnace Choir separates into six living voices"
+    },
+    {
+      "id": "frostline-restored",
+      "order": 8,
+      "image": "cinematics/08-frostline-restored.png",
+      "width": 1280,
+      "height": 800,
+      "trigger_text_id": "boss.roc.defeat.01",
+      "story_beat": "the Aurora Crown Roc chooses a new flight"
+    },
+    {
+      "id": "null-hearth-confrontation",
+      "order": 9,
+      "image": "cinematics/09-null-hearth-confrontation.png",
+      "width": 1280,
+      "height": 800,
+      "trigger_text_id": "boss.sovereign.title",
+      "story_beat": "Kilix confronts the Null Hearth Sovereign"
+    },
+    {
+      "id": "common-hearth-ignition",
+      "order": 10,
+      "image": "cinematics/10-common-hearth-ignition.png",
+      "width": 1280,
+      "height": 800,
+      "trigger_text_id": "ending.kilix.01",
+      "story_beat": "Kilix shares his fire with six distinct relay rhythms"
+    },
+    {
+      "id": "epilogue-departure",
+      "order": 11,
+      "image": "cinematics/11-epilogue-departure.png",
+      "width": 1280,
+      "height": 800,
+      "trigger_text_id": "epilogue.rook.01",
+      "story_beat": "the repaired skiff departs a warm connected frontier"
+    }
+  ]
+}

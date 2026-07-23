@@ -11,7 +11,9 @@ static void lok_print_usage(FILE *stream, const char *program)
 {
     (void)fprintf(stream,
                   "usage: %s [--help | --smoke-test | --audio-test | "
-                  "--snapshot FILE]\n",
+                  "--snapshot FILE | --cinematic [SCENE|all] | "
+                  "--cinematic-test | "
+                  "--cinematic-snapshot SCENE FILE]\n",
                   program);
 }
 
@@ -59,6 +61,123 @@ static int lok_headless_run(const char *snapshot_path)
     return hash == 0u ? 1 : 0;
 }
 
+static int lok_cinematic_headless_test(void)
+{
+    lok_cinematic cinematic;
+    lok_renderer renderer;
+    uint64_t hashes[LOK_CINEMATIC_MAX_SCENES];
+    uint64_t aggregate = UINT64_C(1469598103934665603);
+    size_t maximum_decoded = 0u;
+    size_t index;
+
+    (void)memset(&cinematic, 0, sizeof cinematic);
+    if (!lok_cinematic_init(&cinematic, "")) {
+        (void)fprintf(stderr, "legend-of-kilix: %s\n",
+                      lok_cinematic_error(&cinematic));
+        return 1;
+    }
+    if (!lok_renderer_init(&renderer, 640, 400)) {
+        (void)fprintf(stderr,
+                      "legend-of-kilix: renderer initialization failed\n");
+        lok_cinematic_destroy(&cinematic);
+        return 1;
+    }
+    for (index = 0u; index < cinematic.scene_count; ++index) {
+        size_t prior;
+
+        cinematic.reduced_motion = true;
+        if (!lok_cinematic_start(&cinematic, index, false) ||
+            !kilix_asset_image_is_valid(&cinematic.plate) ||
+            cinematic.plate.width != cinematic.scenes[index].width ||
+            cinematic.plate.height != cinematic.scenes[index].height) {
+            (void)fprintf(stderr, "legend-of-kilix: %s\n",
+                          lok_cinematic_error(&cinematic));
+            lok_renderer_destroy(&renderer);
+            lok_cinematic_destroy(&cinematic);
+            return 1;
+        }
+        if (cinematic.plate.byte_count > maximum_decoded) {
+            maximum_decoded = cinematic.plate.byte_count;
+        }
+        lok_render_cinematic(&renderer, &cinematic);
+        hashes[index] = lok_renderer_hash(&renderer);
+        if (hashes[index] == 0u) {
+            (void)fprintf(stderr,
+                          "legend-of-kilix: empty cinematic frame\n");
+            lok_renderer_destroy(&renderer);
+            lok_cinematic_destroy(&cinematic);
+            return 1;
+        }
+        for (prior = 0u; prior < index; ++prior) {
+            if (hashes[index] == hashes[prior]) {
+                (void)fprintf(stderr,
+                              "legend-of-kilix: duplicate cinematic frame\n");
+                lok_renderer_destroy(&renderer);
+                lok_cinematic_destroy(&cinematic);
+                return 1;
+            }
+        }
+        aggregate ^= hashes[index];
+        aggregate *= UINT64_C(1099511628211);
+        lok_cinematic_cancel(&cinematic);
+        if (kilix_asset_image_is_valid(&cinematic.plate)) {
+            (void)fprintf(stderr,
+                          "legend-of-kilix: cinematic plate was retained\n");
+            lok_renderer_destroy(&renderer);
+            lok_cinematic_destroy(&cinematic);
+            return 1;
+        }
+    }
+    (void)printf("PASS: cinematic-scenes=%zu max-decoded-bytes=%zu "
+                 "sequence-hash=%016llx\n",
+                 cinematic.scene_count, maximum_decoded,
+                 (unsigned long long)aggregate);
+    lok_renderer_destroy(&renderer);
+    lok_cinematic_destroy(&cinematic);
+    return 0;
+}
+
+static int lok_cinematic_snapshot(const char *scene_id, const char *path)
+{
+    lok_cinematic cinematic;
+    lok_renderer renderer;
+    uint64_t hash;
+
+    (void)memset(&cinematic, 0, sizeof cinematic);
+    if (!lok_cinematic_init(&cinematic, "")) {
+        (void)fprintf(stderr, "legend-of-kilix: %s\n",
+                      lok_cinematic_error(&cinematic));
+        return 1;
+    }
+    cinematic.reduced_motion = true;
+    if (!lok_cinematic_start_id(&cinematic, scene_id, false)) {
+        (void)fprintf(stderr, "legend-of-kilix: %s\n",
+                      lok_cinematic_error(&cinematic));
+        lok_cinematic_destroy(&cinematic);
+        return 1;
+    }
+    if (!lok_renderer_init(&renderer, 1280, 800)) {
+        (void)fprintf(stderr,
+                      "legend-of-kilix: renderer initialization failed\n");
+        lok_cinematic_destroy(&cinematic);
+        return 1;
+    }
+    lok_render_cinematic(&renderer, &cinematic);
+    hash = lok_renderer_hash(&renderer);
+    if (!lok_renderer_write_ppm(&renderer, path)) {
+        (void)fprintf(stderr, "legend-of-kilix: could not write %s: %s\n",
+                      path, strerror(errno));
+        lok_renderer_destroy(&renderer);
+        lok_cinematic_destroy(&cinematic);
+        return 1;
+    }
+    (void)printf("PASS: cinematic=%s frame_hash=%016llx snapshot=%s\n",
+                 scene_id, (unsigned long long)hash, path);
+    lok_renderer_destroy(&renderer);
+    lok_cinematic_destroy(&cinematic);
+    return hash == 0u ? 1 : 0;
+}
+
 static void lok_merge_pending_input(lok_input *pending,
                                     const lok_input *current)
 {
@@ -66,18 +185,42 @@ static void lok_merge_pending_input(lok_input *pending,
     pending->move_y = current->move_y;
     pending->attack_pressed = pending->attack_pressed ||
                               current->attack_pressed;
+    pending->cinematic_confirm_pressed =
+        pending->cinematic_confirm_pressed ||
+        current->cinematic_confirm_pressed;
+    pending->cinematic_previous_pressed =
+        pending->cinematic_previous_pressed ||
+        current->cinematic_previous_pressed;
+    pending->cinematic_gallery_pressed =
+        pending->cinematic_gallery_pressed ||
+        current->cinematic_gallery_pressed;
+    pending->cinematic_cancel_pressed =
+        pending->cinematic_cancel_pressed ||
+        current->cinematic_cancel_pressed;
+    pending->cinematic_motion_pressed =
+        pending->cinematic_motion_pressed ||
+        current->cinematic_motion_pressed;
+    pending->cinematic_skip_held = current->cinematic_skip_held;
 }
 
 static void lok_consume_edge_input(lok_input *input)
 {
     input->attack_pressed = false;
+    input->cinematic_confirm_pressed = false;
+    input->cinematic_previous_pressed = false;
+    input->cinematic_gallery_pressed = false;
+    input->cinematic_cancel_pressed = false;
+    input->cinematic_motion_pressed = false;
 }
 
-static int lok_interactive_run(void)
+static int lok_interactive_run(const char *requested_scene,
+                               bool requested_sequence,
+                               bool force_cinematic)
 {
     kilix_game_signal_scope signals;
     lok_game game;
     lok_audio audio;
+    lok_cinematic cinematic;
     lok_renderer renderer;
     lok_input current_input;
     lok_input pending_input;
@@ -86,12 +229,14 @@ static int lok_interactive_run(void)
     bool quit_requested = false;
     bool first_frame = true;
     uint64_t last_presented_step = UINT64_MAX;
+    uint64_t runtime_step = 0u;
     int width;
     int height;
     bool stopped_by_signal;
 
     (void)memset(&signals, 0, sizeof signals);
     (void)memset(&audio, 0, sizeof audio);
+    (void)memset(&cinematic, 0, sizeof cinematic);
     if (!lok_terminal_start(&width, &height)) {
         (void)fprintf(stderr, "legend-of-kilix: terminal start failed: %s\n",
                       strerror(errno));
@@ -118,13 +263,59 @@ static int lok_interactive_run(void)
         (void)fprintf(stderr, "legend-of-kilix: audio initialization failed\n");
         return 1;
     }
+    if (!lok_cinematic_init(&cinematic, NULL)) {
+        lok_audio_shutdown(&audio);
+        lok_renderer_destroy(&renderer);
+        lok_terminal_stop();
+        kilix_game_signals_restore(&signals);
+        (void)fprintf(stderr, "legend-of-kilix: %s\n",
+                      lok_cinematic_error(&cinematic));
+        return 1;
+    }
 
     lok_game_init(&game);
+    if (force_cinematic) {
+        bool started = requested_sequence ?
+                       lok_cinematic_start(&cinematic, 0u, true) :
+                       lok_cinematic_start_id(&cinematic, requested_scene,
+                                              false);
+
+        if (!started) {
+            char cinematic_error[256];
+
+            (void)snprintf(cinematic_error, sizeof cinematic_error, "%s",
+                           lok_cinematic_error(&cinematic));
+            lok_cinematic_destroy(&cinematic);
+            lok_audio_shutdown(&audio);
+            lok_renderer_destroy(&renderer);
+            lok_terminal_stop();
+            kilix_game_signals_restore(&signals);
+            (void)fprintf(stderr, "legend-of-kilix: %s\n",
+                          cinematic_error);
+            return 1;
+        }
+    } else if (!lok_cinematic_is_completed(&cinematic,
+                                            "opening-crash") &&
+               !lok_cinematic_start_id(&cinematic, "opening-crash",
+                                       false)) {
+        char cinematic_error[256];
+
+        (void)snprintf(cinematic_error, sizeof cinematic_error, "%s",
+                       lok_cinematic_error(&cinematic));
+        lok_cinematic_destroy(&cinematic);
+        lok_audio_shutdown(&audio);
+        lok_renderer_destroy(&renderer);
+        lok_terminal_stop();
+        kilix_game_signals_restore(&signals);
+        (void)fprintf(stderr, "legend-of-kilix: %s\n", cinematic_error);
+        return 1;
+    }
     (void)memset(&pending_input, 0, sizeof pending_input);
     kilix_game_clock_options_init(&clock_options);
     clock_options.step_ns = KILIX_GAME_NANOSECONDS_PER_SECOND /
                             LOK_SIMULATION_HZ;
     if (!kilix_game_clock_init(&clock, &clock_options)) {
+        lok_cinematic_destroy(&cinematic);
         lok_audio_shutdown(&audio);
         lok_renderer_destroy(&renderer);
         lok_terminal_stop();
@@ -143,16 +334,29 @@ static int lok_interactive_run(void)
         if (!lok_terminal_poll(&current_input, &quit_requested)) {
             break;
         }
-        if (current_input.toggle_emitter_pressed) {
+        if (!cinematic.active &&
+            current_input.cinematic_cancel_pressed) {
+            quit_requested = true;
+            current_input.cinematic_cancel_pressed = false;
+        }
+        if (!cinematic.active &&
+            current_input.cinematic_gallery_pressed) {
+            if (!lok_cinematic_start(&cinematic, 0u, true)) {
+                break;
+            }
+            current_input.cinematic_gallery_pressed = false;
+            first_frame = true;
+        }
+        if (!cinematic.active && current_input.toggle_emitter_pressed) {
             lok_game_toggle_emitter(&game);
             lok_audio_play(&audio, LOK_AUDIO_EMITTER);
         }
-        if (current_input.damage_pressed) {
+        if (!cinematic.active && current_input.damage_pressed) {
             lok_game_toggle_demo_damage(&game);
             lok_audio_play(&audio, game.vitality < game.maximum_vitality ?
                                    LOK_AUDIO_HURT : LOK_AUDIO_REFILL);
         }
-        if (current_input.refill_pressed) {
+        if (!cinematic.active && current_input.refill_pressed) {
             lok_game_refill(&game);
             lok_audio_play(&audio, LOK_AUDIO_REFILL);
         }
@@ -161,15 +365,25 @@ static int lok_interactive_run(void)
         now = kilix_game_monotonic_ns();
         frame = kilix_game_clock_advance(&clock, now);
         for (step = 0u; step < frame.steps; ++step) {
-            bool attack_ready = pending_input.attack_pressed &&
-                                game.attack_cooldown <= LOK_TICK_SECONDS;
-            lok_game_update(&game, &pending_input, LOK_TICK_SECONDS);
-            if (attack_ready)
-                lok_audio_play(&audio,
-                    game.last_attack == LOK_ATTACK_LASER ?
-                    LOK_AUDIO_LASER : LOK_AUDIO_RIFLE_BUTT);
+            if (cinematic.active) {
+                lok_cinematic_update(&cinematic, &pending_input,
+                                     LOK_TICK_SECONDS);
+            } else {
+                bool attack_ready = pending_input.attack_pressed &&
+                                    game.attack_cooldown <=
+                                    LOK_TICK_SECONDS;
+
+                lok_game_update(&game, &pending_input, LOK_TICK_SECONDS);
+                if (attack_ready) {
+                    lok_audio_play(
+                        &audio,
+                        game.last_attack == LOK_ATTACK_LASER ?
+                        LOK_AUDIO_LASER : LOK_AUDIO_RIFLE_BUTT);
+                }
+            }
             lok_audio_update(&audio, LOK_TICK_SECONDS);
             lok_consume_edge_input(&pending_input);
+            runtime_step += 1u;
         }
 
         if (lok_terminal_check_resize(&resized_width, &resized_height)) {
@@ -183,17 +397,21 @@ static int lok_interactive_run(void)
         }
 
         if (first_frame ||
-            game.simulation_tick / 2u != last_presented_step / 2u) {
+            runtime_step / 2u != last_presented_step / 2u) {
             const uint8_t *pixels;
 
-            lok_render_frame(&renderer, &game);
+            if (cinematic.active) {
+                lok_render_cinematic(&renderer, &cinematic);
+            } else {
+                lok_render_frame(&renderer, &game);
+            }
             pixels = lok_renderer_pixels(&renderer);
             if (pixels == NULL ||
                 !lok_terminal_present(pixels, width, height)) {
                 break;
             }
             first_frame = false;
-            last_presented_step = game.simulation_tick;
+            last_presented_step = runtime_step;
         }
 
         if (frame.steps == 0u) {
@@ -202,6 +420,7 @@ static int lok_interactive_run(void)
     }
 
     stopped_by_signal = kilix_game_signals_requested(&signals);
+    lok_cinematic_destroy(&cinematic);
     lok_audio_shutdown(&audio);
     lok_renderer_destroy(&renderer);
     lok_terminal_stop();
@@ -212,7 +431,7 @@ static int lok_interactive_run(void)
 int main(int argc, char **argv)
 {
     if (argc == 1) {
-        return lok_interactive_run();
+        return lok_interactive_run(NULL, false, false);
     }
     if (argc == 2 && strcmp(argv[1], "--help") == 0) {
         lok_print_usage(stdout, argv[0]);
@@ -229,8 +448,24 @@ int main(int argc, char **argv)
                      cues, variants);
         return 0;
     }
+    if (argc == 2 && strcmp(argv[1], "--cinematic-test") == 0) {
+        return lok_cinematic_headless_test();
+    }
+    if (argc == 2 && strcmp(argv[1], "--cinematic") == 0) {
+        return lok_interactive_run(NULL, true, true);
+    }
     if (argc == 3 && strcmp(argv[1], "--snapshot") == 0) {
         return lok_headless_run(argv[2]);
+    }
+    if (argc == 3 && strcmp(argv[1], "--cinematic") == 0) {
+        if (strcmp(argv[2], "all") == 0) {
+            return lok_interactive_run(NULL, true, true);
+        }
+        return lok_interactive_run(argv[2], false, true);
+    }
+    if (argc == 4 &&
+        strcmp(argv[1], "--cinematic-snapshot") == 0) {
+        return lok_cinematic_snapshot(argv[2], argv[3]);
     }
     lok_print_usage(stderr, argv[0]);
     return 2;

@@ -28,6 +28,11 @@ The current baseline establishes:
 - a complete first-pass production graphics library with exact runtime atlases,
   paired world maps/landscapes, tiles, UI, portraits, effects, title art, and
   minigame playfields;
+- eleven 1280×800 illustrated cinematic plates covering the opening, regional
+  releases, midpoint rescue, finale, and departure;
+- an indexed native cinematic player with trigger lookup, lazy one-plate
+  decoding, 16:10 letterboxing, separate caption/prompt UI, deterministic
+  fades, reduced motion, deliberate hold-to-skip, and completion persistence;
 - a complete generated production-audio bank with deterministic variations,
   regional ambience, and an original adaptive scene-score motif;
 - semantic runtime playback for rifle-butt, laser, hurt, emitter, and refill
@@ -35,12 +40,14 @@ The current baseline establishes:
 - a headless smoke test, render snapshot command, unit tests, dependency-pin
   checks, and single-raster linkage verification.
 
-The runtime renderer now resolves seven production PNG atlases through the
-versioned graphics manifest and a bounded `kilix-assets` cache. Decoding and
-allocation happen once during renderer initialization, never per frame.
-Expanded gameplay content, audio
-scenes, saves, world loading, actor simulation, lairs, minigame rules,
-and menus remain future production work.
+The runtime renderer resolves seven production PNG atlases through the
+versioned graphics manifest and a bounded `kilix-assets` cache. Atlas decoding
+and allocation happen once during renderer initialization. The cinematic
+player reads its separate versioned index and owns only the active plate,
+releasing it on advance or return to gameplay; the peak decoded cinematic
+allocation is 4,096,000 bytes. Expanded gameplay content, full campaign saves,
+world loading, actor simulation, lairs, minigame rules, and menus remain future
+production work.
 
 ## Dependencies
 
@@ -113,13 +120,22 @@ Optional commands:
 ```sh
 ./legend-of-kilix --smoke-test
 ./legend-of-kilix --audio-test
+./legend-of-kilix --cinematic-test
+./legend-of-kilix --cinematic
+./legend-of-kilix --cinematic opening-crash
+./legend-of-kilix --cinematic-snapshot opening-crash build/opening.ppm
 ./legend-of-kilix --snapshot build/skeleton.ppm
 make test-deps
 ```
 
 The snapshot command writes a PPM from the production-asset renderer without
-opening a terminal. `make test-deps` runs the upstream shared-library suites in
-addition to the normal game tests.
+opening a terminal. The cinematic test decodes, renders, hashes, and releases
+all eleven plates without writing completion state. `--cinematic` opens the
+complete ordered gallery; passing a stable scene ID opens only that scene.
+The cinematic snapshot command writes a full 1280×800 composited runtime frame
+without opening a terminal.
+`make test-deps` runs the upstream shared-library suites in addition to the
+normal game tests.
 
 ## Run
 
@@ -137,13 +153,26 @@ Controls in the skeleton:
 - H: toggle between full and damaged vitality to demonstrate laser fallback.
 - E: toggle the Beam Emitter for development testing.
 - R: refill vitality and rifle charge.
-- Q or Escape: quit.
+- C: open or close the ordered cinematic gallery.
+- Q: quit. Escape closes an active cinematic, or quits from gameplay.
+
+Cinematic controls:
+
+- Space, Z, Enter, or Right: complete the current scene and advance.
+- Left: return to the previous gallery scene.
+- Hold S for 0.75 seconds: deliberately skip while committing the same
+  completion flag as normal advance.
+- M: toggle reduced motion; transitions become immediate.
+- C or Escape: close without marking the current scene complete.
 
 Set `KILIX_MAX_W` and `KILIX_MAX_H` to cap framebuffer dimensions. Set
 `KILIX_SKIP_PROBE=1` only when intentionally bypassing the graphics capability
 probe. The game resolves `assets/graphics/manifest.json` and its PNG paths
 relative to the working directory by default; set `LOK_ASSET_ROOT` to an
-alternate project/package root.
+alternate project/package root. Cinematic completion IDs are stored under the
+platform state directory (`$XDG_STATE_HOME/legend-of-kilix` or
+`$HOME/.local/state/legend-of-kilix`). `LOK_CINEMATIC_STATE` can select an
+alternate file; set it to `off` for a stateless session.
 
 ## Production layout
 
@@ -173,6 +202,8 @@ The graphics library currently contains:
 - three 64-tile terrain/interior/lair sheets at native 32×32 cells;
 - two corresponding 512×352 world maps and three 512×352 minigame fields;
 - six matched Hearthside/Echo regional landscape pairs at 1280×800;
+- eleven 1280×800 cinematic plates with a stable story-trigger index and
+  generated contact sheet;
 - a modular HUD/menu/minigame kit, separate wordmark, title background, and
   composited title screen.
 
@@ -180,6 +211,10 @@ The live room renderer uses the shared schema in `manifest.json` to select
 seven PNG atlases: player, Hearthside terrain, props, NPCs, enemies, items, and
 effects. `kilix-assets` validates dimensions and grids, owns their decoded
 straight-alpha RGBA8 pixels, and exposes atlas regions to the renderer.
+The native cinematic state reads `cinematics/index.json`, resolves stable scene
+and trigger IDs, and decodes one indexed 1280×800 PNG through `kilix-assets`.
+It pauses the fixed-step actor update while active and resumes the unchanged
+game state after the return fade.
 `runtime/index.json` and the seven `LOKRGBA1` files remain deterministic,
 verified interoperability exports; the game no longer depends on them.
 
@@ -191,6 +226,8 @@ for prompt families and the clean-room record, and
 [`assets/graphics/manifest.json`](assets/graphics/manifest.json) for exact
 dimensions and hashes. The overview contact sheet is
 [`assets/graphics/previews/graphics-contact-sheet.png`](assets/graphics/previews/graphics-contact-sheet.png).
+The cinematic overview is
+[`assets/graphics/previews/cinematics-contact-sheet.png`](assets/graphics/previews/cinematics-contact-sheet.png).
 
 ## Audio library
 

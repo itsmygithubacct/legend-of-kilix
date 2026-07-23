@@ -122,6 +122,75 @@ PORTRAIT_NAMES = (
     "tortoise_cartographer", "lynx_echo_researcher",
 )
 
+CINEMATIC_SCENES = (
+    {
+        "id": "opening-crash",
+        "file": "01-opening-crash",
+        "trigger_text_id": "intro.crash.01",
+        "story_beat": "Kilix crash-lands as the Hearthmarket beacon turns cold",
+    },
+    {
+        "id": "cold-spark-vision",
+        "file": "02-cold-spark-vision",
+        "trigger_text_id": "coldspark.signal.01",
+        "story_beat": "the Echo Scanner reveals Venn's fragmented warning",
+    },
+    {
+        "id": "sootbloom-restored",
+        "file": "03-sootbloom-restored",
+        "trigger_text_id": "boss.rootglass.defeat.01",
+        "story_beat": "the freed Rootglass Hart permits living paths to grow",
+    },
+    {
+        "id": "copperwash-restored",
+        "file": "04-copperwash-restored",
+        "trigger_text_id": "boss.tidecoil.defeat.01",
+        "story_beat": "the Tidecoil Leviathan restores two Delta currents",
+    },
+    {
+        "id": "glasswind-restored",
+        "file": "05-glasswind-restored",
+        "trigger_text_id": "boss.bellows.defeat.01",
+        "story_beat": "the Bellows Colossus settles into a sheltering windbreak",
+    },
+    {
+        "id": "venn-rescue",
+        "file": "06-venn-rescue",
+        "trigger_text_id": "parallax.venn.01",
+        "story_beat": "Kilix reaches the living Venn at Parallax Station",
+    },
+    {
+        "id": "cinderrail-restored",
+        "file": "07-cinderrail-restored",
+        "trigger_text_id": "boss.choir.defeat.01",
+        "story_beat": "the Furnace Choir separates into six living voices",
+    },
+    {
+        "id": "frostline-restored",
+        "file": "08-frostline-restored",
+        "trigger_text_id": "boss.roc.defeat.01",
+        "story_beat": "the Aurora Crown Roc chooses a new flight",
+    },
+    {
+        "id": "null-hearth-confrontation",
+        "file": "09-null-hearth-confrontation",
+        "trigger_text_id": "boss.sovereign.title",
+        "story_beat": "Kilix confronts the Null Hearth Sovereign",
+    },
+    {
+        "id": "common-hearth-ignition",
+        "file": "10-common-hearth-ignition",
+        "trigger_text_id": "ending.kilix.01",
+        "story_beat": "Kilix shares his fire with six distinct relay rhythms",
+    },
+    {
+        "id": "epilogue-departure",
+        "file": "11-epilogue-departure",
+        "trigger_text_id": "epilogue.rook.01",
+        "story_beat": "the repaired skiff departs a warm connected frontier",
+    },
+)
+
 TILESET_ROWS = {
     "hearthside-overworld": (
         "embercross", "sootbloom", "copperwash", "glasswind",
@@ -530,6 +599,36 @@ def compile_scenes(wordmark: Image.Image) -> None:
     save_png(background.convert("RGB"), GRAPHICS / "backgrounds" / "title-screen.png")
 
 
+def compile_cinematics() -> None:
+    entries: list[dict[str, Any]] = []
+    for order, scene in enumerate(CINEMATIC_SCENES, start=1):
+        output = GRAPHICS / "cinematics" / f"{scene['file']}.png"
+        resize_opaque(
+            SOURCE / "cinematics" / f"{scene['file']}-master.png",
+            output,
+            (1280, 800),
+        )
+        entries.append(
+            {
+                "id": scene["id"],
+                "order": order,
+                "image": str(output.relative_to(GRAPHICS)),
+                "width": 1280,
+                "height": 800,
+                "trigger_text_id": scene["trigger_text_id"],
+                "story_beat": scene["story_beat"],
+            }
+        )
+    index = {
+        "schema_version": 1,
+        "canvas": {"width": 1280, "height": 800},
+        "scenes": entries,
+    }
+    (GRAPHICS / "cinematics" / "index.json").write_text(
+        json.dumps(index, indent=2) + "\n"
+    )
+
+
 def compile_contact_sheet() -> None:
     entries = [
         ("Title", GRAPHICS / "backgrounds" / "title-screen.png"),
@@ -576,6 +675,42 @@ def compile_contact_sheet() -> None:
         sheet.paste(plate.convert("RGB"), (x + (cell_width - plate.width) // 2, y + 24))
         draw.text((x + 8, y + 7), label, fill=(255, 218, 145), font=font)
     save_png(sheet, GRAPHICS / "previews" / "graphics-contact-sheet.png")
+
+
+def compile_cinematic_contact_sheet() -> None:
+    columns, cell_width, cell_height = 2, 640, 420
+    rows = math.ceil(len(CINEMATIC_SCENES) / columns)
+    sheet = Image.new(
+        "RGB",
+        (columns * cell_width, rows * cell_height),
+        (9, 13, 20),
+    )
+    draw = ImageDraw.Draw(sheet)
+    font = ImageFont.load_default()
+    for index, scene in enumerate(CINEMATIC_SCENES):
+        column, row = index % columns, index // columns
+        x, y = column * cell_width, row * cell_height
+        path = GRAPHICS / "cinematics" / f"{scene['file']}.png"
+        image = Image.open(path).convert("RGB")
+        preview = ImageOps.contain(
+            image,
+            (cell_width - 16, cell_height - 34),
+            Image.Resampling.LANCZOS,
+        )
+        sheet.paste(
+            preview,
+            (x + (cell_width - preview.width) // 2, y + 24),
+        )
+        draw.text(
+            (x + 8, y + 7),
+            f"{index + 1:02d} {scene['id']}",
+            fill=(255, 218, 145),
+            font=font,
+        )
+    save_png(
+        sheet,
+        GRAPHICS / "previews" / "cinematics-contact-sheet.png",
+    )
 
 
 def image_record(path: Path, role: str, alpha_required: bool) -> dict[str, Any]:
@@ -673,6 +808,14 @@ def write_manifest(
             ("title-background.png", "title background without wordmark"),
             ("title-screen.png", "composited title screen"),
         )
+    )
+    runtime_specs.extend(
+        (
+            GRAPHICS / "cinematics" / f"{scene['file']}.png",
+            f"cinematic scene: {scene['story_beat']}",
+            False,
+        )
+        for scene in CINEMATIC_SCENES
     )
 
     source_paths = sorted(
@@ -796,6 +939,7 @@ def write_manifest(
             "portraits": len(PORTRAIT_NAMES),
             "terrain_tiles": len(TILESET_ROWS) * 64,
             "regional_landscapes": 12,
+            "cinematic_scenes": len(CINEMATIC_SCENES),
             "minigame_playfields": 3,
             "world_maps": 2,
         },
@@ -812,6 +956,7 @@ def write_manifest(
             "atlas_index": "assets/graphics/atlases/index.json",
             "player_clips": "assets/graphics/atlases/player.json",
             "renderer_bundle": "assets/graphics/runtime/index.json",
+            "cinematic_scenes": "assets/graphics/cinematics/index.json",
         },
         "compiler": "tools/compile_graphics.py",
     }
@@ -877,7 +1022,9 @@ def compile_all() -> None:
     wordmark = compile_wordmark()
     compile_ui_kit()
     compile_scenes(wordmark)
+    compile_cinematics()
     compile_contact_sheet()
+    compile_cinematic_contact_sheet()
     renderer_bundle = compile_runtime_bundle()
     write_manifest(atlas_index, renderer_bundle)
 

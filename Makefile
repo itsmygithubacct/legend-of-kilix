@@ -29,6 +29,7 @@ SOUND_GENERATOR_DIR ?= ../../python_sound_generator
 AUDIO_MANIFEST := assets/audio/manifest.json
 GRAPHICS_MANIFEST := assets/graphics/manifest.json
 GRAPHICS_RUNTIME_INDEX := assets/graphics/runtime/index.json
+CINEMATIC_INDEX := assets/graphics/cinematics/index.json
 CONTENT_CATALOG := packaging/kilix-content.json
 
 CPPFLAGS += -D_DEFAULT_SOURCE -D_POSIX_C_SOURCE=200809L \
@@ -46,11 +47,12 @@ BIN := legend-of-kilix
 BUILD_DIR := build
 TEST_BIN := $(BUILD_DIR)/test-game
 
-GAME_SOURCES := src/main.c src/game.c src/render.c src/assets.c src/audio.c \
-	src/terminal.c
+GAME_SOURCES := src/main.c src/game.c src/cinematic.c src/render.c \
+	src/assets.c src/audio.c src/terminal.c
 GAME_OBJECTS := $(patsubst src/%.c,$(BUILD_DIR)/%.o,$(GAME_SOURCES))
 TEST_OBJECTS := $(BUILD_DIR)/tests/test_game.o $(BUILD_DIR)/game.o \
-	$(BUILD_DIR)/render.o $(BUILD_DIR)/assets.o $(BUILD_DIR)/audio.o
+	$(BUILD_DIR)/cinematic.o $(BUILD_DIR)/render.o $(BUILD_DIR)/assets.o \
+	$(BUILD_DIR)/audio.o
 DEPENDENCIES := $(GAME_OBJECTS:.o=.d) $(TEST_OBJECTS:.o=.d)
 
 .PHONY: all audio clean graphics snapshot test test-deps verify-audio \
@@ -58,7 +60,8 @@ DEPENDENCIES := $(GAME_OBJECTS:.o=.d) $(TEST_OBJECTS:.o=.d)
 
 all: $(BIN)
 
-$(BIN): $(GAME_OBJECTS) $(GRAPHICS_MANIFEST) $(KILIX_UI_LIB) \
+$(BIN): $(GAME_OBJECTS) $(GRAPHICS_MANIFEST) $(CINEMATIC_INDEX) \
+	$(KILIX_UI_LIB) \
 	$(KILIX_WORLD_LIBS) $(KILIX_TD_LIBS) $(KILIX_ASSETS_LIB) \
 	$(KILIX_GAME_KIT_LIB)
 	$(CC) $(LDFLAGS) -o $@ $(GAME_OBJECTS) $(KILIX_UI_LIB) \
@@ -66,7 +69,8 @@ $(BIN): $(GAME_OBJECTS) $(GRAPHICS_MANIFEST) $(KILIX_UI_LIB) \
 		$(KILIX_GAME_KIT_LIB) \
 		$(LDLIBS)
 
-$(TEST_BIN): $(TEST_OBJECTS) $(GRAPHICS_MANIFEST) $(KILIX_UI_LIB) \
+$(TEST_BIN): $(TEST_OBJECTS) $(GRAPHICS_MANIFEST) $(CINEMATIC_INDEX) \
+	$(KILIX_UI_LIB) \
 	$(KILIX_WORLD_LIBS) $(KILIX_TD_LIBS) $(KILIX_ASSETS_LIB) \
 	$(KILIX_GAME_KIT_LIB)
 	$(CC) $(LDFLAGS) -o $@ $(TEST_OBJECTS) $(KILIX_UI_LIB) \
@@ -88,7 +92,7 @@ $(BUILD_DIR)/tests/%.o: tests/%.c src/legend_of_kilix.h
 
 $(BUILD_DIR)/assets.o $(BUILD_DIR)/render.o: src/assets.h
 
-$(GRAPHICS_RUNTIME_INDEX):
+$(GRAPHICS_RUNTIME_INDEX) $(CINEMATIC_INDEX):
 	$(MAKE) graphics
 
 test: $(BIN) $(TEST_BIN)

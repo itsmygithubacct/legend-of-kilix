@@ -6,8 +6,10 @@ The raster masters were created on 2026-07-22 with OpenAI's built-in image
 generation tool. New asset families used generation mode. The Echo world map
 and six Echo landscapes used image-edit mode against their corresponding
 Legend of Kilix Hearthside images so geography and landmark placement remained
-paired. No web image search or third-party art download was used in this art
-round.
+paired. Eleven cinematic plates used illustration/story-image generation mode
+with only the original production model, cast, boss, prop, effect, tileset, and
+landscape images as continuity references. No web image search or third-party
+art download was used in this art round.
 
 Project-bound results were copied from the tool's generated-image store into
 `assets/graphics/source/`; the original tool outputs were left in place. The
@@ -54,12 +56,14 @@ uniform chroma where required, constraints, and explicit avoid lists.
 | World maps | `source/maps/*-master.png` | Original six-region loop; Echo edit preserves exact geography and transforms material/routing state |
 | Title | `source/title/*`, `ui/legend-of-kilix-wordmark-master.png` | Separate scenic plate and correctly spelled two-line wordmark for flexible composition |
 | Region vistas | `source/backgrounds/hearthside/*`, `source/backgrounds/echo/*` | Six original Hearthside landscapes and six corresponding Echo edits |
+| Cinematic scenes | `source/cinematics/*-master.png` | Eleven crop-safe story illustrations spanning the crash, first Echo vision, guardian releases, Venn rescue, finale, Common Hearth, and departure |
 | Minigame fields | `source/backgrounds/minigames/*` | Top-down range, relay course, and 7×5 circuit surface |
 | Circuit pieces | `source/minigames/circuit-pieces*.png` | Sixteen edge-aligned rotatable, node, hot, blocked, bonus, and empty tiles |
 
 The exact retained-file and runtime-file hashes are in `manifest.json`. The
 contact sheet at `previews/graphics-contact-sheet.png` is generated locally by
-the compiler and is not an additional art source.
+the compiler and is not an additional art source. The cinematic overview at
+`previews/cinematics-contact-sheet.png` is generated the same way.
 
 ## Originality boundary
 
@@ -82,8 +86,8 @@ not from direct visual derivation.
    RGB was cleared.
 4. Runtime alpha was hardened to 0/255 for predictable terminal compositing.
 5. Tile cells were individually normalized to 32×32.
-6. Maps and minigames were resized to 512×352; landscapes and title plates to
-   1280×800.
+6. Maps and minigames were resized to 512×352; landscapes, title plates, and
+   cinematics to 1280×800.
 7. The separate wordmark was composited into `backgrounds/title-screen.png`.
 8. Every output was decoded, dimension-checked, indexed, and SHA-256 recorded.
 9. The seven live-renderer PNGs were exported to deterministic `LOKRGBA1`
@@ -92,3 +96,8 @@ not from direct visual derivation.
 
 Re-running `make graphics` is deterministic given the retained masters. It does
 not call an image service or use any external reference file.
+
+The full cinematic source-image matrix, shared generation prompt,
+scene-specific prompt lines, continuity restrictions, and text triggers are
+recorded outside the production build tree in the project's private
+`CINEMATIC_SCENES.md` research record.

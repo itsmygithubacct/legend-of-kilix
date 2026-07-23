@@ -16,6 +16,52 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MANIFEST = ROOT / "assets" / "graphics" / "manifest.json"
 
+EXPECTED_CINEMATICS = (
+    ("opening-crash", "01-opening-crash", "intro.crash.01"),
+    ("cold-spark-vision", "02-cold-spark-vision", "coldspark.signal.01"),
+    (
+        "sootbloom-restored",
+        "03-sootbloom-restored",
+        "boss.rootglass.defeat.01",
+    ),
+    (
+        "copperwash-restored",
+        "04-copperwash-restored",
+        "boss.tidecoil.defeat.01",
+    ),
+    (
+        "glasswind-restored",
+        "05-glasswind-restored",
+        "boss.bellows.defeat.01",
+    ),
+    ("venn-rescue", "06-venn-rescue", "parallax.venn.01"),
+    (
+        "cinderrail-restored",
+        "07-cinderrail-restored",
+        "boss.choir.defeat.01",
+    ),
+    (
+        "frostline-restored",
+        "08-frostline-restored",
+        "boss.roc.defeat.01",
+    ),
+    (
+        "null-hearth-confrontation",
+        "09-null-hearth-confrontation",
+        "boss.sovereign.title",
+    ),
+    (
+        "common-hearth-ignition",
+        "10-common-hearth-ignition",
+        "ending.kilix.01",
+    ),
+    (
+        "epilogue-departure",
+        "11-epilogue-departure",
+        "epilogue.rook.01",
+    ),
+)
+
 EXPECTED_COUNTS = {
     "player_frames": 128,
     "npcs": 16,
@@ -29,6 +75,7 @@ EXPECTED_COUNTS = {
     "portraits": 12,
     "terrain_tiles": 192,
     "regional_landscapes": 12,
+    "cinematic_scenes": 11,
     "minigame_playfields": 3,
     "world_maps": 2,
 }
@@ -56,6 +103,12 @@ EXPECTED_DIMENSIONS = {
     "assets/graphics/backgrounds/title-background.png": (1280, 800),
     "assets/graphics/backgrounds/title-screen.png": (1280, 800),
 }
+EXPECTED_DIMENSIONS.update(
+    {
+        f"assets/graphics/cinematics/{file_name}.png": (1280, 800)
+        for _, file_name, _ in EXPECTED_CINEMATICS
+    }
+)
 
 EXPECTED_PLAYER_CLIPS = {
     "idle": 4,
@@ -209,6 +262,38 @@ def verify_player() -> None:
         raise VerificationError(f"player atlas covers {len(occupied)} cells, not 128")
 
 
+def verify_cinematic_index() -> None:
+    index = load_json(
+        ROOT / "assets" / "graphics" / "cinematics" / "index.json"
+    )
+    if index.get("schema_version") != 1:
+        raise VerificationError("unsupported cinematic index schema")
+    if index.get("canvas") != {"width": 1280, "height": 800}:
+        raise VerificationError("cinematic index has the wrong canvas")
+    scenes = index.get("scenes")
+    if not isinstance(scenes, list) or len(scenes) != len(EXPECTED_CINEMATICS):
+        raise VerificationError("cinematic index has the wrong scene count")
+    for order, (record, expected) in enumerate(
+        zip(scenes, EXPECTED_CINEMATICS),
+        start=1,
+    ):
+        scene_id, file_name, trigger_text_id = expected
+        expected_path = f"cinematics/{file_name}.png"
+        if (
+            record.get("id") != scene_id
+            or record.get("order") != order
+            or record.get("image") != expected_path
+            or record.get("width") != 1280
+            or record.get("height") != 800
+            or record.get("trigger_text_id") != trigger_text_id
+            or not isinstance(record.get("story_beat"), str)
+            or not record["story_beat"]
+        ):
+            raise VerificationError(
+                f"cinematic index mismatch at scene {order}: {scene_id}"
+            )
+
+
 def verify_atlas_index() -> None:
     path = ROOT / "assets" / "graphics" / "atlases" / "index.json"
     document = load_json(path)
@@ -337,6 +422,8 @@ def verify_manifest(path: Path) -> tuple[int, int, int]:
     sources = manifest.get("source_masters")
     if not isinstance(runtime, list) or not isinstance(sources, list):
         raise VerificationError("manifest asset arrays are missing")
+    if manifest.get("bitmaps") != []:
+        raise VerificationError("shared-schema bitmap array must remain empty")
     seen: set[str] = set()
     for record in runtime:
         text = record.get("path")
@@ -362,6 +449,14 @@ def verify_manifest(path: Path) -> tuple[int, int, int]:
         raise VerificationError("expected twelve paired regional landscapes")
     if any((entry["width"], entry["height"]) != (1280, 800) for entry in regional):
         raise VerificationError("regional landscape is not 1280x800")
+    cinematics = [
+        record for record in runtime
+        if str(record.get("role", "")).startswith("cinematic scene:")
+    ]
+    if len(cinematics) != len(EXPECTED_CINEMATICS):
+        raise VerificationError("expected eleven cinematic runtime scenes")
+    if any((entry["width"], entry["height"]) != (1280, 800) for entry in cinematics):
+        raise VerificationError("cinematic scene is not 1280x800")
     bundle_count = verify_renderer_bundle(manifest)
     return len(runtime), len(sources), bundle_count
 
@@ -376,6 +471,7 @@ def main() -> int:
         )
         verify_player()
         verify_atlas_index()
+        verify_cinematic_index()
     except VerificationError as error:
         print(f"graphics verification failed: {error}")
         return 1
@@ -383,7 +479,7 @@ def main() -> int:
         "graphics verification passed: "
         f"{runtime_count} runtime assets, {source_count} source masters, "
         f"{bundle_count} renderer packages, 128 player frames, "
-        "192 terrain tiles, 12 paired landscapes"
+        "192 terrain tiles, 12 paired landscapes, 11 cinematic scenes"
     )
     return 0
 

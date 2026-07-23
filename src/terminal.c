@@ -157,13 +157,23 @@ bool lok_terminal_poll(lok_input *input, bool *quit_requested)
         if (event.action != KITTYKB_ACTION_PRESS) {
             continue;
         }
-        if (event.key == KITTYKB_KEY_ESCAPE || event.key == (uint32_t)'q' ||
+        if (event.key == (uint32_t)'q' ||
             event.key == (uint32_t)'Q') {
             *quit_requested = true;
+        } else if (event.key == KITTYKB_KEY_ESCAPE) {
+            input->cinematic_cancel_pressed = true;
         } else if (event.key == (uint32_t)'z' ||
                    event.key == (uint32_t)'Z' ||
                    event.key == (uint32_t)' ') {
             input->attack_pressed = true;
+            input->cinematic_confirm_pressed = true;
+        } else if (event.key == KITTYKB_KEY_ENTER ||
+                   event.key == KITTYKB_KEY_KP_ENTER) {
+            input->cinematic_confirm_pressed = true;
+        } else if (event.key == KITTYKB_KEY_RIGHT) {
+            input->cinematic_confirm_pressed = true;
+        } else if (event.key == KITTYKB_KEY_LEFT) {
+            input->cinematic_previous_pressed = true;
         } else if (event.key == (uint32_t)'e' ||
                    event.key == (uint32_t)'E') {
             input->toggle_emitter_pressed = true;
@@ -173,6 +183,12 @@ bool lok_terminal_poll(lok_input *input, bool *quit_requested)
         } else if (event.key == (uint32_t)'r' ||
                    event.key == (uint32_t)'R') {
             input->refill_pressed = true;
+        } else if (event.key == (uint32_t)'c' ||
+                   event.key == (uint32_t)'C') {
+            input->cinematic_gallery_pressed = true;
+        } else if (event.key == (uint32_t)'m' ||
+                   event.key == (uint32_t)'M') {
+            input->cinematic_motion_pressed = true;
         }
     }
 
@@ -188,6 +204,9 @@ bool lok_terminal_poll(lok_input *input, bool *quit_requested)
     } else if (lok_movement_key_is_down(KITTYKB_KEY_RIGHT)) {
         lok_apply_movement_key(input, KITTYKB_KEY_RIGHT);
     }
+    input->cinematic_skip_held =
+        kittyts_key_down(&lok_session, (uint32_t)'s') ||
+        kittyts_key_down(&lok_session, (uint32_t)'S');
     return true;
 }
 

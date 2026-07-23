@@ -4,7 +4,8 @@
 rifle-butt effects, props, residents, and enemies from the production graphics
 library under `assets/graphics/`. The library also contains the remaining
 exact-size atlases, portraits, UI, world maps, title art, minigame fields, and
-twelve regional landscapes for later gameplay screens.
+twelve regional landscapes for later gameplay screens, plus eleven illustrated
+story plates for the native cinematic player.
 
 The raster masters were created with OpenAI's built-in image-generation tool.
 Kilix identity continuity used only the user's original Kilix Rancher, Kilix
@@ -16,13 +17,14 @@ generation. Chroma keying used the installed image-generation skill helper;
 assembly.
 
 `assets/graphics/manifest.json` records dimensions, formats, roles, content
-totals, and SHA-256 for 34 runtime images, 46 retained source masters, and the
+totals, and SHA-256 for 45 runtime images, 57 retained source masters, and the
 seven PNG atlases loaded through `kilix-assets`. Seven deterministic
 `LOKRGBA1` interoperability exports are also retained and verified.
 `assets/graphics/PROVENANCE.md` records visual inputs, prompt families,
-processing, and the clean-room boundary. `tools/verify_graphics.py` validates the
-records, exact alpha/dimensions, all atlas indexes, every player frame, and
-byte-for-byte parity between packaged RGBA pixels and their source PNGs.
+processing, and the clean-room boundary. `tools/verify_graphics.py` validates
+the records, exact alpha/dimensions, all atlas and cinematic indexes, every
+player frame, and byte-for-byte parity between packaged RGBA pixels and their
+source PNGs.
 
 The production audio bank under `assets/audio/` was rendered with
 `python-sound-generator` revision

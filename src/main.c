@@ -372,14 +372,18 @@ static int lok_interactive_run(const char *requested_scene,
                 bool attack_ready = pending_input.attack_pressed &&
                                     game.attack_cooldown <=
                                     LOK_TICK_SECONDS;
+                int vitality_before = game.vitality;
 
                 lok_game_update(&game, &pending_input, LOK_TICK_SECONDS);
-                if (attack_ready) {
+                if (attack_ready &&
+                    game.last_attack != LOK_ATTACK_NONE) {
                     lok_audio_play(
                         &audio,
                         game.last_attack == LOK_ATTACK_LASER ?
                         LOK_AUDIO_LASER : LOK_AUDIO_RIFLE_BUTT);
                 }
+                if (game.vitality < vitality_before)
+                    lok_audio_play(&audio, LOK_AUDIO_HURT);
             }
             lok_audio_update(&audio, LOK_TICK_SECONDS);
             lok_consume_edge_input(&pending_input);

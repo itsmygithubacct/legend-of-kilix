@@ -13,6 +13,9 @@
 #define LOK_PLAYER_CELL 64
 #define LOK_PLAYER_COLUMNS 16
 #define LOK_TILE_ATLAS_COLUMNS 8
+#define LOK_RIFLE_SOURCE_HEIGHT 44
+#define LOK_RIFLE_RENDER_WIDTH 93
+#define LOK_RIFLE_RENDER_HEIGHT 64
 
 typedef enum lok_scene_sprite_kind {
     LOK_SCENE_PROP = 0,
@@ -24,6 +27,7 @@ typedef enum lok_scene_sprite_kind {
 typedef struct lok_scene_sprite {
     lok_scene_sprite_kind kind;
     int index;
+    int actor_index;
     float x;
     float y;
 } lok_scene_sprite;
@@ -185,19 +189,24 @@ static void lok_draw_cell(lok_renderer *renderer, const ki_td_view *view,
 
 static void lok_draw_foot_sprite(lok_renderer *renderer,
                                  const lok_rgba_asset *asset, int index,
-                                 int columns, float foot_x, float foot_y)
+                                 int columns, float foot_x, float foot_y,
+                                 float alpha)
 {
     ki_td_soft_fill_ellipse(&renderer->backend, &renderer->world_view,
                             foot_x, foot_y - 3.0f, 17.0f, 6.0f,
                             0x081117u, 0.32f);
     lok_draw_cell(renderer, &renderer->world_view, asset, 64, 64, index,
-                  columns, foot_x - 32.0f, foot_y - 60.0f, 1.0f);
+                  columns, foot_x - 32.0f, foot_y - 60.0f, alpha);
 }
 
 static void lok_draw_hud(lok_renderer *renderer, const lok_game *game)
 {
     ki_td_view view = lok_hud_view(renderer);
     kilix_ui_style style;
+    sr_canvas *canvas;
+    const char *hint;
+    uint32_t hint_color;
+    int hint_scale;
 
     ki_td_soft_fill_rect_px(&renderer->backend, 0.0f, 0.0f,
                             (float)renderer->width,
@@ -226,8 +235,9 @@ static void lok_draw_hud(lok_renderer *renderer, const lok_game *game)
                   240.0f, 8.0f,
                   game->beam_emitter_unlocked ? 1.0f : 0.35f);
     ki_td_soft_fill_circle(&renderer->backend, &view, 272.0f, 24.0f, 4.0f,
-                           game->beam_emitter_unlocked ? 0x69eaffu :
-                                                        0x4a4f57u,
+                           lok_game_can_fire_laser(game) ? 0x69f7b2u :
+                           (game->beam_emitter_unlocked ? 0xffb347u :
+                                                        0x4a4f57u),
                            1.0f);
 
     lok_draw_cell(renderer, &view, &renderer->assets->items, 32, 32, 41, 8,
@@ -238,6 +248,33 @@ static void lok_draw_hud(lok_renderer *renderer, const lok_game *game)
                         (ki_td_rect){376, 19, 112, 11}, &style,
                         (float)game->rifle_charge,
                         (float)game->maximum_rifle_charge, NULL);
+
+    canvas = ki_td_soft_canvas(&renderer->backend);
+    if (game->knockout_timer > 0.0f) {
+        hint = "KNOCKED DOWN  RECOVERING";
+        hint_color = UINT32_C(0xff8b57);
+    } else if (game->enemy_attack_actor >= 0 &&
+               !game->enemy_attack_landed) {
+        hint = lok_game_enemy_is_ranged(
+                   game, game->enemy_attack_actor) ?
+               "DODGE!  HOSTILE SHOT LOCKED" :
+               "DODGE!  HOSTILE STRIKE";
+        hint_color = UINT32_C(0xff726f);
+    } else if (game->encounter_cleared) {
+        hint = "ROOM CLEAR";
+        hint_color = UINT32_C(0x69f7b2);
+    } else if (lok_game_can_fire_laser(game)) {
+        hint = "Z  CARDINAL LASER";
+        hint_color = UINT32_C(0x69f7b2);
+    } else {
+        hint = "Z  RIFLE BUTT";
+        hint_color = UINT32_C(0xffb347);
+    }
+    hint_scale = view.scale >= 1.85f ? 2 : 1;
+    sr_text_shadow(
+        canvas, (float)ki_td_screen_x(&view, 240.0f),
+        (float)ki_td_screen_y(&view, 30.0f), hint,
+        hint_color, 1.0f, hint_scale);
 }
 
 static int lok_room_tile_index(int column, int row)
@@ -291,40 +328,92 @@ static void lok_draw_room_tiles(lok_renderer *renderer)
     }
 }
 
+static void lok_enemy_render_position(const lok_game *game, int enemy_index,
+                                      float *x, float *y)
+{
+    float dx;
+    float dy;
+    float length;
+    float movement;
+
+    if (!lok_game_enemy_position(game, enemy_index, x, y) ||
+        game->enemy_attack_actor != enemy_index) {
+        if (enemy_index == 0)
+            *y -= (float)((game->simulation_tick / 10u) & 1u) * 2.0f;
+        return;
+    }
+
+    dx = game->enemy_attack_target_x - *x;
+    dy = game->enemy_attack_target_y - (*y - 24.0f);
+    length = sqrtf(dx * dx + dy * dy);
+    if (length < 0.001f) length = 1.0f;
+    if (lok_game_enemy_is_ranged(game, enemy_index)) {
+        if (game->enemy_attack_landed) {
+            *x -= dx / length * 4.0f;
+            *y -= dy / length * 4.0f;
+        } else {
+            *y -= 2.0f;
+        }
+        return;
+    }
+
+    if (game->enemy_attack_timer > LOK_ENEMY_ATTACK_IMPACT_SECONDS) {
+        movement = (LOK_ENEMY_ATTACK_SECONDS -
+                    game->enemy_attack_timer) /
+                   (LOK_ENEMY_ATTACK_SECONDS -
+                    LOK_ENEMY_ATTACK_IMPACT_SECONDS);
+    } else {
+        movement = game->enemy_attack_timer /
+                   LOK_ENEMY_ATTACK_IMPACT_SECONDS;
+    }
+    if (movement < 0.0f) movement = 0.0f;
+    if (movement > 1.0f) movement = 1.0f;
+    *x += dx / length * 22.0f * movement;
+    *y += dy / length * 22.0f * movement;
+}
+
 static size_t lok_collect_room_sprites(lok_scene_sprite *sprites,
                                        size_t capacity,
                                        const lok_game *game)
 {
     static const lok_scene_sprite room_sprites[] = {
-        {LOK_SCENE_PROP, 18, 54.0f, 112.0f},
-        {LOK_SCENE_PROP, 18, 458.0f, 112.0f},
-        {LOK_SCENE_PROP, 6, 256.0f, 105.0f},
-        {LOK_SCENE_PROP, 12, 82.0f, 184.0f},
-        {LOK_SCENE_PROP, 30, 448.0f, 190.0f},
-        {LOK_SCENE_PROP, 19, 50.0f, 303.0f},
-        {LOK_SCENE_PROP, 14, 118.0f, 304.0f},
-        {LOK_SCENE_PROP, 15, 414.0f, 300.0f},
-        {LOK_SCENE_PROP, 16, 470.0f, 304.0f},
-        {LOK_SCENE_ENEMY, 2, 184.0f, 136.0f},
-        {LOK_SCENE_ENEMY, 0, 374.0f, 166.0f},
-        {LOK_SCENE_NPC, 3, 119.0f, 266.0f},
-        {LOK_SCENE_NPC, 0, 414.0f, 263.0f},
+        {LOK_SCENE_PROP, 18, -1, 54.0f, 112.0f},
+        {LOK_SCENE_PROP, 18, -1, 458.0f, 112.0f},
+        {LOK_SCENE_PROP, 6, -1, 256.0f, 105.0f},
+        {LOK_SCENE_PROP, 12, -1, 82.0f, 184.0f},
+        {LOK_SCENE_PROP, 30, -1, 448.0f, 190.0f},
+        {LOK_SCENE_PROP, 19, -1, 50.0f, 303.0f},
+        {LOK_SCENE_PROP, 14, -1, 118.0f, 304.0f},
+        {LOK_SCENE_PROP, 15, -1, 414.0f, 300.0f},
+        {LOK_SCENE_PROP, 16, -1, 470.0f, 304.0f},
+        {LOK_SCENE_NPC, 3, -1, 119.0f, 266.0f},
+        {LOK_SCENE_NPC, 0, -1, 414.0f, 263.0f},
     };
     size_t static_count = sizeof room_sprites / sizeof room_sprites[0];
     size_t count;
     size_t index;
 
-    if (sprites == NULL || game == NULL || capacity < static_count + 1u) {
+    if (sprites == NULL || game == NULL ||
+        capacity < static_count + game->enemy_count + 1u) {
         return 0u;
     }
     for (index = 0u; index < static_count; ++index) {
         sprites[index] = room_sprites[index];
     }
-    sprites[9].y -=
-        (float)((game->simulation_tick / 10u) & 1u) * 2.0f;
     count = static_count;
+    for (index = 0u; index < game->enemy_count; ++index) {
+        float x;
+        float y;
+        if (!lok_game_enemy_alive(game, (int)index)) continue;
+        lok_enemy_render_position(game, (int)index, &x, &y);
+        sprites[count] = (lok_scene_sprite){
+            LOK_SCENE_ENEMY, game->enemies[index].atlas_index,
+            (int)index, x, y
+        };
+        count += 1u;
+    }
     sprites[count] = (lok_scene_sprite){
-        LOK_SCENE_PLAYER, 0, game->player_x, game->player_y
+        LOK_SCENE_PLAYER, 0, -1, game->player_x, game->player_y
     };
     count += 1u;
 
@@ -385,15 +474,17 @@ static int lok_timed_clip_frame(float remaining, float total_seconds,
 
 static int lok_player_local_frame(const lok_game *game)
 {
+    static const int fire_frames[] = {19, 20, 21, 22, 21, 19};
     static const int idle_durations[] = {180, 180, 180, 180};
-    static const int walk_durations[] = {80, 80, 80, 80, 80, 80, 80, 80};
     static const int butt_durations[] = {70, 70, 55, 55, 80, 110};
     static const int fire_durations[] = {50, 45, 45, 65, 80, 100};
     static const int hurt_durations[] = {90, 110};
     static const int death_durations[] = {240, 520};
 
     if (game->vitality <= 0) {
-        return 28 + lok_clip_frame(game->simulation_tick, death_durations, 2);
+        return 28 + lok_timed_clip_frame(
+            game->knockout_timer, LOK_KNOCKOUT_RECOVERY_SECONDS,
+            death_durations, 2);
     }
     if (game->attack_animation_timer > 0.0f &&
         game->last_attack == LOK_ATTACK_RIFLE_BUTT) {
@@ -403,19 +494,30 @@ static int lok_player_local_frame(const lok_game *game)
     }
     if (game->attack_animation_timer > 0.0f &&
         game->last_attack == LOK_ATTACK_LASER) {
-        return 18 + lok_timed_clip_frame(
+        return fire_frames[lok_timed_clip_frame(
             game->attack_animation_timer,
-            LOK_RIFLE_FIRE_ANIMATION_SECONDS, fire_durations, 6);
+            LOK_RIFLE_FIRE_ANIMATION_SECONDS, fire_durations, 6)];
     }
     if (game->hurt_animation_timer > 0.0f) {
         return 24 + lok_timed_clip_frame(
             game->hurt_animation_timer, LOK_HURT_ANIMATION_SECONDS,
             hurt_durations, 2);
     }
-    if (game->player_moving) {
-        return 4 + lok_clip_frame(game->simulation_tick, walk_durations, 8);
-    }
     return lok_clip_frame(game->simulation_tick, idle_durations, 4);
+}
+
+static bool lok_player_uses_walk_cycle(const lok_game *game)
+{
+    return game->vitality > 0 &&
+           game->attack_animation_timer <= 0.0f &&
+           game->hurt_animation_timer <= 0.0f &&
+           game->player_moving;
+}
+
+static int lok_player_walk_phase(const lok_game *game)
+{
+    static const int durations[] = {120, 120, 120, 120};
+    return lok_clip_frame(game->simulation_tick, durations, 4);
 }
 
 static void lok_direction_vector(lok_direction direction, float *x, float *y)
@@ -433,6 +535,43 @@ static void lok_direction_vector(lok_direction direction, float *x, float *y)
     }
 }
 
+static void lok_rifle_recoil_offset(const lok_game *game,
+                                    float *offset_x, float *offset_y)
+{
+    float elapsed;
+    float direction_x;
+    float direction_y;
+    float length;
+    float strength;
+    *offset_x = 0.0f;
+    *offset_y = 0.0f;
+    if (game->last_attack != LOK_ATTACK_LASER ||
+        game->attack_animation_timer <= 0.0f)
+        return;
+    elapsed =
+        LOK_RIFLE_FIRE_ANIMATION_SECONDS - game->attack_animation_timer;
+    if (elapsed < 2.0f * LOK_TICK_SECONDS)
+        strength = 5.0f;
+    else if (elapsed < 4.0f * LOK_TICK_SECONDS)
+        strength = 3.0f;
+    else if (elapsed < 5.0f * LOK_TICK_SECONDS)
+        strength = 1.0f;
+    else if (elapsed < 6.0f * LOK_TICK_SECONDS)
+        strength = -0.75f;
+    else
+        return;
+    direction_x = game->laser.velocity_x;
+    direction_y = game->laser.velocity_y;
+    length = sqrtf(
+        direction_x * direction_x + direction_y * direction_y);
+    if (length < 0.001f) {
+        lok_direction_vector(game->facing, &direction_x, &direction_y);
+        length = 1.0f;
+    }
+    *offset_x = -direction_x / length * strength;
+    *offset_y = -direction_y / length * strength;
+}
+
 static int lok_direction_turns(lok_direction direction)
 {
     if (direction == LOK_DIRECTION_DOWN) {
@@ -447,34 +586,141 @@ static int lok_direction_turns(lok_direction direction)
     return 0;
 }
 
+static float lok_player_opaque_bottom(const ki_td_rgba8 *frame)
+{
+    int bottom = -1;
+    int y;
+    if (!ki_td_rgba8_is_valid(frame)) return 60.0f;
+    for (y = 0; y < frame->height; ++y) {
+        const uint8_t *row =
+            frame->pixels + (size_t)y * frame->stride;
+        int x;
+        for (x = 0; x < frame->width; ++x) {
+            if (row[(size_t)x * 4u + 3u] >= UINT8_C(8)) {
+                bottom = y;
+                break;
+            }
+        }
+    }
+    return bottom >= 0 ? (float)bottom : 60.0f;
+}
+
+static float lok_player_head_anchor_x(const ki_td_rgba8 *frame)
+{
+    uint64_t x_total = 0u;
+    uint64_t pixels = 0u;
+    int top = frame ? frame->height : 0;
+    int bottom = -1;
+    int y;
+    if (!ki_td_rgba8_is_valid(frame)) return 32.0f;
+    for (y = 0; y < frame->height; ++y) {
+        const uint8_t *row =
+            frame->pixels + (size_t)y * frame->stride;
+        int x;
+        for (x = 0; x < frame->width; ++x) {
+            if (row[(size_t)x * 4u + 3u] < UINT8_C(8)) continue;
+            if (y < top) top = y;
+            if (y > bottom) bottom = y;
+        }
+    }
+    if (bottom < top) return 32.0f;
+    {
+        int head_bottom = top + (bottom - top + 1) * 2 / 5;
+        for (y = top; y <= head_bottom; ++y) {
+            const uint8_t *row =
+                frame->pixels + (size_t)y * frame->stride;
+            int x;
+            for (x = 0; x < frame->width; ++x) {
+                if (row[(size_t)x * 4u + 3u] < UINT8_C(8)) continue;
+                x_total += (uint64_t)(unsigned int)x;
+                ++pixels;
+            }
+        }
+    }
+    return pixels > 0u ?
+        (float)((double)x_total / (double)pixels) :
+        (float)frame->width * 0.5f;
+}
+
 static void lok_draw_player(lok_renderer *renderer, const lok_game *game)
 {
     int direction = (int)game->facing;
-    int local_frame = lok_player_local_frame(game);
     int column;
     int row;
+    bool rifle_pose = false;
+    float recoil_x;
+    float recoil_y;
+    float alpha;
     ki_td_rgba8 frame;
 
     if (direction < 0 || direction > 3) {
         direction = 0;
     }
-    column = local_frame % LOK_PLAYER_COLUMNS;
-    row = direction * 2 + local_frame / LOK_PLAYER_COLUMNS;
-    frame = lok_rgba_asset_cell(&renderer->assets->player, LOK_PLAYER_CELL,
-                                LOK_PLAYER_CELL, column, row);
+    if (lok_player_uses_walk_cycle(game)) {
+        int phase = lok_player_walk_phase(game);
+        row = direction * 2;
+        if (phase == 3 &&
+            lok_player_opposite_step(
+                renderer->assets, direction, &frame)) {
+            /* The fourth phase is the generated opposite footfall. */
+        } else {
+            column = phase == 1 ? 4 : 0;
+            frame = lok_rgba_asset_cell(
+                &renderer->assets->player, LOK_PLAYER_CELL,
+                LOK_PLAYER_CELL, column, row);
+        }
+    } else {
+        int local_frame = lok_player_local_frame(game);
+        column = local_frame % LOK_PLAYER_COLUMNS;
+        row = direction * 2 + local_frame / LOK_PLAYER_COLUMNS;
+        frame = lok_rgba_asset_cell(
+            &renderer->assets->player, LOK_PLAYER_CELL,
+            LOK_PLAYER_CELL, column, row);
+        rifle_pose =
+            local_frame >= 19 && local_frame <= 22 &&
+            game->attack_animation_timer > 0.0f &&
+            game->last_attack == LOK_ATTACK_LASER;
+    }
 
+    alpha = game->player_invulnerability_timer > 0.0f &&
+            ((game->simulation_tick / UINT64_C(3)) & UINT64_C(1)) != 0u ?
+            0.42f : 1.0f;
+    lok_rifle_recoil_offset(game, &recoil_x, &recoil_y);
     ki_td_soft_fill_ellipse(&renderer->backend, &renderer->world_view,
-                            game->player_x, game->player_y - 3.0f,
-                            18.0f, 6.0f, 0x071017u, 0.38f);
-    ki_td_soft_rgba_pixel_art(
-        &renderer->backend, &renderer->world_view,
-        game->player_x - 32.0f, game->player_y - 60.0f, &frame, 1.0f);
+                            game->player_x, game->player_y,
+                            18.0f, 5.0f, 0x071017u, 0.38f);
+    if (rifle_pose &&
+        frame.width >= LOK_PLAYER_CELL &&
+        frame.height >= LOK_RIFLE_SOURCE_HEIGHT) {
+        float anchor_x;
+        float anchor_y;
+        frame = ki_td_rgba8_subimage(
+            &frame, 0, 0, LOK_PLAYER_CELL, LOK_RIFLE_SOURCE_HEIGHT);
+        anchor_x = lok_player_head_anchor_x(&frame);
+        anchor_y = lok_player_opaque_bottom(&frame);
+        ki_td_soft_rgba_resized(
+            &renderer->backend, &renderer->world_view,
+            game->player_x + recoil_x -
+                anchor_x * (float)LOK_RIFLE_RENDER_WIDTH /
+                (float)frame.width,
+            game->player_y + recoil_y -
+                anchor_y * (float)LOK_RIFLE_RENDER_HEIGHT /
+                (float)frame.height,
+            &frame, LOK_RIFLE_RENDER_WIDTH,
+            LOK_RIFLE_RENDER_HEIGHT, alpha);
+    } else {
+        ki_td_soft_rgba_pixel_art(
+            &renderer->backend, &renderer->world_view,
+            game->player_x + recoil_x - 32.0f,
+            game->player_y + recoil_y -
+                lok_player_opaque_bottom(&frame), &frame, alpha);
+    }
 }
 
 static void lok_draw_room_sprites(lok_renderer *renderer,
                                   const lok_game *game)
 {
-    lok_scene_sprite sprites[14];
+    lok_scene_sprite sprites[LOK_MAX_ROOM_ENEMIES + 12];
     size_t count = lok_collect_room_sprites(
         sprites, sizeof sprites / sizeof sprites[0], game);
     size_t index;
@@ -486,14 +732,125 @@ static void lok_draw_room_sprites(lok_renderer *renderer,
             lok_draw_player(renderer, game);
         } else if (sprite->kind == LOK_SCENE_PROP) {
             lok_draw_foot_sprite(renderer, &renderer->assets->world_props,
-                                 sprite->index, 6, sprite->x, sprite->y);
+                                 sprite->index, 6, sprite->x, sprite->y,
+                                 1.0f);
         } else if (sprite->kind == LOK_SCENE_NPC) {
             lok_draw_foot_sprite(renderer, &renderer->assets->npcs,
-                                 sprite->index, 4, sprite->x, sprite->y);
+                                 sprite->index, 4, sprite->x, sprite->y,
+                                 1.0f);
         } else {
+            const lok_enemy *enemy =
+                &game->enemies[sprite->actor_index];
+            float alpha =
+                enemy->hurt_timer > 0.0f &&
+                ((game->simulation_tick / UINT64_C(2)) &
+                 UINT64_C(1)) != 0u ? 0.32f : 1.0f;
             lok_draw_foot_sprite(renderer, &renderer->assets->enemies,
-                                 sprite->index, 6, sprite->x, sprite->y);
+                                 sprite->index, 6, sprite->x, sprite->y,
+                                 alpha);
         }
+    }
+}
+
+static void lok_draw_enemy_attack(lok_renderer *renderer,
+                                  const lok_game *game)
+{
+    float source_x;
+    float source_y;
+    float target_x;
+    float target_y;
+    float dx;
+    float dy;
+    float length;
+    float progress;
+    float projectile_x;
+    float projectile_y;
+    float pulse;
+    bool ranged;
+
+    if (game->enemy_attack_actor < 0 ||
+        (size_t)game->enemy_attack_actor >= game->enemy_count ||
+        !lok_game_enemy_alive(game, game->enemy_attack_actor))
+        return;
+    lok_enemy_render_position(game, game->enemy_attack_actor,
+                              &source_x, &source_y);
+    source_y -= 26.0f;
+    target_x = game->enemy_attack_target_x;
+    target_y = game->enemy_attack_target_y;
+    dx = target_x - source_x;
+    dy = target_y - source_y;
+    length = sqrtf(dx * dx + dy * dy);
+    if (length < 0.001f) length = 1.0f;
+    ranged = lok_game_enemy_is_ranged(
+        game, game->enemy_attack_actor);
+    pulse = (float)((game->simulation_tick / 4u) & 1u);
+
+    if (!game->enemy_attack_landed) {
+        ki_td_soft_line(&renderer->backend, &renderer->world_view,
+                        source_x, source_y, target_x, target_y,
+                        3.0f, UINT32_C(0x19090d), 0.76f);
+        ki_td_soft_line(&renderer->backend, &renderer->world_view,
+                        source_x, source_y, target_x, target_y,
+                        1.25f, UINT32_C(0xff5964), 0.86f);
+        ki_td_soft_fill_circle(
+            &renderer->backend, &renderer->world_view,
+            target_x, target_y, 11.0f + pulse * 2.0f,
+            UINT32_C(0xff5964), 0.18f);
+        ki_td_soft_line(&renderer->backend, &renderer->world_view,
+                        target_x - 10.0f, target_y,
+                        target_x + 10.0f, target_y,
+                        1.5f, UINT32_C(0xffd08a), 0.96f);
+        ki_td_soft_line(&renderer->backend, &renderer->world_view,
+                        target_x, target_y - 10.0f,
+                        target_x, target_y + 10.0f,
+                        1.5f, UINT32_C(0xffd08a), 0.96f);
+    }
+
+    if (ranged) {
+        const float flight_start =
+            LOK_ENEMY_ATTACK_IMPACT_SECONDS + 0.22f;
+        if (game->enemy_attack_timer > flight_start) return;
+        progress = (flight_start - game->enemy_attack_timer) /
+                   (flight_start - LOK_ENEMY_ATTACK_IMPACT_SECONDS);
+        if (progress < 0.0f) progress = 0.0f;
+        if (progress > 1.0f) progress = 1.0f;
+        projectile_x = source_x + dx * progress;
+        projectile_y = source_y + dy * progress;
+        ki_td_soft_line(
+            &renderer->backend, &renderer->world_view,
+            projectile_x - dx / length * 18.0f,
+            projectile_y - dy / length * 18.0f,
+            projectile_x, projectile_y, 4.0f,
+            UINT32_C(0x78eaff), 0.88f);
+        ki_td_soft_fill_circle(
+            &renderer->backend, &renderer->world_view,
+            projectile_x, projectile_y, 4.0f,
+            UINT32_C(0xe9ffff), 1.0f);
+    } else if (game->enemy_attack_timer <=
+               LOK_ENEMY_ATTACK_IMPACT_SECONDS + 0.12f) {
+        float perpendicular_x = -dy / length;
+        float perpendicular_y = dx / length;
+        ki_td_soft_line(
+            &renderer->backend, &renderer->world_view,
+            target_x - perpendicular_x * 18.0f,
+            target_y - perpendicular_y * 18.0f,
+            target_x + perpendicular_x * 18.0f,
+            target_y + perpendicular_y * 18.0f,
+            5.0f, UINT32_C(0x31120c), 0.72f);
+        ki_td_soft_line(
+            &renderer->backend, &renderer->world_view,
+            target_x - perpendicular_x * 16.0f,
+            target_y - perpendicular_y * 16.0f,
+            target_x + perpendicular_x * 16.0f,
+            target_y + perpendicular_y * 16.0f,
+            2.0f, UINT32_C(0xffa54d), 1.0f);
+    }
+
+    if (game->enemy_attack_landed && game->enemy_attack_hit) {
+        ki_td_soft_fill_circle(
+            &renderer->backend, &renderer->world_view,
+            game->player_x, game->player_y - 18.0f,
+            13.0f, UINT32_C(0xfff0bc), 0.22f);
     }
 }
 
@@ -504,11 +861,26 @@ static void lok_draw_attack_effect(lok_renderer *renderer,
     float direction_y;
     float effect_x;
     float effect_y;
+    float recoil_x;
+    float recoil_y;
     ki_td_rgba8 effect;
 
-    lok_direction_vector(game->facing, &direction_x, &direction_y);
+    if (game->last_attack == LOK_ATTACK_LASER &&
+        game->laser.velocity_x != 0.0f &&
+        game->laser.velocity_y != 0.0f) {
+        float speed = sqrtf(
+            game->laser.velocity_x * game->laser.velocity_x +
+            game->laser.velocity_y * game->laser.velocity_y);
+        direction_x = game->laser.velocity_x / speed;
+        direction_y = game->laser.velocity_y / speed;
+    } else {
+        lok_direction_vector(game->facing, &direction_x, &direction_y);
+    }
     effect_x = game->player_x + direction_x * 31.0f;
     effect_y = game->player_y + direction_y * 31.0f - 17.0f;
+    lok_rifle_recoil_offset(game, &recoil_x, &recoil_y);
+    effect_x += recoil_x;
+    effect_y += recoil_y;
     if (game->muzzle_flash_timer > 0.0f) {
         effect = lok_atlas_cell(&renderer->assets->vfx, 64, 64, 2, 8);
         ki_td_soft_rgba_rotated(
@@ -532,6 +904,20 @@ static void lok_draw_laser(lok_renderer *renderer, const lok_game *game)
     if (!game->laser.active) {
         return;
     }
+    {
+        float speed = sqrtf(
+            game->laser.velocity_x * game->laser.velocity_x +
+            game->laser.velocity_y * game->laser.velocity_y);
+        if (speed > 0.001f)
+            ki_td_soft_line(
+                &renderer->backend, &renderer->world_view,
+                game->laser.x -
+                    game->laser.velocity_x / speed * 22.0f,
+                game->laser.y -
+                    game->laser.velocity_y / speed * 22.0f,
+                game->laser.x, game->laser.y, 2.0f,
+                UINT32_C(0x66eaff), 0.78f);
+    }
     if (fabsf(game->laser.velocity_x) > fabsf(game->laser.velocity_y)) {
         turns = game->laser.velocity_x < 0.0f ? 2 : 0;
     } else {
@@ -551,10 +937,26 @@ void lok_render_frame(lok_renderer *renderer, const lok_game *game)
     }
     ki_td_soft_clear(&renderer->backend, 0x090c12u);
     lok_draw_hud(renderer, game);
+    {
+        ki_td_view unshaken_view = renderer->world_view;
+        if (game->camera_shake_timer > 0.0f) {
+            float magnitude =
+                8.0f * game->camera_shake_timer /
+                LOK_CAMERA_SHAKE_SECONDS;
+            renderer->world_view.offset_x += ki_td_shake_axis(
+                (uint32_t)game->simulation_tick, magnitude,
+                UINT32_C(0x6d2b79f5));
+            renderer->world_view.offset_y += ki_td_shake_axis(
+                (uint32_t)game->simulation_tick, magnitude,
+                UINT32_C(0x1b873593));
+        }
     lok_draw_room_tiles(renderer);
     lok_draw_room_sprites(renderer, game);
+    lok_draw_enemy_attack(renderer, game);
     lok_draw_laser(renderer, game);
     lok_draw_attack_effect(renderer, game);
+        renderer->world_view = unshaken_view;
+    }
 }
 
 static void lok_draw_cinematic_plate(lok_renderer *renderer,

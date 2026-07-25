@@ -25,6 +25,9 @@ The current baseline establishes:
   from Kilix's 128-cell player atlas;
 - authored item icons in the HUD and authored muzzle, stock-swing, and laser
   effects in the playfield;
+- active room enemies that can be damaged and defeated by cardinal lasers or
+  rifle-butt strikes, retaliate with readable target locks and dodgeable
+  windups, and reset cleanly after a knockout;
 - a complete first-pass production graphics library with exact runtime atlases,
   paired world maps/landscapes, tiles, UI, portraits, effects, title art, and
   minigame playfields;
@@ -149,12 +152,15 @@ Kitty graphics protocol:
 Controls in the skeleton:
 
 - Arrow keys or WASD: move.
-- Space or Z: attack.
+- Space or Z: fire a cardinal laser when the Beam Emitter is unlocked,
+  vitality is full, and charge is available; otherwise swing the rifle butt.
+- Enemy warning lines lock to Kilix's current position; move clear before the
+  projectile or strike lands to dodge it.
 - H: toggle between full and damaged vitality to demonstrate laser fallback.
 - E: toggle the Beam Emitter for development testing.
 - R: refill vitality and rifle charge.
 - C: open or close the ordered cinematic gallery.
-- Q: quit. Escape closes an active cinematic, or quits from gameplay.
+- Q: quit. Escape closes an active cinematic or quits from normal gameplay.
 
 Cinematic controls:
 

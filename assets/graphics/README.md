@@ -27,9 +27,13 @@ cinematic scenes.
 | Title/UI | 1280×800 title plates and RGBA component sheets | Separate wordmark, title background, composited title, HUD/menu/minigame kit |
 
 Runtime atlas names and indices are in `atlases/index.json`. Player clips,
-durations, direction rows, and the `[32, 60]` foot anchor are in
-`atlases/player.json`. Simulation and collision must not derive state from
-sprite pixels.
+durations, direction rows, and the nominal `[32, 60]` foot anchor are in
+`atlases/player.json`. The authored walk cells depict variations of one stride,
+so runtime walking inserts the planted idle contact between steps and derives
+the missing opposite footfall from the authored step's lower-body pixels.
+Rendering normalizes every frame to its lowest opaque foot pixel so trim and
+stride differences cannot make Kilix float. Simulation and collision must not
+derive state from sprite pixels.
 
 ## Live renderer inputs
 

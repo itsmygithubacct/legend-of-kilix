@@ -24,6 +24,18 @@
 #define LOK_RIFLE_BUTT_ANIMATION_SECONDS 0.44f
 #define LOK_RIFLE_FIRE_ANIMATION_SECONDS 0.385f
 #define LOK_HURT_ANIMATION_SECONDS 0.20f
+#define LOK_MAX_ROOM_ENEMIES 16
+#define LOK_DEMO_ROOM_ENEMY_COUNT 2
+#define LOK_ENEMY_ATTACK_SECONDS 0.62f
+#define LOK_ENEMY_ATTACK_IMPACT_SECONDS 0.14f
+#define LOK_ENEMY_INITIAL_COOLDOWN_SECONDS 1.15f
+#define LOK_ENEMY_RECOVERY_SECONDS 0.95f
+#define LOK_ENEMY_HURT_SECONDS 0.18f
+#define LOK_PLAYER_INVULNERABILITY_SECONDS 0.72f
+#define LOK_ATTACK_MOVEMENT_LOCK_SECONDS 0.10f
+#define LOK_HIT_STOP_SECONDS 0.035f
+#define LOK_CAMERA_SHAKE_SECONDS 0.16f
+#define LOK_KNOCKOUT_RECOVERY_SECONDS 1.50f
 #define LOK_CINEMATIC_MAX_SCENES 32
 #define LOK_CINEMATIC_ID_SIZE 64
 #define LOK_CINEMATIC_PATH_SIZE 256
@@ -83,6 +95,20 @@ typedef struct lok_laser {
     bool active;
 } lok_laser;
 
+typedef struct lok_enemy {
+    float x;
+    float y;
+    float knockback_x;
+    float knockback_y;
+    float hurt_timer;
+    float invulnerability_timer;
+    int vitality;
+    int maximum_vitality;
+    int atlas_index;
+    bool ranged;
+    bool alive;
+} lok_enemy;
+
 typedef struct lok_game {
     float player_x;
     float player_y;
@@ -97,9 +123,27 @@ typedef struct lok_game {
     float muzzle_flash_timer;
     float attack_animation_timer;
     float hurt_animation_timer;
+    float player_invulnerability_timer;
+    float movement_lock_timer;
+    float hit_stop_timer;
+    float camera_shake_timer;
+    float player_knockback_x;
+    float player_knockback_y;
     bool player_moving;
     bool beam_emitter_unlocked;
     lok_laser laser;
+    lok_enemy enemies[LOK_MAX_ROOM_ENEMIES];
+    size_t enemy_count;
+    int enemy_attack_actor;
+    float enemy_attack_timer;
+    float enemy_attack_cooldown;
+    float enemy_attack_target_x;
+    float enemy_attack_target_y;
+    float knockout_timer;
+    bool enemy_combat_active;
+    bool enemy_attack_landed;
+    bool enemy_attack_hit;
+    bool encounter_cleared;
     uint64_t simulation_tick;
 } lok_game;
 
@@ -143,7 +187,13 @@ typedef struct lok_renderer {
 
 void lok_game_init(lok_game *game);
 void lok_game_update(lok_game *game, const lok_input *input, float seconds);
+lok_attack_kind lok_combat_resolve_primary_attack(const lok_game *game);
 lok_attack_kind lok_game_try_attack(lok_game *game);
+bool lok_game_can_fire_laser(const lok_game *game);
+bool lok_game_enemy_position(const lok_game *game, int enemy_index,
+                             float *x, float *y);
+bool lok_game_enemy_is_ranged(const lok_game *game, int enemy_index);
+bool lok_game_enemy_alive(const lok_game *game, int enemy_index);
 void lok_game_toggle_emitter(lok_game *game);
 void lok_game_toggle_demo_damage(lok_game *game);
 void lok_game_refill(lok_game *game);

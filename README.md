@@ -9,48 +9,36 @@ to a short rifle-butt strike.
 This repository is the production game tree. Non-production research remains
 outside the repository and is never a build input.
 
-## Current runtime baseline
+## Current playable slice
 
-The current baseline establishes:
+The current build delivers the Cold Spark first-playable slice:
 
-- the 512×352 logical room and 32×32 tile contract;
-- a fixed 60 Hz simulation and 30 Hz presentation path;
-- one deterministic Hearthmarket room composed from the production terrain,
-  prop, NPC, enemy, item, player, and effects atlases through
-  `kilix-top-down-engine`;
-- held cardinal movement, attack press edges, terminal resize, and safe
-  terminal lifecycle through `kilix-game-kit`;
-- the complete Beam Emitter/full-vitality/charge attack decision table;
-- directional idle, walk, rifle-butt, rifle-fire, hurt, and defeat selection
-  from Kilix's 128-cell player atlas;
-- authored item icons in the HUD and authored muzzle, stock-swing, and laser
-  effects in the playfield;
-- active room enemies that can be damaged and defeated by cardinal lasers or
-  rifle-butt strikes, retaliate with readable target locks and dodgeable
-  windups, and reset cleanly after a knockout;
-- a complete first-pass production graphics library with exact runtime atlases,
-  paired world maps/landscapes, tiles, UI, portraits, effects, title art, and
-  minigame playfields;
-- eleven 1280×800 illustrated cinematic plates covering the opening, regional
-  releases, midpoint rescue, finale, and departure;
-- an indexed native cinematic player with trigger lookup, lazy one-plate
-  decoding, 16:10 letterboxing, separate caption/prompt UI, deterministic
-  fades, reduced motion, deliberate hold-to-skip, and completion persistence;
-- a complete generated production-audio bank with deterministic variations,
-  regional ambience, and an original adaptive scene-score motif;
-- semantic runtime playback for rifle-butt, laser, hurt, emitter, and refill
-  events through the shared game audio buses;
-- a headless smoke test, render snapshot command, unit tests, dependency-pin
-  checks, and single-raster linkage verification.
+- a validated 15-room route with six Embercross overworld rooms, Hearthmarket,
+  Cold Spark cave, and a seven-room lair;
+- reciprocal exits, visited-room memory, Scanner and Circuit Key gates,
+  persistent encounter clears, three enemy archetypes, and the Signal Knot
+  boss;
+- held cardinal movement and the complete Beam Emitter/full-vitality/charge
+  attack decision table;
+- directional idle, walk, rifle-butt, rifle-fire, hurt, item-raise, and defeat
+  animation from Kilix's 128-cell atlas;
+- state-aware NPC dialogue, Purl's shop, Sparks, a permanent vitality upgrade,
+  charge refills, pickups, and a portrait dialogue layer;
+- a title screen with one save slot, private CRC-framed atomic saves,
+  corruption rejection, automatic checkpoints, pause/save, and continue;
+- a map that reveals visited rooms and distinguishes the current and cleared
+  rooms;
+- adaptive title, overworld, settlement, lair, and boss music plus semantic
+  combat, pickup, dialogue, shop, save, and menu cues;
+- eleven illustrated cinematic plates with deterministic fades, captions,
+  reduced motion, hold-to-skip, and completion persistence;
+- headless smoke and complete-route audits, deterministic gameplay/title/map
+  snapshots, resize coverage, unit tests, dependency-pin checks, and
+  single-raster linkage verification.
 
-The runtime renderer resolves seven production PNG atlases through the
-versioned graphics manifest and a bounded `kilix-assets` cache. Atlas decoding
-and allocation happen once during renderer initialization. The cinematic
-player reads its separate versioned index and owns only the active plate,
-releasing it on advance or return to gameplay; the peak decoded cinematic
-allocation is 4,096,000 bytes. Expanded gameplay content, full campaign saves,
-world loading, actor simulation, lairs, minigame rules, and menus remain future
-production work.
+The runtime renderer resolves ten production PNG atlases and three presentation
+bitmaps through a bounded `kilix-assets` cache. The cinematic player owns only
+the active 1280×800 plate and releases it on advance or return to gameplay.
 
 ## Dependencies
 
@@ -122,12 +110,15 @@ Optional commands:
 
 ```sh
 ./legend-of-kilix --smoke-test
+./legend-of-kilix --route-test
 ./legend-of-kilix --audio-test
 ./legend-of-kilix --cinematic-test
 ./legend-of-kilix --cinematic
 ./legend-of-kilix --cinematic opening-crash
 ./legend-of-kilix --cinematic-snapshot opening-crash build/opening.ppm
 ./legend-of-kilix --snapshot build/skeleton.ppm
+./legend-of-kilix --title-snapshot build/title.ppm
+./legend-of-kilix --map-snapshot build/map.ppm
 make test-deps
 ```
 
@@ -149,18 +140,19 @@ Kitty graphics protocol:
 ./legend-of-kilix
 ```
 
-Controls in the skeleton:
+Controls:
 
 - Arrow keys or WASD: move.
 - Space or Z: fire a cardinal laser when the Beam Emitter is unlocked,
   vitality is full, and charge is available; otherwise swing the rifle butt.
 - Enemy warning lines lock to Kilix's current position; move clear before the
   projectile or strike lands to dodge it.
-- H: toggle between full and damaged vitality to demonstrate laser fallback.
-- E: toggle the Beam Emitter for development testing.
-- R: refill vitality and rifle charge.
+- Enter: talk, shop, confirm, or purchase.
+- M: open or close the visited-room map.
+- P or Escape: pause; Enter saves and resumes.
+- V: mute or restore all audio.
 - C: open or close the ordered cinematic gallery.
-- Q: quit. Escape closes an active cinematic or quits from normal gameplay.
+- Q: save and quit. Escape closes dialogue, shops, cinematics, maps, or pause.
 
 Cinematic controls:
 

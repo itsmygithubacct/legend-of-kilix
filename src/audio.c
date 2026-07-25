@@ -38,7 +38,93 @@ static const kilix_game_audio_cue_spec LOK_AUDIO_SPECS[] = {
     {LOK_AUDIO_REFILL, 0u,
      "assets/audio/sfx/pickup/charge_refill_01.wav", 1.0f, 1.0f, false},
     {LOK_AUDIO_REFILL, 1u,
-     "assets/audio/sfx/pickup/charge_refill_02.wav", 1.0f, 1.0f, false}
+     "assets/audio/sfx/pickup/charge_refill_02.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_UI_CONFIRM, 0u,
+     "assets/audio/sfx/ui/confirm_01.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_UI_CONFIRM, 1u,
+     "assets/audio/sfx/ui/confirm_02.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_UI_CANCEL, 0u,
+     "assets/audio/sfx/ui/cancel.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_UI_CURSOR, 0u,
+     "assets/audio/sfx/ui/cursor_move_01.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_UI_CURSOR, 1u,
+     "assets/audio/sfx/ui/cursor_move_02.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_UI_CURSOR, 2u,
+     "assets/audio/sfx/ui/cursor_move_03.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_UI_DIALOGUE, 0u,
+     "assets/audio/sfx/ui/dialogue_open.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_UI_SAVE, 0u,
+     "assets/audio/sfx/ui/save_complete.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_PICKUP_SPARK, 0u,
+     "assets/audio/sfx/pickup/spark_01.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_PICKUP_SPARK, 1u,
+     "assets/audio/sfx/pickup/spark_02.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_PICKUP_SPARK, 2u,
+     "assets/audio/sfx/pickup/spark_03.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_PICKUP_SPARK, 3u,
+     "assets/audio/sfx/pickup/spark_04.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_PICKUP_TOOL, 0u,
+     "assets/audio/sfx/pickup/tool_acquired.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_PICKUP_KEY, 0u,
+     "assets/audio/sfx/pickup/circuit_key_01.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_PICKUP_KEY, 1u,
+     "assets/audio/sfx/pickup/circuit_key_02.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_SHOP_OPEN, 0u,
+     "assets/audio/sfx/service/shop_open.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_PURCHASE, 0u,
+     "assets/audio/sfx/service/purchase_01.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_PURCHASE, 1u,
+     "assets/audio/sfx/service/purchase_02.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_PURCHASE_DENIED, 0u,
+     "assets/audio/sfx/service/purchase_denied_01.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_PURCHASE_DENIED, 1u,
+     "assets/audio/sfx/service/purchase_denied_02.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_ENEMY_HIT, 0u,
+     "assets/audio/sfx/combat/enemy_hit_01.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_ENEMY_HIT, 1u,
+     "assets/audio/sfx/combat/enemy_hit_02.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_ENEMY_HIT, 2u,
+     "assets/audio/sfx/combat/enemy_hit_03.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_ENEMY_HIT, 3u,
+     "assets/audio/sfx/combat/enemy_hit_04.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_ENEMY_HIT, 4u,
+     "assets/audio/sfx/combat/enemy_hit_05.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_ENEMY_DEFEAT, 0u,
+     "assets/audio/sfx/combat/enemy_defeat_01.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_ENEMY_DEFEAT, 1u,
+     "assets/audio/sfx/combat/enemy_defeat_02.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_ENEMY_DEFEAT, 2u,
+     "assets/audio/sfx/combat/enemy_defeat_03.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_ENEMY_DEFEAT, 3u,
+     "assets/audio/sfx/combat/enemy_defeat_04.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_ENEMY_DEFEAT, 4u,
+     "assets/audio/sfx/combat/enemy_defeat_05.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_ENCOUNTER_CLEAR, 0u,
+     "assets/audio/sfx/combat/encounter_clear_01.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_ENCOUNTER_CLEAR, 1u,
+     "assets/audio/sfx/combat/encounter_clear_02.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_BOSS_DEFEAT, 0u,
+     "assets/audio/sfx/boss/boss_defeat_01.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_BOSS_DEFEAT, 1u,
+     "assets/audio/sfx/boss/boss_defeat_02.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_MUSIC_TITLE, 0u,
+     "assets/audio/music/title.wav", 1.0f, 1.0f, true},
+    {LOK_AUDIO_MUSIC_OVERWORLD, 0u,
+     "assets/audio/music/overworld.wav", 1.0f, 1.0f, true},
+    {LOK_AUDIO_MUSIC_SETTLEMENT, 0u,
+     "assets/audio/music/settlement.wav", 1.0f, 1.0f, true},
+    {LOK_AUDIO_MUSIC_LAIR, 0u,
+     "assets/audio/music/lair.wav", 1.0f, 1.0f, true},
+    {LOK_AUDIO_MUSIC_BOSS, 0u,
+     "assets/audio/music/boss.wav", 1.0f, 1.0f, true}
+};
+
+static const kilix_game_music_scene_spec LOK_MUSIC_SCENES[] = {
+    {LOK_MUSIC_SCENE_TITLE, LOK_AUDIO_MUSIC_TITLE, 0u, 0.58f, true},
+    {LOK_MUSIC_SCENE_OVERWORLD, LOK_AUDIO_MUSIC_OVERWORLD, 0u, 0.62f, true},
+    {LOK_MUSIC_SCENE_SETTLEMENT, LOK_AUDIO_MUSIC_SETTLEMENT, 0u, 0.58f, true},
+    {LOK_MUSIC_SCENE_LAIR, LOK_AUDIO_MUSIC_LAIR, 0u, 0.60f, true},
+    {LOK_MUSIC_SCENE_BOSS, LOK_AUDIO_MUSIC_BOSS, 0u, 0.66f, true}
 };
 
 bool lok_audio_init(lok_audio *audio, bool live)
@@ -55,6 +141,9 @@ bool lok_audio_init(lok_audio *audio, bool live)
     options.cues = LOK_AUDIO_SPECS;
     options.cue_spec_count =
         sizeof LOK_AUDIO_SPECS / sizeof LOK_AUDIO_SPECS[0];
+    options.scenes = LOK_MUSIC_SCENES;
+    options.scene_count =
+        sizeof LOK_MUSIC_SCENES / sizeof LOK_MUSIC_SCENES[0];
     options.mixer.offline = !live;
     options.require_mixer = !live;
     return kilix_game_audio_init(&audio->runtime, &options,
@@ -63,11 +152,39 @@ bool lok_audio_init(lok_audio *audio, bool live)
 
 void lok_audio_play(lok_audio *audio, lok_audio_cue cue)
 {
+    kilix_game_audio_bus bus = KILIX_GAME_AUDIO_BUS_SFX;
     if (!audio || cue < LOK_AUDIO_RIFLE_BUTT ||
         cue >= LOK_AUDIO_CUE_COUNT)
         return;
+    if (cue >= LOK_AUDIO_UI_CONFIRM &&
+        cue <= LOK_AUDIO_UI_SAVE)
+        bus = KILIX_GAME_AUDIO_BUS_UI;
+    else if (cue >= LOK_AUDIO_MUSIC_TITLE)
+        bus = KILIX_GAME_AUDIO_BUS_MUSIC;
     (void)kilix_game_audio_play(&audio->runtime, (uint32_t)cue,
-                                KILIX_GAME_AUDIO_BUS_SFX, 1.0f, 1.0f);
+                                bus, 1.0f, 1.0f);
+}
+
+bool lok_audio_set_scene(lok_audio *audio, lok_music_scene scene)
+{
+    return audio != NULL && scene >= LOK_MUSIC_SCENE_TITLE &&
+           scene < LOK_MUSIC_SCENE_COUNT &&
+           kilix_game_audio_set_scene(
+               &audio->runtime, (uint32_t)scene);
+}
+
+void lok_audio_set_muted(lok_audio *audio, bool muted)
+{
+    if (audio == NULL) return;
+    audio->muted = muted;
+    kilix_game_audio_set_bus(
+        &audio->runtime, KILIX_GAME_AUDIO_BUS_MASTER,
+        muted ? 0.0f : 1.0f);
+}
+
+bool lok_audio_is_muted(const lok_audio *audio)
+{
+    return audio != NULL && audio->muted;
 }
 
 void lok_audio_update(lok_audio *audio, float seconds)

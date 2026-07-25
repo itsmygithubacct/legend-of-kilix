@@ -162,6 +162,14 @@ bool lok_terminal_poll(lok_input *input, bool *quit_requested)
             *quit_requested = true;
         } else if (event.key == KITTYKB_KEY_ESCAPE) {
             input->cinematic_cancel_pressed = true;
+        } else if (event.key == KITTYKB_KEY_UP ||
+                   event.key == (uint32_t)'w' ||
+                   event.key == (uint32_t)'W') {
+            input->menu_up_pressed = true;
+        } else if (event.key == KITTYKB_KEY_DOWN ||
+                   event.key == (uint32_t)'s' ||
+                   event.key == (uint32_t)'S') {
+            input->menu_down_pressed = true;
         } else if (event.key == (uint32_t)'z' ||
                    event.key == (uint32_t)'Z' ||
                    event.key == (uint32_t)' ') {
@@ -170,6 +178,7 @@ bool lok_terminal_poll(lok_input *input, bool *quit_requested)
         } else if (event.key == KITTYKB_KEY_ENTER ||
                    event.key == KITTYKB_KEY_KP_ENTER) {
             input->cinematic_confirm_pressed = true;
+            input->interact_pressed = true;
         } else if (event.key == KITTYKB_KEY_RIGHT) {
             input->cinematic_confirm_pressed = true;
         } else if (event.key == KITTYKB_KEY_LEFT) {
@@ -189,6 +198,17 @@ bool lok_terminal_poll(lok_input *input, bool *quit_requested)
         } else if (event.key == (uint32_t)'m' ||
                    event.key == (uint32_t)'M') {
             input->cinematic_motion_pressed = true;
+            input->map_pressed = true;
+        } else if (event.key == (uint32_t)'p' ||
+                   event.key == (uint32_t)'P') {
+            input->pause_pressed = true;
+        } else if (event.key == KITTYKB_KEY_TAB ||
+                   event.key == (uint32_t)'i' ||
+                   event.key == (uint32_t)'I') {
+            input->inventory_pressed = true;
+        } else if (event.key == (uint32_t)'v' ||
+                   event.key == (uint32_t)'V') {
+            input->mute_pressed = true;
         }
     }
 

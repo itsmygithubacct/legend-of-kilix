@@ -16,12 +16,14 @@
 #define LOK_RIFLE_SOURCE_HEIGHT 44
 #define LOK_RIFLE_RENDER_WIDTH 93
 #define LOK_RIFLE_RENDER_HEIGHT 64
+#define LOK_MAX_SCENE_SPRITES 64
 
 typedef enum lok_scene_sprite_kind {
     LOK_SCENE_PROP = 0,
     LOK_SCENE_NPC = 1,
     LOK_SCENE_ENEMY = 2,
-    LOK_SCENE_PLAYER = 3
+    LOK_SCENE_PICKUP = 3,
+    LOK_SCENE_PLAYER = 4
 } lok_scene_sprite_kind;
 
 typedef struct lok_scene_sprite {
@@ -31,6 +33,9 @@ typedef struct lok_scene_sprite {
     float x;
     float y;
 } lok_scene_sprite;
+
+static void lok_draw_interaction_overlay(
+    lok_renderer *renderer, const lok_game *game);
 
 static int lok_hud_height_for_frame(int width, int height)
 {
@@ -207,6 +212,10 @@ static void lok_draw_hud(lok_renderer *renderer, const lok_game *game)
     const char *hint;
     uint32_t hint_color;
     int hint_scale;
+    char room_label[96];
+    char inventory_label[32];
+    const lok_world_room *room =
+        lok_world_room_at(game->current_room);
 
     ki_td_soft_fill_rect_px(&renderer->backend, 0.0f, 0.0f,
                             (float)renderer->width,
@@ -232,9 +241,9 @@ static void lok_draw_hud(lok_renderer *renderer, const lok_game *game)
                         (float)game->maximum_vitality, NULL);
 
     lok_draw_cell(renderer, &view, &renderer->assets->items, 32, 32, 1, 8,
-                  240.0f, 8.0f,
+                  288.0f, 8.0f,
                   game->beam_emitter_unlocked ? 1.0f : 0.35f);
-    ki_td_soft_fill_circle(&renderer->backend, &view, 272.0f, 24.0f, 4.0f,
+    ki_td_soft_fill_circle(&renderer->backend, &view, 320.0f, 24.0f, 4.0f,
                            lok_game_can_fire_laser(game) ? 0x69f7b2u :
                            (game->beam_emitter_unlocked ? 0xffb347u :
                                                         0x4a4f57u),
@@ -250,7 +259,10 @@ static void lok_draw_hud(lok_renderer *renderer, const lok_game *game)
                         (float)game->maximum_rifle_charge, NULL);
 
     canvas = ki_td_soft_canvas(&renderer->backend);
-    if (game->knockout_timer > 0.0f) {
+    if (game->notice_timer > 0.0f && game->notice[0] != '\0') {
+        hint = game->notice;
+        hint_color = UINT32_C(0xffd37a);
+    } else if (game->knockout_timer > 0.0f) {
         hint = "KNOCKED DOWN  RECOVERING";
         hint_color = UINT32_C(0xff8b57);
     } else if (game->enemy_attack_actor >= 0 &&
@@ -272,12 +284,26 @@ static void lok_draw_hud(lok_renderer *renderer, const lok_game *game)
     }
     hint_scale = view.scale >= 1.85f ? 2 : 1;
     sr_text_shadow(
-        canvas, (float)ki_td_screen_x(&view, 240.0f),
+        canvas, (float)ki_td_screen_x(&view, 204.0f),
         (float)ki_td_screen_y(&view, 30.0f), hint,
         hint_color, 1.0f, hint_scale);
+    (void)snprintf(room_label, sizeof room_label, "%s",
+                   room != NULL ? room->id : "unknown-room");
+    (void)snprintf(inventory_label, sizeof inventory_label,
+                   "SPARKS %d  KEYS %d", game->sparks,
+                   game->circuit_keys);
+    sr_text_shadow(
+        canvas, (float)ki_td_screen_x(&view, 8.0f),
+        (float)ki_td_screen_y(&view, 40.0f), room_label,
+        UINT32_C(0x9bb6bd), 1.0f, 1);
+    sr_text_shadow(
+        canvas, (float)ki_td_screen_x(&view, 204.0f),
+        (float)ki_td_screen_y(&view, 12.0f), inventory_label,
+        UINT32_C(0xf4ead5), 1.0f, 1);
 }
 
-static int lok_room_tile_index(int column, int row)
+static int lok_room_tile_index(const lok_world_room *room,
+                               int column, int row)
 {
     bool border = row == 0 || row == LOK_ROOM_ROWS - 1 ||
                   column == 0 || column == LOK_ROOM_COLUMNS - 1;
@@ -285,6 +311,22 @@ static int lok_room_tile_index(int column, int row)
     bool horizontal_path = row == 5;
     bool plaza = row >= 4 && row <= 6 && column >= 6 && column <= 9;
 
+    if (room != NULL && room->kind == LOK_WORLD_CAVE) {
+        if (border) return (column + row) % 3 == 0 ? 19 : 16;
+        if (horizontal_path || vertical_path) return 25;
+        return (column + row) % 5 == 0 ? 20 : 17;
+    }
+    if (room != NULL && room->kind == LOK_WORLD_LAIR) {
+        if (border) return (column + row) % 4 == 0 ? 36 : 11;
+        if (plaza) return room->boss ? 46 : 27;
+        if (horizontal_path || vertical_path) return 28;
+        return (column * 3 + row) % 7 == 0 ? 34 : 26;
+    }
+    if (room != NULL && room->kind == LOK_WORLD_SETTLEMENT) {
+        if (plaza || vertical_path || horizontal_path) return 5;
+        if (border) return (column + row) % 2 == 0 ? 40 : 35;
+        return (column + row) % 4 == 0 ? 34 : 32;
+    }
     if (plaza) {
         return 5;
     }
@@ -297,13 +339,22 @@ static int lok_room_tile_index(int column, int row)
     return (column + row) % 4 == 0 ? 1 : 0;
 }
 
-static void lok_draw_room_tiles(lok_renderer *renderer)
+static void lok_draw_room_tiles(lok_renderer *renderer,
+                                const lok_game *game)
 {
     ki_td_cell_bounds visible = {
         0, 0, LOK_ROOM_COLUMNS, LOK_ROOM_ROWS
     };
     int row;
     int column;
+    const lok_world_room *room =
+        lok_world_room_at(game->current_room);
+    const lok_rgba_asset *tiles =
+        room != NULL &&
+        (room->kind == LOK_WORLD_CAVE ||
+         room->kind == LOK_WORLD_LAIR) ?
+        &renderer->assets->interiors_tiles :
+        &renderer->assets->hearthside_tiles;
 
     (void)ki_td_view_visible_cells(
         &renderer->world_view,
@@ -317,10 +368,10 @@ static void lok_draw_room_tiles(lok_renderer *renderer)
          row < visible.first_row + visible.row_count; ++row) {
         for (column = visible.first_column;
              column < visible.first_column + visible.column_count; ++column) {
-            int index = lok_room_tile_index(column, row);
+            int index = lok_room_tile_index(room, column, row);
             lok_draw_cell(
                 renderer, &renderer->world_view,
-                &renderer->assets->hearthside_tiles, LOK_TILE_SIZE,
+                tiles, LOK_TILE_SIZE,
                 LOK_TILE_SIZE, index, LOK_TILE_ATLAS_COLUMNS,
                 (float)(column * LOK_TILE_SIZE),
                 (float)(row * LOK_TILE_SIZE), 1.0f);
@@ -376,7 +427,7 @@ static size_t lok_collect_room_sprites(lok_scene_sprite *sprites,
                                        size_t capacity,
                                        const lok_game *game)
 {
-    static const lok_scene_sprite room_sprites[] = {
+    static const lok_scene_sprite overworld_props[] = {
         {LOK_SCENE_PROP, 18, -1, 54.0f, 112.0f},
         {LOK_SCENE_PROP, 18, -1, 458.0f, 112.0f},
         {LOK_SCENE_PROP, 6, -1, 256.0f, 105.0f},
@@ -385,22 +436,71 @@ static size_t lok_collect_room_sprites(lok_scene_sprite *sprites,
         {LOK_SCENE_PROP, 19, -1, 50.0f, 303.0f},
         {LOK_SCENE_PROP, 14, -1, 118.0f, 304.0f},
         {LOK_SCENE_PROP, 15, -1, 414.0f, 300.0f},
-        {LOK_SCENE_PROP, 16, -1, 470.0f, 304.0f},
-        {LOK_SCENE_NPC, 3, -1, 119.0f, 266.0f},
-        {LOK_SCENE_NPC, 0, -1, 414.0f, 263.0f},
+        {LOK_SCENE_PROP, 16, -1, 470.0f, 304.0f}
     };
-    size_t static_count = sizeof room_sprites / sizeof room_sprites[0];
-    size_t count;
+    static const lok_scene_sprite settlement_props[] = {
+        {LOK_SCENE_PROP, 13, -1, 256.0f, 94.0f},
+        {LOK_SCENE_PROP, 14, -1, 256.0f, 184.0f},
+        {LOK_SCENE_PROP, 15, -1, 82.0f, 266.0f},
+        {LOK_SCENE_PROP, 16, -1, 430.0f, 276.0f}
+    };
+    static const lok_scene_sprite cave_props[] = {
+        {LOK_SCENE_PROP, 21, -1, 82.0f, 118.0f},
+        {LOK_SCENE_PROP, 22, -1, 430.0f, 118.0f},
+        {LOK_SCENE_PROP, 23, -1, 82.0f, 294.0f},
+        {LOK_SCENE_PROP, 21, -1, 430.0f, 294.0f}
+    };
+    const lok_world_room *room =
+        lok_world_room_at(game->current_room);
+    const lok_scene_sprite *room_props = overworld_props;
+    size_t prop_count =
+        sizeof overworld_props / sizeof overworld_props[0];
+    size_t count = 0u;
     size_t index;
 
-    if (sprites == NULL || game == NULL ||
-        capacity < static_count + game->enemy_count + 1u) {
+    if (sprites == NULL || game == NULL || room == NULL) {
         return 0u;
     }
-    for (index = 0u; index < static_count; ++index) {
-        sprites[index] = room_sprites[index];
+    if (room->kind == LOK_WORLD_SETTLEMENT) {
+        room_props = settlement_props;
+        prop_count =
+            sizeof settlement_props / sizeof settlement_props[0];
+    } else if (room->kind == LOK_WORLD_CAVE ||
+               room->kind == LOK_WORLD_LAIR) {
+        room_props = cave_props;
+        prop_count = sizeof cave_props / sizeof cave_props[0];
     }
-    count = static_count;
+    if (capacity < prop_count + room->npc_count +
+                   room->pickup_count + game->enemy_count + 1u)
+        return 0u;
+    for (index = 0u; index < prop_count; ++index)
+        sprites[count++] = room_props[index];
+    for (index = 0u; index < room->npc_count; ++index) {
+        sprites[count++] = (lok_scene_sprite){
+            LOK_SCENE_NPC, room->npcs[index].atlas_index, -1,
+            room->npcs[index].x, room->npcs[index].y
+        };
+    }
+    for (index = 0u; index < room->pickup_count; ++index) {
+        const lok_world_pickup *pickup = &room->pickups[index];
+        int atlas_index;
+        if (lok_game_pickup_collected(game, pickup->state_index))
+            continue;
+        switch (pickup->kind) {
+        case LOK_PICKUP_SALVAGED_RIFLE: atlas_index = 0; break;
+        case LOK_PICKUP_BEAM_EMITTER: atlas_index = 1; break;
+        case LOK_PICKUP_ECHO_SCANNER: atlas_index = 16; break;
+        case LOK_PICKUP_CIRCUIT_KEY: atlas_index = 24; break;
+        case LOK_PICKUP_SPARKS: atlas_index = 34; break;
+        case LOK_PICKUP_CHARGE: atlas_index = 41; break;
+        case LOK_PICKUP_HEALTH: atlas_index = 40; break;
+        default: atlas_index = 34; break;
+        }
+        sprites[count++] = (lok_scene_sprite){
+            LOK_SCENE_PICKUP, atlas_index, -1,
+            pickup->x, pickup->y
+        };
+    }
     for (index = 0u; index < game->enemy_count; ++index) {
         float x;
         float y;
@@ -486,6 +586,10 @@ static int lok_player_local_frame(const lok_game *game)
             game->knockout_timer, LOK_KNOCKOUT_RECOVERY_SECONDS,
             death_durations, 2);
     }
+    if (game->item_raise_timer > 0.0f) {
+        return 26 + (game->item_raise_timer <
+                     LOK_ITEM_RAISE_SECONDS * 0.45f ? 1 : 0);
+    }
     if (game->attack_animation_timer > 0.0f &&
         game->last_attack == LOK_ATTACK_RIFLE_BUTT) {
         return 12 + lok_timed_clip_frame(
@@ -509,6 +613,7 @@ static int lok_player_local_frame(const lok_game *game)
 static bool lok_player_uses_walk_cycle(const lok_game *game)
 {
     return game->vitality > 0 &&
+           game->item_raise_timer <= 0.0f &&
            game->attack_animation_timer <= 0.0f &&
            game->hurt_animation_timer <= 0.0f &&
            game->player_moving;
@@ -720,7 +825,7 @@ static void lok_draw_player(lok_renderer *renderer, const lok_game *game)
 static void lok_draw_room_sprites(lok_renderer *renderer,
                                   const lok_game *game)
 {
-    lok_scene_sprite sprites[LOK_MAX_ROOM_ENEMIES + 12];
+    lok_scene_sprite sprites[LOK_MAX_SCENE_SPRITES];
     size_t count = lok_collect_room_sprites(
         sprites, sizeof sprites / sizeof sprites[0], game);
     size_t index;
@@ -738,6 +843,17 @@ static void lok_draw_room_sprites(lok_renderer *renderer,
             lok_draw_foot_sprite(renderer, &renderer->assets->npcs,
                                  sprite->index, 4, sprite->x, sprite->y,
                                  1.0f);
+        } else if (sprite->kind == LOK_SCENE_PICKUP) {
+            float bob = (float)((game->simulation_tick / UINT64_C(10)) &
+                                UINT64_C(1)) * 2.0f;
+            ki_td_soft_fill_ellipse(
+                &renderer->backend, &renderer->world_view,
+                sprite->x, sprite->y + 11.0f, 13.0f, 4.0f,
+                UINT32_C(0x66eaff), 0.28f);
+            lok_draw_cell(renderer, &renderer->world_view,
+                          &renderer->assets->items, 32, 32,
+                          sprite->index, 8, sprite->x - 16.0f,
+                          sprite->y - 16.0f - bob, 1.0f);
         } else {
             const lok_enemy *enemy =
                 &game->enemies[sprite->actor_index];
@@ -749,6 +865,24 @@ static void lok_draw_room_sprites(lok_renderer *renderer,
                                  sprite->index, 6, sprite->x, sprite->y,
                                  alpha);
         }
+    }
+    if (game->item_raise_timer > 0.0f) {
+        int item_index;
+        switch (game->item_raise_kind) {
+        case LOK_PICKUP_SALVAGED_RIFLE: item_index = 0; break;
+        case LOK_PICKUP_BEAM_EMITTER: item_index = 1; break;
+        case LOK_PICKUP_ECHO_SCANNER: item_index = 16; break;
+        case LOK_PICKUP_CIRCUIT_KEY: item_index = 24; break;
+        default: item_index = 34; break;
+        }
+        ki_td_soft_fill_circle(
+            &renderer->backend, &renderer->world_view,
+            game->player_x, game->player_y - 72.0f, 19.0f,
+            UINT32_C(0xffd37a), 0.25f);
+        lok_draw_cell(renderer, &renderer->world_view,
+                      &renderer->assets->items, 32, 32,
+                      item_index, 8, game->player_x - 16.0f,
+                      game->player_y - 88.0f, 1.0f);
     }
 }
 
@@ -950,13 +1084,14 @@ void lok_render_frame(lok_renderer *renderer, const lok_game *game)
                 (uint32_t)game->simulation_tick, magnitude,
                 UINT32_C(0x1b873593));
         }
-    lok_draw_room_tiles(renderer);
+    lok_draw_room_tiles(renderer, game);
     lok_draw_room_sprites(renderer, game);
     lok_draw_enemy_attack(renderer, game);
     lok_draw_laser(renderer, game);
     lok_draw_attack_effect(renderer, game);
         renderer->world_view = unshaken_view;
     }
+    lok_draw_interaction_overlay(renderer, game);
 }
 
 static void lok_draw_cinematic_plate(lok_renderer *renderer,
@@ -1025,6 +1160,163 @@ static void lok_draw_cinematic_plate(lok_renderer *renderer,
     }
 }
 
+static int lok_screen_text_scale(const lok_renderer *renderer)
+{
+    return renderer->width >= 1000 && renderer->height >= 650 ? 2 : 1;
+}
+
+void lok_render_title(lok_renderer *renderer, bool has_save,
+                      bool continue_selected, const char *message)
+{
+    sr_canvas *canvas;
+    int scale;
+    float panel_x;
+    float panel_y;
+    float panel_width;
+    float panel_height;
+    if (renderer == NULL || !lok_renderer_assets_ready(renderer))
+        return;
+    ki_td_soft_clear(&renderer->backend, UINT32_C(0x020914));
+    lok_draw_cinematic_plate(
+        renderer, renderer->assets->title_screen, 1.0f);
+    canvas = ki_td_soft_canvas(&renderer->backend);
+    if (canvas == NULL) return;
+    scale = lok_screen_text_scale(renderer);
+    panel_x = (float)renderer->width * 0.10f;
+    panel_y = (float)renderer->height * 0.66f;
+    panel_width = (float)renderer->width * 0.34f;
+    panel_height = (float)renderer->height * 0.25f;
+    ki_td_soft_fill_rect_px(
+        &renderer->backend, panel_x, panel_y,
+        panel_width, panel_height, UINT32_C(0x06111e), 0.86f);
+    ki_td_soft_fill_rect_px(
+        &renderer->backend, panel_x, panel_y,
+        panel_width, 3.0f * (float)scale,
+        UINT32_C(0xe77c29), 1.0f);
+    sr_text_shadow(
+        canvas, panel_x + 14.0f * (float)scale,
+        panel_y + 15.0f * (float)scale,
+        "ONE SAVE SLOT", UINT32_C(0xffd37a), 1.0f, scale);
+    sr_text_shadow(
+        canvas, panel_x + 15.0f * (float)scale,
+        panel_y + 42.0f * (float)scale,
+        continue_selected ? "> CONTINUE" : "  CONTINUE",
+        has_save ? UINT32_C(0xf4ead5) : UINT32_C(0x66727b),
+        1.0f, scale);
+    sr_text_shadow(
+        canvas, panel_x + 15.0f * (float)scale,
+        panel_y + 64.0f * (float)scale,
+        continue_selected ? "  NEW GAME" : "> NEW GAME",
+        UINT32_C(0xf4ead5), 1.0f, scale);
+    sr_text_shadow(
+        canvas, panel_x + 15.0f * (float)scale,
+        panel_y + 91.0f * (float)scale,
+        message != NULL && message[0] != '\0' ?
+            message : "ARROWS + ENTER",
+        UINT32_C(0x9bcbd1), 1.0f, scale);
+}
+
+void lok_render_map(lok_renderer *renderer, const lok_game *game)
+{
+    sr_canvas *canvas;
+    const kilix_asset_image *map;
+    ki_td_view map_view;
+    size_t room_index;
+    int scale;
+    if (renderer == NULL || game == NULL ||
+        !lok_renderer_assets_ready(renderer))
+        return;
+    ki_td_soft_clear(&renderer->backend, UINT32_C(0x02070c));
+    map = renderer->assets->hearthside_map;
+    lok_draw_cinematic_plate(renderer, map, 0.72f);
+    canvas = ki_td_soft_canvas(&renderer->backend);
+    if (canvas == NULL) return;
+    scale = lok_screen_text_scale(renderer);
+    map_view = (ki_td_view){
+        renderer->width, renderer->height, 1.0f, 0, 0, 0, 0
+    };
+    for (room_index = 0u;
+         room_index < lok_world_room_count; ++room_index) {
+        const lok_world_room *room = &lok_world_rooms[room_index];
+        float x;
+        float y;
+        uint32_t color;
+        if (!lok_game_room_visited(game, room_index) ||
+            strcmp(room->layer, "hearthside") != 0)
+            continue;
+        x = ((float)room->address_x + 0.5f) /
+            (float)LOK_WORLD_COLUMNS * (float)renderer->width;
+        y = ((float)room->address_y + 0.5f) /
+            (float)LOK_WORLD_ROWS * (float)renderer->height;
+        color = room_index == game->current_room ?
+                UINT32_C(0xffd37a) :
+                (lok_game_room_cleared(game, room_index) ?
+                 UINT32_C(0x69f7b2) : UINT32_C(0x66eaff));
+        ki_td_soft_fill_circle(
+            &renderer->backend, &map_view, x, y,
+            room_index == game->current_room ? 7.0f : 4.0f,
+            color, 1.0f);
+    }
+    ki_td_soft_fill_rect_px(
+        &renderer->backend, 0.0f, 0.0f,
+        (float)renderer->width, 34.0f * (float)scale,
+        UINT32_C(0x06111e), 0.88f);
+    sr_text_shadow(
+        canvas, 12.0f * (float)scale, 10.0f * (float)scale,
+        "HEARTHSIDE MAP  GOLD: YOU  CYAN: VISITED  GREEN: CLEARED",
+        UINT32_C(0xf4ead5), 1.0f, scale);
+    sr_text_shadow(
+        canvas, 12.0f * (float)scale,
+        (float)renderer->height - 18.0f * (float)scale,
+        "M / ESC: RETURN",
+        UINT32_C(0x9bcbd1), 1.0f, scale);
+}
+
+void lok_render_pause(lok_renderer *renderer, const lok_game *game,
+                      bool save_selected, const char *message)
+{
+    sr_canvas *canvas;
+    int scale;
+    float panel_x;
+    float panel_y;
+    (void)save_selected;
+    if (renderer == NULL || game == NULL ||
+        !lok_renderer_assets_ready(renderer))
+        return;
+    lok_render_frame(renderer, game);
+    canvas = ki_td_soft_canvas(&renderer->backend);
+    if (canvas == NULL) return;
+    scale = lok_screen_text_scale(renderer);
+    panel_x = (float)renderer->width * 0.28f;
+    panel_y = (float)renderer->height * 0.27f;
+    ki_td_soft_fill_rect_px(
+        &renderer->backend, panel_x, panel_y,
+        (float)renderer->width * 0.44f,
+        (float)renderer->height * 0.44f,
+        UINT32_C(0x06111e), 0.94f);
+    ki_td_soft_fill_rect_px(
+        &renderer->backend, panel_x, panel_y,
+        (float)renderer->width * 0.44f, 3.0f * (float)scale,
+        UINT32_C(0xe77c29), 1.0f);
+    sr_text_shadow(
+        canvas, panel_x + 18.0f * (float)scale,
+        panel_y + 18.0f * (float)scale,
+        "PAUSED", UINT32_C(0xffd37a), 1.0f, scale);
+    sr_text_shadow(
+        canvas, panel_x + 18.0f * (float)scale,
+        panel_y + 49.0f * (float)scale,
+        "> SAVE + RESUME", UINT32_C(0xf4ead5), 1.0f, scale);
+    sr_text_shadow(
+        canvas, panel_x + 18.0f * (float)scale,
+        panel_y + 75.0f * (float)scale,
+        "  P / ESC  RESUME", UINT32_C(0x9bcbd1), 1.0f, scale);
+    if (message != NULL && message[0] != '\0')
+        sr_text_shadow(
+            canvas, panel_x + 18.0f * (float)scale,
+            panel_y + 105.0f * (float)scale,
+            message, UINT32_C(0xffd37a), 1.0f, scale);
+}
+
 static void lok_cinematic_display_name(const char *identifier,
                                        char *output, size_t output_size)
 {
@@ -1076,6 +1368,124 @@ static void lok_cinematic_story_lines(const char *story, int maximum_chars,
     }
     if (first[0] != '\0') {
         first[0] = (char)toupper((unsigned char)first[0]);
+    }
+}
+
+static void lok_draw_interaction_overlay(
+    lok_renderer *renderer, const lok_game *game)
+{
+    sr_canvas *canvas;
+    ki_td_view screen_view;
+    int scale;
+    int margin;
+    if (!game->dialogue_active && !game->shop_active) return;
+    canvas = ki_td_soft_canvas(&renderer->backend);
+    if (canvas == NULL) return;
+    scale = lok_screen_text_scale(renderer);
+    margin = 12 * scale;
+    screen_view = (ki_td_view){
+        renderer->width, renderer->height, 1.0f, 0, 0, 0, 0
+    };
+    if (game->dialogue_active) {
+        char first[192];
+        char second[192];
+        int panel_height = 126 * scale;
+        int panel_y = renderer->height - panel_height;
+        int text_x = margin + 108 * scale;
+        int maximum_chars =
+            (renderer->width - text_x - margin) /
+            (SR_FONT_W * scale);
+        lok_cinematic_story_lines(
+            game->dialogue_text, maximum_chars,
+            first, sizeof first, second, sizeof second);
+        sr_fill_rect(
+            canvas, 0.0f, (float)panel_y,
+            (float)renderer->width, (float)panel_height,
+            UINT32_C(0x071017), 0.94f);
+        sr_fill_rect(
+            canvas, 0.0f, (float)panel_y,
+            (float)renderer->width, (float)(3 * scale),
+            UINT32_C(0xe77c29), 1.0f);
+        lok_draw_cell(
+            renderer, &screen_view, &renderer->assets->portraits,
+            96, 96, game->dialogue_portrait, 4,
+            (float)margin, (float)(panel_y + 14 * scale), 1.0f);
+        sr_text_shadow(
+            canvas, (float)text_x,
+            (float)(panel_y + 16 * scale),
+            game->dialogue_speaker,
+            UINT32_C(0xffa64d), 1.0f, scale);
+        sr_text_shadow(
+            canvas, (float)text_x,
+            (float)(panel_y + 42 * scale),
+            first, UINT32_C(0xf4ead5), 1.0f, scale);
+        if (second[0] != '\0')
+            sr_text_shadow(
+                canvas, (float)text_x,
+                (float)(panel_y + 64 * scale),
+                second, UINT32_C(0xf4ead5), 1.0f, scale);
+        sr_text(
+            canvas, (float)text_x,
+            (float)(panel_y + 98 * scale),
+            "ENTER / ESC  CLOSE",
+            UINT32_C(0xa8c9d2), 1.0f, scale);
+    } else {
+        int panel_width = renderer->width * 3 / 5;
+        int panel_height = 230 * scale;
+        int panel_x = (renderer->width - panel_width) / 2;
+        int panel_y = (renderer->height - panel_height) / 2;
+        bool canister_sold =
+            (game->world_flags &
+             (uint64_t)LOK_WORLD_FLAG_HEARTHMARKET_CANISTER) != 0u;
+        char canister[96];
+        char charge[96];
+        char wallet[48];
+        if (panel_height > renderer->height - margin * 2) {
+            panel_height = renderer->height - margin * 2;
+            panel_y = margin;
+        }
+        (void)snprintf(
+            canister, sizeof canister, "%c EMBER CANISTER  %s",
+            game->shop_selection == 0 ? '>' : ' ',
+            canister_sold ? "SOLD" : "10 SPARKS");
+        (void)snprintf(
+            charge, sizeof charge, "%c CHARGE CELL +3  4 SPARKS",
+            game->shop_selection == 1 ? '>' : ' ');
+        (void)snprintf(
+            wallet, sizeof wallet, "WALLET: %d SPARKS", game->sparks);
+        sr_fill_rect(
+            canvas, (float)panel_x, (float)panel_y,
+            (float)panel_width, (float)panel_height,
+            UINT32_C(0x071017), 0.96f);
+        sr_fill_rect(
+            canvas, (float)panel_x, (float)panel_y,
+            (float)panel_width, (float)(3 * scale),
+            UINT32_C(0xe77c29), 1.0f);
+        sr_text_shadow(
+            canvas, (float)(panel_x + 18 * scale),
+            (float)(panel_y + 17 * scale), "PURL'S PRACTICALS",
+            UINT32_C(0xffd37a), 1.0f, scale);
+        sr_text_shadow(
+            canvas, (float)(panel_x + 18 * scale),
+            (float)(panel_y + 47 * scale), canister,
+            UINT32_C(0xf4ead5), 1.0f, scale);
+        sr_text_shadow(
+            canvas, (float)(panel_x + 18 * scale),
+            (float)(panel_y + 75 * scale), charge,
+            UINT32_C(0xf4ead5), 1.0f, scale);
+        sr_text_shadow(
+            canvas, (float)(panel_x + 18 * scale),
+            (float)(panel_y + 108 * scale), wallet,
+            UINT32_C(0x69f7b2), 1.0f, scale);
+        sr_text_shadow(
+            canvas, (float)(panel_x + 18 * scale),
+            (float)(panel_y + 139 * scale), game->shop_message,
+            UINT32_C(0xa8c9d2), 1.0f, scale);
+        sr_text(
+            canvas, (float)(panel_x + 18 * scale),
+            (float)(panel_y + 199 * scale),
+            "UP / DOWN  SELECT   ENTER  BUY   ESC  LEAVE",
+            UINT32_C(0xa8c9d2), 1.0f, scale);
     }
 }
 

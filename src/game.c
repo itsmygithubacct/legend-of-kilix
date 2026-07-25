@@ -17,6 +17,13 @@
 #define LOK_RIFLE_BUTT_HALF_WIDTH 32.0f
 #define LOK_ENEMY_KNOCKBACK_SPEED 118.0f
 #define LOK_PLAYER_KNOCKBACK_SPEED 148.0f
+#define LOK_GAME_KNOWN_WORLD_FLAGS \
+    ((uint64_t)LOK_WORLD_FLAG_SALVAGED_RIFLE | \
+     (uint64_t)LOK_WORLD_FLAG_ECHO_SCANNER | \
+     (uint64_t)LOK_WORLD_FLAG_CIRCUIT_KEY | \
+     (uint64_t)LOK_WORLD_FLAG_COLD_SPARK_CLEARED | \
+     (uint64_t)LOK_WORLD_FLAG_BEAM_EMITTER | \
+     (uint64_t)LOK_WORLD_FLAG_HEARTHMARKET_CANISTER)
 
 static bool lok_demo_cell_walkable(void *context, kilix_world_cell cell)
 {
@@ -152,25 +159,116 @@ static void lok_enemy_init(lok_enemy *enemy, float x, float y,
     enemy->alive = true;
 }
 
+static bool lok_state_bit_get(const uint64_t *words, size_t capacity,
+                              size_t index)
+{
+    return words != NULL && index < capacity &&
+           (words[index / 64u] &
+            (UINT64_C(1) << (index % 64u))) != 0u;
+}
+
+static void lok_state_bit_set(uint64_t *words, size_t capacity,
+                              size_t index)
+{
+    if (words == NULL || index >= capacity) return;
+    words[index / 64u] |= UINT64_C(1) << (index % 64u);
+}
+
+bool lok_game_room_visited(const lok_game *game, size_t room_index)
+{
+    return game != NULL &&
+        lok_state_bit_get(
+            game->visited_rooms, LOK_MAX_WORLD_ROOMS, room_index);
+}
+
+bool lok_game_room_cleared(const lok_game *game, size_t room_index)
+{
+    return game != NULL &&
+        lok_state_bit_get(
+            game->cleared_rooms, LOK_MAX_WORLD_ROOMS, room_index);
+}
+
+bool lok_game_pickup_collected(const lok_game *game,
+                               size_t pickup_index)
+{
+    return game != NULL &&
+        lok_state_bit_get(
+            game->collected_pickups,
+            LOK_MAX_WORLD_PICKUPS, pickup_index);
+}
+
+static void lok_game_notice(lok_game *game, const char *text)
+{
+    if (game == NULL) return;
+    (void)snprintf(game->notice, sizeof game->notice, "%s",
+                   text != NULL ? text : "");
+    game->notice_timer = text != NULL && text[0] != '\0' ? 1.8f : 0.0f;
+}
+
+bool lok_game_enter_room(lok_game *game, size_t room_index,
+                         float spawn_x, float spawn_y)
+{
+    const lok_world_room *room;
+    size_t enemy_index;
+    if (game == NULL || room_index >= lok_world_room_count ||
+        room_index >= LOK_MAX_WORLD_ROOMS ||
+        !isfinite(spawn_x) || !isfinite(spawn_y) ||
+        !lok_player_position_walkable(spawn_x, spawn_y))
+        return false;
+    room = &lok_world_rooms[room_index];
+    if (room->enemy_count > LOK_MAX_ROOM_ENEMIES) return false;
+    game->current_room = room_index;
+    game->player_x = spawn_x;
+    game->player_y = spawn_y;
+    game->player_moving = false;
+    game->laser.active = false;
+    game->last_attack = LOK_ATTACK_NONE;
+    game->attack_cooldown = 0.0f;
+    game->attack_animation_timer = 0.0f;
+    game->rifle_butt_timer = 0.0f;
+    game->muzzle_flash_timer = 0.0f;
+    game->movement_lock_timer = 0.0f;
+    game->enemy_attack_cooldown =
+        LOK_ENEMY_INITIAL_COOLDOWN_SECONDS;
+    game->enemy_combat_active = false;
+    game->enemy_count = 0u;
+    if (!lok_game_room_cleared(game, room_index)) {
+        for (enemy_index = 0u;
+             enemy_index < room->enemy_count; ++enemy_index) {
+            const lok_world_enemy_spawn *spawn =
+                &room->enemies[enemy_index];
+            lok_enemy_init(
+                &game->enemies[game->enemy_count],
+                spawn->x, spawn->y, spawn->vitality,
+                spawn->atlas_index, spawn->ranged);
+            game->enemy_count += 1u;
+        }
+    }
+    game->encounter_cleared =
+        room->enemy_count > 0u &&
+        lok_game_room_cleared(game, room_index);
+    lok_state_bit_set(
+        game->visited_rooms, LOK_MAX_WORLD_ROOMS, room_index);
+    lok_clear_enemy_attack(game);
+    lok_game_notice(game, room->id);
+    return true;
+}
+
 void lok_game_init(lok_game *game)
 {
     if (game == NULL) {
         return;
     }
     (void)memset(game, 0, sizeof *game);
-    game->player_x = (float)LOK_ROOM_WIDTH * 0.5f;
-    game->player_y = (float)LOK_ROOM_HEIGHT * 0.55f;
     game->maximum_vitality = 6;
     game->vitality = game->maximum_vitality;
     game->maximum_rifle_charge = 8;
     game->rifle_charge = game->maximum_rifle_charge;
     game->facing = LOK_DIRECTION_DOWN;
-    game->beam_emitter_unlocked = true;
-    game->enemy_count = LOK_DEMO_ROOM_ENEMY_COUNT;
-    lok_enemy_init(&game->enemies[0], 184.0f, 136.0f, 2, 2, true);
-    lok_enemy_init(&game->enemies[1], 374.0f, 166.0f, 3, 0, false);
-    game->enemy_attack_cooldown = LOK_ENEMY_INITIAL_COOLDOWN_SECONDS;
-    lok_clear_enemy_attack(game);
+    game->beam_emitter_unlocked = false;
+    (void)lok_game_enter_room(
+        game, lok_world_start_room,
+        lok_world_start_x, lok_world_start_y);
 }
 
 bool lok_game_can_fire_laser(const lok_game *game)
@@ -182,7 +280,9 @@ bool lok_game_can_fire_laser(const lok_game *game)
 
 lok_attack_kind lok_combat_resolve_primary_attack(const lok_game *game)
 {
-    if (game == NULL || game->vitality <= 0)
+    if (game == NULL || game->vitality <= 0 ||
+        (game->world_flags &
+         (uint64_t)LOK_WORLD_FLAG_SALVAGED_RIFLE) == 0u)
         return LOK_ATTACK_NONE;
     return lok_game_can_fire_laser(game) ?
            LOK_ATTACK_LASER : LOK_ATTACK_RIFLE_BUTT;
@@ -208,9 +308,19 @@ static void lok_enemy_take_hit(lok_game *game, size_t enemy_index,
         if (game->enemy_attack_actor == (int)enemy_index)
             lok_clear_enemy_attack(game);
         if (!lok_game_any_enemy_alive(game)) {
+            const lok_world_room *room =
+                lok_world_room_at(game->current_room);
             game->enemy_combat_active = false;
             game->encounter_cleared = true;
+            lok_state_bit_set(
+                game->cleared_rooms,
+                LOK_MAX_WORLD_ROOMS, game->current_room);
+            if (room != NULL)
+                game->world_flags |= room->grant_flags;
             lok_clear_enemy_attack(game);
+            lok_game_notice(
+                game, room != NULL && room->boss ?
+                "SIGNAL KNOT CLEARED" : "ROOM CLEAR");
         }
     }
 }
@@ -249,6 +359,10 @@ lok_attack_kind lok_game_try_attack(lok_game *game)
     }
 
     attack = lok_combat_resolve_primary_attack(game);
+    if (attack == LOK_ATTACK_NONE) {
+        game->last_attack = LOK_ATTACK_NONE;
+        return LOK_ATTACK_NONE;
+    }
     lok_direction_vector(game->facing, &direction_x, &direction_y);
     game->attack_cooldown = LOK_ATTACK_COOLDOWN;
     game->movement_lock_timer = LOK_ATTACK_MOVEMENT_LOCK_SECONDS;
@@ -405,18 +519,9 @@ static void lok_update_enemy_attacks(lok_game *game, float seconds)
         lok_start_enemy_attack(game);
 }
 
-static void lok_reset_demo_enemies(lok_game *game)
-{
-    game->enemy_count = LOK_DEMO_ROOM_ENEMY_COUNT;
-    lok_enemy_init(&game->enemies[0], 184.0f, 136.0f, 2, 2, true);
-    lok_enemy_init(&game->enemies[1], 374.0f, 166.0f, 3, 0, false);
-    game->encounter_cleared = false;
-}
-
 static void lok_recover_from_knockout(lok_game *game)
 {
-    game->player_x = (float)LOK_ROOM_WIDTH * 0.5f;
-    game->player_y = (float)LOK_ROOM_HEIGHT * 0.55f;
+    size_t room_index = game->current_room;
     game->vitality = game->maximum_vitality;
     game->rifle_charge = game->maximum_rifle_charge;
     game->hurt_animation_timer = 0.0f;
@@ -429,8 +534,11 @@ static void lok_recover_from_knockout(lok_game *game)
     game->knockout_timer = 0.0f;
     game->enemy_combat_active = false;
     game->enemy_attack_cooldown = LOK_ENEMY_INITIAL_COOLDOWN_SECONDS;
-    lok_reset_demo_enemies(game);
     lok_clear_enemy_attack(game);
+    (void)lok_game_enter_room(
+        game, room_index,
+        (float)LOK_ROOM_WIDTH * 0.5f,
+        (float)LOK_ROOM_HEIGHT * 0.55f);
 }
 
 static void lok_update_enemy_motion(lok_game *game, float seconds)
@@ -493,6 +601,294 @@ static void lok_update_laser(lok_game *game, float seconds)
     }
 }
 
+static const char *lok_pickup_notice(lok_world_pickup_kind kind)
+{
+    switch (kind) {
+    case LOK_PICKUP_SALVAGED_RIFLE:
+        return "SALVAGED RIFLE RECOVERED";
+    case LOK_PICKUP_HEALTH:
+        return "VITALITY RESTORED";
+    case LOK_PICKUP_CHARGE:
+        return "RIFLE CHARGE +2";
+    case LOK_PICKUP_SPARKS:
+        return "SPARKS +10";
+    case LOK_PICKUP_ECHO_SCANNER:
+        return "ECHO SCANNER ACQUIRED";
+    case LOK_PICKUP_CIRCUIT_KEY:
+        return "CIRCUIT KEY ACQUIRED";
+    case LOK_PICKUP_BEAM_EMITTER:
+        return "BEAM EMITTER INSTALLED";
+    default:
+        return "ITEM ACQUIRED";
+    }
+}
+
+static void lok_collect_pickup(lok_game *game,
+                               const lok_world_pickup *pickup)
+{
+    uint64_t flag;
+    if (pickup == NULL ||
+        pickup->state_index >= LOK_MAX_WORLD_PICKUPS ||
+        lok_game_pickup_collected(game, pickup->state_index))
+        return;
+    lok_state_bit_set(
+        game->collected_pickups,
+        LOK_MAX_WORLD_PICKUPS, pickup->state_index);
+    flag = lok_world_pickup_flag(pickup->kind);
+    game->world_flags |= flag;
+    switch (pickup->kind) {
+    case LOK_PICKUP_HEALTH:
+        if (game->vitality < game->maximum_vitality)
+            game->vitality += 1;
+        break;
+    case LOK_PICKUP_CHARGE:
+        game->rifle_charge += 2;
+        if (game->rifle_charge > game->maximum_rifle_charge)
+            game->rifle_charge = game->maximum_rifle_charge;
+        break;
+    case LOK_PICKUP_SPARKS:
+        game->sparks += 10;
+        break;
+    case LOK_PICKUP_CIRCUIT_KEY:
+        game->circuit_keys += 1;
+        break;
+    case LOK_PICKUP_BEAM_EMITTER:
+        game->beam_emitter_unlocked = true;
+        break;
+    case LOK_PICKUP_SALVAGED_RIFLE:
+    case LOK_PICKUP_ECHO_SCANNER:
+    default:
+        break;
+    }
+    if (pickup->kind == LOK_PICKUP_SALVAGED_RIFLE ||
+        pickup->kind == LOK_PICKUP_ECHO_SCANNER ||
+        pickup->kind == LOK_PICKUP_CIRCUIT_KEY ||
+        pickup->kind == LOK_PICKUP_BEAM_EMITTER) {
+        game->item_raise_timer = LOK_ITEM_RAISE_SECONDS;
+        game->item_raise_kind = pickup->kind;
+        game->movement_lock_timer = LOK_ITEM_RAISE_SECONDS;
+    }
+    lok_game_notice(game, lok_pickup_notice(pickup->kind));
+}
+
+static void lok_update_pickups(lok_game *game)
+{
+    const lok_world_room *room =
+        lok_world_room_at(game->current_room);
+    size_t pickup_index;
+    if (room == NULL) return;
+    for (pickup_index = 0u;
+         pickup_index < room->pickup_count; ++pickup_index) {
+        const lok_world_pickup *pickup =
+            &room->pickups[pickup_index];
+        float dx;
+        float dy;
+        if (lok_game_pickup_collected(
+                game, pickup->state_index))
+            continue;
+        dx = game->player_x - pickup->x;
+        dy = (game->player_y - 16.0f) - pickup->y;
+        if (dx * dx + dy * dy <= 30.0f * 30.0f)
+            lok_collect_pickup(game, pickup);
+    }
+}
+
+static void lok_begin_dialogue(lok_game *game, const char *speaker,
+                               const char *text, int portrait)
+{
+    game->dialogue_active = true;
+    game->shop_active = false;
+    game->dialogue_portrait = portrait;
+    (void)snprintf(game->dialogue_speaker,
+                   sizeof game->dialogue_speaker, "%s", speaker);
+    (void)snprintf(game->dialogue_text,
+                   sizeof game->dialogue_text, "%s", text);
+}
+
+static void lok_begin_npc_interaction(
+    lok_game *game, const lok_world_npc_spawn *npc)
+{
+    if (strcmp(npc->id, "purl-shopkeeper") == 0) {
+        game->shop_active = true;
+        game->dialogue_active = false;
+        game->shop_selection = 0;
+        (void)snprintf(
+            game->shop_message, sizeof game->shop_message,
+            "Browse at walking speed. The shelves are nervous.");
+    } else if (strcmp(npc->id, "brann-emberhand") == 0) {
+        if ((game->world_flags &
+             (uint64_t)LOK_WORLD_FLAG_BEAM_EMITTER) != 0u) {
+            lok_begin_dialogue(
+                game, "BRANN",
+                "Beam is stable. Full flame fires it; hurt flame keeps the "
+                "rifle safe and swings the stock.",
+                2);
+        } else {
+            lok_begin_dialogue(
+                game, "BRANN",
+                "Rifle's emitter is cooked through. Bring me a sound module "
+                "and swing from the hips until then.",
+                2);
+        }
+    } else if (strcmp(npc->id, "tavi-reed") == 0) {
+        lok_begin_dialogue(
+            game, "TAVI",
+            "I'm Tavi. Courier. The road moved after I crossed it, so today "
+            "I also qualify as lost.",
+            4);
+    } else if (strcmp(npc->id, "aster-wick") == 0) {
+        if ((game->world_flags &
+             (uint64_t)LOK_WORLD_FLAG_COLD_SPARK_CLEARED) != 0u) {
+            lok_begin_dialogue(
+                game, "ASTER",
+                "Cold Spark is quiet. Bring the recovered module to Brann "
+                "and we can follow the signal beyond Embercross.",
+                3);
+        } else {
+            lok_begin_dialogue(
+                game, "ASTER",
+                "Dr. Venn vanished at Cold Spark Hollow. Follow their last "
+                "route north and find the source of the signal.",
+                3);
+        }
+    } else if (strcmp(npc->id, "vexa-flint") == 0) {
+        lok_begin_dialogue(
+            game, "VEXA",
+            "The Ember Range is ready when your beam is. A wall is not proof "
+            "of aim.",
+            8);
+    } else {
+        lok_begin_dialogue(
+            game, "RESIDENT",
+            "Blue flame, no heat. Pretty enough to make you angry.",
+            0);
+    }
+}
+
+static void lok_shop_purchase(lok_game *game)
+{
+    if (game->shop_selection == 0) {
+        if ((game->world_flags &
+             (uint64_t)LOK_WORLD_FLAG_HEARTHMARKET_CANISTER) != 0u) {
+            (void)snprintf(
+                game->shop_message, sizeof game->shop_message,
+                "Canister sold. Historic scarcity.");
+        } else if (game->sparks < 10) {
+            (void)snprintf(
+                game->shop_message, sizeof game->shop_message,
+                "Not enough Sparks. The item will continue existing.");
+        } else {
+            game->sparks -= 10;
+            game->maximum_vitality += 2;
+            game->vitality = game->maximum_vitality;
+            game->world_flags |=
+                (uint64_t)LOK_WORLD_FLAG_HEARTHMARKET_CANISTER;
+            (void)snprintf(
+                game->shop_message, sizeof game->shop_message,
+                "Fair exchange. Vitality capacity increased.");
+        }
+    } else if (game->rifle_charge >= game->maximum_rifle_charge) {
+        (void)snprintf(
+            game->shop_message, sizeof game->shop_message,
+            "Charge is already full. I refuse profitable nonsense.");
+    } else if (game->sparks < 4) {
+        (void)snprintf(
+            game->shop_message, sizeof game->shop_message,
+            "Not enough Sparks. The cell remains tangible.");
+    } else {
+        game->sparks -= 4;
+        game->rifle_charge += 3;
+        if (game->rifle_charge > game->maximum_rifle_charge)
+            game->rifle_charge = game->maximum_rifle_charge;
+        (void)snprintf(
+            game->shop_message, sizeof game->shop_message,
+            "Fair exchange. Keep it away from Cinder Charges.");
+    }
+}
+
+static bool lok_update_interaction(lok_game *game,
+                                   const lok_input *input)
+{
+    const lok_world_room *room =
+        lok_world_room_at(game->current_room);
+    size_t npc_index;
+    if (game->dialogue_active) {
+        if (input->interact_pressed ||
+            input->cinematic_cancel_pressed) {
+            game->dialogue_active = false;
+            game->dialogue_speaker[0] = '\0';
+            game->dialogue_text[0] = '\0';
+        }
+        return true;
+    }
+    if (game->shop_active) {
+        if (input->cinematic_cancel_pressed) {
+            game->shop_active = false;
+            game->shop_message[0] = '\0';
+        } else {
+            if (input->menu_up_pressed ||
+                input->menu_down_pressed)
+                game->shop_selection = 1 - game->shop_selection;
+            if (input->interact_pressed)
+                lok_shop_purchase(game);
+        }
+        return true;
+    }
+    if (!input->interact_pressed ||
+        game->item_raise_timer > 0.0f ||
+        room == NULL)
+        return false;
+    for (npc_index = 0u;
+         npc_index < room->npc_count; ++npc_index) {
+        const lok_world_npc_spawn *npc =
+            &room->npcs[npc_index];
+        float dx = game->player_x - npc->x;
+        float dy = game->player_y - npc->y;
+        if (dx * dx + dy * dy <= 58.0f * 58.0f) {
+            lok_begin_npc_interaction(game, npc);
+            return true;
+        }
+    }
+    lok_game_notice(game, "NO ONE IN EARSHOT");
+    return true;
+}
+
+static bool lok_try_room_transition(lok_game *game,
+                                    const lok_input *input)
+{
+    const lok_world_room *room =
+        lok_world_room_at(game->current_room);
+    const lok_world_exit *exit = NULL;
+    lok_world_direction direction = LOK_WORLD_NORTH;
+    bool pushing = false;
+    if (room == NULL) return false;
+    if (input->move_x < 0 && game->player_x <= 48.0f) {
+        direction = LOK_WORLD_WEST;
+        pushing = true;
+    } else if (input->move_x > 0 &&
+               game->player_x >= (float)LOK_ROOM_WIDTH - 48.0f) {
+        direction = LOK_WORLD_EAST;
+        pushing = true;
+    } else if (input->move_y < 0 && game->player_y <= 48.0f) {
+        direction = LOK_WORLD_NORTH;
+        pushing = true;
+    } else if (input->move_y > 0 &&
+               game->player_y >= (float)LOK_ROOM_HEIGHT - 48.0f) {
+        direction = LOK_WORLD_SOUTH;
+        pushing = true;
+    }
+    if (!pushing) return false;
+    exit = lok_world_find_exit(room, direction);
+    if (exit == NULL) return false;
+    if ((game->world_flags & exit->required_flags) !=
+        exit->required_flags) {
+        lok_game_notice(game, "ROUTE LOCKED");
+        return false;
+    }
+    return lok_game_enter_room(
+        game, exit->target_room, exit->spawn_x, exit->spawn_y);
+}
+
 static void lok_update_player_position(lok_game *game,
                                        const lok_input *input,
                                        float seconds)
@@ -502,7 +898,8 @@ static void lok_update_player_position(lok_game *game,
     float decay = lok_clampf(1.0f - seconds * 11.0f, 0.0f, 1.0f);
     bool can_control =
         game->vitality > 0 && game->movement_lock_timer <= 0.0f &&
-        game->hurt_animation_timer <= 0.0f;
+        game->hurt_animation_timer <= 0.0f &&
+        game->item_raise_timer <= 0.0f;
 
     if (can_control) {
         if (input->move_x < 0)
@@ -514,11 +911,15 @@ static void lok_update_player_position(lok_game *game,
         else if (input->move_y > 0)
             game->facing = LOK_DIRECTION_DOWN;
     }
-    if (input->attack_pressed && game->vitality > 0)
+    if (can_control && lok_try_room_transition(game, input))
+        return;
+    if (input->attack_pressed && game->vitality > 0 &&
+        game->item_raise_timer <= 0.0f)
         (void)lok_game_try_attack(game);
     can_control =
         game->vitality > 0 && game->movement_lock_timer <= 0.0f &&
-        game->hurt_animation_timer <= 0.0f;
+        game->hurt_animation_timer <= 0.0f &&
+        game->item_raise_timer <= 0.0f;
     if (can_control) {
         if (input->move_x < 0) {
             game->player_x -= LOK_PLAYER_SPEED * seconds;
@@ -575,6 +976,10 @@ void lok_game_update(lok_game *game, const lok_input *input, float seconds)
         game->movement_lock_timer, seconds);
     game->camera_shake_timer = lok_timer_advance(
         game->camera_shake_timer, seconds);
+    game->notice_timer = lok_timer_advance(
+        game->notice_timer, seconds);
+    game->item_raise_timer = lok_timer_advance(
+        game->item_raise_timer, seconds);
     game->player_moving = false;
     if (game->knockout_timer > 0.0f) {
         game->knockout_timer =
@@ -588,12 +993,19 @@ void lok_game_update(lok_game *game, const lok_input *input, float seconds)
         game->simulation_tick += 1u;
         return;
     }
+    if (lok_update_interaction(game, input)) {
+        game->simulation_tick += 1u;
+        game->play_time_ticks += 1u;
+        return;
+    }
 
     lok_update_player_position(game, input, seconds);
+    lok_update_pickups(game);
     lok_update_enemy_motion(game, seconds);
     lok_update_laser(game, seconds);
     lok_update_enemy_attacks(game, seconds);
     game->simulation_tick += 1u;
+    game->play_time_ticks += 1u;
 }
 
 void lok_game_toggle_emitter(lok_game *game)
@@ -645,6 +1057,28 @@ bool lok_game_validate(const lok_game *game, char *error, size_t error_size)
         message = "logical room dimensions do not match the tile grid";
     } else if (game == NULL) {
         message = "game state is null";
+    } else if (lok_world_room_count > LOK_MAX_WORLD_ROOMS ||
+               lok_world_pickup_count > LOK_MAX_WORLD_PICKUPS ||
+               game->current_room >= lok_world_room_count ||
+               !lok_game_room_visited(game, game->current_room) ||
+               (game->world_flags &
+                ~LOK_GAME_KNOWN_WORLD_FLAGS) != 0u ||
+               game->sparks < 0 || game->circuit_keys < 0 ||
+               !isfinite(game->notice_timer) ||
+               game->notice_timer < 0.0f ||
+               game->notice_timer > 1.8f ||
+               !isfinite(game->item_raise_timer) ||
+               game->item_raise_timer < 0.0f ||
+               game->item_raise_timer > LOK_ITEM_RAISE_SECONDS ||
+               (game->item_raise_timer > 0.0f &&
+                (game->item_raise_kind < LOK_PICKUP_SALVAGED_RIFLE ||
+                 game->item_raise_kind > LOK_PICKUP_BEAM_EMITTER)) ||
+               (game->dialogue_active && game->shop_active) ||
+               game->shop_selection < 0 ||
+               game->shop_selection > 1 ||
+               game->dialogue_portrait < 0 ||
+               game->dialogue_portrait > 11) {
+        message = "world progression state is invalid";
     } else if (!isfinite(game->player_x) || !isfinite(game->player_y)) {
         message = "player position is not finite";
     } else if (!lok_player_position_walkable(

@@ -31,6 +31,8 @@ GRAPHICS_MANIFEST := assets/graphics/manifest.json
 GRAPHICS_RUNTIME_INDEX := assets/graphics/runtime/index.json
 CINEMATIC_INDEX := assets/graphics/cinematics/index.json
 CONTENT_CATALOG := packaging/kilix-content.json
+WORLD_SOURCE := content/world.json
+GENERATED_WORLD := src/generated_world.c
 
 CPPFLAGS += -D_DEFAULT_SOURCE -D_POSIX_C_SOURCE=200809L \
 	$(KILIX_GAME_KIT_CPPFLAGS) $(KILIX_TD_CPPFLAGS) \
@@ -47,16 +49,18 @@ BIN := legend-of-kilix
 BUILD_DIR := build
 TEST_BIN := $(BUILD_DIR)/test-game
 
-GAME_SOURCES := src/main.c src/game.c src/cinematic.c src/render.c \
-	src/assets.c src/audio.c src/terminal.c
+GAME_SOURCES := src/main.c src/game.c src/save.c src/world.c src/generated_world.c \
+	src/cinematic.c src/render.c src/assets.c src/audio.c src/terminal.c
 GAME_OBJECTS := $(patsubst src/%.c,$(BUILD_DIR)/%.o,$(GAME_SOURCES))
 TEST_OBJECTS := $(BUILD_DIR)/tests/test_game.o $(BUILD_DIR)/game.o \
+	$(BUILD_DIR)/save.o \
+	$(BUILD_DIR)/world.o $(BUILD_DIR)/generated_world.o \
 	$(BUILD_DIR)/cinematic.o $(BUILD_DIR)/render.o $(BUILD_DIR)/assets.o \
 	$(BUILD_DIR)/audio.o
 DEPENDENCIES := $(GAME_OBJECTS:.o=.d) $(TEST_OBJECTS:.o=.d)
 
 .PHONY: all audio clean graphics snapshot test test-deps verify-audio \
-	verify-catalog verify-graphics
+	verify-catalog verify-graphics verify-world world
 
 all: $(BIN)
 
@@ -86,6 +90,9 @@ $(BUILD_DIR)/%.o: src/%.c src/legend_of_kilix.h \
 	@mkdir -p $(dir $@)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 
+$(BUILD_DIR)/world.o $(BUILD_DIR)/generated_world.o: \
+	src/world.h src/generated_world.h
+
 $(BUILD_DIR)/tests/%.o: tests/%.c src/legend_of_kilix.h
 	@mkdir -p $(dir $@)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
@@ -95,9 +102,14 @@ $(BUILD_DIR)/assets.o $(BUILD_DIR)/render.o: src/assets.h
 $(GRAPHICS_RUNTIME_INDEX) $(CINEMATIC_INDEX):
 	$(MAKE) graphics
 
+$(GENERATED_WORLD): $(WORLD_SOURCE) tools/compile_world.py
+	$(PYTHON) tools/compile_world.py $(WORLD_SOURCE) $(GENERATED_WORLD)
+
 test: $(BIN) $(TEST_BIN)
 	$(TEST_BIN)
-	$(PYTHON) -m json.tool content/world.json >/dev/null
+	./$(BIN) --route-test
+	./$(BIN) --smoke-test
+	$(MAKE) verify-world
 	$(MAKE) verify-catalog
 	$(MAKE) verify-audio
 	$(MAKE) verify-graphics
@@ -122,6 +134,13 @@ verify-graphics:
 verify-catalog:
 	PYTHONPATH="$(KILIX_GAME_TOOLS_PYTHONPATH)" $(PYTHON) \
 		-m kilix_game_tools validate-catalog $(CONTENT_CATALOG) $(BIN)
+
+world:
+	$(PYTHON) tools/compile_world.py $(WORLD_SOURCE) $(GENERATED_WORLD)
+
+verify-world:
+	$(PYTHON) tools/compile_world.py --check \
+		$(WORLD_SOURCE) $(GENERATED_WORLD)
 
 test-deps:
 	$(MAKE) -C $(KILIX_GAME_KIT_ROOT) test

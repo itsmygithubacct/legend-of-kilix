@@ -29,6 +29,32 @@
       }
     },
     {
+      "id": "echo-overworld",
+      "path": "assets/graphics/tilesets/echo-overworld.png",
+      "alpha_required": false,
+      "grid": {
+        "columns": 8,
+        "rows": 8,
+        "width": 256,
+        "height": 256,
+        "cell_width": 32,
+        "cell_height": 32
+      }
+    },
+    {
+      "id": "interiors-lairs",
+      "path": "assets/graphics/tilesets/interiors-lairs.png",
+      "alpha_required": false,
+      "grid": {
+        "columns": 8,
+        "rows": 8,
+        "width": 256,
+        "height": 256,
+        "cell_width": 32,
+        "cell_height": 32
+      }
+    },
+    {
       "id": "world-props",
       "path": "assets/graphics/atlases/world-props.png",
       "alpha_required": true,
@@ -91,6 +117,19 @@
         "height": 384,
         "cell_width": 64,
         "cell_height": 64
+      }
+    },
+    {
+      "id": "portraits",
+      "path": "assets/graphics/portraits/dialogue-portraits.png",
+      "alpha_required": true,
+      "grid": {
+        "columns": 4,
+        "rows": 3,
+        "width": 384,
+        "height": 288,
+        "cell_width": 96,
+        "cell_height": 96
       }
     }
   ],

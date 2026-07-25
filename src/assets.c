@@ -16,6 +16,7 @@
 #define LOK_ASSET_CACHE_LIMIT (32u * 1024u * 1024u)
 #define LOK_PLAYER_CELL 64
 #define LOK_DIRECTION_COUNT 4
+#define LOK_BITMAP_COUNT 3u
 
 typedef struct lok_sprite_metrics {
     int left;
@@ -36,11 +37,14 @@ typedef struct lok_asset_spec {
 static const lok_asset_spec LOK_ASSET_SPECS[] = {
     {"player", 1024u, 512u, 16u, 8u},
     {"hearthside-overworld", 256u, 256u, 8u, 8u},
+    {"echo-overworld", 256u, 256u, 8u, 8u},
+    {"interiors-lairs", 256u, 256u, 8u, 8u},
     {"world-props", 384u, 384u, 6u, 6u},
     {"npcs", 256u, 256u, 4u, 4u},
     {"enemies", 384u, 256u, 6u, 4u},
     {"items", 256u, 192u, 8u, 6u},
-    {"vfx", 512u, 384u, 8u, 6u}
+    {"vfx", 512u, 384u, 8u, 6u},
+    {"portraits", 384u, 288u, 4u, 3u}
 };
 
 #if defined(__GNUC__) || defined(__clang__)
@@ -95,6 +99,36 @@ static bool lok_asset_load(lok_runtime_assets *assets,
         return false;
     }
     asset->image = image;
+    return true;
+}
+
+static bool lok_bitmap_load(lok_runtime_assets *assets,
+                            const kilix_asset_locator *locator,
+                            const kilix_asset_limits *limits,
+                            const char *relative_path,
+                            uint32_t expected_width,
+                            uint32_t expected_height,
+                            const kilix_asset_image **destination,
+                            char *error, size_t error_size)
+{
+    const kilix_asset_image *image = NULL;
+    char path[4096];
+    kilix_asset_status status;
+    if (destination == NULL) return false;
+    status = kilix_asset_resolve(locator, relative_path,
+                                 path, sizeof path);
+    if (status == KILIX_ASSET_OK)
+        status = kilix_asset_cache_load_png(
+            &assets->cache, path, limits, &image);
+    if (status != KILIX_ASSET_OK || image == NULL ||
+        image->width != expected_width ||
+        image->height != expected_height) {
+        lok_asset_error(error, error_size, "cannot load bitmap %s: %s",
+                        relative_path,
+                        kilix_asset_status_string(status));
+        return false;
+    }
+    *destination = image;
     return true;
 }
 
@@ -232,7 +266,7 @@ bool lok_runtime_assets_load(lok_runtime_assets *assets, char *error,
 {
     kilix_asset_locator locator;
     kilix_asset_limits limits;
-    lok_rgba_asset *destinations[7];
+    lok_rgba_asset *destinations[10];
     char manifest_path[4096];
     kilix_asset_status status;
     size_t index;
@@ -244,11 +278,14 @@ bool lok_runtime_assets_load(lok_runtime_assets *assets, char *error,
     (void)memset(assets, 0, sizeof *assets);
     destinations[0] = &assets->player;
     destinations[1] = &assets->hearthside_tiles;
-    destinations[2] = &assets->world_props;
-    destinations[3] = &assets->npcs;
-    destinations[4] = &assets->enemies;
-    destinations[5] = &assets->items;
-    destinations[6] = &assets->vfx;
+    destinations[2] = &assets->echo_tiles;
+    destinations[3] = &assets->interiors_tiles;
+    destinations[4] = &assets->world_props;
+    destinations[5] = &assets->npcs;
+    destinations[6] = &assets->enemies;
+    destinations[7] = &assets->items;
+    destinations[8] = &assets->vfx;
+    destinations[9] = &assets->portraits;
     kilix_asset_locator_init(&locator);
     locator.environment_variable = LOK_ASSET_ROOT_ENV;
     locator.source_root = ".";
@@ -260,7 +297,8 @@ bool lok_runtime_assets_load(lok_runtime_assets *assets, char *error,
 
     if (!kilix_asset_cache_init(
             &assets->cache,
-            sizeof LOK_ASSET_SPECS / sizeof LOK_ASSET_SPECS[0],
+            sizeof LOK_ASSET_SPECS / sizeof LOK_ASSET_SPECS[0] +
+                LOK_BITMAP_COUNT,
             LOK_ASSET_CACHE_LIMIT)) {
         lok_asset_error(error, error_size, "cannot initialize asset cache");
         return false;
@@ -289,6 +327,24 @@ bool lok_runtime_assets_load(lok_runtime_assets *assets, char *error,
             lok_runtime_assets_destroy(assets);
             return false;
         }
+    }
+    if (!lok_bitmap_load(
+            assets, &locator, &limits,
+            "assets/graphics/backgrounds/title-screen.png",
+            1280u, 800u, &assets->title_screen,
+            error, error_size) ||
+        !lok_bitmap_load(
+            assets, &locator, &limits,
+            "assets/graphics/maps/hearthside-world-map.png",
+            512u, 352u, &assets->hearthside_map,
+            error, error_size) ||
+        !lok_bitmap_load(
+            assets, &locator, &limits,
+            "assets/graphics/maps/echo-world-map.png",
+            512u, 352u, &assets->echo_map,
+            error, error_size)) {
+        lok_runtime_assets_destroy(assets);
+        return false;
     }
     if (!lok_build_opposite_steps(assets)) {
         lok_asset_error(error, error_size,

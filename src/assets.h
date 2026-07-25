@@ -20,11 +20,17 @@ typedef struct lok_runtime_assets {
     uint8_t *player_opposite_step_pixels;
     ki_td_rgba8 player_opposite_steps[4];
     lok_rgba_asset hearthside_tiles;
+    lok_rgba_asset echo_tiles;
+    lok_rgba_asset interiors_tiles;
     lok_rgba_asset world_props;
     lok_rgba_asset npcs;
     lok_rgba_asset enemies;
     lok_rgba_asset items;
     lok_rgba_asset vfx;
+    lok_rgba_asset portraits;
+    const kilix_asset_image *title_screen;
+    const kilix_asset_image *hearthside_map;
+    const kilix_asset_image *echo_map;
     char root[4096];
     bool cache_ready;
     bool ready;

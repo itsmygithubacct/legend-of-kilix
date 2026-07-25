@@ -6,6 +6,7 @@
 #include "kilix_top_down.h"
 #include "kilix_world.h"
 #include "kilix_world_top_down.h"
+#include "world.h"
 
 #include <stdbool.h>
 #include <stddef.h>
@@ -25,7 +26,10 @@
 #define LOK_RIFLE_FIRE_ANIMATION_SECONDS 0.385f
 #define LOK_HURT_ANIMATION_SECONDS 0.20f
 #define LOK_MAX_ROOM_ENEMIES 16
-#define LOK_DEMO_ROOM_ENEMY_COUNT 2
+#define LOK_MAX_WORLD_ROOMS 128
+#define LOK_WORLD_ROOM_WORDS (LOK_MAX_WORLD_ROOMS / 64)
+#define LOK_MAX_WORLD_PICKUPS 512
+#define LOK_WORLD_PICKUP_WORDS (LOK_MAX_WORLD_PICKUPS / 64)
 #define LOK_ENEMY_ATTACK_SECONDS 0.62f
 #define LOK_ENEMY_ATTACK_IMPACT_SECONDS 0.14f
 #define LOK_ENEMY_INITIAL_COOLDOWN_SECONDS 1.15f
@@ -36,6 +40,7 @@
 #define LOK_HIT_STOP_SECONDS 0.035f
 #define LOK_CAMERA_SHAKE_SECONDS 0.16f
 #define LOK_KNOCKOUT_RECOVERY_SECONDS 1.50f
+#define LOK_ITEM_RAISE_SECONDS 0.72f
 #define LOK_CINEMATIC_MAX_SCENES 32
 #define LOK_CINEMATIC_ID_SIZE 64
 #define LOK_CINEMATIC_PATH_SIZE 256
@@ -65,17 +70,56 @@ typedef enum lok_audio_cue {
     LOK_AUDIO_HURT,
     LOK_AUDIO_EMITTER,
     LOK_AUDIO_REFILL,
+    LOK_AUDIO_UI_CONFIRM,
+    LOK_AUDIO_UI_CANCEL,
+    LOK_AUDIO_UI_CURSOR,
+    LOK_AUDIO_UI_DIALOGUE,
+    LOK_AUDIO_UI_SAVE,
+    LOK_AUDIO_PICKUP_SPARK,
+    LOK_AUDIO_PICKUP_TOOL,
+    LOK_AUDIO_PICKUP_KEY,
+    LOK_AUDIO_SHOP_OPEN,
+    LOK_AUDIO_PURCHASE,
+    LOK_AUDIO_PURCHASE_DENIED,
+    LOK_AUDIO_ENEMY_HIT,
+    LOK_AUDIO_ENEMY_DEFEAT,
+    LOK_AUDIO_ENCOUNTER_CLEAR,
+    LOK_AUDIO_BOSS_DEFEAT,
+    LOK_AUDIO_MUSIC_TITLE,
+    LOK_AUDIO_MUSIC_OVERWORLD,
+    LOK_AUDIO_MUSIC_SETTLEMENT,
+    LOK_AUDIO_MUSIC_LAIR,
+    LOK_AUDIO_MUSIC_BOSS,
     LOK_AUDIO_CUE_COUNT
 } lok_audio_cue;
 
+typedef enum lok_music_scene {
+    LOK_MUSIC_SCENE_TITLE = 0,
+    LOK_MUSIC_SCENE_OVERWORLD,
+    LOK_MUSIC_SCENE_SETTLEMENT,
+    LOK_MUSIC_SCENE_LAIR,
+    LOK_MUSIC_SCENE_BOSS,
+    LOK_MUSIC_SCENE_COUNT
+} lok_music_scene;
+
+typedef enum lok_save_status {
+    LOK_SAVE_OK = 0,
+    LOK_SAVE_NOT_FOUND,
+    LOK_SAVE_CORRUPT,
+    LOK_SAVE_INVALID,
+    LOK_SAVE_IO_ERROR
+} lok_save_status;
+
 typedef struct lok_audio {
     kilix_game_audio runtime;
+    bool muted;
 } lok_audio;
 
 typedef struct lok_input {
     int move_x;
     int move_y;
     bool attack_pressed;
+    bool interact_pressed;
     bool toggle_emitter_pressed;
     bool damage_pressed;
     bool refill_pressed;
@@ -85,6 +129,12 @@ typedef struct lok_input {
     bool cinematic_cancel_pressed;
     bool cinematic_motion_pressed;
     bool cinematic_skip_held;
+    bool menu_up_pressed;
+    bool menu_down_pressed;
+    bool map_pressed;
+    bool pause_pressed;
+    bool inventory_pressed;
+    bool mute_pressed;
 } lok_input;
 
 typedef struct lok_laser {
@@ -131,6 +181,25 @@ typedef struct lok_game {
     float player_knockback_y;
     bool player_moving;
     bool beam_emitter_unlocked;
+    size_t current_room;
+    uint64_t world_flags;
+    uint64_t visited_rooms[LOK_WORLD_ROOM_WORDS];
+    uint64_t cleared_rooms[LOK_WORLD_ROOM_WORDS];
+    uint64_t collected_pickups[LOK_WORLD_PICKUP_WORDS];
+    int sparks;
+    int circuit_keys;
+    float notice_timer;
+    char notice[64];
+    float item_raise_timer;
+    lok_world_pickup_kind item_raise_kind;
+    uint64_t play_time_ticks;
+    bool dialogue_active;
+    bool shop_active;
+    int shop_selection;
+    int dialogue_portrait;
+    char dialogue_speaker[32];
+    char dialogue_text[256];
+    char shop_message[96];
     lok_laser laser;
     lok_enemy enemies[LOK_MAX_ROOM_ENEMIES];
     size_t enemy_count;
@@ -186,6 +255,12 @@ typedef struct lok_renderer {
 } lok_renderer;
 
 void lok_game_init(lok_game *game);
+bool lok_game_enter_room(lok_game *game, size_t room_index,
+                         float spawn_x, float spawn_y);
+bool lok_game_room_visited(const lok_game *game, size_t room_index);
+bool lok_game_room_cleared(const lok_game *game, size_t room_index);
+bool lok_game_pickup_collected(const lok_game *game,
+                               size_t pickup_index);
 void lok_game_update(lok_game *game, const lok_input *input, float seconds);
 lok_attack_kind lok_combat_resolve_primary_attack(const lok_game *game);
 lok_attack_kind lok_game_try_attack(lok_game *game);
@@ -198,6 +273,18 @@ void lok_game_toggle_emitter(lok_game *game);
 void lok_game_toggle_demo_damage(lok_game *game);
 void lok_game_refill(lok_game *game);
 bool lok_game_validate(const lok_game *game, char *error, size_t error_size);
+lok_save_status lok_game_save_slot(const lok_game *game, unsigned int slot,
+                                   const char *base_directory, char *error,
+                                   size_t error_size);
+lok_save_status lok_game_load_slot(lok_game *game, unsigned int slot,
+                                   const char *base_directory, char *error,
+                                   size_t error_size);
+lok_save_status lok_game_delete_slot(unsigned int slot,
+                                     const char *base_directory,
+                                     char *error, size_t error_size);
+bool lok_game_save_slot_exists(unsigned int slot,
+                               const char *base_directory);
+const char *lok_save_status_name(lok_save_status status);
 
 bool lok_cinematic_init(lok_cinematic *cinematic, const char *state_path);
 void lok_cinematic_destroy(lok_cinematic *cinematic);
@@ -219,6 +306,9 @@ const char *lok_cinematic_error(const lok_cinematic *cinematic);
 
 bool lok_audio_init(lok_audio *audio, bool live);
 void lok_audio_play(lok_audio *audio, lok_audio_cue cue);
+bool lok_audio_set_scene(lok_audio *audio, lok_music_scene scene);
+void lok_audio_set_muted(lok_audio *audio, bool muted);
+bool lok_audio_is_muted(const lok_audio *audio);
 void lok_audio_update(lok_audio *audio, float seconds);
 void lok_audio_shutdown(lok_audio *audio);
 bool lok_audio_selftest(size_t *loaded_cues, size_t *loaded_variants);
@@ -229,6 +319,11 @@ void lok_renderer_destroy(lok_renderer *renderer);
 bool lok_renderer_assets_ready(const lok_renderer *renderer);
 const char *lok_renderer_asset_error(const lok_renderer *renderer);
 void lok_render_frame(lok_renderer *renderer, const lok_game *game);
+void lok_render_title(lok_renderer *renderer, bool has_save,
+                      bool continue_selected, const char *message);
+void lok_render_map(lok_renderer *renderer, const lok_game *game);
+void lok_render_pause(lok_renderer *renderer, const lok_game *game,
+                      bool save_selected, const char *message);
 void lok_render_cinematic(lok_renderer *renderer,
                           const lok_cinematic *cinematic);
 const uint8_t *lok_renderer_pixels(lok_renderer *renderer);

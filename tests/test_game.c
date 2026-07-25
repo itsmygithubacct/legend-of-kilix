@@ -1,7 +1,9 @@
 #include "legend_of_kilix.h"
+#include "world.h"
 
 #include <math.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
 #include <unistd.h>
@@ -26,12 +28,26 @@ static void reset_attack(lok_game *game)
     game->last_attack = LOK_ATTACK_NONE;
 }
 
+static void enter_combat_room(lok_game *game)
+{
+    size_t room_index;
+    lok_game_init(game);
+    game->world_flags |=
+        (uint64_t)LOK_WORLD_FLAG_SALVAGED_RIFLE;
+    room_index = lok_world_find_room("embercross-west");
+    CHECK(room_index != SIZE_MAX &&
+          lok_game_enter_room(game, room_index, 256.0f, 192.0f),
+          "combat test room could not be entered");
+}
+
 static void test_attack_decision_table(void)
 {
     lok_game game;
     int charge;
 
     lok_game_init(&game);
+    game.world_flags |=
+        (uint64_t)LOK_WORLD_FLAG_SALVAGED_RIFLE;
     game.beam_emitter_unlocked = false;
     charge = game.rifle_charge;
     CHECK(lok_combat_resolve_primary_attack(&game) ==
@@ -79,7 +95,7 @@ static void test_movement_and_validation(void)
     char error[128];
     int tick;
 
-    lok_game_init(&game);
+    enter_combat_room(&game);
     game.beam_emitter_unlocked = false;
     (void)memset(&input, 0, sizeof input);
     input.move_x = -1;
@@ -116,7 +132,7 @@ static void test_player_combat_hits_and_clear(void)
     int initial_vitality;
     int shots;
 
-    lok_game_init(&game);
+    enter_combat_room(&game);
     game.beam_emitter_unlocked = false;
     game.player_x = game.enemies[1].x - 42.0f;
     game.player_y = game.enemies[1].y;
@@ -128,13 +144,14 @@ static void test_player_combat_hits_and_clear(void)
           game.enemies[1].hurt_timer > 0.0f &&
           game.camera_shake_timer > 0.0f,
           "rifle-butt contact did not damage, react, and shake");
-    CHECK(game.enemies[1].x == 374.0f,
+    CHECK(game.enemies[1].x == 352.0f,
           "hit stop failed to hold the struck enemy initially");
     advance_ticks(&game, 5);
-    CHECK(game.enemies[1].x > 374.0f,
+    CHECK(game.enemies[1].x > 352.0f,
           "rifle-butt contact did not knock the enemy backward");
 
-    lok_game_init(&game);
+    enter_combat_room(&game);
+    game.beam_emitter_unlocked = true;
     game.player_x = 260.0f;
     game.player_y = game.enemies[0].y + 20.0f;
     game.facing = LOK_DIRECTION_LEFT;
@@ -176,7 +193,7 @@ static void test_enemy_retaliation(void)
     int tick;
     int vitality;
 
-    lok_game_init(&game);
+    enter_combat_room(&game);
     game.beam_emitter_unlocked = false;
     (void)memset(&input, 0, sizeof input);
     CHECK(lok_game_try_attack(&game) == LOK_ATTACK_RIFLE_BUTT,
@@ -199,7 +216,7 @@ static void test_enemy_retaliation(void)
           game.hurt_animation_timer > 0.0f,
           "an enemy hit did not damage Kilix and play the hurt state");
 
-    lok_game_init(&game);
+    enter_combat_room(&game);
     game.beam_emitter_unlocked = false;
     CHECK(lok_game_try_attack(&game) == LOK_ATTACK_RIFLE_BUTT,
           "the dodge scenario did not engage combat");
@@ -214,7 +231,7 @@ static void test_enemy_retaliation(void)
     CHECK(game.vitality == vitality,
           "a dodged enemy attack still dealt damage");
 
-    lok_game_init(&game);
+    enter_combat_room(&game);
     game.beam_emitter_unlocked = false;
     CHECK(lok_game_try_attack(&game) == LOK_ATTACK_RIFLE_BUTT,
           "the knockout scenario did not engage combat");
@@ -241,6 +258,323 @@ static void test_enemy_retaliation(void)
           "knockout recovery did not reset the encounter cleanly");
 }
 
+static void test_vertical_slice_world(void)
+{
+    uint64_t visited[1] = {0u};
+    uint64_t flags = 0u;
+    char error[256];
+    size_t room_index;
+    size_t overworld_count = 0u;
+    size_t settlement_count = 0u;
+    size_t cave_count = 0u;
+    size_t lair_count = 0u;
+    size_t boss_count = 0u;
+    bool found_shop = false;
+
+    CHECK(lok_world_catalog_validate(error, sizeof error),
+          error[0] != '\0' ? error :
+          "vertical-slice world catalog was rejected");
+    CHECK(lok_world_room_count == 15u,
+          "vertical slice must contain its complete 15-room topology");
+    CHECK(strcmp(lok_world_rooms[lok_world_start_room].id,
+                 "crash-hollow") == 0,
+          "vertical slice begins in the wrong room");
+    for (room_index = 0u;
+         room_index < lok_world_room_count; ++room_index) {
+        const lok_world_room *room = &lok_world_rooms[room_index];
+        if (room->kind == LOK_WORLD_OVERWORLD) ++overworld_count;
+        else if (room->kind == LOK_WORLD_SETTLEMENT)
+            ++settlement_count;
+        else if (room->kind == LOK_WORLD_CAVE) ++cave_count;
+        else if (room->kind == LOK_WORLD_LAIR) ++lair_count;
+        if (room->boss) ++boss_count;
+        if (room->kind == LOK_WORLD_SETTLEMENT &&
+            room->shop && room->npc_count >= 2u)
+            found_shop = true;
+    }
+    CHECK(overworld_count == 6u && settlement_count == 1u &&
+          cave_count == 1u && lair_count == 7u,
+          "vertical-slice room-kind budget changed");
+    CHECK(boss_count == 1u && found_shop,
+          "vertical slice lacks its boss or inhabited shop");
+    CHECK(lok_world_progression_reachable(
+              LOK_WORLD_FLAG_NONE, visited,
+              sizeof visited / sizeof visited[0], &flags),
+          "vertical-slice progression audit could not run");
+    CHECK((visited[0] & ((UINT64_C(1) << 15) - UINT64_C(1))) ==
+              ((UINT64_C(1) << 15) - UINT64_C(1)),
+          "vertical-slice route cannot reach every authored room");
+    CHECK((flags & (LOK_WORLD_FLAG_SALVAGED_RIFLE |
+                    LOK_WORLD_FLAG_ECHO_SCANNER |
+                    LOK_WORLD_FLAG_CIRCUIT_KEY |
+                    LOK_WORLD_FLAG_COLD_SPARK_CLEARED |
+                    LOK_WORLD_FLAG_BEAM_EMITTER)) ==
+              (LOK_WORLD_FLAG_SALVAGED_RIFLE |
+               LOK_WORLD_FLAG_ECHO_SCANNER |
+               LOK_WORLD_FLAG_CIRCUIT_KEY |
+               LOK_WORLD_FLAG_COLD_SPARK_CLEARED |
+               LOK_WORLD_FLAG_BEAM_EMITTER),
+          "vertical-slice route cannot acquire every progression flag");
+}
+
+static void test_runtime_world_progression(void)
+{
+    lok_game game;
+    lok_input input;
+    size_t cave_room = lok_world_find_room("cold-spark-cave");
+    size_t entry_room = lok_world_find_room("cold-spark-entry");
+    size_t key_room = lok_world_find_room("cold-spark-keyworks");
+    size_t sealed_room =
+        lok_world_find_room("cold-spark-sealed-gallery");
+    size_t boss_room =
+        lok_world_find_room("cold-spark-signal-knot");
+    size_t emitter_room =
+        lok_world_find_room("cold-spark-emitter-cache");
+
+    lok_game_init(&game);
+    (void)memset(&input, 0, sizeof input);
+    lok_game_update(&game, &input, LOK_TICK_SECONDS);
+    CHECK((game.world_flags &
+           (uint64_t)LOK_WORLD_FLAG_SALVAGED_RIFLE) != 0u &&
+          lok_game_pickup_collected(&game, 0u) &&
+          game.item_raise_timer > 0.0f,
+          "starting contact did not recover the Salvaged Rifle");
+    advance_ticks(&game, 44);
+
+    game.player_x = 464.0f;
+    game.player_y = 176.0f;
+    input.move_x = 1;
+    lok_game_update(&game, &input, LOK_TICK_SECONDS);
+    CHECK(strcmp(lok_world_rooms[game.current_room].id,
+                 "embercross-west") == 0 &&
+          game.enemy_count == 2u &&
+          lok_game_room_visited(&game, game.current_room),
+          "live east exit did not enter and populate embercross-west");
+
+    CHECK(lok_game_enter_room(
+              &game, cave_room, 256.0f, 48.0f),
+          "could not enter cave for gate test");
+    (void)memset(&input, 0, sizeof input);
+    input.move_y = -1;
+    lok_game_update(&game, &input, LOK_TICK_SECONDS);
+    CHECK(game.current_room == cave_room &&
+          strcmp(game.notice, "ROUTE LOCKED") == 0,
+          "Echo Scanner gate opened before its pickup");
+    game.player_x = 176.0f;
+    game.player_y = 160.0f;
+    (void)memset(&input, 0, sizeof input);
+    lok_game_update(&game, &input, LOK_TICK_SECONDS);
+    CHECK((game.world_flags &
+           (uint64_t)LOK_WORLD_FLAG_ECHO_SCANNER) != 0u,
+          "Echo Scanner pickup did not grant its route flag");
+    advance_ticks(&game, 44);
+    game.player_x = 256.0f;
+    game.player_y = 48.0f;
+    input.move_y = -1;
+    lok_game_update(&game, &input, LOK_TICK_SECONDS);
+    CHECK(game.current_room == entry_room,
+          "Echo Scanner gate remained closed after acquisition");
+
+    CHECK(lok_game_enter_room(
+              &game, key_room, 464.0f, 176.0f),
+          "could not enter keyworks for gate test");
+    (void)memset(&input, 0, sizeof input);
+    input.move_x = 1;
+    lok_game_update(&game, &input, LOK_TICK_SECONDS);
+    CHECK(game.current_room == key_room,
+          "Circuit Key gate opened before its pickup");
+    game.player_x = 368.0f;
+    game.player_y = 224.0f;
+    (void)memset(&input, 0, sizeof input);
+    lok_game_update(&game, &input, LOK_TICK_SECONDS);
+    CHECK(game.circuit_keys == 1 &&
+          (game.world_flags &
+           (uint64_t)LOK_WORLD_FLAG_CIRCUIT_KEY) != 0u,
+          "Circuit Key pickup did not update inventory");
+    advance_ticks(&game, 44);
+    game.player_x = 464.0f;
+    game.player_y = 176.0f;
+    input.move_x = 1;
+    lok_game_update(&game, &input, LOK_TICK_SECONDS);
+    CHECK(game.current_room == sealed_room,
+          "Circuit Key gate remained closed after acquisition");
+
+    CHECK(lok_game_enter_room(
+              &game, boss_room, 214.0f, 144.0f),
+          "could not enter signal-knot boss room");
+    game.beam_emitter_unlocked = false;
+    while (game.enemy_count > 0u && game.enemies[0].alive) {
+        game.player_x = game.enemies[0].x - 42.0f;
+        game.player_y = game.enemies[0].y;
+        game.facing = LOK_DIRECTION_RIGHT;
+        reset_attack(&game);
+        game.movement_lock_timer = 0.0f;
+        (void)lok_game_try_attack(&game);
+        advance_ticks(&game, 16);
+    }
+    CHECK(lok_game_room_cleared(&game, boss_room) &&
+          (game.world_flags &
+           (uint64_t)LOK_WORLD_FLAG_COLD_SPARK_CLEARED) != 0u,
+          "boss defeat did not persist and grant the clear flag");
+    game.player_x = 48.0f;
+    game.player_y = 176.0f;
+    (void)memset(&input, 0, sizeof input);
+    input.move_x = -1;
+    lok_game_update(&game, &input, LOK_TICK_SECONDS);
+    CHECK(game.current_room == emitter_room,
+          "boss-clear gate did not open the emitter cache");
+    game.player_x = 256.0f;
+    game.player_y = 176.0f;
+    (void)memset(&input, 0, sizeof input);
+    lok_game_update(&game, &input, LOK_TICK_SECONDS);
+    CHECK(game.beam_emitter_unlocked &&
+          (game.world_flags &
+           (uint64_t)LOK_WORLD_FLAG_BEAM_EMITTER) != 0u,
+          "Beam Emitter pickup did not enable the scoped laser");
+    CHECK(lok_game_validate(&game, NULL, 0u),
+          "vertical-slice runtime progression ended invalid");
+}
+
+static void test_settlement_dialogue_and_shop(void)
+{
+    lok_game game;
+    lok_input input;
+    size_t settlement =
+        lok_world_find_room("hearthmarket-forge-row");
+    int base_maximum;
+
+    lok_game_init(&game);
+    CHECK(lok_game_enter_room(
+              &game, settlement, 256.0f, 192.0f),
+          "could not enter Hearthmarket shop test room");
+    game.sparks = 10;
+    base_maximum = game.maximum_vitality;
+    (void)memset(&input, 0, sizeof input);
+    input.interact_pressed = true;
+    lok_game_update(&game, &input, LOK_TICK_SECONDS);
+    CHECK(game.shop_active && !game.dialogue_active,
+          "Purl did not open the authored shop");
+
+    (void)memset(&input, 0, sizeof input);
+    input.interact_pressed = true;
+    lok_game_update(&game, &input, LOK_TICK_SECONDS);
+    CHECK(game.sparks == 0 &&
+          game.maximum_vitality == base_maximum + 2 &&
+          game.vitality == game.maximum_vitality &&
+          (game.world_flags &
+           (uint64_t)LOK_WORLD_FLAG_HEARTHMARKET_CANISTER) != 0u,
+          "shop canister purchase did not persist its upgrade");
+
+    game.sparks = 4;
+    game.rifle_charge = 1;
+    (void)memset(&input, 0, sizeof input);
+    input.menu_down_pressed = true;
+    lok_game_update(&game, &input, LOK_TICK_SECONDS);
+    (void)memset(&input, 0, sizeof input);
+    input.interact_pressed = true;
+    lok_game_update(&game, &input, LOK_TICK_SECONDS);
+    CHECK(game.sparks == 0 && game.rifle_charge == 4,
+          "shop charge-cell purchase did not update inventory");
+    (void)memset(&input, 0, sizeof input);
+    input.cinematic_cancel_pressed = true;
+    lok_game_update(&game, &input, LOK_TICK_SECONDS);
+    CHECK(!game.shop_active, "shop could not be closed");
+
+    game.player_x = 128.0f;
+    game.player_y = 224.0f;
+    (void)memset(&input, 0, sizeof input);
+    input.interact_pressed = true;
+    lok_game_update(&game, &input, LOK_TICK_SECONDS);
+    CHECK(game.dialogue_active &&
+          strcmp(game.dialogue_speaker, "BRANN") == 0 &&
+          strstr(game.dialogue_text, "emitter") != NULL,
+          "Brann did not deliver state-aware rifle guidance");
+    (void)memset(&input, 0, sizeof input);
+    input.interact_pressed = true;
+    lok_game_update(&game, &input, LOK_TICK_SECONDS);
+    CHECK(!game.dialogue_active &&
+          lok_game_validate(&game, NULL, 0u),
+          "settlement interaction did not close cleanly");
+}
+
+static void test_save_round_trip_and_recovery(void)
+{
+    char directory_template[] = "/tmp/lok-save-test-XXXXXX";
+    char save_path[1024];
+    char app_directory[512];
+    char error[256];
+    char *base_directory;
+    lok_game game;
+    lok_game loaded;
+    struct stat status;
+    FILE *file;
+    int final_byte;
+
+    base_directory = mkdtemp(directory_template);
+    CHECK(base_directory != NULL,
+          "could not create deterministic save test directory");
+    if (base_directory == NULL) return;
+    (void)snprintf(app_directory, sizeof app_directory,
+                   "%s/legend-of-kilix", base_directory);
+    (void)snprintf(save_path, sizeof save_path,
+                   "%s/slot-1.sav", app_directory);
+
+    lok_game_init(&game);
+    advance_ticks(&game, 45);
+    game.sparks = 37;
+    game.circuit_keys = 1;
+    game.world_flags |=
+        (uint64_t)LOK_WORLD_FLAG_CIRCUIT_KEY;
+    game.vitality = 4;
+    game.rifle_charge = 3;
+    CHECK(lok_game_save_slot(
+              &game, 1u, base_directory, error, sizeof error) ==
+              LOK_SAVE_OK,
+          "valid campaign state could not be saved");
+    CHECK(stat(save_path, &status) == 0 &&
+          (status.st_mode & (S_IRWXG | S_IRWXO)) == 0,
+          "save slot was not written with private permissions");
+
+    lok_game_init(&loaded);
+    loaded.sparks = 999;
+    CHECK(lok_game_load_slot(
+              &loaded, 1u, base_directory, error, sizeof error) ==
+              LOK_SAVE_OK,
+          "saved campaign state could not be loaded");
+    CHECK(loaded.current_room == game.current_room &&
+          fabsf(loaded.player_x - game.player_x) < 0.01f &&
+          fabsf(loaded.player_y - game.player_y) < 0.01f &&
+          loaded.vitality == 4 && loaded.rifle_charge == 3 &&
+          loaded.sparks == 37 && loaded.circuit_keys == 1 &&
+          loaded.world_flags == game.world_flags &&
+          loaded.play_time_ticks == game.play_time_ticks,
+          "save/load did not preserve campaign progression");
+
+    file = fopen(save_path, "r+b");
+    CHECK(file != NULL, "could not open temporary save for corruption test");
+    if (file != NULL) {
+        CHECK(fseek(file, -1L, SEEK_END) == 0,
+              "could not seek temporary save");
+        final_byte = fgetc(file);
+        CHECK(final_byte != EOF &&
+              fseek(file, -1L, SEEK_END) == 0 &&
+              fputc(final_byte ^ 0xff, file) != EOF &&
+              fclose(file) == 0,
+              "could not corrupt temporary save");
+        loaded.sparks = 777;
+        CHECK(lok_game_load_slot(
+                  &loaded, 1u, base_directory,
+                  error, sizeof error) == LOK_SAVE_CORRUPT &&
+              loaded.sparks == 777,
+              "corrupt save was accepted or partially mutated state");
+    }
+    CHECK(lok_game_delete_slot(
+              1u, base_directory, error, sizeof error) == LOK_SAVE_OK,
+          "temporary save slot could not be deleted");
+    (void)rmdir(app_directory);
+    (void)rmdir(base_directory);
+}
+
 static void test_render_is_deterministic_and_pure(void)
 {
     lok_game game;
@@ -256,8 +590,12 @@ static void test_render_is_deterministic_and_pure(void)
     uint64_t enemy_attack_hash;
     uint64_t defeat_start_hash;
     uint64_t defeat_hold_hash;
+    uint64_t title_new_hash;
+    uint64_t title_continue_hash;
+    uint64_t map_hash;
+    uint64_t dialogue_hash;
 
-    lok_game_init(&game);
+    enter_combat_room(&game);
     snapshot = game;
     CHECK(lok_renderer_init(&renderer, 640, 400),
           "renderer initialization failed");
@@ -343,6 +681,34 @@ static void test_render_is_deterministic_and_pure(void)
           defeat_hold_hash != first_hash &&
           defeat_start_hash != defeat_hold_hash,
           "knockout did not animate into its held downed pose");
+    lok_render_title(&renderer, false, false, "");
+    title_new_hash = lok_renderer_hash(&renderer);
+    lok_render_title(&renderer, true, true, "");
+    title_continue_hash = lok_renderer_hash(&renderer);
+    CHECK(title_new_hash != 0u &&
+          title_continue_hash != title_new_hash,
+          "title save-slot states were not visibly distinct");
+    lok_game_init(&game);
+    CHECK(lok_game_enter_room(
+              &game, lok_world_find_room("hearthmarket-crossroads"),
+              256.0f, 176.0f),
+          "could not prepare map render state");
+    lok_render_map(&renderer, &game);
+    map_hash = lok_renderer_hash(&renderer);
+    CHECK(map_hash != 0u && map_hash != title_new_hash,
+          "visited-room map did not render a distinct frame");
+    game.dialogue_active = true;
+    game.dialogue_portrait = 3;
+    (void)snprintf(game.dialogue_speaker,
+                   sizeof game.dialogue_speaker, "ASTER");
+    (void)snprintf(
+        game.dialogue_text, sizeof game.dialogue_text,
+        "Follow Venn's last route north and find the signal.");
+    lok_render_frame(&renderer, &game);
+    dialogue_hash = lok_renderer_hash(&renderer);
+    CHECK(dialogue_hash != map_hash &&
+          dialogue_hash != first_hash,
+          "portrait dialogue overlay did not render");
     CHECK(lok_renderer_pixel_count(&renderer) == 640u * 400u,
           "renderer pixel count is wrong");
     CHECK(lok_renderer_resize(&renderer, 800, 480),
@@ -362,8 +728,28 @@ static void test_semantic_audio(void)
           "semantic audio bank did not mix");
     CHECK(cues == LOK_AUDIO_CUE_COUNT,
           "semantic audio cue count is incomplete");
-    CHECK(variants == 18u,
+    CHECK(variants == 57u,
           "semantic audio variation count is incomplete");
+    {
+        lok_audio audio;
+        CHECK(lok_audio_init(&audio, false),
+              "adaptive audio scene test could not initialize");
+        CHECK(lok_audio_set_scene(
+                  &audio, LOK_MUSIC_SCENE_TITLE) &&
+              lok_audio_set_scene(
+                  &audio, LOK_MUSIC_SCENE_LAIR),
+              "adaptive music scenes could not crossfade");
+        lok_audio_set_muted(&audio, true);
+        CHECK(lok_audio_is_muted(&audio) &&
+              kilix_game_audio_bus_gain(
+                  &audio.runtime,
+                  KILIX_GAME_AUDIO_BUS_MASTER) == 0.0f,
+              "master mute did not silence the runtime");
+        lok_audio_set_muted(&audio, false);
+        CHECK(!lok_audio_is_muted(&audio),
+              "master mute could not be restored");
+        lok_audio_shutdown(&audio);
+    }
 }
 
 static void test_cinematic_catalog_and_transitions(void)
@@ -527,6 +913,10 @@ int main(void)
     test_movement_and_validation();
     test_player_combat_hits_and_clear();
     test_enemy_retaliation();
+    test_vertical_slice_world();
+    test_runtime_world_progression();
+    test_settlement_dialogue_and_shop();
+    test_save_round_trip_and_recovery();
     test_render_is_deterministic_and_pure();
     test_semantic_audio();
     test_cinematic_catalog_and_transitions();
@@ -540,7 +930,10 @@ int main(void)
     (void)printf("PASS: attack matrix, movement bounds, state validation, "
                  "melee/projectile hits, enemy defeat and room clear, "
                  "enemy retaliation and dodging, runtime graphics, "
-                 "atlas animation, render purity, "
+                 "vertical-slice topology, gates, pickups and progression, "
+                 "NPC dialogue and shop economy, private atomic save/load "
+                 "recovery, atlas animation, "
+                 "render purity, "
                  "deterministic frame, resize, semantic audio, cinematic "
                  "index, lazy plates, transitions, triggers, letterbox, "
                  "reduced motion, skip, and persistence\n");

@@ -42,11 +42,18 @@ The C renderer resolves these production PNGs from `manifest.json` through
 
 - `atlases/player.png`
 - `tilesets/hearthside-overworld.png`
+- `tilesets/echo-overworld.png`
+- `tilesets/interiors-lairs.png`
 - `atlases/world-props.png`
 - `atlases/npcs.png`
 - `atlases/enemies.png`
+- `atlases/bosses.png`
 - `atlases/items.png`
 - `effects/vfx.png`
+- `portraits/dialogue-portraits.png`
+- `backgrounds/title-screen.png`
+- `maps/hearthside-world-map.png` and `maps/echo-world-map.png`
+- the three `backgrounds/minigames/*.png` playfields
 
 PNG decoding and allocation happen once during renderer initialization; frames
 borrow stable cache-owned pixels and atlas regions. Set `LOK_ASSET_ROOT` when
@@ -115,13 +122,13 @@ materials, and light rather than applying a single palette swap.
 
 ## Review status
 
-These assets are usable production candidates and a complete visual baseline,
-not a claim that automated generation replaces an art-direction pass. Before a
-release candidate, review every animation at 1× and 2×, adjust any pose that
-needs a stronger anticipation/contact silhouette, test tile seams in authored
-rooms, confirm UI contrast in the 640×400 compatibility profile, and review
-cinematic text-safe areas in the live player. The high-resolution masters are
-retained specifically to support that cleanup.
+These assets are the reviewed production baseline. The full render corpus
+exercises every Kilix clip and direction, both world layers, interiors, shops,
+bosses, inventory, maps, minigames, title, cinematics, defeat, and victory at
+1280×800. Manual release review also covered animation at 1× and 2×, authored
+tile seams, 640×400 UI contrast, map legibility, and cinematic text-safe areas.
+The high-resolution masters remain available for future art-direction polish
+without becoming a runtime dependency.
 
 See `PROVENANCE.md` for generation inputs, prompt families, processing, and the
 clean-room boundary.

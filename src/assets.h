@@ -25,12 +25,14 @@ typedef struct lok_runtime_assets {
     lok_rgba_asset world_props;
     lok_rgba_asset npcs;
     lok_rgba_asset enemies;
+    lok_rgba_asset bosses;
     lok_rgba_asset items;
     lok_rgba_asset vfx;
     lok_rgba_asset portraits;
     const kilix_asset_image *title_screen;
     const kilix_asset_image *hearthside_map;
     const kilix_asset_image *echo_map;
+    const kilix_asset_image *minigame_backgrounds[3];
     char root[4096];
     bool cache_ready;
     bool ready;

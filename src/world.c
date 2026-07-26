@@ -12,8 +12,59 @@
      (uint64_t)LOK_WORLD_FLAG_ECHO_SCANNER | \
      (uint64_t)LOK_WORLD_FLAG_CIRCUIT_KEY | \
      (uint64_t)LOK_WORLD_FLAG_COLD_SPARK_CLEARED | \
-     (uint64_t)LOK_WORLD_FLAG_BEAM_EMITTER)
+     (uint64_t)LOK_WORLD_FLAG_BEAM_EMITTER | \
+     (uint64_t)LOK_WORLD_FLAG_HEARTHMARKET_CANISTER | \
+     (uint64_t)LOK_WORLD_FLAG_CINDER_CHARGES | \
+     (uint64_t)LOK_WORLD_FLAG_FORGE_PAWS | \
+     (uint64_t)LOK_WORLD_FLAG_MAGLINE | \
+     (uint64_t)LOK_WORLD_FLAG_LEAF_SIGIL | \
+     (uint64_t)LOK_WORLD_FLAG_WAVE_SIGIL | \
+     (uint64_t)LOK_WORLD_FLAG_PEAK_SIGIL | \
+     (uint64_t)LOK_WORLD_FLAG_RELAY_ANY | \
+     (uint64_t)LOK_WORLD_FLAG_ECHO_STABILIZER | \
+     (uint64_t)LOK_WORLD_FLAG_PHASE_DIAL | \
+     (uint64_t)LOK_WORLD_FLAG_TUNER_WHISTLE | \
+     (uint64_t)LOK_WORLD_FLAG_HEARTH_PRISM | \
+     (uint64_t)LOK_WORLD_FLAG_ARCSTEP_SOLES | \
+     (uint64_t)LOK_WORLD_FLAG_CURRENT_PROOF | \
+     (uint64_t)LOK_WORLD_FLAG_RAIL_CORE | \
+     (uint64_t)LOK_WORLD_FLAG_CROWN_CORE | \
+     (uint64_t)LOK_WORLD_FLAG_SOVEREIGN_DEFEATED | \
+     (uint64_t)LOK_WORLD_FLAG_FOCUSING_COIL_1 | \
+     (uint64_t)LOK_WORLD_FLAG_FOCUSING_COIL_2 | \
+     (uint64_t)LOK_WORLD_FLAG_EMBERGUARD_1 | \
+     (uint64_t)LOK_WORLD_FLAG_EMBERGUARD_2 | \
+     (uint64_t)LOK_WORLD_FLAG_RANGE_MEDAL | \
+     (uint64_t)LOK_WORLD_FLAG_CIRCUIT_MEDAL | \
+     (uint64_t)LOK_WORLD_FLAG_RELAY_MEDAL | \
+     (uint64_t)LOK_WORLD_FLAG_COMMON_HEARTH_LIT)
+#define LOK_WORLD_REQUIRED_FLAGS \
+    ((uint64_t)LOK_WORLD_FLAG_SALVAGED_RIFLE | \
+     (uint64_t)LOK_WORLD_FLAG_ECHO_SCANNER | \
+     (uint64_t)LOK_WORLD_FLAG_CIRCUIT_KEY | \
+     (uint64_t)LOK_WORLD_FLAG_COLD_SPARK_CLEARED | \
+     (uint64_t)LOK_WORLD_FLAG_BEAM_EMITTER | \
+     (uint64_t)LOK_WORLD_FLAG_CINDER_CHARGES | \
+     (uint64_t)LOK_WORLD_FLAG_FORGE_PAWS | \
+     (uint64_t)LOK_WORLD_FLAG_MAGLINE | \
+     (uint64_t)LOK_WORLD_FLAG_LEAF_SIGIL | \
+     (uint64_t)LOK_WORLD_FLAG_WAVE_SIGIL | \
+     (uint64_t)LOK_WORLD_FLAG_PEAK_SIGIL | \
+     (uint64_t)LOK_WORLD_FLAG_RELAY_ANY | \
+     (uint64_t)LOK_WORLD_FLAG_ECHO_STABILIZER | \
+     (uint64_t)LOK_WORLD_FLAG_PHASE_DIAL | \
+     (uint64_t)LOK_WORLD_FLAG_TUNER_WHISTLE | \
+     (uint64_t)LOK_WORLD_FLAG_HEARTH_PRISM | \
+     (uint64_t)LOK_WORLD_FLAG_ARCSTEP_SOLES | \
+     (uint64_t)LOK_WORLD_FLAG_CURRENT_PROOF | \
+     (uint64_t)LOK_WORLD_FLAG_RAIL_CORE | \
+     (uint64_t)LOK_WORLD_FLAG_CROWN_CORE | \
+     (uint64_t)LOK_WORLD_FLAG_SOVEREIGN_DEFEATED | \
+     (uint64_t)LOK_WORLD_FLAG_COMMON_HEARTH_LIT)
 
+#if defined(__GNUC__) || defined(__clang__)
+__attribute__((format(printf, 3, 4)))
+#endif
 static bool lok_world_error(char *error, size_t error_size,
                             const char *format, ...)
 {
@@ -83,9 +134,45 @@ uint64_t lok_world_pickup_flag(lok_world_pickup_kind kind)
         return LOK_WORLD_FLAG_CIRCUIT_KEY;
     case LOK_PICKUP_BEAM_EMITTER:
         return LOK_WORLD_FLAG_BEAM_EMITTER;
+    case LOK_PICKUP_CINDER_CHARGES:
+        return LOK_WORLD_FLAG_CINDER_CHARGES;
+    case LOK_PICKUP_FORGE_PAWS:
+        return LOK_WORLD_FLAG_FORGE_PAWS;
+    case LOK_PICKUP_MAGLINE:
+        return LOK_WORLD_FLAG_MAGLINE;
+    case LOK_PICKUP_HEARTH_PRISM:
+        return LOK_WORLD_FLAG_HEARTH_PRISM;
+    case LOK_PICKUP_ARCSTEP_SOLES:
+        return LOK_WORLD_FLAG_ARCSTEP_SOLES;
+    case LOK_PICKUP_ECHO_STABILIZER:
+        return LOK_WORLD_FLAG_ECHO_STABILIZER;
+    case LOK_PICKUP_CURRENT_PROOF:
+        return LOK_WORLD_FLAG_CURRENT_PROOF;
+    case LOK_PICKUP_PHASE_DIAL:
+        return LOK_WORLD_FLAG_PHASE_DIAL;
+    case LOK_PICKUP_TUNER_WHISTLE:
+        return LOK_WORLD_FLAG_TUNER_WHISTLE;
+    case LOK_PICKUP_LEAF_SIGIL:
+        return LOK_WORLD_FLAG_LEAF_SIGIL;
+    case LOK_PICKUP_WAVE_SIGIL:
+        return LOK_WORLD_FLAG_WAVE_SIGIL;
+    case LOK_PICKUP_PEAK_SIGIL:
+        return LOK_WORLD_FLAG_PEAK_SIGIL;
+    case LOK_PICKUP_RAIL_CORE:
+        return LOK_WORLD_FLAG_RAIL_CORE;
+    case LOK_PICKUP_CROWN_CORE:
+        return LOK_WORLD_FLAG_CROWN_CORE;
+    case LOK_PICKUP_HEARTH_CORE:
+        return LOK_WORLD_FLAG_COMMON_HEARTH_LIT;
     case LOK_PICKUP_HEALTH:
     case LOK_PICKUP_CHARGE:
     case LOK_PICKUP_SPARKS:
+    case LOK_PICKUP_CORE_FRAGMENT:
+    case LOK_PICKUP_CAPACITOR_SHARD:
+    case LOK_PICKUP_FOCUSING_COIL:
+    case LOK_PICKUP_EMBERGUARD_PLATE:
+    case LOK_PICKUP_SITE_SCHEMATIC:
+    case LOK_PICKUP_PULSE_LOCATOR:
     default:
         return LOK_WORLD_FLAG_NONE;
     }
@@ -100,6 +187,33 @@ uint64_t lok_world_room_progress_flags(const lok_world_room *room)
     for (index = 0u; index < room->pickup_count; ++index)
         flags |= lok_world_pickup_flag(room->pickups[index].kind);
     return flags;
+}
+
+static bool lok_world_is_surface(const lok_world_room *room)
+{
+    return room != NULL &&
+           (room->kind == LOK_WORLD_OVERWORLD ||
+            room->kind == LOK_WORLD_SETTLEMENT);
+}
+
+size_t lok_world_find_corresponding(size_t room_index,
+                                    const char *target_layer)
+{
+    const lok_world_room *source;
+    size_t index;
+    if (room_index >= lok_world_room_count || target_layer == NULL)
+        return SIZE_MAX;
+    source = &lok_world_rooms[room_index];
+    if (!lok_world_is_surface(source)) return SIZE_MAX;
+    for (index = 0u; index < lok_world_room_count; ++index) {
+        const lok_world_room *candidate = &lok_world_rooms[index];
+        if (index != room_index && lok_world_is_surface(candidate) &&
+            candidate->address_x == source->address_x &&
+            candidate->address_y == source->address_y &&
+            strcmp(candidate->layer, target_layer) == 0)
+            return index;
+    }
+    return SIZE_MAX;
 }
 
 static bool lok_world_bit_get(const uint64_t *words, size_t index)
@@ -155,7 +269,26 @@ bool lok_world_progression_reachable(uint64_t initial_flags,
                 if ((exit->required_flags & flags) !=
                     exit->required_flags)
                     continue;
+                if (exit->circuit_lock &&
+                    (flags &
+                     (uint64_t)LOK_WORLD_FLAG_CIRCUIT_KEY) == 0u)
+                    continue;
                 if (lok_world_bit_set(reachable, exit->target_room))
+                    changed = true;
+            }
+            if (room->phase_gate &&
+                (flags &
+                 ((uint64_t)LOK_WORLD_FLAG_PHASE_DIAL |
+                  (uint64_t)LOK_WORLD_FLAG_ECHO_STABILIZER)) ==
+                ((uint64_t)LOK_WORLD_FLAG_PHASE_DIAL |
+                 (uint64_t)LOK_WORLD_FLAG_ECHO_STABILIZER)) {
+                const char *target_layer =
+                    strcmp(room->layer, "echo") == 0 ?
+                    "hearthside" : "echo";
+                size_t corresponding = lok_world_find_corresponding(
+                    room_index, target_layer);
+                if (corresponding < lok_world_room_count &&
+                    lok_world_bit_set(reachable, corresponding))
                     changed = true;
             }
         }
@@ -172,9 +305,15 @@ bool lok_world_catalog_validate(char *error, size_t error_size)
 {
     uint64_t visited[(256u + 63u) / 64u] = {0};
     uint64_t final_flags = 0u;
+    bool site_has_key[7] = {false, false, false, false,
+                            false, false, false};
+    bool site_has_lock[7] = {false, false, false, false,
+                             false, false, false};
     size_t room_index;
     if (lok_world_room_count == 0u ||
-        lok_world_room_count > 256u)
+        lok_world_room_count > 256u ||
+        lok_world_pickup_count > 512u ||
+        lok_world_exit_count > 512u)
         return lok_world_error(
             error, error_size, "world room count is unsupported");
     if (lok_world_start_room >= lok_world_room_count ||
@@ -197,7 +336,10 @@ bool lok_world_catalog_validate(char *error, size_t error_size)
         bool has_boss = false;
         if (room->id == NULL || room->id[0] == '\0' ||
             room->layer == NULL || room->region == NULL ||
-            room->theme == NULL)
+            room->theme == NULL ||
+            ((room->site == NULL) != (room->site_index < 0)) ||
+            room->site_index < -1 || room->site_index >= 7 ||
+            (room->kind == LOK_WORLD_LAIR && room->site == NULL))
             return lok_world_error(
                 error, error_size, "room %zu has missing identity",
                 room_index);
@@ -226,7 +368,9 @@ bool lok_world_catalog_validate(char *error, size_t error_size)
                 return lok_world_error(
                     error, error_size, "duplicate room id %s",
                     room->id);
-            if (room->address_x == other->address_x &&
+            if (lok_world_is_surface(room) &&
+                lok_world_is_surface(other) &&
+                room->address_x == other->address_x &&
                 room->address_y == other->address_y &&
                 strcmp(room->layer, other->layer) == 0)
                 return lok_world_error(
@@ -247,6 +391,7 @@ bool lok_world_catalog_validate(char *error, size_t error_size)
                 exit->spawn_x >= LOK_WORLD_ROOM_WIDTH ||
                 exit->spawn_y <= 0.0f ||
                 exit->spawn_y >= LOK_WORLD_ROOM_HEIGHT ||
+                exit->state_index >= lok_world_exit_count ||
                 (exit->required_flags & ~LOK_WORLD_KNOWN_FLAGS) != 0u)
                 return lok_world_error(
                     error, error_size,
@@ -258,11 +403,21 @@ bool lok_world_catalog_validate(char *error, size_t error_size)
                 target,
                 lok_world_opposite_direction(exit->direction));
             if (return_exit == NULL ||
-                return_exit->target_room != room_index)
+                return_exit->target_room != room_index ||
+                (exit->circuit_lock &&
+                 (!return_exit->circuit_lock ||
+                  return_exit->state_index != exit->state_index)))
                 return lok_world_error(
                     error, error_size,
                     "exit %s -> %s is not reciprocal",
                     room->id, target->id);
+            if (exit->circuit_lock) {
+                if (room->site_index < 0)
+                    return lok_world_error(
+                        error, error_size,
+                        "key door in %s has no lair site", room->id);
+                site_has_lock[room->site_index] = true;
+            }
         }
         for (enemy_index = 0u;
              enemy_index < room->enemy_count; ++enemy_index) {
@@ -275,17 +430,52 @@ bool lok_world_catalog_validate(char *error, size_t error_size)
                 enemy->y <= 0.0f ||
                 enemy->y >= LOK_WORLD_ROOM_HEIGHT ||
                 enemy->vitality <= 0 ||
-                enemy->atlas_index < 0)
+                enemy->atlas_index < 0 ||
+                enemy->atlas_index >= 24 ||
+                enemy->boss_atlas_index < -1 ||
+                enemy->boss_atlas_index >= 6)
                 return lok_world_error(
                     error, error_size,
                     "room %s has invalid enemy %zu",
                     room->id, enemy_index);
             has_boss = has_boss || enemy->boss;
         }
+        {
+            size_t pickup_index;
+            for (pickup_index = 0u;
+                 pickup_index < room->pickup_count; ++pickup_index) {
+                const lok_world_pickup *pickup =
+                    &room->pickups[pickup_index];
+                if (pickup->state_index >= lok_world_pickup_count ||
+                    pickup->kind < LOK_PICKUP_SALVAGED_RIFLE ||
+                    pickup->kind > LOK_PICKUP_PULSE_LOCATOR)
+                    return lok_world_error(
+                        error, error_size,
+                        "room %s has invalid pickup %zu",
+                        room->id, pickup_index);
+                if (pickup->kind == LOK_PICKUP_CIRCUIT_KEY &&
+                    room->site_index >= 0)
+                    site_has_key[room->site_index] = true;
+            }
+        }
         if (room->boss != has_boss)
             return lok_world_error(
                 error, error_size,
                 "room %s boss metadata disagrees", room->id);
+        if (room->phase_gate &&
+            lok_world_find_corresponding(
+                room_index,
+                strcmp(room->layer, "echo") == 0 ?
+                "hearthside" : "echo") == SIZE_MAX)
+            return lok_world_error(
+                error, error_size,
+                "phase gate %s has no corresponding room", room->id);
+    }
+    for (room_index = 0u; room_index < 7u; ++room_index) {
+        if (site_has_lock[room_index] && !site_has_key[room_index])
+            return lok_world_error(
+                error, error_size,
+                "lair site %zu has a lock but no key", room_index);
     }
     if (!lok_world_progression_reachable(
             LOK_WORLD_FLAG_NONE, visited,
@@ -300,11 +490,11 @@ bool lok_world_catalog_validate(char *error, size_t error_size)
                 "room %s is unreachable",
                 lok_world_rooms[room_index].id);
     }
-    if ((final_flags & LOK_WORLD_KNOWN_FLAGS) !=
-        LOK_WORLD_KNOWN_FLAGS)
+    if ((final_flags & LOK_WORLD_REQUIRED_FLAGS) !=
+        LOK_WORLD_REQUIRED_FLAGS)
         return lok_world_error(
             error, error_size,
-            "world progression cannot collect every slice flag");
+            "world progression cannot collect every campaign flag");
     if (error != NULL && error_size > 0u) error[0] = '\0';
     return true;
 }

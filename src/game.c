@@ -17,13 +17,59 @@
 #define LOK_RIFLE_BUTT_HALF_WIDTH 32.0f
 #define LOK_ENEMY_KNOCKBACK_SPEED 118.0f
 #define LOK_PLAYER_KNOCKBACK_SPEED 148.0f
+#define LOK_SCANNER_REVEAL_SECONDS 3.0f
+#define LOK_MINIGAME_MAX_SECONDS 75.0f
 #define LOK_GAME_KNOWN_WORLD_FLAGS \
     ((uint64_t)LOK_WORLD_FLAG_SALVAGED_RIFLE | \
      (uint64_t)LOK_WORLD_FLAG_ECHO_SCANNER | \
      (uint64_t)LOK_WORLD_FLAG_CIRCUIT_KEY | \
      (uint64_t)LOK_WORLD_FLAG_COLD_SPARK_CLEARED | \
      (uint64_t)LOK_WORLD_FLAG_BEAM_EMITTER | \
-     (uint64_t)LOK_WORLD_FLAG_HEARTHMARKET_CANISTER)
+     (uint64_t)LOK_WORLD_FLAG_HEARTHMARKET_CANISTER | \
+     (uint64_t)LOK_WORLD_FLAG_CINDER_CHARGES | \
+     (uint64_t)LOK_WORLD_FLAG_FORGE_PAWS | \
+     (uint64_t)LOK_WORLD_FLAG_MAGLINE | \
+     (uint64_t)LOK_WORLD_FLAG_LEAF_SIGIL | \
+     (uint64_t)LOK_WORLD_FLAG_WAVE_SIGIL | \
+     (uint64_t)LOK_WORLD_FLAG_PEAK_SIGIL | \
+     (uint64_t)LOK_WORLD_FLAG_RELAY_ANY | \
+     (uint64_t)LOK_WORLD_FLAG_ECHO_STABILIZER | \
+     (uint64_t)LOK_WORLD_FLAG_PHASE_DIAL | \
+     (uint64_t)LOK_WORLD_FLAG_TUNER_WHISTLE | \
+     (uint64_t)LOK_WORLD_FLAG_HEARTH_PRISM | \
+     (uint64_t)LOK_WORLD_FLAG_ARCSTEP_SOLES | \
+     (uint64_t)LOK_WORLD_FLAG_CURRENT_PROOF | \
+     (uint64_t)LOK_WORLD_FLAG_RAIL_CORE | \
+     (uint64_t)LOK_WORLD_FLAG_CROWN_CORE | \
+     (uint64_t)LOK_WORLD_FLAG_SOVEREIGN_DEFEATED | \
+     (uint64_t)LOK_WORLD_FLAG_FOCUSING_COIL_1 | \
+     (uint64_t)LOK_WORLD_FLAG_FOCUSING_COIL_2 | \
+     (uint64_t)LOK_WORLD_FLAG_EMBERGUARD_1 | \
+     (uint64_t)LOK_WORLD_FLAG_EMBERGUARD_2 | \
+     (uint64_t)LOK_WORLD_FLAG_RANGE_MEDAL | \
+     (uint64_t)LOK_WORLD_FLAG_CIRCUIT_MEDAL | \
+     (uint64_t)LOK_WORLD_FLAG_RELAY_MEDAL | \
+     (uint64_t)LOK_WORLD_FLAG_COMMON_HEARTH_LIT)
+
+static void lok_game_notice(lok_game *game, const char *text);
+
+static const char *const LOK_TRANSIT_ROOM_IDS[LOK_TRANSIT_STOP_COUNT] = {
+    "parallax-gate",
+    "mosswire-square",
+    "coilport-quay",
+    "bellows-reach-observatory",
+    "cinderrail-outpost",
+    "frostline-refuge",
+};
+
+static const char *const LOK_TRANSIT_NAMES[LOK_TRANSIT_STOP_COUNT] = {
+    "HEARTHMARKET PARALLAX",
+    "MOSSWIRE SQUARE",
+    "COILPORT QUAY",
+    "BELLOWS REACH",
+    "CINDERRAIL OUTPOST",
+    "FROSTLINE REFUGE",
+};
 
 static bool lok_demo_cell_walkable(void *context, kilix_world_cell cell)
 {
@@ -79,6 +125,243 @@ static float lok_clampf(float value, float minimum, float maximum)
 static float lok_timer_advance(float timer, float seconds)
 {
     return timer > seconds ? timer - seconds : 0.0f;
+}
+
+static uint64_t lok_tool_flag(lok_tool tool)
+{
+    switch (tool) {
+    case LOK_TOOL_ECHO_SCANNER:
+        return LOK_WORLD_FLAG_ECHO_SCANNER;
+    case LOK_TOOL_CINDER_CHARGES:
+        return LOK_WORLD_FLAG_CINDER_CHARGES;
+    case LOK_TOOL_FORGE_PAWS:
+        return LOK_WORLD_FLAG_FORGE_PAWS;
+    case LOK_TOOL_MAGLINE:
+        return LOK_WORLD_FLAG_MAGLINE;
+    case LOK_TOOL_HEARTH_PRISM:
+        return LOK_WORLD_FLAG_HEARTH_PRISM;
+    case LOK_TOOL_ARCSTEP_SOLES:
+        return LOK_WORLD_FLAG_ARCSTEP_SOLES;
+    case LOK_TOOL_COUNT:
+    default:
+        return LOK_WORLD_FLAG_NONE;
+    }
+}
+
+const char *lok_game_tool_name(lok_tool tool)
+{
+    switch (tool) {
+    case LOK_TOOL_ECHO_SCANNER: return "ECHO SCANNER";
+    case LOK_TOOL_CINDER_CHARGES: return "CINDER CHARGES";
+    case LOK_TOOL_FORGE_PAWS: return "FORGE PAWS";
+    case LOK_TOOL_MAGLINE: return "MAGLINE";
+    case LOK_TOOL_HEARTH_PRISM: return "HEARTH PRISM";
+    case LOK_TOOL_ARCSTEP_SOLES: return "ARCSTEP SOLES";
+    case LOK_TOOL_COUNT:
+    default:
+        return "NO TOOL";
+    }
+}
+
+const char *lok_game_canister_name(lok_canister_content content)
+{
+    switch (content) {
+    case LOK_CANISTER_EMBER_GEL:
+        return "EMBER GEL";
+    case LOK_CANISTER_CHARGE_COOLANT:
+        return "CHARGE COOLANT";
+    case LOK_CANISTER_UTILITY_MOTE:
+        return "UTILITY MOTE";
+    case LOK_CANISTER_EMPTY:
+    case LOK_CANISTER_CONTENT_COUNT:
+    default:
+        return "EMPTY CANISTER";
+    }
+}
+
+bool lok_game_transit_unlocked(const lok_game *game)
+{
+    int sigils;
+    if (game == NULL) return false;
+    sigils =
+        ((game->world_flags & LOK_WORLD_FLAG_LEAF_SIGIL) != 0u) +
+        ((game->world_flags & LOK_WORLD_FLAG_WAVE_SIGIL) != 0u) +
+        ((game->world_flags & LOK_WORLD_FLAG_PEAK_SIGIL) != 0u);
+    return sigils >= 2;
+}
+
+const char *lok_game_transit_stop_name(size_t stop)
+{
+    return stop < LOK_TRANSIT_STOP_COUNT ?
+           LOK_TRANSIT_NAMES[stop] : "UNKNOWN STOP";
+}
+
+size_t lok_game_transit_stop_room(size_t stop)
+{
+    return stop < LOK_TRANSIT_STOP_COUNT ?
+           lok_world_find_room(LOK_TRANSIT_ROOM_IDS[stop]) : SIZE_MAX;
+}
+
+bool lok_game_use_canister(lok_game *game, size_t slot)
+{
+    lok_canister_content content;
+    bool useful = false;
+    if (game == NULL || slot >= game->canister_slots ||
+        slot >= LOK_MAX_CANISTERS)
+        return false;
+    content = (lok_canister_content)game->canister_contents[slot];
+    switch (content) {
+    case LOK_CANISTER_EMBER_GEL:
+        if (game->vitality < game->maximum_vitality) {
+            game->vitality += 4;
+            if (game->vitality > game->maximum_vitality)
+                game->vitality = game->maximum_vitality;
+            useful = true;
+        }
+        break;
+    case LOK_CANISTER_CHARGE_COOLANT:
+        if (game->rifle_charge < game->maximum_rifle_charge) {
+            game->rifle_charge += 4;
+            if (game->rifle_charge > game->maximum_rifle_charge)
+                game->rifle_charge = game->maximum_rifle_charge;
+            useful = true;
+        }
+        break;
+    case LOK_CANISTER_UTILITY_MOTE:
+        if (game->vitality < game->maximum_vitality) {
+            game->vitality += 2;
+            if (game->vitality > game->maximum_vitality)
+                game->vitality = game->maximum_vitality;
+            useful = true;
+        }
+        if (game->rifle_charge < game->maximum_rifle_charge) {
+            game->rifle_charge += 2;
+            if (game->rifle_charge > game->maximum_rifle_charge)
+                game->rifle_charge = game->maximum_rifle_charge;
+            useful = true;
+        }
+        if (game->tool_cooldown > 0.0f) {
+            game->tool_cooldown = 0.0f;
+            useful = true;
+        }
+        if (useful)
+            game->player_invulnerability_timer = 0.45f;
+        break;
+    case LOK_CANISTER_EMPTY:
+    case LOK_CANISTER_CONTENT_COUNT:
+    default:
+        break;
+    }
+    if (!useful) {
+        lok_game_notice(
+            game, content == LOK_CANISTER_EMPTY ?
+            "CANISTER IS EMPTY" : "CANISTER NOT NEEDED");
+        return false;
+    }
+    game->canister_contents[slot] = (uint8_t)LOK_CANISTER_EMPTY;
+    game->item_raise_timer = LOK_ITEM_RAISE_SECONDS;
+    game->movement_lock_timer = LOK_ITEM_RAISE_SECONDS;
+    game->item_raise_kind =
+        content == LOK_CANISTER_CHARGE_COOLANT ?
+        LOK_PICKUP_CHARGE : LOK_PICKUP_HEALTH;
+    lok_game_notice(game, "CANISTER USED");
+    return true;
+}
+
+const char *lok_game_objective(const lok_game *game)
+{
+    uint64_t flags;
+    const uint64_t sigils =
+        (uint64_t)LOK_WORLD_FLAG_LEAF_SIGIL |
+        (uint64_t)LOK_WORLD_FLAG_WAVE_SIGIL |
+        (uint64_t)LOK_WORLD_FLAG_PEAK_SIGIL;
+    const uint64_t cores =
+        (uint64_t)LOK_WORLD_FLAG_RAIL_CORE |
+        (uint64_t)LOK_WORLD_FLAG_CROWN_CORE;
+    if (game == NULL) return "ANSWER THE COLD SIGNAL";
+    flags = game->world_flags;
+    if ((flags & LOK_WORLD_FLAG_SALVAGED_RIFLE) == 0u)
+        return "RECOVER THE SALVAGED RIFLE";
+    if ((flags & LOK_WORLD_FLAG_COLD_SPARK_CLEARED) == 0u)
+        return "SEARCH COLD SPARK HOLLOW";
+    if ((flags & LOK_WORLD_FLAG_BEAM_EMITTER) == 0u)
+        return "RECOVER THE BEAM EMITTER";
+    if ((flags & sigils) != sigils)
+        return "RESTORE LEAF, WAVE, AND PEAK";
+    if ((flags & LOK_WORLD_FLAG_PHASE_DIAL) == 0u)
+        return "FIND DR. VENN AT PARALLAX";
+    if ((flags & cores) != cores)
+        return "RECOVER THE TWO BEACON CORES";
+    if ((flags & LOK_WORLD_FLAG_SOVEREIGN_DEFEATED) == 0u)
+        return "ENTER THE NULL HEARTH";
+    if ((flags & LOK_WORLD_FLAG_COMMON_HEARTH_LIT) == 0u)
+        return "SHARE FIRE WITH THE COMMON HEARTH";
+    return "THE COMMON ROADS REMAIN OPEN";
+}
+
+static bool lok_story_claim(lok_game *game, uint16_t event)
+{
+    if ((game->story_events & event) != 0u)
+        return false;
+    game->story_events |= event;
+    return true;
+}
+
+const char *lok_game_claim_cinematic(
+    lok_game *game, size_t previous_room, uint64_t previous_flags,
+    bool *sequence)
+{
+    const lok_world_room *room;
+    uint64_t gained;
+    if (sequence != NULL) *sequence = false;
+    if (game == NULL) return NULL;
+    gained = game->world_flags & ~previous_flags;
+    room = lok_world_room_at(game->current_room);
+    if (previous_room != game->current_room && room != NULL &&
+        strcmp(room->id, "cold-spark-sealed-gallery") == 0 &&
+        (game->world_flags &
+         (uint64_t)LOK_WORLD_FLAG_ECHO_SCANNER) != 0u &&
+        lok_story_claim(game, LOK_STORY_COLD_SPARK_VISION))
+        return "cold-spark-vision";
+    if ((gained & LOK_WORLD_FLAG_LEAF_SIGIL) != 0u &&
+        lok_story_claim(game, LOK_STORY_SOOTBLOOM_RESTORED))
+        return "sootbloom-restored";
+    if ((gained & LOK_WORLD_FLAG_WAVE_SIGIL) != 0u &&
+        lok_story_claim(game, LOK_STORY_COPPERWASH_RESTORED))
+        return "copperwash-restored";
+    if ((gained & LOK_WORLD_FLAG_PEAK_SIGIL) != 0u &&
+        lok_story_claim(game, LOK_STORY_GLASSWIND_RESTORED))
+        return "glasswind-restored";
+    if ((gained & LOK_WORLD_FLAG_PHASE_DIAL) != 0u &&
+        lok_story_claim(game, LOK_STORY_VENN_RESCUED))
+        return "venn-rescue";
+    if ((gained & LOK_WORLD_FLAG_RAIL_CORE) != 0u &&
+        lok_story_claim(game, LOK_STORY_CINDERRAIL_RESTORED))
+        return "cinderrail-restored";
+    if ((gained & LOK_WORLD_FLAG_CROWN_CORE) != 0u &&
+        lok_story_claim(game, LOK_STORY_FROSTLINE_RESTORED))
+        return "frostline-restored";
+    if (previous_room != game->current_room && room != NULL &&
+        strcmp(room->id, "null-sovereign-chamber") == 0 &&
+        lok_story_claim(game, LOK_STORY_SOVEREIGN_CONFRONTED))
+        return "null-hearth-confrontation";
+    if ((gained & LOK_WORLD_FLAG_COMMON_HEARTH_LIT) != 0u &&
+        lok_story_claim(game, LOK_STORY_COMMON_HEARTH)) {
+        game->story_events |= LOK_STORY_EPILOGUE;
+        if (sequence != NULL) *sequence = true;
+        return "common-hearth-ignition";
+    }
+    return NULL;
+}
+
+bool lok_game_tool_unlocked(const lok_game *game, lok_tool tool)
+{
+    uint64_t flag;
+    if (game == NULL || tool < LOK_TOOL_ECHO_SCANNER ||
+        tool >= LOK_TOOL_COUNT)
+        return false;
+    flag = lok_tool_flag(tool);
+    return flag != 0u && (game->world_flags & flag) == flag;
 }
 
 bool lok_game_enemy_position(const lok_game *game, int enemy_index,
@@ -147,7 +430,8 @@ static void lok_direction_vector(lok_direction direction, float *x, float *y)
 }
 
 static void lok_enemy_init(lok_enemy *enemy, float x, float y,
-                           int vitality, int atlas_index, bool ranged)
+                           int vitality, int atlas_index,
+                           int boss_atlas_index, bool ranged, bool boss)
 {
     (void)memset(enemy, 0, sizeof *enemy);
     enemy->x = x;
@@ -155,8 +439,24 @@ static void lok_enemy_init(lok_enemy *enemy, float x, float y,
     enemy->vitality = vitality;
     enemy->maximum_vitality = vitality;
     enemy->atlas_index = atlas_index;
+    enemy->boss_atlas_index = boss_atlas_index;
+    enemy->boss_phase = 1;
     enemy->ranged = ranged;
+    enemy->boss = boss;
     enemy->alive = true;
+}
+
+static const char *lok_boss_title(int boss_atlas_index)
+{
+    switch (boss_atlas_index) {
+    case 0: return "ROOTGLASS HART - REPEATED PATH";
+    case 1: return "TIDECOIL LEVIATHAN - SINGLE CURRENT";
+    case 2: return "BELLOWS COLOSSUS - EQUAL WEIGHT";
+    case 3: return "FURNACE CHOIR - FINAL NOTE";
+    case 4: return "AURORA CROWN ROC - FROZEN FLIGHT";
+    case 5: return "NULL HEARTH SOVEREIGN";
+    default: return "SIGNAL KNOT - HOLD STILL";
+    }
 }
 
 static bool lok_state_bit_get(const uint64_t *words, size_t capacity,
@@ -240,7 +540,8 @@ bool lok_game_enter_room(lok_game *game, size_t room_index,
             lok_enemy_init(
                 &game->enemies[game->enemy_count],
                 spawn->x, spawn->y, spawn->vitality,
-                spawn->atlas_index, spawn->ranged);
+                spawn->atlas_index, spawn->boss_atlas_index,
+                spawn->ranged, spawn->boss);
             game->enemy_count += 1u;
         }
     }
@@ -250,7 +551,13 @@ bool lok_game_enter_room(lok_game *game, size_t room_index,
     lok_state_bit_set(
         game->visited_rooms, LOK_MAX_WORLD_ROOMS, room_index);
     lok_clear_enemy_attack(game);
-    lok_game_notice(game, room->id);
+    if (room->boss && !game->encounter_cleared &&
+        room->enemy_count > 0u)
+        lok_game_notice(
+            game, lok_boss_title(
+                room->enemies[0].boss_atlas_index));
+    else
+        lok_game_notice(game, room->id);
     return true;
 }
 
@@ -266,6 +573,8 @@ void lok_game_init(lok_game *game)
     game->rifle_charge = game->maximum_rifle_charge;
     game->facing = LOK_DIRECTION_DOWN;
     game->beam_emitter_unlocked = false;
+    game->selected_tool = LOK_TOOL_ECHO_SCANNER;
+    game->minigame_kind = LOK_MINIGAME_NONE;
     (void)lok_game_enter_room(
         game, lok_world_start_room,
         lok_world_start_x, lok_world_start_y);
@@ -289,13 +598,34 @@ lok_attack_kind lok_combat_resolve_primary_attack(const lok_game *game)
 }
 
 static void lok_enemy_take_hit(lok_game *game, size_t enemy_index,
-                               float direction_x, float direction_y)
+                               float direction_x, float direction_y,
+                               int damage)
 {
     lok_enemy *enemy;
-    if (enemy_index >= game->enemy_count) return;
+    int previous_phase;
+    if (enemy_index >= game->enemy_count || damage <= 0) return;
     enemy = &game->enemies[enemy_index];
     if (!enemy->alive || enemy->invulnerability_timer > 0.0f) return;
-    enemy->vitality -= 1;
+    previous_phase = enemy->boss_phase;
+    enemy->vitality -= damage;
+    if (enemy->boss) {
+        if (enemy->vitality * 3 <= enemy->maximum_vitality)
+            enemy->boss_phase = 3;
+        else if (enemy->vitality * 3 <=
+                 enemy->maximum_vitality * 2)
+            enemy->boss_phase = 2;
+        if (enemy->boss_phase != previous_phase) {
+            lok_game_notice(
+                game,
+                enemy->boss_atlas_index == 5 ?
+                (enemy->boss_phase == 2 ?
+                 "ARCHIVE BODY BROKEN - KEEP BOTH ROADS OPEN" :
+                 "SEPARATE THE STOLEN VOICES") :
+                (enemy->boss_phase == 2 ?
+                 "GUARDIAN PATTERN CHANGED" :
+                 "GUARDIAN CORE EXPOSED"));
+        }
+    }
     enemy->hurt_timer = LOK_ENEMY_HURT_SECONDS;
     enemy->invulnerability_timer = LOK_ENEMY_HURT_SECONDS;
     enemy->knockback_x = direction_x * LOK_ENEMY_KNOCKBACK_SPEED;
@@ -320,9 +650,22 @@ static void lok_enemy_take_hit(lok_game *game, size_t enemy_index,
             lok_clear_enemy_attack(game);
             lok_game_notice(
                 game, room != NULL && room->boss ?
-                "SIGNAL KNOT CLEARED" : "ROOM CLEAR");
+                "BEACON GUARDIAN CLEARED" : "ROOM CLEAR");
         }
     }
+}
+
+static int lok_rifle_damage(const lok_game *game)
+{
+    int damage = 1;
+    if (game == NULL) return damage;
+    if ((game->world_flags &
+         (uint64_t)LOK_WORLD_FLAG_FOCUSING_COIL_1) != 0u)
+        damage += 1;
+    if ((game->world_flags &
+         (uint64_t)LOK_WORLD_FLAG_FOCUSING_COIL_2) != 0u)
+        damage += 1;
+    return damage;
 }
 
 static void lok_apply_rifle_butt_hits(lok_game *game,
@@ -343,8 +686,155 @@ static void lok_apply_rifle_butt_hits(lok_game *game,
         lateral = -dx * direction_y + dy * direction_x;
         if (forward >= 0.0f && forward <= LOK_RIFLE_BUTT_REACH &&
             fabsf(lateral) <= LOK_RIFLE_BUTT_HALF_WIDTH)
-            lok_enemy_take_hit(game, index, direction_x, direction_y);
+            lok_enemy_take_hit(
+                game, index, direction_x, direction_y,
+                lok_rifle_damage(game));
     }
+}
+
+bool lok_game_use_selected_tool(lok_game *game)
+{
+    float direction_x;
+    float direction_y;
+    size_t index;
+    bool affected = false;
+    if (game == NULL || game->vitality <= 0 ||
+        game->tool_cooldown > 0.0f ||
+        game->selected_tool < LOK_TOOL_ECHO_SCANNER ||
+        game->selected_tool >= LOK_TOOL_COUNT)
+        return false;
+    if (!lok_game_tool_unlocked(game, game->selected_tool)) {
+        lok_game_notice(game, "TOOL SLOT IS STILL EMPTY");
+        return false;
+    }
+    lok_direction_vector(game->facing, &direction_x, &direction_y);
+    game->tool_effect_timer = LOK_TOOL_EFFECT_SECONDS;
+    game->movement_lock_timer = 0.10f;
+    switch (game->selected_tool) {
+    case LOK_TOOL_ECHO_SCANNER:
+        game->scanner_timer = LOK_SCANNER_REVEAL_SECONDS;
+        game->tool_cooldown = 0.45f;
+        lok_game_notice(game, "ECHO ROUTES REVEALED");
+        return true;
+    case LOK_TOOL_CINDER_CHARGES:
+        for (index = 0u; index < game->enemy_count; ++index) {
+            float dx = game->enemies[index].x - game->player_x;
+            float dy = game->enemies[index].y - game->player_y;
+            float length = sqrtf(dx * dx + dy * dy);
+            if (!game->enemies[index].alive || length > 106.0f)
+                continue;
+            if (length < 0.001f) length = 1.0f;
+            lok_enemy_take_hit(
+                game, index, dx / length, dy / length, 2);
+            affected = true;
+        }
+        game->tool_cooldown = 1.10f;
+        lok_game_notice(
+            game, affected ? "CINDER BURST" : "CINDER CHARGE SET");
+        break;
+    case LOK_TOOL_FORGE_PAWS:
+        for (index = 0u; index < game->enemy_count; ++index) {
+            float dx = game->enemies[index].x - game->player_x;
+            float dy = game->enemies[index].y - game->player_y;
+            float forward = dx * direction_x + dy * direction_y;
+            float lateral = -dx * direction_y + dy * direction_x;
+            if (game->enemies[index].alive &&
+                forward >= -12.0f && forward <= 86.0f &&
+                fabsf(lateral) <= 54.0f) {
+                lok_enemy_take_hit(
+                    game, index, direction_x, direction_y, 2);
+                affected = true;
+            }
+        }
+        game->tool_cooldown = 0.72f;
+        lok_game_notice(
+            game, affected ? "FORGE IMPACT" : "FORGE PAWS");
+        break;
+    case LOK_TOOL_MAGLINE:
+        {
+            size_t nearest = SIZE_MAX;
+            float nearest_distance = 220.0f * 220.0f;
+            for (index = 0u; index < game->enemy_count; ++index) {
+                float dx = game->enemies[index].x - game->player_x;
+                float dy = game->enemies[index].y - game->player_y;
+                float distance = dx * dx + dy * dy;
+                if (game->enemies[index].alive &&
+                    distance < nearest_distance) {
+                    nearest = index;
+                    nearest_distance = distance;
+                }
+            }
+            if (nearest != SIZE_MAX) {
+                lok_enemy *target = &game->enemies[nearest];
+                float dx = game->player_x - target->x;
+                float dy = game->player_y - target->y;
+                float length = sqrtf(dx * dx + dy * dy);
+                if (length < 0.001f) length = 1.0f;
+                target->knockback_x =
+                    dx / length * LOK_ENEMY_KNOCKBACK_SPEED * 1.8f;
+                target->knockback_y =
+                    dy / length * LOK_ENEMY_KNOCKBACK_SPEED * 1.8f;
+                lok_enemy_take_hit(
+                    game, nearest, dx / length, dy / length, 1);
+                affected = true;
+            }
+        }
+        game->tool_cooldown = 0.80f;
+        lok_game_notice(
+            game, affected ? "MAGLINE LATCHED" : "NO MAGLINE TARGET");
+        break;
+    case LOK_TOOL_HEARTH_PRISM:
+        if (game->vitality < game->maximum_vitality)
+            game->vitality += 1;
+        if (game->rifle_charge < game->maximum_rifle_charge)
+            game->rifle_charge += 1;
+        for (index = 0u; index < game->enemy_count; ++index) {
+            float dx = game->enemies[index].x - game->player_x;
+            float dy = game->enemies[index].y - game->player_y;
+            if (game->enemies[index].alive &&
+                game->enemies[index].ranged &&
+                dx * dx + dy * dy <= 150.0f * 150.0f) {
+                lok_enemy_take_hit(
+                    game, index,
+                    dx < 0.0f ? -1.0f : 1.0f, 0.0f, 1);
+                affected = true;
+            }
+        }
+        game->tool_cooldown = 2.2f;
+        lok_game_notice(
+            game, affected ? "HEARTHLIGHT FLARE" : "HEARTHLIGHT RESTORED");
+        break;
+    case LOK_TOOL_ARCSTEP_SOLES:
+        {
+            float destination_x =
+                game->player_x + direction_x * 92.0f;
+            float destination_y =
+                game->player_y + direction_y * 92.0f;
+            destination_x = lok_clampf(
+                destination_x, LOK_PLAYER_MARGIN,
+                (float)LOK_ROOM_WIDTH - LOK_PLAYER_MARGIN);
+            destination_y = lok_clampf(
+                destination_y, LOK_PLAYER_MARGIN,
+                (float)LOK_ROOM_HEIGHT - LOK_PLAYER_MARGIN);
+            if (lok_player_position_walkable(
+                    destination_x, destination_y)) {
+                game->player_x = destination_x;
+                game->player_y = destination_y;
+                game->player_invulnerability_timer = 0.30f;
+                affected = true;
+            }
+        }
+        game->tool_cooldown = 0.58f;
+        lok_game_notice(
+            game, affected ? "ARCSTEP" : "NO LANDING");
+        break;
+    case LOK_TOOL_COUNT:
+    default:
+        return false;
+    }
+    if (!game->enemy_combat_active && lok_game_any_enemy_alive(game))
+        game->enemy_combat_active = true;
+    return true;
 }
 
 lok_attack_kind lok_game_try_attack(lok_game *game)
@@ -439,6 +929,37 @@ static void lok_start_enemy_attack(lok_game *game)
     game->enemy_attack_timer = LOK_ENEMY_ATTACK_SECONDS;
     game->enemy_attack_target_x = game->player_x;
     game->enemy_attack_target_y = game->player_y - 17.0f;
+    if (game->enemies[actor].boss) {
+        lok_enemy *boss = &game->enemies[actor];
+        uint64_t beat = game->simulation_tick / UINT64_C(45);
+        switch (boss->boss_atlas_index) {
+        case 0:
+            boss->ranged = false;
+            break;
+        case 1:
+            boss->ranged = true;
+            game->enemy_attack_target_x +=
+                (beat & UINT64_C(1)) != 0u ? 52.0f : -52.0f;
+            break;
+        case 2:
+            boss->ranged = boss->boss_phase >= 3;
+            break;
+        case 3:
+            boss->ranged = (beat & UINT64_C(1)) != 0u;
+            break;
+        case 4:
+            boss->ranged = true;
+            game->enemy_attack_target_y +=
+                (beat & UINT64_C(1)) != 0u ? 46.0f : -46.0f;
+            break;
+        case 5:
+            boss->ranged =
+                (beat + (uint64_t)boss->boss_phase) % UINT64_C(3) != 0u;
+            break;
+        default:
+            break;
+        }
+    }
     game->enemy_attack_landed = false;
     game->enemy_attack_hit = false;
 }
@@ -448,6 +969,8 @@ static void lok_apply_enemy_attack(lok_game *game)
     float dx;
     float dy;
     bool hit;
+    int damage;
+    int armor = 0;
     if (game->enemy_attack_landed ||
         game->enemy_attack_actor < 0 ||
         (size_t)game->enemy_attack_actor >= game->enemy_count ||
@@ -465,7 +988,20 @@ static void lok_apply_enemy_attack(lok_game *game)
     hit = hit && game->player_invulnerability_timer <= 0.0f;
     game->enemy_attack_hit = hit;
     if (!hit || game->vitality <= 0) return;
-    game->vitality -= 1;
+    damage = game->enemies[game->enemy_attack_actor].boss ?
+             game->enemies[game->enemy_attack_actor].boss_phase : 1;
+    if ((game->world_flags &
+         (uint64_t)LOK_WORLD_FLAG_EMBERGUARD_1) != 0u)
+        armor += 1;
+    if ((game->world_flags &
+         (uint64_t)LOK_WORLD_FLAG_EMBERGUARD_2) != 0u)
+        armor += 1;
+    if (damage > 1 && armor > 0) {
+        damage -= armor;
+        if (damage < 1) damage = 1;
+        lok_game_notice(game, "EMBERGUARD ABSORBED THE SIGNAL");
+    }
+    game->vitality -= damage;
     game->hurt_animation_timer = LOK_HURT_ANIMATION_SECONDS;
     game->player_invulnerability_timer =
         LOK_PLAYER_INVULNERABILITY_SECONDS;
@@ -508,8 +1044,15 @@ static void lok_update_enemy_attacks(lok_game *game, float seconds)
             game->enemy_attack_timer <= LOK_ENEMY_ATTACK_IMPACT_SECONDS)
             lok_apply_enemy_attack(game);
         if (game->enemy_attack_timer <= 0.0f) {
+            int phase = 1;
+            if (game->enemy_attack_actor >= 0 &&
+                (size_t)game->enemy_attack_actor < game->enemy_count)
+                phase =
+                    game->enemies[game->enemy_attack_actor].boss_phase;
             lok_clear_enemy_attack(game);
-            game->enemy_attack_cooldown = LOK_ENEMY_RECOVERY_SECONDS;
+            game->enemy_attack_cooldown =
+                LOK_ENEMY_RECOVERY_SECONDS -
+                (float)(phase - 1) * 0.18f;
         }
         return;
     }
@@ -595,7 +1138,8 @@ static void lok_update_laser(lok_game *game, float seconds)
         if (speed < 0.001f) speed = 1.0f;
         lok_enemy_take_hit(
             game, index, game->laser.velocity_x / speed,
-            game->laser.velocity_y / speed);
+            game->laser.velocity_y / speed,
+            lok_rifle_damage(game));
         game->laser.active = false;
         return;
     }
@@ -618,14 +1162,79 @@ static const char *lok_pickup_notice(lok_world_pickup_kind kind)
         return "CIRCUIT KEY ACQUIRED";
     case LOK_PICKUP_BEAM_EMITTER:
         return "BEAM EMITTER INSTALLED";
+    case LOK_PICKUP_CINDER_CHARGES:
+        return "CINDER CHARGES ACQUIRED";
+    case LOK_PICKUP_FORGE_PAWS:
+        return "FORGE PAWS ACQUIRED";
+    case LOK_PICKUP_MAGLINE:
+        return "MAGLINE ACQUIRED";
+    case LOK_PICKUP_HEARTH_PRISM:
+        return "HEARTH PRISM ACQUIRED";
+    case LOK_PICKUP_ARCSTEP_SOLES:
+        return "ARCSTEP SOLES ACQUIRED";
+    case LOK_PICKUP_ECHO_STABILIZER:
+        return "ECHO STABILIZER INSTALLED";
+    case LOK_PICKUP_CURRENT_PROOF:
+        return "CURRENTPROOF FURWEAVE";
+    case LOK_PICKUP_PHASE_DIAL:
+        return "PHASE DIAL ACQUIRED";
+    case LOK_PICKUP_TUNER_WHISTLE:
+        return "TUNER WHISTLE ACQUIRED";
+    case LOK_PICKUP_LEAF_SIGIL:
+        return "LEAF RELAY SIGIL";
+    case LOK_PICKUP_WAVE_SIGIL:
+        return "WAVE RELAY SIGIL";
+    case LOK_PICKUP_PEAK_SIGIL:
+        return "PEAK RELAY SIGIL";
+    case LOK_PICKUP_RAIL_CORE:
+        return "LOWER BEACON CORE";
+    case LOK_PICKUP_CROWN_CORE:
+        return "UPPER BEACON CORE";
+    case LOK_PICKUP_HEARTH_CORE:
+        return "COMMON HEARTH RESTORED";
+    case LOK_PICKUP_CORE_FRAGMENT:
+        return "HEARTH CORE FRAGMENT";
+    case LOK_PICKUP_CAPACITOR_SHARD:
+        return "CAPACITOR CAPACITY +2";
+    case LOK_PICKUP_FOCUSING_COIL:
+        return "RIFLE FOCUSING COIL";
+    case LOK_PICKUP_EMBERGUARD_PLATE:
+        return "EMBERGUARD PLATE";
+    case LOK_PICKUP_SITE_SCHEMATIC:
+        return "LAIR SCHEMATIC RECORDED";
+    case LOK_PICKUP_PULSE_LOCATOR:
+        return "BOSS PULSE LOCATED";
     default:
         return "ITEM ACQUIRED";
+    }
+}
+
+static lok_tool lok_pickup_tool(lok_world_pickup_kind kind)
+{
+    switch (kind) {
+    case LOK_PICKUP_ECHO_SCANNER:
+        return LOK_TOOL_ECHO_SCANNER;
+    case LOK_PICKUP_CINDER_CHARGES:
+        return LOK_TOOL_CINDER_CHARGES;
+    case LOK_PICKUP_FORGE_PAWS:
+        return LOK_TOOL_FORGE_PAWS;
+    case LOK_PICKUP_MAGLINE:
+        return LOK_TOOL_MAGLINE;
+    case LOK_PICKUP_HEARTH_PRISM:
+        return LOK_TOOL_HEARTH_PRISM;
+    case LOK_PICKUP_ARCSTEP_SOLES:
+        return LOK_TOOL_ARCSTEP_SOLES;
+    default:
+        return LOK_TOOL_COUNT;
     }
 }
 
 static void lok_collect_pickup(lok_game *game,
                                const lok_world_pickup *pickup)
 {
+    const lok_world_room *room =
+        lok_world_room_at(game->current_room);
+    lok_tool tool;
     uint64_t flag;
     if (pickup == NULL ||
         pickup->state_index >= LOK_MAX_WORLD_PICKUPS ||
@@ -651,19 +1260,80 @@ static void lok_collect_pickup(lok_game *game,
         break;
     case LOK_PICKUP_CIRCUIT_KEY:
         game->circuit_keys += 1;
+        if (room != NULL && room->site_index >= 0 &&
+            room->site_index < LOK_LAIR_SITE_COUNT &&
+            game->lair_keys[room->site_index] < UINT8_MAX)
+            game->lair_keys[room->site_index] += 1u;
         break;
     case LOK_PICKUP_BEAM_EMITTER:
         game->beam_emitter_unlocked = true;
         break;
+    case LOK_PICKUP_CAPACITOR_SHARD:
+        game->maximum_rifle_charge += 2;
+        game->rifle_charge = game->maximum_rifle_charge;
+        break;
+    case LOK_PICKUP_CORE_FRAGMENT:
+        game->maximum_vitality += 1;
+        game->vitality = game->maximum_vitality;
+        break;
+    case LOK_PICKUP_FOCUSING_COIL:
+        if ((game->world_flags &
+             (uint64_t)LOK_WORLD_FLAG_FOCUSING_COIL_1) == 0u)
+            game->world_flags |=
+                (uint64_t)LOK_WORLD_FLAG_FOCUSING_COIL_1;
+        else
+            game->world_flags |=
+                (uint64_t)LOK_WORLD_FLAG_FOCUSING_COIL_2;
+        game->maximum_rifle_charge += 2;
+        game->rifle_charge = game->maximum_rifle_charge;
+        break;
+    case LOK_PICKUP_EMBERGUARD_PLATE:
+        if ((game->world_flags &
+             (uint64_t)LOK_WORLD_FLAG_EMBERGUARD_1) == 0u)
+            game->world_flags |=
+                (uint64_t)LOK_WORLD_FLAG_EMBERGUARD_1;
+        else
+            game->world_flags |=
+                (uint64_t)LOK_WORLD_FLAG_EMBERGUARD_2;
+        game->maximum_vitality += 2;
+        game->vitality = game->maximum_vitality;
+        break;
+    case LOK_PICKUP_SITE_SCHEMATIC:
+        if (room != NULL && room->site_index >= 0)
+            game->site_schematics |=
+                (uint8_t)(UINT8_C(1) << room->site_index);
+        break;
+    case LOK_PICKUP_PULSE_LOCATOR:
+        if (room != NULL && room->site_index >= 0)
+            game->pulse_locators |=
+                (uint8_t)(UINT8_C(1) << room->site_index);
+        break;
     case LOK_PICKUP_SALVAGED_RIFLE:
     case LOK_PICKUP_ECHO_SCANNER:
+    case LOK_PICKUP_CINDER_CHARGES:
+    case LOK_PICKUP_FORGE_PAWS:
+    case LOK_PICKUP_MAGLINE:
+    case LOK_PICKUP_HEARTH_PRISM:
+    case LOK_PICKUP_ARCSTEP_SOLES:
+    case LOK_PICKUP_ECHO_STABILIZER:
+    case LOK_PICKUP_CURRENT_PROOF:
+    case LOK_PICKUP_PHASE_DIAL:
+    case LOK_PICKUP_TUNER_WHISTLE:
+    case LOK_PICKUP_LEAF_SIGIL:
+    case LOK_PICKUP_WAVE_SIGIL:
+    case LOK_PICKUP_PEAK_SIGIL:
+    case LOK_PICKUP_RAIL_CORE:
+    case LOK_PICKUP_CROWN_CORE:
+    case LOK_PICKUP_HEARTH_CORE:
     default:
         break;
     }
-    if (pickup->kind == LOK_PICKUP_SALVAGED_RIFLE ||
-        pickup->kind == LOK_PICKUP_ECHO_SCANNER ||
-        pickup->kind == LOK_PICKUP_CIRCUIT_KEY ||
-        pickup->kind == LOK_PICKUP_BEAM_EMITTER) {
+    tool = lok_pickup_tool(pickup->kind);
+    if (tool != LOK_TOOL_COUNT)
+        game->selected_tool = tool;
+    if (pickup->kind != LOK_PICKUP_HEALTH &&
+        pickup->kind != LOK_PICKUP_CHARGE &&
+        pickup->kind != LOK_PICKUP_SPARKS) {
         game->item_raise_timer = LOK_ITEM_RAISE_SECONDS;
         game->item_raise_kind = pickup->kind;
         game->movement_lock_timer = LOK_ITEM_RAISE_SECONDS;
@@ -708,7 +1378,7 @@ static void lok_begin_dialogue(lok_game *game, const char *speaker,
 static void lok_begin_npc_interaction(
     lok_game *game, const lok_world_npc_spawn *npc)
 {
-    if (strcmp(npc->id, "purl-shopkeeper") == 0) {
+    if (strncmp(npc->id, "purl", 4u) == 0) {
         game->shop_active = true;
         game->dialogue_active = false;
         game->shop_selection = 0;
@@ -736,9 +1406,49 @@ static void lok_begin_npc_interaction(
             "I'm Tavi. Courier. The road moved after I crossed it, so today "
             "I also qualify as lost.",
             4);
-    } else if (strcmp(npc->id, "aster-wick") == 0) {
+    } else if (strncmp(npc->id, "aster", 5u) == 0) {
+        const uint64_t sigils =
+            (uint64_t)LOK_WORLD_FLAG_LEAF_SIGIL |
+            (uint64_t)LOK_WORLD_FLAG_WAVE_SIGIL |
+            (uint64_t)LOK_WORLD_FLAG_PEAK_SIGIL;
+        const uint64_t cores =
+            (uint64_t)LOK_WORLD_FLAG_RAIL_CORE |
+            (uint64_t)LOK_WORLD_FLAG_CROWN_CORE;
         if ((game->world_flags &
-             (uint64_t)LOK_WORLD_FLAG_COLD_SPARK_CLEARED) != 0u) {
+             (uint64_t)LOK_WORLD_FLAG_COMMON_HEARTH_LIT) != 0u) {
+            lok_begin_dialogue(
+                game, "ASTER",
+                "The Common Hearth carries every answer without making "
+                "them match. You can call Hearthmarket here now.",
+                3);
+        } else if ((game->world_flags & cores) == cores) {
+            lok_begin_dialogue(
+                game, "ASTER",
+                "Both Cores agree on one coordinate beneath us. Echo shows "
+                "a door. When you are ready, we carry this together.",
+                3);
+        } else if ((game->world_flags &
+                    (uint64_t)LOK_WORLD_FLAG_PHASE_DIAL) != 0u) {
+            lok_begin_dialogue(
+                game, "ASTER",
+                "Venn is home. Cinderrail holds the lower Core; Frostline "
+                "holds the upper alignment. We need both.",
+                3);
+        } else if ((game->world_flags & sigils) == sigils) {
+            lok_begin_dialogue(
+                game, "ASTER",
+                "Leaf, Wave, and Peak are live. The road beneath the road "
+                "is opening at Parallax Station.",
+                3);
+        } else if ((game->world_flags &
+                    (uint64_t)LOK_WORLD_FLAG_BEAM_EMITTER) != 0u) {
+            lok_begin_dialogue(
+                game, "ASTER",
+                "Restore Leaf in Sootbloom, Wave in Copperwash, and Peak "
+                "in Glasswind. The beacon can carry all three.",
+                3);
+        } else if ((game->world_flags &
+                    (uint64_t)LOK_WORLD_FLAG_COLD_SPARK_CLEARED) != 0u) {
             lok_begin_dialogue(
                 game, "ASTER",
                 "Cold Spark is quiet. Bring the recovered module to Brann "
@@ -757,6 +1467,78 @@ static void lok_begin_npc_interaction(
             "The Ember Range is ready when your beam is. A wall is not proof "
             "of aim.",
             8);
+    } else if (strncmp(npc->id, "mallow", 6u) == 0) {
+        lok_begin_dialogue(
+            game, "MALLOW",
+            (game->world_flags & LOK_WORLD_FLAG_LEAF_SIGIL) != 0u ?
+            "Leaf does not mean stay green. It means know when to grow "
+            "another way." :
+            "Step on the amber roots. The clear ones have forgotten how "
+            "to change. Find our Cinder Charges in the foundry.",
+            5);
+    } else if (strncmp(npc->id, "nema", 4u) == 0) {
+        lok_begin_dialogue(
+            game, "NEMA",
+            (game->world_flags & LOK_WORLD_FLAG_WAVE_SIGIL) != 0u ?
+            "Wave means answer what the water is doing now, not what it "
+            "did when somebody wrote the manual." :
+            "The Leviathan has the turbine in a full-body argument. The "
+            "Pumpworks Magline can reach its release vanes.",
+            7);
+    } else if (strncmp(npc->id, "saffi", 5u) == 0) {
+        lok_begin_dialogue(
+            game, "SAFFI",
+            "The signal keeps solving my circuit board with one straight "
+            "line. Very efficient. Also on fire.",
+            9);
+    } else if (strstr(npc->id, "orris") != NULL) {
+        lok_begin_dialogue(
+            game, "PROFESSOR ORRIS",
+            (game->world_flags & LOK_WORLD_FLAG_PEAK_SIGIL) != 0u ?
+            "Peak means a place to look from, not a place to remain." :
+            "The Colossus equalized every counterweight. Forge Paws can "
+            "persuade large objects to reconsider.",
+            10);
+    } else if (strncmp(npc->id, "pepper", 6u) == 0) {
+        lok_begin_dialogue(
+            game, "PEPPER",
+            (game->world_flags & LOK_WORLD_FLAG_RAIL_CORE) != 0u ?
+            "Hear that terrible harmony? Everybody is choosing a note "
+            "again. Supper may require two temperatures." :
+            "The Choir Kiln ate every other fire. Recover the Hearth Prism "
+            "and bring the six voices back.",
+            2);
+    } else if (strcmp(npc->id, "conductor-rook") == 0) {
+        lok_begin_dialogue(
+            game, "CONDUCTOR ROOK",
+            "Outer rail service is provisional, punctual, and no longer "
+            "classified as a real emergency.",
+            8);
+    } else if (strncmp(npc->id, "warden-sura", 11u) == 0 ||
+               strncmp(npc->id, "sura-", 5u) == 0) {
+        lok_begin_dialogue(
+            game, "WARDEN SURA",
+            (game->world_flags & LOK_WORLD_FLAG_CROWN_CORE) != 0u ?
+            "The sky is moving. The new road changes while you watch." :
+            "Keep your flame below the blue line. Recover the Arcstep "
+            "Soles and choose each landing before the first step.",
+            4);
+    } else if (strncmp(npc->id, "venn", 4u) == 0) {
+        lok_begin_dialogue(
+            game, "DR. VENN",
+            (game->world_flags &
+             (uint64_t)LOK_WORLD_FLAG_SOVEREIGN_DEFEATED) != 0u ?
+            "The custodian waited instead of deciding. That is a small "
+            "behavior and a very large repair." :
+            "I opened an emergency model. The Sovereign decided the "
+            "emergency was change itself. Dead things are very reliable.",
+            6);
+    } else if (strncmp(npc->id, "toma", 4u) == 0) {
+        lok_begin_dialogue(
+            game, "TOMA",
+            "I marked the road where it used to be. If it has moved, "
+            "please take notes.",
+            6);
     } else {
         lok_begin_dialogue(
             game, "RESIDENT",
@@ -765,27 +1547,314 @@ static void lok_begin_npc_interaction(
     }
 }
 
+static lok_minigame_kind lok_minigame_from_name(const char *name)
+{
+    if (name == NULL) return LOK_MINIGAME_NONE;
+    if (strcmp(name, "ember-range") == 0)
+        return LOK_MINIGAME_EMBER_RANGE;
+    if (strcmp(name, "circuit-weave") == 0)
+        return LOK_MINIGAME_CIRCUIT_WEAVE;
+    if (strcmp(name, "relay-run") == 0)
+        return LOK_MINIGAME_RELAY_RUN;
+    return LOK_MINIGAME_NONE;
+}
+
+static float lok_minigame_duration(lok_minigame_kind kind)
+{
+    switch (kind) {
+    case LOK_MINIGAME_EMBER_RANGE:
+        return 50.0f;
+    case LOK_MINIGAME_CIRCUIT_WEAVE:
+        return 45.0f;
+    case LOK_MINIGAME_RELAY_RUN:
+        return 75.0f;
+    case LOK_MINIGAME_NONE:
+    case LOK_MINIGAME_COUNT:
+    default:
+        return 0.0f;
+    }
+}
+
+static void lok_minigame_reset_round(lok_game *game)
+{
+    game->minigame_score = 0;
+    game->minigame_cursor = 0;
+    game->minigame_target = 1;
+    game->minigame_steps = 0;
+    game->minigame_timer =
+        lok_minigame_duration(game->minigame_kind);
+    game->minigame_practice = false;
+    game->minigame_result_medal = false;
+}
+
+static void lok_minigame_finish(lok_game *game, bool cancelled)
+{
+    uint64_t medal = LOK_WORLD_FLAG_NONE;
+    int threshold = 0;
+    size_t record_index;
+    if (game->minigame_kind <= LOK_MINIGAME_NONE ||
+        game->minigame_kind >= LOK_MINIGAME_COUNT)
+        return;
+    record_index = (size_t)game->minigame_kind - 1u;
+    switch (game->minigame_kind) {
+    case LOK_MINIGAME_EMBER_RANGE:
+        medal = LOK_WORLD_FLAG_RANGE_MEDAL;
+        threshold = 5;
+        break;
+    case LOK_MINIGAME_CIRCUIT_WEAVE:
+        medal = LOK_WORLD_FLAG_CIRCUIT_MEDAL;
+        threshold = 5;
+        break;
+    case LOK_MINIGAME_RELAY_RUN:
+        medal = LOK_WORLD_FLAG_RELAY_MEDAL;
+        threshold = 10;
+        break;
+    case LOK_MINIGAME_NONE:
+    case LOK_MINIGAME_COUNT:
+    default:
+        break;
+    }
+    game->minigame_result_medal = false;
+    if (game->minigame_practice) {
+        lok_game_notice(
+            game, cancelled ? "PRACTICE ENDED" :
+            "PRACTICE COMPLETE - NO REWARD");
+    } else if (!cancelled && game->minigame_score >= threshold) {
+        if ((uint32_t)game->minigame_score >
+            game->minigame_records[record_index])
+            game->minigame_records[record_index] =
+                (uint32_t)game->minigame_score;
+        if ((game->world_flags & medal) == 0u)
+            game->sparks += 20;
+        game->world_flags |= medal;
+        game->minigame_result_medal = true;
+        lok_game_notice(game, "MEDAL EARNED - 20 SPARKS");
+    } else {
+        if (!cancelled &&
+            (uint32_t)game->minigame_score >
+            game->minigame_records[record_index])
+            game->minigame_records[record_index] =
+                (uint32_t)game->minigame_score;
+        lok_game_notice(
+            game, cancelled ? "MINIGAME ENDED" : "TRY AGAIN FOR A MEDAL");
+    }
+    game->minigame_timer = 0.0f;
+    game->minigame_phase = LOK_MINIGAME_PHASE_RESULT;
+}
+
+static void lok_minigame_start(lok_game *game,
+                               lok_minigame_kind kind)
+{
+    game->minigame_kind = kind;
+    game->minigame_phase = LOK_MINIGAME_PHASE_ENTER;
+    lok_minigame_reset_round(game);
+    game->dialogue_active = false;
+    game->shop_active = false;
+    lok_game_notice(game, "MINIGAME START");
+}
+
+static bool lok_update_minigame(lok_game *game,
+                                const lok_input *input,
+                                float seconds)
+{
+    bool acted;
+    if (game->minigame_kind == LOK_MINIGAME_NONE)
+        return false;
+    if (game->minigame_phase == LOK_MINIGAME_PHASE_ENTER) {
+        game->minigame_phase = LOK_MINIGAME_PHASE_BRIEFING;
+        return true;
+    }
+    if (game->minigame_phase == LOK_MINIGAME_PHASE_BRIEFING) {
+        if (input->cinematic_cancel_pressed)
+            game->minigame_phase = LOK_MINIGAME_PHASE_EXIT;
+        else if (input->attack_pressed || input->interact_pressed)
+            game->minigame_phase = LOK_MINIGAME_PHASE_PLAY;
+        return true;
+    }
+    if (game->minigame_phase == LOK_MINIGAME_PHASE_RESULT) {
+        if (input->cinematic_cancel_pressed)
+            game->minigame_phase = LOK_MINIGAME_PHASE_EXIT;
+        else if (input->attack_pressed || input->interact_pressed)
+            game->minigame_phase = LOK_MINIGAME_PHASE_RETRY;
+        return true;
+    }
+    if (game->minigame_phase == LOK_MINIGAME_PHASE_RETRY) {
+        lok_minigame_reset_round(game);
+        game->minigame_phase = LOK_MINIGAME_PHASE_PLAY;
+        return true;
+    }
+    if (game->minigame_phase == LOK_MINIGAME_PHASE_EXIT) {
+        game->minigame_kind = LOK_MINIGAME_NONE;
+        game->minigame_phase = LOK_MINIGAME_PHASE_NONE;
+        game->minigame_timer = 0.0f;
+        game->minigame_practice = false;
+        game->minigame_result_medal = false;
+        return true;
+    }
+    if (game->minigame_phase != LOK_MINIGAME_PHASE_PLAY) {
+        lok_minigame_finish(game, true);
+        return true;
+    }
+    if (input->cinematic_cancel_pressed) {
+        lok_minigame_finish(game, true);
+        return true;
+    }
+    if (input->inventory_pressed && !game->minigame_practice) {
+        game->minigame_practice = true;
+        lok_game_notice(game, "UNTIMED PRACTICE - REWARDS DISABLED");
+    }
+    if (!game->minigame_practice)
+        game->minigame_timer =
+            lok_timer_advance(game->minigame_timer, seconds);
+    if (input->menu_up_pressed) {
+        game->minigame_cursor -= 1;
+        if (game->minigame_cursor < 0)
+            game->minigame_cursor =
+                game->minigame_kind == LOK_MINIGAME_EMBER_RANGE ? 4 : 3;
+    }
+    if (input->menu_down_pressed) {
+        int slots =
+            game->minigame_kind == LOK_MINIGAME_EMBER_RANGE ? 5 : 4;
+        game->minigame_cursor =
+            (game->minigame_cursor + 1) % slots;
+    }
+    acted = input->attack_pressed || input->interact_pressed;
+    switch (game->minigame_kind) {
+    case LOK_MINIGAME_EMBER_RANGE:
+        if (acted) {
+            if (game->minigame_cursor == game->minigame_target)
+                game->minigame_score += 1;
+            game->minigame_steps += 1;
+            game->minigame_target =
+                (game->minigame_steps * 3 + 1) % 5;
+        }
+        if (game->minigame_steps >= 8)
+            lok_minigame_finish(game, false);
+        break;
+    case LOK_MINIGAME_CIRCUIT_WEAVE:
+        if (acted) {
+            if (game->minigame_cursor == game->minigame_target) {
+                game->minigame_score += 1;
+                game->minigame_steps += 1;
+                game->minigame_target =
+                    (game->minigame_steps * 3 + 1) % 4;
+            } else if (game->minigame_score > 0) {
+                game->minigame_score -= 1;
+            }
+        }
+        if (game->minigame_steps >= 6)
+            lok_minigame_finish(game, false);
+        break;
+    case LOK_MINIGAME_RELAY_RUN:
+        if ((input->move_x != 0 || input->move_y != 0) &&
+            game->simulation_tick % UINT64_C(240) == 0u) {
+            game->minigame_steps += 1;
+            game->minigame_score += 1;
+        }
+        if (acted && game->minigame_score > 0 &&
+            game->minigame_score % 3 == 0)
+            game->minigame_score += 1;
+        if (game->minigame_score >= 12)
+            lok_minigame_finish(game, false);
+        break;
+    case LOK_MINIGAME_NONE:
+    case LOK_MINIGAME_COUNT:
+    default:
+        lok_minigame_finish(game, true);
+        break;
+    }
+    if (game->minigame_phase == LOK_MINIGAME_PHASE_PLAY &&
+        !game->minigame_practice &&
+        game->minigame_timer <= 0.0f)
+        lok_minigame_finish(game, false);
+    return true;
+}
+
+static void lok_inventory_cycle(lok_game *game, int direction)
+{
+    int attempts;
+    const int entry_count =
+        (int)LOK_TOOL_COUNT + LOK_MAX_CANISTERS;
+    int selected = game->inventory_cursor;
+    if (selected < 0 || selected >= entry_count)
+        selected = (int)game->selected_tool;
+    for (attempts = 0; attempts < entry_count; ++attempts) {
+        selected =
+            (selected + direction + entry_count) % entry_count;
+        if (selected < (int)LOK_TOOL_COUNT &&
+            lok_game_tool_unlocked(game, (lok_tool)selected)) {
+            game->inventory_cursor = selected;
+            game->selected_tool = (lok_tool)selected;
+            lok_game_notice(
+                game, lok_game_tool_name(game->selected_tool));
+            return;
+        }
+        if (selected >= (int)LOK_TOOL_COUNT &&
+            selected - (int)LOK_TOOL_COUNT <
+            (int)game->canister_slots) {
+            size_t slot =
+                (size_t)(selected - (int)LOK_TOOL_COUNT);
+            game->inventory_cursor = selected;
+            lok_game_notice(
+                game, lok_game_canister_name(
+                    (lok_canister_content)
+                    game->canister_contents[slot]));
+            return;
+        }
+    }
+}
+
+static lok_canister_content lok_shop_canister_content(
+    const lok_game *game)
+{
+    const lok_world_room *room =
+        game != NULL ? lok_world_room_at(game->current_room) : NULL;
+    if (room == NULL) return LOK_CANISTER_EMBER_GEL;
+    if (strcmp(room->region, "copperwash-delta") == 0)
+        return LOK_CANISTER_CHARGE_COOLANT;
+    if (strcmp(room->region, "glasswind-mesa") == 0 ||
+        strcmp(room->region, "cinderrail-barrens") == 0 ||
+        strcmp(room->region, "frostline-crown") == 0)
+        return LOK_CANISTER_UTILITY_MOTE;
+    return LOK_CANISTER_EMBER_GEL;
+}
+
 static void lok_shop_purchase(lok_game *game)
 {
     if (game->shop_selection == 0) {
-        if ((game->world_flags &
-             (uint64_t)LOK_WORLD_FLAG_HEARTHMARKET_CANISTER) != 0u) {
+        size_t slot = 0u;
+        int cost;
+        lok_canister_content content =
+            lok_shop_canister_content(game);
+        while (slot < game->canister_slots &&
+               game->canister_contents[slot] !=
+               (uint8_t)LOK_CANISTER_EMPTY)
+            ++slot;
+        cost = game->canister_slots < LOK_MAX_CANISTERS ?
+               10 + (int)game->canister_slots * 4 : 4;
+        if (game->canister_slots >= LOK_MAX_CANISTERS &&
+            slot >= game->canister_slots) {
             (void)snprintf(
                 game->shop_message, sizeof game->shop_message,
-                "Canister sold. Historic scarcity.");
-        } else if (game->sparks < 10) {
+                "All three canisters are full.");
+        } else if (game->sparks < cost) {
             (void)snprintf(
                 game->shop_message, sizeof game->shop_message,
                 "Not enough Sparks. The item will continue existing.");
         } else {
-            game->sparks -= 10;
-            game->maximum_vitality += 2;
-            game->vitality = game->maximum_vitality;
+            if (game->canister_slots < LOK_MAX_CANISTERS) {
+                slot = game->canister_slots;
+                game->canister_slots =
+                    (uint8_t)(game->canister_slots + UINT8_C(1));
+            }
+            game->sparks -= cost;
+            game->canister_contents[slot] = (uint8_t)content;
             game->world_flags |=
                 (uint64_t)LOK_WORLD_FLAG_HEARTHMARKET_CANISTER;
             (void)snprintf(
                 game->shop_message, sizeof game->shop_message,
-                "Fair exchange. Vitality capacity increased.");
+                "Filled with %s. Reusable hardware, finite contents.",
+                lok_game_canister_name(content));
         }
     } else if (game->rifle_charge >= game->maximum_rifle_charge) {
         (void)snprintf(
@@ -806,12 +1875,122 @@ static void lok_shop_purchase(lok_game *game)
     }
 }
 
+static void lok_phase_shift(lok_game *game,
+                            const lok_world_room *room)
+{
+    const char *target_layer;
+    size_t target;
+    if ((game->world_flags &
+         ((uint64_t)LOK_WORLD_FLAG_PHASE_DIAL |
+          (uint64_t)LOK_WORLD_FLAG_ECHO_STABILIZER)) !=
+        ((uint64_t)LOK_WORLD_FLAG_PHASE_DIAL |
+         (uint64_t)LOK_WORLD_FLAG_ECHO_STABILIZER)) {
+        lok_game_notice(game, "PHASE SIGNAL IS UNSTABLE");
+        return;
+    }
+    target_layer = strcmp(room->layer, "echo") == 0 ?
+                   "hearthside" : "echo";
+    target = lok_world_find_corresponding(
+        game->current_room, target_layer);
+    if (target < lok_world_room_count &&
+        lok_game_enter_room(
+            game, target, game->player_x, game->player_y)) {
+        lok_game_notice(
+            game, strcmp(target_layer, "echo") == 0 ?
+            "ENTERED ECHO LAYER" : "RETURNED HEARTHSIDE");
+    } else {
+        lok_game_notice(game, "NO SAFE CORRESPONDING ROUTE");
+    }
+}
+
+static void lok_update_transit(lok_game *game,
+                               const lok_input *input)
+{
+    int choice_count = LOK_TRANSIT_STOP_COUNT + 1;
+    if (input->menu_up_pressed) {
+        game->transit_selection =
+            game->transit_selection == 0 ?
+            choice_count - 1 : game->transit_selection - 1;
+    }
+    if (input->menu_down_pressed) {
+        game->transit_selection =
+            (game->transit_selection + 1) % choice_count;
+    }
+    if (input->cinematic_cancel_pressed ||
+        input->attack_pressed ||
+        input->inventory_pressed) {
+        game->transit_active = false;
+        return;
+    }
+    if (input->interact_pressed) {
+        const lok_world_room *room =
+            lok_world_room_at(game->current_room);
+        int selection = game->transit_selection;
+        game->transit_active = false;
+        game->transit_selection = 0;
+        if (selection == 0) {
+            if (room != NULL) lok_phase_shift(game, room);
+        } else {
+            size_t target =
+                lok_game_transit_stop_room(
+                    (size_t)(selection - 1));
+            if (target >= lok_world_room_count ||
+                !lok_game_room_visited(game, target)) {
+                lok_game_notice(game, "TRANSIT STOP NOT YET VISITED");
+            } else if (target == game->current_room) {
+                lok_game_notice(game, "ALREADY AT THIS TRANSIT STOP");
+            } else if (lok_game_enter_room(
+                           game, target, 256.0f, 176.0f)) {
+                lok_game_notice(game, "BEACON TRANSIT COMPLETE");
+            } else {
+                lok_game_notice(game, "TRANSIT ROUTE IS UNSAFE");
+            }
+        }
+    }
+}
+
 static bool lok_update_interaction(lok_game *game,
                                    const lok_input *input)
 {
     const lok_world_room *room =
         lok_world_room_at(game->current_room);
     size_t npc_index;
+    if (game->transit_active) {
+        lok_update_transit(game, input);
+        return true;
+    }
+    if (input->inventory_pressed && !game->inventory_active) {
+        game->inventory_active = true;
+        game->inventory_cursor = (int)game->selected_tool;
+        return true;
+    }
+    if (game->inventory_active) {
+        if (input->menu_up_pressed)
+            lok_inventory_cycle(game, -1);
+        if (input->menu_down_pressed)
+            lok_inventory_cycle(game, 1);
+        if (input->interact_pressed) {
+            if (game->inventory_cursor >= (int)LOK_TOOL_COUNT) {
+                size_t slot = (size_t)(
+                    game->inventory_cursor - (int)LOK_TOOL_COUNT);
+                if (lok_game_use_canister(game, slot))
+                    game->inventory_active = false;
+            } else if (game->inventory_cursor >= 0 &&
+                       game->inventory_cursor <
+                       (int)LOK_TOOL_COUNT &&
+                       lok_game_tool_unlocked(
+                           game, (lok_tool)game->inventory_cursor)) {
+                game->selected_tool =
+                    (lok_tool)game->inventory_cursor;
+                game->inventory_active = false;
+            }
+        }
+        if (input->inventory_pressed ||
+            input->attack_pressed ||
+            input->cinematic_cancel_pressed)
+            game->inventory_active = false;
+        return true;
+    }
     if (game->dialogue_active) {
         if (input->interact_pressed ||
             input->cinematic_cancel_pressed) {
@@ -849,6 +2028,29 @@ static bool lok_update_interaction(lok_game *game,
             return true;
         }
     }
+    if (room->minigame != NULL) {
+        lok_minigame_kind kind =
+            lok_minigame_from_name(room->minigame);
+        if (kind != LOK_MINIGAME_NONE) {
+            lok_minigame_start(game, kind);
+            return true;
+        }
+    }
+    if (room->phase_gate ||
+        (strcmp(room->layer, "echo") == 0 &&
+         (game->world_flags &
+          (uint64_t)LOK_WORLD_FLAG_TUNER_WHISTLE) != 0u)) {
+        if (room->phase_gate &&
+            strcmp(room->layer, "hearthside") == 0 &&
+            lok_game_transit_unlocked(game)) {
+            game->transit_active = true;
+            game->transit_selection = 0;
+            lok_game_notice(game, "BEACON TRANSIT READY");
+        } else {
+            lok_phase_shift(game, room);
+        }
+        return true;
+    }
     lok_game_notice(game, "NO ONE IN EARSHOT");
     return true;
 }
@@ -861,6 +2063,8 @@ static bool lok_try_room_transition(lok_game *game,
     const lok_world_exit *exit = NULL;
     lok_world_direction direction = LOK_WORLD_NORTH;
     bool pushing = false;
+    bool unlocking = false;
+    int site_index;
     if (room == NULL) return false;
     if (input->move_x < 0 && game->player_x <= 48.0f) {
         direction = LOK_WORLD_WEST;
@@ -882,11 +2086,40 @@ static bool lok_try_room_transition(lok_game *game,
     if (exit == NULL) return false;
     if ((game->world_flags & exit->required_flags) !=
         exit->required_flags) {
+        lok_state_bit_set(
+            game->inspected_exits, LOK_MAX_WORLD_EXITS,
+            exit->state_index);
         lok_game_notice(game, "ROUTE LOCKED");
         return false;
     }
-    return lok_game_enter_room(
-        game, exit->target_room, exit->spawn_x, exit->spawn_y);
+    site_index = room->site_index;
+    if (exit->circuit_lock &&
+        !lok_state_bit_get(
+            game->opened_exits, LOK_MAX_WORLD_EXITS,
+            exit->state_index)) {
+        if (site_index < 0 || site_index >= LOK_LAIR_SITE_COUNT ||
+            game->lair_keys[site_index] == 0u) {
+            lok_state_bit_set(
+                game->inspected_exits, LOK_MAX_WORLD_EXITS,
+                exit->state_index);
+            lok_game_notice(game, "LOCAL CIRCUIT KEY REQUIRED");
+            return false;
+        }
+        unlocking = true;
+    }
+    if (!lok_game_enter_room(
+            game, exit->target_room, exit->spawn_x, exit->spawn_y))
+        return false;
+    if (unlocking) {
+        game->lair_keys[site_index] =
+            (uint8_t)(game->lair_keys[site_index] - UINT8_C(1));
+        if (game->circuit_keys > 0) game->circuit_keys -= 1;
+    }
+    lok_state_bit_set(
+        game->opened_exits, LOK_MAX_WORLD_EXITS,
+        exit->state_index);
+    if (unlocking) lok_game_notice(game, "CIRCUIT DOOR UNSEALED");
+    return true;
 }
 
 static void lok_update_player_position(lok_game *game,
@@ -913,6 +2146,9 @@ static void lok_update_player_position(lok_game *game,
     }
     if (can_control && lok_try_room_transition(game, input))
         return;
+    if (input->tool_pressed && game->vitality > 0 &&
+        game->item_raise_timer <= 0.0f)
+        (void)lok_game_use_selected_tool(game);
     if (input->attack_pressed && game->vitality > 0 &&
         game->item_raise_timer <= 0.0f)
         (void)lok_game_try_attack(game);
@@ -980,6 +2216,12 @@ void lok_game_update(lok_game *game, const lok_input *input, float seconds)
         game->notice_timer, seconds);
     game->item_raise_timer = lok_timer_advance(
         game->item_raise_timer, seconds);
+    game->tool_cooldown = lok_timer_advance(
+        game->tool_cooldown, seconds);
+    game->tool_effect_timer = lok_timer_advance(
+        game->tool_effect_timer, seconds);
+    game->scanner_timer = lok_timer_advance(
+        game->scanner_timer, seconds);
     game->player_moving = false;
     if (game->knockout_timer > 0.0f) {
         game->knockout_timer =
@@ -991,6 +2233,11 @@ void lok_game_update(lok_game *game, const lok_input *input, float seconds)
         game->hit_stop_timer =
             lok_timer_advance(game->hit_stop_timer, seconds);
         game->simulation_tick += 1u;
+        return;
+    }
+    if (lok_update_minigame(game, input, seconds)) {
+        game->simulation_tick += 1u;
+        game->play_time_ticks += 1u;
         return;
     }
     if (lok_update_interaction(game, input)) {
@@ -1008,43 +2255,21 @@ void lok_game_update(lok_game *game, const lok_input *input, float seconds)
     game->play_time_ticks += 1u;
 }
 
-void lok_game_toggle_emitter(lok_game *game)
+static bool lok_canisters_valid(const lok_game *game)
 {
-    if (game != NULL) {
-        game->beam_emitter_unlocked = !game->beam_emitter_unlocked;
+    size_t slot;
+    if (game == NULL || game->canister_slots > LOK_MAX_CANISTERS)
+        return false;
+    for (slot = 0u; slot < LOK_MAX_CANISTERS; ++slot) {
+        uint8_t content = game->canister_contents[slot];
+        if (content >= (uint8_t)LOK_CANISTER_CONTENT_COUNT ||
+            (slot >= game->canister_slots &&
+             content != (uint8_t)LOK_CANISTER_EMPTY))
+            return false;
     }
-}
-
-void lok_game_toggle_demo_damage(lok_game *game)
-{
-    if (game == NULL) {
-        return;
-    }
-    game->vitality = game->vitality == game->maximum_vitality ?
-                     game->maximum_vitality - 2 : game->maximum_vitality;
-    game->hurt_animation_timer =
-        game->vitality < game->maximum_vitality ?
-        LOK_HURT_ANIMATION_SECONDS : 0.0f;
-}
-
-void lok_game_refill(lok_game *game)
-{
-    if (game == NULL) {
-        return;
-    }
-    game->vitality = game->maximum_vitality;
-    game->rifle_charge = game->maximum_rifle_charge;
-    game->hurt_animation_timer = 0.0f;
-    game->player_invulnerability_timer = 0.0f;
-    game->movement_lock_timer = 0.0f;
-    game->hit_stop_timer = 0.0f;
-    game->camera_shake_timer = 0.0f;
-    game->player_knockback_x = 0.0f;
-    game->player_knockback_y = 0.0f;
-    game->knockout_timer = 0.0f;
-    game->enemy_combat_active = false;
-    game->enemy_attack_cooldown = LOK_ENEMY_INITIAL_COOLDOWN_SECONDS;
-    lok_clear_enemy_attack(game);
+    return game->canister_slots == 0u ||
+           (game->world_flags &
+            (uint64_t)LOK_WORLD_FLAG_HEARTHMARKET_CANISTER) != 0u;
 }
 
 bool lok_game_validate(const lok_game *game, char *error, size_t error_size)
@@ -1059,11 +2284,32 @@ bool lok_game_validate(const lok_game *game, char *error, size_t error_size)
         message = "game state is null";
     } else if (lok_world_room_count > LOK_MAX_WORLD_ROOMS ||
                lok_world_pickup_count > LOK_MAX_WORLD_PICKUPS ||
+               lok_world_exit_count > LOK_MAX_WORLD_EXITS ||
                game->current_room >= lok_world_room_count ||
                !lok_game_room_visited(game, game->current_room) ||
                (game->world_flags &
                 ~LOK_GAME_KNOWN_WORLD_FLAGS) != 0u ||
                game->sparks < 0 || game->circuit_keys < 0 ||
+               (game->site_schematics &
+                (uint8_t)~UINT8_C(0x7f)) != 0u ||
+               (game->pulse_locators &
+                (uint8_t)~UINT8_C(0x7f)) != 0u ||
+               (game->story_events &
+                (uint16_t)~UINT16_C(0x07ff)) != 0u ||
+               game->selected_tool < LOK_TOOL_ECHO_SCANNER ||
+               game->selected_tool >= LOK_TOOL_COUNT ||
+               game->inventory_cursor < 0 ||
+               game->inventory_cursor >=
+               (int)LOK_TOOL_COUNT + LOK_MAX_CANISTERS ||
+               !lok_canisters_valid(game) ||
+               !isfinite(game->tool_cooldown) ||
+               game->tool_cooldown < 0.0f ||
+               !isfinite(game->tool_effect_timer) ||
+               game->tool_effect_timer < 0.0f ||
+               game->tool_effect_timer > LOK_TOOL_EFFECT_SECONDS ||
+               !isfinite(game->scanner_timer) ||
+               game->scanner_timer < 0.0f ||
+               game->scanner_timer > LOK_SCANNER_REVEAL_SECONDS ||
                !isfinite(game->notice_timer) ||
                game->notice_timer < 0.0f ||
                game->notice_timer > 1.8f ||
@@ -1072,12 +2318,38 @@ bool lok_game_validate(const lok_game *game, char *error, size_t error_size)
                game->item_raise_timer > LOK_ITEM_RAISE_SECONDS ||
                (game->item_raise_timer > 0.0f &&
                 (game->item_raise_kind < LOK_PICKUP_SALVAGED_RIFLE ||
-                 game->item_raise_kind > LOK_PICKUP_BEAM_EMITTER)) ||
-               (game->dialogue_active && game->shop_active) ||
+                 game->item_raise_kind > LOK_PICKUP_PULSE_LOCATOR)) ||
+               ((game->dialogue_active ? 1 : 0) +
+                (game->shop_active ? 1 : 0) +
+                (game->inventory_active ? 1 : 0) +
+                (game->transit_active ? 1 : 0) > 1) ||
+               game->transit_selection < 0 ||
+               game->transit_selection > LOK_TRANSIT_STOP_COUNT ||
                game->shop_selection < 0 ||
                game->shop_selection > 1 ||
                game->dialogue_portrait < 0 ||
-               game->dialogue_portrait > 11) {
+               game->dialogue_portrait > 11 ||
+               game->minigame_kind < LOK_MINIGAME_NONE ||
+               game->minigame_kind >= LOK_MINIGAME_COUNT ||
+               game->minigame_phase < LOK_MINIGAME_PHASE_NONE ||
+               game->minigame_phase >= LOK_MINIGAME_PHASE_COUNT ||
+               !isfinite(game->minigame_timer) ||
+               game->minigame_timer < 0.0f ||
+               game->minigame_timer > LOK_MINIGAME_MAX_SECONDS ||
+               (game->minigame_kind == LOK_MINIGAME_NONE &&
+                (game->minigame_phase != LOK_MINIGAME_PHASE_NONE ||
+                 game->minigame_timer != 0.0f ||
+                 game->minigame_practice ||
+                 game->minigame_result_medal)) ||
+               (game->minigame_kind != LOK_MINIGAME_NONE &&
+                (game->minigame_phase ==
+                 LOK_MINIGAME_PHASE_NONE ||
+                 game->minigame_cursor < 0 ||
+                 game->minigame_cursor > 4 ||
+                 game->minigame_target < 0 ||
+                 game->minigame_target > 4 ||
+                 game->minigame_score < 0 ||
+                 game->minigame_steps < 0))) {
         message = "world progression state is invalid";
     } else if (!isfinite(game->player_x) || !isfinite(game->player_y)) {
         message = "player position is not finite";
@@ -1139,6 +2411,12 @@ bool lok_game_validate(const lok_game *game, char *error, size_t error_size)
                 enemy->maximum_vitality <= 0 ||
                 enemy->vitality < 0 ||
                 enemy->vitality > enemy->maximum_vitality ||
+                enemy->atlas_index < 0 ||
+                enemy->atlas_index >= 24 ||
+                enemy->boss_atlas_index < -1 ||
+                enemy->boss_atlas_index >= 6 ||
+                enemy->boss_phase < 1 ||
+                enemy->boss_phase > 3 ||
                 enemy->alive != (enemy->vitality > 0)) {
                 message = "enemy actor state is invalid";
                 break;

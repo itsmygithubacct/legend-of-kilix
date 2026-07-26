@@ -11,7 +11,7 @@ static void lok_print_usage(FILE *stream, const char *program)
 {
     (void)fprintf(stream,
                   "usage: %s [--help | --smoke-test | --audio-test | "
-                  "--route-test | --snapshot FILE | "
+                  "--route-test | --performance-test | --snapshot FILE | "
                   "--title-snapshot FILE | --map-snapshot FILE | "
                   "--cinematic [SCENE|all] | "
                   "--cinematic-test | "
@@ -45,12 +45,14 @@ static int lok_headless_route_test(void)
           (uint64_t)LOK_WORLD_FLAG_ECHO_SCANNER |
           (uint64_t)LOK_WORLD_FLAG_CIRCUIT_KEY |
           (uint64_t)LOK_WORLD_FLAG_COLD_SPARK_CLEARED |
-          (uint64_t)LOK_WORLD_FLAG_BEAM_EMITTER)) !=
+          (uint64_t)LOK_WORLD_FLAG_BEAM_EMITTER |
+          (uint64_t)LOK_WORLD_FLAG_COMMON_HEARTH_LIT)) !=
          ((uint64_t)LOK_WORLD_FLAG_SALVAGED_RIFLE |
           (uint64_t)LOK_WORLD_FLAG_ECHO_SCANNER |
           (uint64_t)LOK_WORLD_FLAG_CIRCUIT_KEY |
           (uint64_t)LOK_WORLD_FLAG_COLD_SPARK_CLEARED |
-          (uint64_t)LOK_WORLD_FLAG_BEAM_EMITTER)) {
+          (uint64_t)LOK_WORLD_FLAG_BEAM_EMITTER |
+          (uint64_t)LOK_WORLD_FLAG_COMMON_HEARTH_LIT)) {
         (void)fprintf(stderr,
                       "legend-of-kilix: route audit is incomplete\n");
         return 1;
@@ -66,6 +68,7 @@ static int lok_ui_snapshot(bool title, const char *path)
 {
     lok_game game;
     lok_renderer renderer;
+    const bool title_saves[3] = {true, false, true};
     uint64_t hash;
     size_t index;
     lok_game_init(&game);
@@ -75,13 +78,13 @@ static int lok_ui_snapshot(bool title, const char *path)
         return 1;
     }
     if (title) {
-        lok_render_title(&renderer, true, true, "");
+        lok_render_title(&renderer, title_saves, 1u, "");
     } else {
         for (index = 0u;
-             index < lok_world_room_count && index < 8u; ++index)
+             index < lok_world_room_count && index < 7u; ++index)
             (void)lok_game_enter_room(
                 &game, index, 256.0f, 176.0f);
-        lok_render_map(&renderer, &game);
+        lok_render_map(&renderer, &game, false);
     }
     hash = lok_renderer_hash(&renderer);
     if (!lok_renderer_write_ppm(&renderer, path)) {
@@ -139,6 +142,123 @@ static int lok_headless_run(const char *snapshot_path)
                  snapshot_path != NULL ? snapshot_path : "");
     lok_renderer_destroy(&renderer);
     return hash == 0u ? 1 : 0;
+}
+
+static int lok_compare_i64(const void *left, const void *right)
+{
+    const int64_t a = *(const int64_t *)left;
+    const int64_t b = *(const int64_t *)right;
+    return a < b ? -1 : a > b ? 1 : 0;
+}
+
+static int lok_performance_test(void)
+{
+    enum {
+        LOK_PERFORMANCE_WARMUP = 20,
+        LOK_PERFORMANCE_SAMPLES = 120
+    };
+    lok_game game;
+    lok_renderer renderer;
+    int64_t samples[LOK_PERFORMANCE_SAMPLES];
+    int64_t render_samples[LOK_PERFORMANCE_SAMPLES];
+    int64_t pack_samples[LOK_PERFORMANCE_SAMPLES];
+    int64_t total = 0;
+    int sample;
+    size_t room_index =
+        lok_world_find_room("aurora-array-boss");
+    uint64_t aggregate = UINT64_C(1469598103934665603);
+
+    lok_game_init(&game);
+    game.world_flags |=
+        LOK_WORLD_FLAG_SALVAGED_RIFLE |
+        LOK_WORLD_FLAG_BEAM_EMITTER |
+        LOK_WORLD_FLAG_ECHO_SCANNER |
+        LOK_WORLD_FLAG_CINDER_CHARGES |
+        LOK_WORLD_FLAG_FORGE_PAWS |
+        LOK_WORLD_FLAG_MAGLINE |
+        LOK_WORLD_FLAG_HEARTH_PRISM |
+        LOK_WORLD_FLAG_ARCSTEP_SOLES;
+    game.beam_emitter_unlocked = true;
+    if (room_index == SIZE_MAX ||
+        !lok_game_enter_room(
+            &game, room_index, 256.0f, 240.0f) ||
+        !lok_renderer_init(&renderer, 1280, 800)) {
+        (void)fprintf(
+            stderr,
+            "legend-of-kilix: performance fixture initialization failed\n");
+        return 1;
+    }
+    for (sample = -LOK_PERFORMANCE_WARMUP;
+         sample < LOK_PERFORMANCE_SAMPLES; ++sample) {
+        int64_t started;
+        int64_t rendered;
+        int64_t elapsed;
+        const uint8_t *pixels;
+        game.simulation_tick += 1u;
+        game.player_moving = (game.simulation_tick & UINT64_C(1)) != 0u;
+        started = kilix_game_monotonic_ns();
+        lok_render_frame(&renderer, &game);
+        rendered = kilix_game_monotonic_ns();
+        pixels = lok_renderer_pixels(&renderer);
+        elapsed = kilix_game_monotonic_ns() - started;
+        if (pixels == NULL || elapsed < 0) {
+            lok_renderer_destroy(&renderer);
+            (void)fprintf(
+                stderr,
+                "legend-of-kilix: performance render failed\n");
+            return 1;
+        }
+        aggregate ^= pixels[
+            (size_t)(sample + LOK_PERFORMANCE_WARMUP) %
+            lok_renderer_pixel_count(&renderer)];
+        aggregate *= UINT64_C(1099511628211);
+        if (sample >= 0) {
+            samples[sample] = elapsed;
+            render_samples[sample] = rendered - started;
+            pack_samples[sample] =
+                elapsed - render_samples[sample];
+            total += elapsed;
+        }
+    }
+    qsort(samples, LOK_PERFORMANCE_SAMPLES,
+          sizeof samples[0], lok_compare_i64);
+    qsort(render_samples, LOK_PERFORMANCE_SAMPLES,
+          sizeof render_samples[0], lok_compare_i64);
+    qsort(pack_samples, LOK_PERFORMANCE_SAMPLES,
+          sizeof pack_samples[0], lok_compare_i64);
+    {
+        const int64_t median =
+            samples[LOK_PERFORMANCE_SAMPLES / 2];
+        const int64_t p95 =
+            samples[(LOK_PERFORMANCE_SAMPLES * 95 + 99) / 100 - 1];
+        const int64_t maximum =
+            samples[LOK_PERFORMANCE_SAMPLES - 1];
+        const int64_t render_p95 =
+            render_samples[
+                (LOK_PERFORMANCE_SAMPLES * 95 + 99) / 100 - 1];
+        const int64_t pack_p95 =
+            pack_samples[
+                (LOK_PERFORMANCE_SAMPLES * 95 + 99) / 100 - 1];
+        const double mean_ms =
+            (double)total /
+            (double)LOK_PERFORMANCE_SAMPLES / 1000000.0;
+        const double median_ms = (double)median / 1000000.0;
+        const double p95_ms = (double)p95 / 1000000.0;
+        const double maximum_ms = (double)maximum / 1000000.0;
+        (void)printf(
+            "%s: render-pack 1280x800 samples=%d "
+            "mean=%.3fms median=%.3fms p95=%.3fms max=%.3fms "
+            "render-p95=%.3fms pack-p95=%.3fms "
+            "budget=16.000ms hash=%016llx\n",
+            p95 <= INT64_C(16000000) ? "PASS" : "FAIL",
+            LOK_PERFORMANCE_SAMPLES, mean_ms, median_ms,
+            p95_ms, maximum_ms,
+            (double)render_p95 / 1000000.0,
+            (double)pack_p95 / 1000000.0,
+            (unsigned long long)aggregate);
+        lok_renderer_destroy(&renderer);
+        return p95 <= INT64_C(16000000) ? 0 : 1;
+    }
 }
 
 static int lok_cinematic_headless_test(void)
@@ -267,6 +387,8 @@ static void lok_merge_pending_input(lok_input *pending,
                               current->attack_pressed;
     pending->interact_pressed = pending->interact_pressed ||
                                 current->interact_pressed;
+    pending->tool_pressed = pending->tool_pressed ||
+                            current->tool_pressed;
     pending->cinematic_confirm_pressed =
         pending->cinematic_confirm_pressed ||
         current->cinematic_confirm_pressed;
@@ -293,6 +415,8 @@ static void lok_merge_pending_input(lok_input *pending,
                             current->pause_pressed;
     pending->inventory_pressed = pending->inventory_pressed ||
                                 current->inventory_pressed;
+    pending->help_pressed = pending->help_pressed ||
+                            current->help_pressed;
     pending->mute_pressed = pending->mute_pressed ||
                            current->mute_pressed;
 }
@@ -301,6 +425,7 @@ static void lok_consume_edge_input(lok_input *input)
 {
     input->attack_pressed = false;
     input->interact_pressed = false;
+    input->tool_pressed = false;
     input->cinematic_confirm_pressed = false;
     input->cinematic_previous_pressed = false;
     input->cinematic_gallery_pressed = false;
@@ -311,6 +436,7 @@ static void lok_consume_edge_input(lok_input *input)
     input->map_pressed = false;
     input->pause_pressed = false;
     input->inventory_pressed = false;
+    input->help_pressed = false;
     input->mute_pressed = false;
 }
 
@@ -319,8 +445,17 @@ static lok_music_scene lok_music_for_game(const lok_game *game)
     const lok_world_room *room =
         lok_world_room_at(game->current_room);
     if (room == NULL) return LOK_MUSIC_SCENE_OVERWORLD;
+    if (game->vitality <= 0 || game->knockout_timer > 0.0f)
+        return LOK_MUSIC_SCENE_DEFEAT;
+    if ((game->world_flags &
+         (uint64_t)LOK_WORLD_FLAG_COMMON_HEARTH_LIT) != 0u)
+        return LOK_MUSIC_SCENE_VICTORY;
+    if (game->minigame_kind != LOK_MINIGAME_NONE)
+        return LOK_MUSIC_SCENE_MINIGAME;
     if (room->boss && !game->encounter_cleared)
         return LOK_MUSIC_SCENE_BOSS;
+    if (strcmp(room->layer, "echo") == 0)
+        return LOK_MUSIC_SCENE_ECHO;
     if (room->kind == LOK_WORLD_SETTLEMENT)
         return LOK_MUSIC_SCENE_SETTLEMENT;
     if (room->kind == LOK_WORLD_CAVE ||
@@ -337,6 +472,40 @@ static int lok_enemy_vitality_total(const lok_game *game)
         if (game->enemies[index].alive)
             total += game->enemies[index].vitality;
     return total;
+}
+
+static int lok_enemy_boss_phase_total(const lok_game *game)
+{
+    int total = 0;
+    size_t index;
+    for (index = 0u; index < game->enemy_count; ++index)
+        if (game->enemies[index].boss)
+            total += game->enemies[index].boss_phase;
+    return total;
+}
+
+static lok_audio_cue lok_audio_cue_for_tool(lok_tool tool)
+{
+    switch (tool) {
+    case LOK_TOOL_ECHO_SCANNER: return LOK_AUDIO_TOOL_SCANNER;
+    case LOK_TOOL_CINDER_CHARGES: return LOK_AUDIO_TOOL_CINDER;
+    case LOK_TOOL_FORGE_PAWS: return LOK_AUDIO_TOOL_FORGE;
+    case LOK_TOOL_MAGLINE: return LOK_AUDIO_TOOL_MAGLINE;
+    case LOK_TOOL_HEARTH_PRISM: return LOK_AUDIO_TOOL_PRISM;
+    case LOK_TOOL_ARCSTEP_SOLES: return LOK_AUDIO_TOOL_ARCSTEP;
+    case LOK_TOOL_COUNT:
+    default:
+        return LOK_AUDIO_TOOL_SCANNER;
+    }
+}
+
+static bool lok_state_words_differ(const uint64_t *before,
+                                   const uint64_t *after,
+                                   size_t word_count)
+{
+    return before != NULL && after != NULL &&
+           memcmp(before, after,
+                  word_count * sizeof before[0]) != 0;
 }
 
 static size_t lok_enemy_alive_count(const lok_game *game)
@@ -364,9 +533,12 @@ static int lok_interactive_run(const char *requested_scene,
     bool quit_requested = false;
     bool first_frame = true;
     bool title_active = !force_cinematic;
-    bool title_has_save = false;
-    bool title_continue_selected = false;
+    bool title_has_saves[3] = {false, false, false};
+    unsigned int title_selected_slot = 1u;
+    unsigned int active_save_slot = 1u;
     bool map_active = false;
+    bool map_echo_layer = false;
+    bool help_active = false;
     bool pause_active = false;
     bool game_started = false;
     char title_message[128] = "";
@@ -421,15 +593,26 @@ static int lok_interactive_run(const char *requested_scene,
 
     lok_game_init(&game);
     if (!force_cinematic) {
-        lok_game saved_game;
-        lok_save_status save_status =
-            lok_game_load_slot(&saved_game, 1u, NULL, NULL, 0u);
-        title_has_save = save_status == LOK_SAVE_OK;
-        title_continue_selected = title_has_save;
-        if (save_status == LOK_SAVE_CORRUPT ||
-            save_status == LOK_SAVE_INVALID) {
-            (void)snprintf(title_message, sizeof title_message,
-                           "SAVE UNREADABLE - NEW GAME AVAILABLE");
+        unsigned int slot;
+        bool selected_existing = false;
+        for (slot = 1u; slot <= 3u; ++slot) {
+            lok_game saved_game;
+            lok_save_status save_status =
+                lok_game_load_slot(
+                    &saved_game, slot, NULL, NULL, 0u);
+            title_has_saves[slot - 1u] =
+                save_status == LOK_SAVE_OK;
+            if (!selected_existing &&
+                title_has_saves[slot - 1u]) {
+                title_selected_slot = slot;
+                selected_existing = true;
+            }
+            if (save_status == LOK_SAVE_CORRUPT ||
+                save_status == LOK_SAVE_INVALID) {
+                (void)snprintf(
+                    title_message, sizeof title_message,
+                    "ONE OR MORE SAVES ARE UNREADABLE");
+            }
         }
     }
     if (force_cinematic) {
@@ -488,30 +671,37 @@ static int lok_interactive_run(const char *requested_scene,
                 current_input.interact_pressed;
             if (current_input.cinematic_cancel_pressed) {
                 quit_requested = true;
-            } else if (title_has_save &&
-                       (current_input.menu_up_pressed ||
-                        current_input.menu_down_pressed)) {
-                title_continue_selected =
-                    !title_continue_selected;
+            } else if (current_input.menu_up_pressed) {
+                title_selected_slot =
+                    title_selected_slot == 1u ?
+                    3u : title_selected_slot - 1u;
+                lok_audio_play(&audio, LOK_AUDIO_UI_CURSOR);
+                first_frame = true;
+            } else if (current_input.menu_down_pressed) {
+                title_selected_slot =
+                    title_selected_slot == 3u ?
+                    1u : title_selected_slot + 1u;
                 lok_audio_play(&audio, LOK_AUDIO_UI_CURSOR);
                 first_frame = true;
             } else if (confirm) {
                 bool started = false;
                 lok_audio_play(&audio, LOK_AUDIO_UI_CONFIRM);
-                if (title_continue_selected && title_has_save) {
+                active_save_slot = title_selected_slot;
+                if (title_has_saves[active_save_slot - 1u]) {
                     lok_save_status save_status = lok_game_load_slot(
-                        &game, 1u, NULL, title_message,
+                        &game, active_save_slot, NULL, title_message,
                         sizeof title_message);
                     started = save_status == LOK_SAVE_OK;
                     if (!started) {
-                        title_has_save = false;
-                        title_continue_selected = false;
+                        title_has_saves[active_save_slot - 1u] = false;
                     }
                 } else {
                     lok_game_init(&game);
+                    game.story_events |=
+                        (uint16_t)LOK_STORY_OPENING;
                     started =
                         lok_game_save_slot(
-                            &game, 1u, NULL, title_message,
+                            &game, active_save_slot, NULL, title_message,
                             sizeof title_message) == LOK_SAVE_OK;
                     if (started &&
                         !lok_cinematic_start_id(
@@ -532,11 +722,28 @@ static int lok_interactive_run(const char *requested_scene,
                 first_frame = true;
             }
             (void)memset(&current_input, 0, sizeof current_input);
+        } else if (help_active) {
+            if (current_input.help_pressed ||
+                current_input.cinematic_cancel_pressed) {
+                help_active = false;
+                lok_audio_play(&audio, LOK_AUDIO_UI_CANCEL);
+                first_frame = true;
+            }
+            (void)memset(&current_input, 0, sizeof current_input);
         } else if (map_active) {
             if (current_input.map_pressed ||
                 current_input.cinematic_cancel_pressed) {
                 map_active = false;
                 lok_audio_play(&audio, LOK_AUDIO_UI_CANCEL);
+                first_frame = true;
+            } else if (current_input.cinematic_previous_pressed) {
+                map_echo_layer = false;
+                lok_audio_play(&audio, LOK_AUDIO_UI_CURSOR);
+                first_frame = true;
+            } else if (current_input.cinematic_confirm_pressed &&
+                       current_input.move_x > 0) {
+                map_echo_layer = true;
+                lok_audio_play(&audio, LOK_AUDIO_UI_CURSOR);
                 first_frame = true;
             }
             (void)memset(&current_input, 0, sizeof current_input);
@@ -544,7 +751,7 @@ static int lok_interactive_run(const char *requested_scene,
             if (current_input.cinematic_confirm_pressed ||
                 current_input.interact_pressed) {
                 lok_save_status save_status = lok_game_save_slot(
-                    &game, 1u, NULL, pause_message,
+                    &game, active_save_slot, NULL, pause_message,
                     sizeof pause_message);
                 if (save_status == LOK_SAVE_OK) {
                     (void)snprintf(
@@ -563,15 +770,35 @@ static int lok_interactive_run(const char *requested_scene,
             }
             (void)memset(&current_input, 0, sizeof current_input);
         } else if (!cinematic.active &&
+                   current_input.help_pressed) {
+            help_active = true;
+            lok_audio_play(&audio, LOK_AUDIO_UI_CONFIRM);
+            current_input.help_pressed = false;
+            first_frame = true;
+        } else if (!cinematic.active &&
                    current_input.cinematic_cancel_pressed &&
                    !game.dialogue_active &&
-                   !game.shop_active) {
+                   !game.shop_active &&
+                   !game.inventory_active &&
+                   !game.transit_active &&
+                   game.minigame_kind == LOK_MINIGAME_NONE) {
             pause_active = true;
             lok_audio_play(&audio, LOK_AUDIO_UI_CONFIRM);
             current_input.cinematic_cancel_pressed = false;
             first_frame = true;
-        } else if (!cinematic.active && current_input.map_pressed) {
+        } else if (!cinematic.active &&
+                   game.minigame_kind == LOK_MINIGAME_NONE &&
+                   !game.dialogue_active &&
+                   !game.shop_active &&
+                   !game.inventory_active &&
+                   !game.transit_active &&
+                   current_input.map_pressed) {
+            const lok_world_room *map_room =
+                lok_world_room_at(game.current_room);
             map_active = true;
+            map_echo_layer =
+                map_room != NULL &&
+                strcmp(map_room->layer, "echo") == 0;
             lok_audio_play(&audio, LOK_AUDIO_UI_CONFIRM);
             current_input.map_pressed = false;
             first_frame = true;
@@ -582,8 +809,11 @@ static int lok_interactive_run(const char *requested_scene,
             pause_message[0] = '\0';
             first_frame = true;
         }
-        if (!title_active && !map_active && !pause_active &&
+        if (!title_active && !map_active && !help_active &&
+            !pause_active &&
             !cinematic.active &&
+            !game.dialogue_active && !game.shop_active &&
+            !game.inventory_active && !game.transit_active &&
             current_input.cinematic_gallery_pressed) {
             if (!lok_cinematic_start(&cinematic, 0u, true)) {
                 break;
@@ -596,7 +826,8 @@ static int lok_interactive_run(const char *requested_scene,
         now = kilix_game_monotonic_ns();
         frame = kilix_game_clock_advance(&clock, now);
         for (step = 0u; step < frame.steps; ++step) {
-            if (title_active || map_active || pause_active) {
+            if (title_active || map_active || help_active ||
+                pause_active) {
                 /* Modal screens deliberately freeze campaign simulation. */
             } else if (cinematic.active) {
                 lok_cinematic_update(&cinematic, &pending_input,
@@ -605,34 +836,100 @@ static int lok_interactive_run(const char *requested_scene,
                 bool attack_ready = pending_input.attack_pressed &&
                                     game.attack_cooldown <=
                                     LOK_TICK_SECONDS;
+                float tool_effect_before = game.tool_effect_timer;
                 int vitality_before = game.vitality;
                 int charge_before = game.rifle_charge;
                 int sparks_before = game.sparks;
+                int circuit_keys_before = game.circuit_keys;
                 int enemy_vitality_before =
                     lok_enemy_vitality_total(&game);
+                int boss_phase_before =
+                    lok_enemy_boss_phase_total(&game);
                 size_t enemies_alive_before =
                     lok_enemy_alive_count(&game);
                 size_t room_before = game.current_room;
                 uint64_t flags_before = game.world_flags;
-                uint64_t cleared_before =
-                    game.cleared_rooms[0];
+                uint16_t story_before = game.story_events;
+                lok_tool tool_before = game.selected_tool;
+                uint8_t canister_slots_before =
+                    game.canister_slots;
+                uint8_t canisters_before[LOK_MAX_CANISTERS];
+                lok_minigame_kind minigame_before =
+                    game.minigame_kind;
+                lok_minigame_phase minigame_phase_before =
+                    game.minigame_phase;
+                int minigame_score_before =
+                    game.minigame_score;
+                uint64_t cleared_before[LOK_WORLD_ROOM_WORDS];
+                uint64_t pickups_before[LOK_WORLD_PICKUP_WORDS];
+                uint64_t exits_before[LOK_WORLD_EXIT_WORDS];
+                uint64_t inspected_before[LOK_WORLD_EXIT_WORDS];
+                uint32_t records_before[LOK_MINIGAME_COUNT - 1];
+                const lok_world_room *prior_room =
+                    lok_world_room_at(room_before);
+                bool echo_before =
+                    prior_room != NULL &&
+                    strcmp(prior_room->layer, "echo") == 0;
+                const char *cinematic_id;
+                bool cinematic_sequence = false;
                 bool dialogue_before = game.dialogue_active;
                 bool shop_before = game.shop_active;
                 bool encounter_cleared_before =
                     game.encounter_cleared;
+                float notice_timer_before = game.notice_timer;
+                char notice_before[sizeof game.notice];
                 char shop_message_before[sizeof game.shop_message];
+                (void)memcpy(
+                    cleared_before, game.cleared_rooms,
+                    sizeof cleared_before);
+                (void)memcpy(
+                    pickups_before, game.collected_pickups,
+                    sizeof pickups_before);
+                (void)memcpy(
+                    exits_before, game.opened_exits,
+                    sizeof exits_before);
+                (void)memcpy(
+                    inspected_before, game.inspected_exits,
+                    sizeof inspected_before);
+                (void)memcpy(
+                    records_before, game.minigame_records,
+                    sizeof records_before);
+                (void)memcpy(
+                    canisters_before, game.canister_contents,
+                    sizeof canisters_before);
+                (void)snprintf(
+                    notice_before, sizeof notice_before,
+                    "%s", game.notice);
                 (void)snprintf(
                     shop_message_before, sizeof shop_message_before,
                     "%s", game.shop_message);
 
                 lok_game_update(&game, &pending_input, LOK_TICK_SECONDS);
+                cinematic_id = lok_game_claim_cinematic(
+                    &game, room_before, flags_before,
+                    &cinematic_sequence);
+                if (cinematic_id != NULL &&
+                    !lok_cinematic_start_id(
+                        &cinematic, cinematic_id,
+                        cinematic_sequence)) {
+                    (void)snprintf(
+                        game.notice, sizeof game.notice,
+                        "CINEMATIC ERROR");
+                    game.notice_timer = 1.8f;
+                }
                 if (attack_ready &&
+                    minigame_before == LOK_MINIGAME_NONE &&
+                    game.attack_cooldown > LOK_TICK_SECONDS &&
                     game.last_attack != LOK_ATTACK_NONE) {
                     lok_audio_play(
                         &audio,
                         game.last_attack == LOK_ATTACK_LASER ?
                         LOK_AUDIO_LASER : LOK_AUDIO_RIFLE_BUTT);
                 }
+                if (tool_effect_before <= 0.0f &&
+                    game.tool_effect_timer > 0.0f)
+                    lok_audio_play(
+                        &audio, lok_audio_cue_for_tool(tool_before));
                 if (game.vitality < vitality_before)
                     lok_audio_play(&audio, LOK_AUDIO_HURT);
                 if (lok_enemy_alive_count(&game) <
@@ -654,6 +951,58 @@ static int lok_interactive_run(const char *requested_scene,
                     (void)lok_audio_set_scene(
                         &audio, lok_music_for_game(&game));
                 }
+                if (lok_enemy_boss_phase_total(&game) >
+                    boss_phase_before)
+                    lok_audio_play(&audio, LOK_AUDIO_BOSS_PHASE);
+                if (game.circuit_keys < circuit_keys_before)
+                    lok_audio_play(&audio, LOK_AUDIO_DOOR_OPEN);
+                else if (game.circuit_keys > circuit_keys_before &&
+                         ((game.world_flags ^ flags_before) &
+                          (uint64_t)
+                          LOK_WORLD_FLAG_CIRCUIT_KEY) == 0u)
+                    lok_audio_play(&audio, LOK_AUDIO_PICKUP_KEY);
+                if (strcmp(game.notice,
+                           "LOCAL CIRCUIT KEY REQUIRED") == 0 &&
+                    (strcmp(notice_before, game.notice) != 0 ||
+                     notice_timer_before <= LOK_TICK_SECONDS))
+                    lok_audio_play(&audio, LOK_AUDIO_DOOR_LOCKED);
+                if (minigame_before == LOK_MINIGAME_NONE &&
+                    game.minigame_kind != LOK_MINIGAME_NONE) {
+                    lok_audio_play(&audio, LOK_AUDIO_MINIGAME_START);
+                } else if (minigame_phase_before ==
+                               LOK_MINIGAME_PHASE_PLAY &&
+                           game.minigame_phase ==
+                               LOK_MINIGAME_PHASE_RESULT) {
+                    lok_audio_play(
+                        &audio,
+                        game.minigame_result_medal ?
+                        LOK_AUDIO_MINIGAME_MEDAL :
+                        LOK_AUDIO_MINIGAME_FAIL);
+                } else if (game.minigame_kind !=
+                               LOK_MINIGAME_NONE &&
+                           game.minigame_phase ==
+                               LOK_MINIGAME_PHASE_PLAY &&
+                           game.minigame_score >
+                               minigame_score_before) {
+                    lok_audio_play(
+                        &audio, LOK_AUDIO_MINIGAME_SCORE);
+                }
+                if (game.current_room != room_before) {
+                    const lok_world_room *next_room =
+                        lok_world_room_at(game.current_room);
+                    bool echo_after =
+                        next_room != NULL &&
+                        strcmp(next_room->layer, "echo") == 0;
+                    if (echo_after != echo_before)
+                        lok_audio_play(
+                            &audio,
+                            echo_after ? LOK_AUDIO_PHASE_ENTER :
+                            LOK_AUDIO_PHASE_RETURN);
+                    else if (strcmp(
+                                 game.notice,
+                                 "BEACON TRANSIT COMPLETE") == 0)
+                        lok_audio_play(&audio, LOK_AUDIO_TRANSIT);
+                }
                 if (game.world_flags != flags_before) {
                     uint64_t gained =
                         game.world_flags & ~flags_before;
@@ -665,6 +1014,35 @@ static int lok_interactive_run(const char *requested_scene,
                         lok_audio_play(&audio, LOK_AUDIO_PICKUP_KEY);
                     else
                         lok_audio_play(&audio, LOK_AUDIO_PICKUP_TOOL);
+                    if ((gained &
+                         ((uint64_t)LOK_WORLD_FLAG_LEAF_SIGIL |
+                          (uint64_t)LOK_WORLD_FLAG_WAVE_SIGIL |
+                          (uint64_t)LOK_WORLD_FLAG_PEAK_SIGIL |
+                          (uint64_t)LOK_WORLD_FLAG_RAIL_CORE |
+                          (uint64_t)LOK_WORLD_FLAG_CROWN_CORE |
+                          (uint64_t)LOK_WORLD_FLAG_COMMON_HEARTH_LIT)) != 0u)
+                        lok_audio_play(
+                            &audio, LOK_AUDIO_BEACON_RESTORED);
+                    if ((gained &
+                         ((uint64_t)LOK_WORLD_FLAG_COLD_SPARK_CLEARED |
+                          (uint64_t)LOK_WORLD_FLAG_BEAM_EMITTER |
+                          (uint64_t)LOK_WORLD_FLAG_CINDER_CHARGES |
+                          (uint64_t)LOK_WORLD_FLAG_FORGE_PAWS |
+                          (uint64_t)LOK_WORLD_FLAG_MAGLINE |
+                          (uint64_t)LOK_WORLD_FLAG_LEAF_SIGIL |
+                          (uint64_t)LOK_WORLD_FLAG_WAVE_SIGIL |
+                          (uint64_t)LOK_WORLD_FLAG_PEAK_SIGIL |
+                          (uint64_t)LOK_WORLD_FLAG_ECHO_STABILIZER |
+                          (uint64_t)LOK_WORLD_FLAG_PHASE_DIAL |
+                          (uint64_t)LOK_WORLD_FLAG_TUNER_WHISTLE |
+                          (uint64_t)LOK_WORLD_FLAG_HEARTH_PRISM |
+                          (uint64_t)LOK_WORLD_FLAG_ARCSTEP_SOLES |
+                          (uint64_t)LOK_WORLD_FLAG_RAIL_CORE |
+                          (uint64_t)LOK_WORLD_FLAG_CROWN_CORE |
+                          (uint64_t)LOK_WORLD_FLAG_SOVEREIGN_DEFEATED |
+                          (uint64_t)LOK_WORLD_FLAG_COMMON_HEARTH_LIT)) != 0u)
+                        lok_audio_play(
+                            &audio, LOK_AUDIO_OBJECTIVE);
                 }
                 if (game.sparks > sparks_before)
                     lok_audio_play(&audio, LOK_AUDIO_PICKUP_SPARK);
@@ -682,15 +1060,41 @@ static int lok_interactive_run(const char *requested_scene,
                         LOK_AUDIO_PURCHASE :
                         LOK_AUDIO_PURCHASE_DENIED);
                 }
-                if (game.current_room != room_before)
+                if (game.current_room != room_before ||
+                    game.minigame_kind != minigame_before ||
+                    (game.vitality <= 0) !=
+                    (vitality_before <= 0) ||
+                    ((game.world_flags ^ flags_before) &
+                     (uint64_t)
+                     LOK_WORLD_FLAG_COMMON_HEARTH_LIT) != 0u)
                     (void)lok_audio_set_scene(
                         &audio, lok_music_for_game(&game));
                 if (game_started &&
                     (game.current_room != room_before ||
                      game.world_flags != flags_before ||
-                     game.cleared_rooms[0] != cleared_before)) {
+                     game.story_events != story_before ||
+                     game.sparks != sparks_before ||
+                     game.circuit_keys != circuit_keys_before ||
+                     game.selected_tool != tool_before ||
+                     game.canister_slots != canister_slots_before ||
+                     memcmp(canisters_before, game.canister_contents,
+                            sizeof canisters_before) != 0 ||
+                     lok_state_words_differ(
+                         cleared_before, game.cleared_rooms,
+                         LOK_WORLD_ROOM_WORDS) ||
+                     lok_state_words_differ(
+                         pickups_before, game.collected_pickups,
+                         LOK_WORLD_PICKUP_WORDS) ||
+                     lok_state_words_differ(
+                         exits_before, game.opened_exits,
+                         LOK_WORLD_EXIT_WORDS) ||
+                     lok_state_words_differ(
+                         inspected_before, game.inspected_exits,
+                         LOK_WORLD_EXIT_WORDS) ||
+                     memcmp(records_before, game.minigame_records,
+                            sizeof records_before) != 0)) {
                     (void)lok_game_save_slot(
-                        &game, 1u, NULL, NULL, 0u);
+                        &game, active_save_slot, NULL, NULL, 0u);
                 }
             }
             lok_audio_update(&audio, LOK_TICK_SECONDS);
@@ -714,10 +1118,13 @@ static int lok_interactive_run(const char *requested_scene,
 
             if (title_active) {
                 lok_render_title(
-                    &renderer, title_has_save,
-                    title_continue_selected, title_message);
+                    &renderer, title_has_saves,
+                    title_selected_slot, title_message);
             } else if (map_active) {
-                lok_render_map(&renderer, &game);
+                lok_render_map(
+                    &renderer, &game, map_echo_layer);
+            } else if (help_active) {
+                lok_render_help(&renderer, &game);
             } else if (pause_active) {
                 lok_render_pause(
                     &renderer, &game, true, pause_message);
@@ -742,7 +1149,8 @@ static int lok_interactive_run(const char *requested_scene,
 
     stopped_by_signal = kilix_game_signals_requested(&signals);
     if (game_started)
-        (void)lok_game_save_slot(&game, 1u, NULL, NULL, 0u);
+        (void)lok_game_save_slot(
+            &game, active_save_slot, NULL, NULL, 0u);
     lok_cinematic_destroy(&cinematic);
     lok_audio_shutdown(&audio);
     lok_renderer_destroy(&renderer);
@@ -773,6 +1181,9 @@ int main(int argc, char **argv)
     }
     if (argc == 2 && strcmp(argv[1], "--route-test") == 0) {
         return lok_headless_route_test();
+    }
+    if (argc == 2 && strcmp(argv[1], "--performance-test") == 0) {
+        return lok_performance_test();
     }
     if (argc == 2 && strcmp(argv[1], "--cinematic-test") == 0) {
         return lok_cinematic_headless_test();

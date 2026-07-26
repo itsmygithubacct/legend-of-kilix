@@ -9,9 +9,11 @@
 #include <string.h>
 
 #define LOK_SAVE_APP_ID "legend-of-kilix"
-#define LOK_SAVE_SCHEMA_VERSION UINT32_C(1)
+#define LOK_SAVE_SCHEMA_VERSION UINT32_C(3)
 #define LOK_SAVE_MAX_PAYLOAD 4096u
 #define LOK_SAVE_POSITION_SCALE 256.0f
+#define LOK_SAVE_V1_ROOM_WORDS 2u
+#define LOK_SAVE_V1_PICKUP_WORDS 8u
 
 typedef struct lok_save_decode_context {
     lok_game game;
@@ -124,6 +126,109 @@ static bool lok_save_write_game(kilixstate_writer *writer,
     for (index = 0u; index < LOK_WORLD_PICKUP_WORDS; ++index)
         if (!kilixstate_write_u64(writer, game->collected_pickups[index]))
             return false;
+    for (index = 0u; index < LOK_WORLD_EXIT_WORDS; ++index)
+        if (!kilixstate_write_u64(writer, game->opened_exits[index]))
+            return false;
+    for (index = 0u; index < LOK_WORLD_EXIT_WORDS; ++index)
+        if (!kilixstate_write_u64(writer, game->inspected_exits[index]))
+            return false;
+    for (index = 0u; index < LOK_LAIR_SITE_COUNT; ++index)
+        if (!kilixstate_write_u8(writer, game->lair_keys[index]))
+            return false;
+    if (!kilixstate_write_u8(writer, game->site_schematics) ||
+        !kilixstate_write_u8(writer, game->pulse_locators) ||
+        !kilixstate_write_u8(writer, (uint8_t)game->selected_tool) ||
+        !kilixstate_write_u16(writer, game->story_events) ||
+        !kilixstate_write_u8(writer, game->canister_slots))
+        return false;
+    for (index = 0u; index < LOK_MAX_CANISTERS; ++index)
+        if (!kilixstate_write_u8(
+                writer, game->canister_contents[index]))
+            return false;
+    for (index = 0u;
+         index < LOK_MINIGAME_COUNT - 1u; ++index)
+        if (!kilixstate_write_u32(
+                writer, game->minigame_records[index]))
+            return false;
+    return true;
+}
+
+static bool lok_save_read_core(kilixstate_reader *reader,
+                               lok_game *candidate,
+                               uint32_t *room_index,
+                               int32_t *player_x,
+                               int32_t *player_y)
+{
+    int32_t value;
+    uint8_t facing;
+    if (!kilixstate_read_u32(reader, room_index) ||
+        !kilixstate_read_i32(reader, player_x) ||
+        !kilixstate_read_i32(reader, player_y) ||
+        !kilixstate_read_i32(reader, &value))
+        return false;
+    candidate->vitality = (int)value;
+    if (!kilixstate_read_i32(reader, &value)) return false;
+    candidate->maximum_vitality = (int)value;
+    if (!kilixstate_read_i32(reader, &value)) return false;
+    candidate->rifle_charge = (int)value;
+    if (!kilixstate_read_i32(reader, &value)) return false;
+    candidate->maximum_rifle_charge = (int)value;
+    if (!kilixstate_read_u8(reader, &facing) ||
+        !kilixstate_read_i32(reader, &value))
+        return false;
+    candidate->facing = (lok_direction)facing;
+    candidate->sparks = (int)value;
+    if (!kilixstate_read_i32(reader, &value)) return false;
+    candidate->circuit_keys = (int)value;
+    return kilixstate_read_u64(reader, &candidate->world_flags) &&
+           kilixstate_read_u64(reader, &candidate->play_time_ticks);
+}
+
+static bool lok_save_finish_decode(lok_save_decode_context *decoded,
+                                   lok_game *candidate,
+                                   uint32_t room_index,
+                                   int32_t player_x,
+                                   int32_t player_y,
+                                   uint8_t facing)
+{
+    char validation_error[128];
+    if (decoded == NULL || room_index >= lok_world_room_count ||
+        facing > (uint8_t)LOK_DIRECTION_UP)
+        return false;
+    candidate->beam_emitter_unlocked =
+        (candidate->world_flags &
+         (uint64_t)LOK_WORLD_FLAG_BEAM_EMITTER) != 0u;
+    candidate->current_room = (size_t)room_index;
+    candidate->player_x =
+        (float)player_x / LOK_SAVE_POSITION_SCALE;
+    candidate->player_y =
+        (float)player_y / LOK_SAVE_POSITION_SCALE;
+    candidate->notice_timer = 0.0f;
+    candidate->notice[0] = '\0';
+    candidate->item_raise_timer = 0.0f;
+    candidate->movement_lock_timer = 0.0f;
+    candidate->tool_cooldown = 0.0f;
+    candidate->tool_effect_timer = 0.0f;
+    candidate->scanner_timer = 0.0f;
+    candidate->inventory_active = false;
+    candidate->inventory_cursor = (int)candidate->selected_tool;
+    candidate->transit_active = false;
+    candidate->transit_selection = 0;
+    candidate->minigame_kind = LOK_MINIGAME_NONE;
+    candidate->minigame_phase = LOK_MINIGAME_PHASE_NONE;
+    candidate->minigame_timer = 0.0f;
+    candidate->minigame_practice = false;
+    candidate->minigame_result_medal = false;
+    if (!lok_game_enter_room(
+            candidate, (size_t)room_index,
+            candidate->player_x, candidate->player_y))
+        return false;
+    candidate->notice_timer = 0.0f;
+    candidate->notice[0] = '\0';
+    if (!lok_game_validate(
+            candidate, validation_error, sizeof validation_error))
+        return false;
+    decoded->game = *candidate;
     return true;
 }
 
@@ -134,34 +239,57 @@ static bool lok_save_read_v1(kilixstate_reader *reader, void *context)
     uint32_t room_index;
     int32_t player_x;
     int32_t player_y;
-    int32_t value;
-    uint8_t facing;
     size_t index;
-    char validation_error[128];
-
     if (decoded == NULL) return false;
     lok_game_init(&candidate);
-    if (!kilixstate_read_u32(reader, &room_index) ||
-        !kilixstate_read_i32(reader, &player_x) ||
-        !kilixstate_read_i32(reader, &player_y) ||
-        !kilixstate_read_i32(reader, &value))
+    if (!lok_save_read_core(
+            reader, &candidate, &room_index, &player_x, &player_y))
         return false;
-    candidate.vitality = (int)value;
-    if (!kilixstate_read_i32(reader, &value)) return false;
-    candidate.maximum_vitality = (int)value;
-    if (!kilixstate_read_i32(reader, &value)) return false;
-    candidate.rifle_charge = (int)value;
-    if (!kilixstate_read_i32(reader, &value)) return false;
-    candidate.maximum_rifle_charge = (int)value;
-    if (!kilixstate_read_u8(reader, &facing) ||
-        !kilixstate_read_i32(reader, &value))
+    for (index = 0u; index < LOK_SAVE_V1_ROOM_WORDS; ++index)
+        if (!kilixstate_read_u64(
+                reader, &candidate.visited_rooms[index]))
+            return false;
+    for (index = 0u; index < LOK_SAVE_V1_ROOM_WORDS; ++index)
+        if (!kilixstate_read_u64(
+                reader, &candidate.cleared_rooms[index]))
+            return false;
+    for (index = 0u; index < LOK_SAVE_V1_PICKUP_WORDS; ++index)
+        if (!kilixstate_read_u64(
+                reader, &candidate.collected_pickups[index]))
+            return false;
+    if (!kilixstate_reader_require_finished(reader))
         return false;
-    candidate.facing = (lok_direction)facing;
-    candidate.sparks = (int)value;
-    if (!kilixstate_read_i32(reader, &value)) return false;
-    candidate.circuit_keys = (int)value;
-    if (!kilixstate_read_u64(reader, &candidate.world_flags) ||
-        !kilixstate_read_u64(reader, &candidate.play_time_ticks))
+    if (candidate.circuit_keys > 0)
+        candidate.lair_keys[0] =
+            (uint8_t)(candidate.circuit_keys > (int)UINT8_MAX ?
+                      UINT8_MAX : candidate.circuit_keys);
+    candidate.selected_tool = LOK_TOOL_ECHO_SCANNER;
+    if ((candidate.world_flags &
+         (uint64_t)LOK_WORLD_FLAG_HEARTHMARKET_CANISTER) != 0u) {
+        candidate.canister_slots = 1u;
+        candidate.canister_contents[0] =
+            (uint8_t)LOK_CANISTER_EMBER_GEL;
+    }
+    return lok_save_finish_decode(
+        decoded, &candidate, room_index, player_x, player_y,
+        (uint8_t)candidate.facing);
+}
+
+static bool lok_save_read_campaign(kilixstate_reader *reader,
+                                   void *context,
+                                   bool has_inspected_exits)
+{
+    lok_save_decode_context *decoded = context;
+    lok_game candidate;
+    uint32_t room_index;
+    int32_t player_x;
+    int32_t player_y;
+    uint8_t selected_tool;
+    size_t index;
+    if (decoded == NULL) return false;
+    lok_game_init(&candidate);
+    if (!lok_save_read_core(
+            reader, &candidate, &room_index, &player_x, &player_y))
         return false;
     for (index = 0u; index < LOK_WORLD_ROOM_WORDS; ++index)
         if (!kilixstate_read_u64(
@@ -175,35 +303,50 @@ static bool lok_save_read_v1(kilixstate_reader *reader, void *context)
         if (!kilixstate_read_u64(
                 reader, &candidate.collected_pickups[index]))
             return false;
-    if (!kilixstate_reader_require_finished(reader) ||
-        room_index >= lok_world_room_count ||
-        facing > (uint8_t)LOK_DIRECTION_UP)
-        return false;
-    candidate.beam_emitter_unlocked =
-        (candidate.world_flags &
-         (uint64_t)LOK_WORLD_FLAG_BEAM_EMITTER) != 0u;
-    candidate.current_room = (size_t)room_index;
-    candidate.player_x =
-        (float)player_x / LOK_SAVE_POSITION_SCALE;
-    candidate.player_y =
-        (float)player_y / LOK_SAVE_POSITION_SCALE;
-    candidate.notice_timer = 0.0f;
-    candidate.notice[0] = '\0';
-    candidate.item_raise_timer = 0.0f;
-    candidate.movement_lock_timer = 0.0f;
-    if (!lok_game_enter_room(
-            &candidate, (size_t)room_index,
-            candidate.player_x, candidate.player_y)) {
-        return false;
+    for (index = 0u; index < LOK_WORLD_EXIT_WORDS; ++index)
+        if (!kilixstate_read_u64(
+                reader, &candidate.opened_exits[index]))
+            return false;
+    if (has_inspected_exits) {
+        for (index = 0u; index < LOK_WORLD_EXIT_WORDS; ++index)
+            if (!kilixstate_read_u64(
+                    reader, &candidate.inspected_exits[index]))
+                return false;
     }
-    candidate.notice_timer = 0.0f;
-    candidate.notice[0] = '\0';
-    if (!lok_game_validate(
-            &candidate, validation_error,
-            sizeof validation_error))
+    for (index = 0u; index < LOK_LAIR_SITE_COUNT; ++index)
+        if (!kilixstate_read_u8(reader, &candidate.lair_keys[index]))
+            return false;
+    if (!kilixstate_read_u8(reader, &candidate.site_schematics) ||
+        !kilixstate_read_u8(reader, &candidate.pulse_locators) ||
+        !kilixstate_read_u8(reader, &selected_tool) ||
+        !kilixstate_read_u16(reader, &candidate.story_events) ||
+        !kilixstate_read_u8(reader, &candidate.canister_slots))
         return false;
-    decoded->game = candidate;
-    return true;
+    candidate.selected_tool = (lok_tool)selected_tool;
+    for (index = 0u; index < LOK_MAX_CANISTERS; ++index)
+        if (!kilixstate_read_u8(
+                reader, &candidate.canister_contents[index]))
+            return false;
+    for (index = 0u;
+         index < LOK_MINIGAME_COUNT - 1u; ++index)
+        if (!kilixstate_read_u32(
+                reader, &candidate.minigame_records[index]))
+            return false;
+    if (!kilixstate_reader_require_finished(reader))
+        return false;
+    return lok_save_finish_decode(
+        decoded, &candidate, room_index, player_x, player_y,
+        (uint8_t)candidate.facing);
+}
+
+static bool lok_save_read_v2(kilixstate_reader *reader, void *context)
+{
+    return lok_save_read_campaign(reader, context, false);
+}
+
+static bool lok_save_read_v3(kilixstate_reader *reader, void *context)
+{
+    return lok_save_read_campaign(reader, context, true);
 }
 
 lok_save_status lok_game_save_slot(const lok_game *game, unsigned int slot,
@@ -251,7 +394,9 @@ lok_save_status lok_game_load_slot(lok_game *game, unsigned int slot,
                                    size_t error_size)
 {
     static const kilixstate_migration migrations[] = {
-        {LOK_SAVE_SCHEMA_VERSION, 0u, false, lok_save_read_v1}
+        {UINT32_C(1), 0u, false, lok_save_read_v1},
+        {UINT32_C(2), 0u, false, lok_save_read_v2},
+        {LOK_SAVE_SCHEMA_VERSION, 0u, false, lok_save_read_v3}
     };
     kilixstate_store store;
     kilixstate_result result;

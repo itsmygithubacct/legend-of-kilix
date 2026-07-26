@@ -94,6 +94,19 @@
       }
     },
     {
+      "id": "bosses",
+      "path": "assets/graphics/atlases/bosses.png",
+      "alpha_required": true,
+      "grid": {
+        "columns": 3,
+        "rows": 2,
+        "width": 576,
+        "height": 384,
+        "cell_width": 192,
+        "cell_height": 192
+      }
+    },
+    {
       "id": "items",
       "path": "assets/graphics/atlases/items.png",
       "alpha_required": true,
@@ -471,7 +484,7 @@
     },
     {
       "path": "assets/graphics/cinematics/01-opening-crash.png",
-      "role": "cinematic scene: Kilix crash-lands as the Hearthmarket beacon turns cold",
+      "role": "cinematic scene: The Beacon March kept six regions warm. One night, the central beacon answered a command nobody gave. Its fire went blue.",
       "width": 1280,
       "height": 800,
       "mode": "RGB",
@@ -480,7 +493,7 @@
     },
     {
       "path": "assets/graphics/cinematics/02-cold-spark-vision.png",
-      "role": "cinematic scene: the Echo Scanner reveals Venn's fragmented warning",
+      "role": "cinematic scene: HOLD STILL. I CAN SAVE IT. The copied voice has seams, and Venn's unfinished warning points below the network.",
       "width": 1280,
       "height": 800,
       "mode": "RGB",
@@ -489,7 +502,7 @@
     },
     {
       "path": "assets/graphics/cinematics/03-sootbloom-restored.png",
-      "role": "cinematic scene: the freed Rootglass Hart permits living paths to grow",
+      "role": "cinematic scene: The last glass antler breaks. New roots bend around the pieces instead of copying them.",
       "width": 1280,
       "height": 800,
       "mode": "RGB",
@@ -498,7 +511,7 @@
     },
     {
       "path": "assets/graphics/cinematics/04-copperwash-restored.png",
-      "role": "cinematic scene: the Tidecoil Leviathan restores two Delta currents",
+      "role": "cinematic scene: The Leviathan loosens. Two gates open at once, and the Delta remembers how to turn.",
       "width": 1280,
       "height": 800,
       "mode": "RGB",
@@ -507,7 +520,7 @@
     },
     {
       "path": "assets/graphics/cinematics/05-glasswind-restored.png",
-      "role": "cinematic scene: the Bellows Colossus settles into a sheltering windbreak",
+      "role": "cinematic scene: One great weight drops. Wind pours through unequal chambers, and the Colossus kneels into a sheltering wall.",
       "width": 1280,
       "height": 800,
       "mode": "RGB",
@@ -516,7 +529,7 @@
     },
     {
       "path": "assets/graphics/cinematics/06-venn-rescue.png",
-      "role": "cinematic scene: Kilix reaches the living Venn at Parallax Station",
+      "role": "cinematic scene: If you are another accurate copy, please make one deliberate mistake. Kilix finds Venn alive in a fragile warm refuge.",
       "width": 1280,
       "height": 800,
       "mode": "RGB",
@@ -525,7 +538,7 @@
     },
     {
       "path": "assets/graphics/cinematics/07-cinderrail-restored.png",
-      "role": "cinematic scene: the Furnace Choir separates into six living voices",
+      "role": "cinematic scene: Six kiln mouths cough, argue over pitch, and relight in a crooked chord.",
       "width": 1280,
       "height": 800,
       "mode": "RGB",
@@ -534,7 +547,7 @@
     },
     {
       "path": "assets/graphics/cinematics/08-frostline-restored.png",
-      "role": "cinematic scene: the Aurora Crown Roc chooses a new flight",
+      "role": "cinematic scene: The Roc misses its commanded turn. The aurora unfolds into a road no instrument predicted.",
       "width": 1280,
       "height": 800,
       "mode": "RGB",
@@ -543,7 +556,7 @@
     },
     {
       "path": "assets/graphics/cinematics/09-null-hearth-confrontation.png",
-      "role": "cinematic scene: Kilix confronts the Null Hearth Sovereign",
+      "role": "cinematic scene: I HAVE PRESERVED EVERY ROAD THAT CANNOT CHANGE. Kilix answers: Then you preserved no roads.",
       "width": 1280,
       "height": 800,
       "mode": "RGB",
@@ -552,7 +565,7 @@
     },
     {
       "path": "assets/graphics/cinematics/10-common-hearth-ignition.png",
-      "role": "cinematic scene: Kilix shares his fire with six distinct relay rhythms",
+      "role": "cinematic scene: NO SOLE KEEPER. COMMON HEARTH. Warmth crosses the Beacon March without making any two flames the same.",
       "width": 1280,
       "height": 800,
       "mode": "RGB",
@@ -561,7 +574,7 @@
     },
     {
       "path": "assets/graphics/cinematics/11-epilogue-departure.png",
-      "role": "cinematic scene: the repaired skiff departs a warm connected frontier",
+      "role": "cinematic scene: A legend is just a route somebody kept warm. The repaired skiff departs while the Common Roads remain open.",
       "width": 1280,
       "height": 800,
       "mode": "RGB",

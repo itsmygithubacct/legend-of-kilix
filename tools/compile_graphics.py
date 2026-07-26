@@ -127,67 +127,100 @@ CINEMATIC_SCENES = (
         "id": "opening-crash",
         "file": "01-opening-crash",
         "trigger_text_id": "intro.crash.01",
-        "story_beat": "Kilix crash-lands as the Hearthmarket beacon turns cold",
+        "story_beat": (
+            "The Beacon March kept six regions warm. One night, the central "
+            "beacon answered a command nobody gave. Its fire went blue."
+        ),
     },
     {
         "id": "cold-spark-vision",
         "file": "02-cold-spark-vision",
         "trigger_text_id": "coldspark.signal.01",
-        "story_beat": "the Echo Scanner reveals Venn's fragmented warning",
+        "story_beat": (
+            "HOLD STILL. I CAN SAVE IT. The copied voice has seams, and "
+            "Venn's unfinished warning points below the network."
+        ),
     },
     {
         "id": "sootbloom-restored",
         "file": "03-sootbloom-restored",
         "trigger_text_id": "boss.rootglass.defeat.01",
-        "story_beat": "the freed Rootglass Hart permits living paths to grow",
+        "story_beat": (
+            "The last glass antler breaks. New roots bend around the pieces "
+            "instead of copying them."
+        ),
     },
     {
         "id": "copperwash-restored",
         "file": "04-copperwash-restored",
         "trigger_text_id": "boss.tidecoil.defeat.01",
-        "story_beat": "the Tidecoil Leviathan restores two Delta currents",
+        "story_beat": (
+            "The Leviathan loosens. Two gates open at once, and the Delta "
+            "remembers how to turn."
+        ),
     },
     {
         "id": "glasswind-restored",
         "file": "05-glasswind-restored",
         "trigger_text_id": "boss.bellows.defeat.01",
-        "story_beat": "the Bellows Colossus settles into a sheltering windbreak",
+        "story_beat": (
+            "One great weight drops. Wind pours through unequal chambers, "
+            "and the Colossus kneels into a sheltering wall."
+        ),
     },
     {
         "id": "venn-rescue",
         "file": "06-venn-rescue",
         "trigger_text_id": "parallax.venn.01",
-        "story_beat": "Kilix reaches the living Venn at Parallax Station",
+        "story_beat": (
+            "If you are another accurate copy, please make one deliberate "
+            "mistake. Kilix finds Venn alive in a fragile warm refuge."
+        ),
     },
     {
         "id": "cinderrail-restored",
         "file": "07-cinderrail-restored",
         "trigger_text_id": "boss.choir.defeat.01",
-        "story_beat": "the Furnace Choir separates into six living voices",
+        "story_beat": (
+            "Six kiln mouths cough, argue over pitch, and relight in a "
+            "crooked chord."
+        ),
     },
     {
         "id": "frostline-restored",
         "file": "08-frostline-restored",
         "trigger_text_id": "boss.roc.defeat.01",
-        "story_beat": "the Aurora Crown Roc chooses a new flight",
+        "story_beat": (
+            "The Roc misses its commanded turn. The aurora unfolds into a "
+            "road no instrument predicted."
+        ),
     },
     {
         "id": "null-hearth-confrontation",
         "file": "09-null-hearth-confrontation",
         "trigger_text_id": "boss.sovereign.title",
-        "story_beat": "Kilix confronts the Null Hearth Sovereign",
+        "story_beat": (
+            "I HAVE PRESERVED EVERY ROAD THAT CANNOT CHANGE. Kilix answers: "
+            "Then you preserved no roads."
+        ),
     },
     {
         "id": "common-hearth-ignition",
         "file": "10-common-hearth-ignition",
         "trigger_text_id": "ending.kilix.01",
-        "story_beat": "Kilix shares his fire with six distinct relay rhythms",
+        "story_beat": (
+            "NO SOLE KEEPER. COMMON HEARTH. Warmth crosses the Beacon March "
+            "without making any two flames the same."
+        ),
     },
     {
         "id": "epilogue-departure",
         "file": "11-epilogue-departure",
         "trigger_text_id": "epilogue.rook.01",
-        "story_beat": "the repaired skiff departs a warm connected frontier",
+        "story_beat": (
+            "A legend is just a route somebody kept warm. The repaired skiff "
+            "departs while the Common Roads remain open."
+        ),
     },
 )
 
@@ -864,6 +897,24 @@ def write_manifest(
                 256,
             ),
             (
+                "echo-overworld",
+                "assets/graphics/tilesets/echo-overworld.png",
+                False,
+                8,
+                8,
+                256,
+                256,
+            ),
+            (
+                "interiors-lairs",
+                "assets/graphics/tilesets/interiors-lairs.png",
+                False,
+                8,
+                8,
+                256,
+                256,
+            ),
+            (
                 "world-props",
                 "assets/graphics/atlases/world-props.png",
                 True,
@@ -891,6 +942,15 @@ def write_manifest(
                 256,
             ),
             (
+                "bosses",
+                "assets/graphics/atlases/bosses.png",
+                True,
+                3,
+                2,
+                576,
+                384,
+            ),
+            (
                 "items",
                 "assets/graphics/atlases/items.png",
                 True,
@@ -907,6 +967,15 @@ def write_manifest(
                 6,
                 512,
                 384,
+            ),
+            (
+                "portraits",
+                "assets/graphics/portraits/dialogue-portraits.png",
+                True,
+                4,
+                3,
+                384,
+                288,
             ),
         )
     ]

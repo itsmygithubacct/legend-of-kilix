@@ -16,7 +16,7 @@
 #define LOK_ASSET_CACHE_LIMIT (32u * 1024u * 1024u)
 #define LOK_PLAYER_CELL 64
 #define LOK_DIRECTION_COUNT 4
-#define LOK_BITMAP_COUNT 3u
+#define LOK_BITMAP_COUNT 6u
 
 typedef struct lok_sprite_metrics {
     int left;
@@ -42,6 +42,7 @@ static const lok_asset_spec LOK_ASSET_SPECS[] = {
     {"world-props", 384u, 384u, 6u, 6u},
     {"npcs", 256u, 256u, 4u, 4u},
     {"enemies", 384u, 256u, 6u, 4u},
+    {"bosses", 576u, 384u, 3u, 2u},
     {"items", 256u, 192u, 8u, 6u},
     {"vfx", 512u, 384u, 8u, 6u},
     {"portraits", 384u, 288u, 4u, 3u}
@@ -266,7 +267,7 @@ bool lok_runtime_assets_load(lok_runtime_assets *assets, char *error,
 {
     kilix_asset_locator locator;
     kilix_asset_limits limits;
-    lok_rgba_asset *destinations[10];
+    lok_rgba_asset *destinations[11];
     char manifest_path[4096];
     kilix_asset_status status;
     size_t index;
@@ -283,9 +284,10 @@ bool lok_runtime_assets_load(lok_runtime_assets *assets, char *error,
     destinations[4] = &assets->world_props;
     destinations[5] = &assets->npcs;
     destinations[6] = &assets->enemies;
-    destinations[7] = &assets->items;
-    destinations[8] = &assets->vfx;
-    destinations[9] = &assets->portraits;
+    destinations[7] = &assets->bosses;
+    destinations[8] = &assets->items;
+    destinations[9] = &assets->vfx;
+    destinations[10] = &assets->portraits;
     kilix_asset_locator_init(&locator);
     locator.environment_variable = LOK_ASSET_ROOT_ENV;
     locator.source_root = ".";
@@ -342,6 +344,21 @@ bool lok_runtime_assets_load(lok_runtime_assets *assets, char *error,
             assets, &locator, &limits,
             "assets/graphics/maps/echo-world-map.png",
             512u, 352u, &assets->echo_map,
+            error, error_size) ||
+        !lok_bitmap_load(
+            assets, &locator, &limits,
+            "assets/graphics/backgrounds/minigames/ember-range.png",
+            512u, 352u, &assets->minigame_backgrounds[0],
+            error, error_size) ||
+        !lok_bitmap_load(
+            assets, &locator, &limits,
+            "assets/graphics/backgrounds/minigames/circuit-weave.png",
+            512u, 352u, &assets->minigame_backgrounds[1],
+            error, error_size) ||
+        !lok_bitmap_load(
+            assets, &locator, &limits,
+            "assets/graphics/backgrounds/minigames/relay-run.png",
+            512u, 352u, &assets->minigame_backgrounds[2],
             error, error_size)) {
         lok_runtime_assets_destroy(assets);
         return false;

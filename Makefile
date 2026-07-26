@@ -32,6 +32,8 @@ GRAPHICS_RUNTIME_INDEX := assets/graphics/runtime/index.json
 CINEMATIC_INDEX := assets/graphics/cinematics/index.json
 CONTENT_CATALOG := packaging/kilix-content.json
 WORLD_SOURCE := content/world.json
+WORLD_SLICE := content/vertical_slice.json
+CAMPAIGN_BUILDER := tools/build_campaign.py
 GENERATED_WORLD := src/generated_world.c
 
 CPPFLAGS += -D_DEFAULT_SOURCE -D_POSIX_C_SOURCE=200809L \
@@ -59,8 +61,9 @@ TEST_OBJECTS := $(BUILD_DIR)/tests/test_game.o $(BUILD_DIR)/game.o \
 	$(BUILD_DIR)/audio.o
 DEPENDENCIES := $(GAME_OBJECTS:.o=.d) $(TEST_OBJECTS:.o=.d)
 
-.PHONY: all audio clean graphics snapshot test test-deps verify-audio \
-	verify-catalog verify-graphics verify-world world
+.PHONY: all audio clean compiler-check graphics performance release \
+	release-audit sanitize snapshot test test-deps test-top-down \
+	verify-audio verify-catalog verify-graphics verify-world world
 
 all: $(BIN)
 
@@ -102,6 +105,9 @@ $(BUILD_DIR)/assets.o $(BUILD_DIR)/render.o: src/assets.h
 $(GRAPHICS_RUNTIME_INDEX) $(CINEMATIC_INDEX):
 	$(MAKE) graphics
 
+$(WORLD_SOURCE): $(WORLD_SLICE) $(CAMPAIGN_BUILDER)
+	$(PYTHON) $(CAMPAIGN_BUILDER) $(WORLD_SLICE) $(WORLD_SOURCE)
+
 $(GENERATED_WORLD): $(WORLD_SOURCE) tools/compile_world.py
 	$(PYTHON) tools/compile_world.py $(WORLD_SOURCE) $(GENERATED_WORLD)
 
@@ -113,6 +119,7 @@ test: $(BIN) $(TEST_BIN)
 	$(MAKE) verify-catalog
 	$(MAKE) verify-audio
 	$(MAKE) verify-graphics
+	$(MAKE) release-audit
 	tools/check-dependencies.sh
 	NM=$(NM) tools/verify-link.sh $(BIN)
 
@@ -136,11 +143,61 @@ verify-catalog:
 		-m kilix_game_tools validate-catalog $(CONTENT_CATALOG) $(BIN)
 
 world:
+	$(PYTHON) $(CAMPAIGN_BUILDER) $(WORLD_SLICE) $(WORLD_SOURCE)
 	$(PYTHON) tools/compile_world.py $(WORLD_SOURCE) $(GENERATED_WORLD)
 
 verify-world:
+	$(PYTHON) $(CAMPAIGN_BUILDER) --check \
+		$(WORLD_SLICE) $(WORLD_SOURCE)
 	$(PYTHON) tools/compile_world.py --check \
 		$(WORLD_SOURCE) $(GENERATED_WORLD)
+
+release-audit:
+	$(PYTHON) tools/release_audit.py
+
+performance: $(BIN)
+	./$(BIN) --performance-test
+
+sanitize:
+	$(MAKE) BUILD_DIR=build-sanitize \
+		BIN=build-sanitize/legend-of-kilix clean
+	$(MAKE) BUILD_DIR=build-sanitize \
+		BIN=build-sanitize/legend-of-kilix \
+		CFLAGS="-O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer" \
+		LDFLAGS="-fsanitize=address,undefined" \
+		build-sanitize/test-game build-sanitize/legend-of-kilix
+	ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 \
+		UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 \
+		build-sanitize/test-game
+	ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 \
+		UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 \
+		build-sanitize/legend-of-kilix --route-test
+	ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 \
+		UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 \
+		build-sanitize/legend-of-kilix --smoke-test
+	ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 \
+		UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 \
+		build-sanitize/legend-of-kilix --cinematic-test
+
+compiler-check:
+	$(MAKE) BUILD_DIR=build-clang \
+		BIN=build-clang/legend-of-kilix clean
+	$(MAKE) CC=clang BUILD_DIR=build-clang \
+		BIN=build-clang/legend-of-kilix \
+		CFLAGS="-O2 -g -Werror" \
+		build-clang/test-game build-clang/legend-of-kilix
+	build-clang/test-game
+
+release:
+	$(MAKE) test
+	$(MAKE) test-top-down
+	$(MAKE) sanitize
+	$(MAKE) compiler-check
+	$(MAKE) performance
+
+test-top-down:
+	$(MAKE) -C $(KILIX_TOP_DOWN_ROOT) \
+		SOFT_RASTER_DIR="$(SOFT_RASTER_DIR)" test
 
 test-deps:
 	$(MAKE) -C $(KILIX_GAME_KIT_ROOT) test
@@ -156,7 +213,7 @@ test-deps:
 
 snapshot: $(BIN)
 	@mkdir -p $(BUILD_DIR)
-	./$(BIN) --snapshot $(BUILD_DIR)/skeleton.ppm
+	./$(BIN) --snapshot $(BUILD_DIR)/campaign.ppm
 
 clean:
 	rm -rf $(BUILD_DIR) $(BIN)

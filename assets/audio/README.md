@@ -27,9 +27,8 @@ The bank covers:
   plus defeat and victory stings.
 
 The score uses an original rising Kilix spark motif that is reharmonized and
-re-orchestrated by scene. It contains no quoted commercial melody. Reference
-Only the inputs enumerated in the production provenance ledger are generation
-inputs.
+re-orchestrated by scene. It contains no quoted commercial melody. Only the
+inputs enumerated in the production provenance ledger are generation inputs.
 
 ## Runtime contract
 
@@ -38,6 +37,8 @@ relative WAV paths plus mixer-ready bus, gain, priority, concurrency, cooldown,
 and looping metadata. Each artifact also records its source providers,
 generator cue names, stable-v2 seeds, render options, checksum, duration, peak,
 RMS, exact recording sources, and—where applicable—measured seam metrics.
+The game maps 47 semantic runtime cues to 108 of these mastered variations;
+the larger bank remains available for future event-specific mappings.
 
 The intended runtime flow is:
 

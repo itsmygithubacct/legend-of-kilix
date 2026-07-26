@@ -6,7 +6,7 @@
       "label": "Legend of Kilix",
       "kind": "game",
       "icon": "",
-      "description": "An original firekitten top-down action adventure.",
+      "description": "A complete firekitten action adventure across Hearthside and its Echo.",
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/legend-of-kilix",

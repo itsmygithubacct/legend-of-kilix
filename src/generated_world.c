@@ -2,7 +2,7 @@
 #include "generated_world.h"
 
 static const lok_world_exit lok_room_0_exits[] = {
-    {LOK_WORLD_EAST, 1u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE},
+    {LOK_WORLD_EAST, 1u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 91u, false},
 };
 
 static const lok_world_pickup lok_room_0_pickups[] = {
@@ -10,13 +10,13 @@ static const lok_world_pickup lok_room_0_pickups[] = {
 };
 
 static const lok_world_exit lok_room_1_exits[] = {
-    {LOK_WORLD_WEST, 0u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE},
-    {LOK_WORLD_EAST, 2u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE},
+    {LOK_WORLD_WEST, 0u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 91u, false},
+    {LOK_WORLD_EAST, 2u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 155u, false},
 };
 
 static const lok_world_enemy_spawn lok_room_1_enemies[] = {
-    {"cold-wisp", 192.0f, 128.0f, 2, 2, true, false},
-    {"root-skipper", 352.0f, 224.0f, 2, 0, false, false},
+    {"cold-wisp", 192.0f, 128.0f, 2, 2, -1, true, false},
+    {"root-skipper", 352.0f, 224.0f, 2, 0, -1, false, false},
 };
 
 static const lok_world_pickup lok_room_1_pickups[] = {
@@ -24,10 +24,10 @@ static const lok_world_pickup lok_room_1_pickups[] = {
 };
 
 static const lok_world_exit lok_room_2_exits[] = {
-    {LOK_WORLD_WEST, 1u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE},
-    {LOK_WORLD_EAST, 3u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE},
-    {LOK_WORLD_NORTH, 5u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE},
-    {LOK_WORLD_SOUTH, 6u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE},
+    {LOK_WORLD_WEST, 1u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 155u, false},
+    {LOK_WORLD_EAST, 3u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 154u, false},
+    {LOK_WORLD_NORTH, 5u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 151u, false},
+    {LOK_WORLD_SOUTH, 6u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 173u, false},
 };
 
 static const lok_world_npc_spawn lok_room_2_npcs[] = {
@@ -35,12 +35,12 @@ static const lok_world_npc_spawn lok_room_2_npcs[] = {
 };
 
 static const lok_world_exit lok_room_3_exits[] = {
-    {LOK_WORLD_WEST, 2u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE},
-    {LOK_WORLD_EAST, 4u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE},
+    {LOK_WORLD_WEST, 2u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 154u, false},
+    {LOK_WORLD_EAST, 4u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 71u, false},
 };
 
 static const lok_world_enemy_spawn lok_room_3_enemies[] = {
-    {"brass-shell", 288.0f, 176.0f, 3, 4, false, false},
+    {"brass-shell", 288.0f, 176.0f, 3, 4, -1, false, false},
 };
 
 static const lok_world_pickup lok_room_3_pickups[] = {
@@ -48,13 +48,13 @@ static const lok_world_pickup lok_room_3_pickups[] = {
 };
 
 static const lok_world_exit lok_room_4_exits[] = {
-    {LOK_WORLD_WEST, 3u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE},
-    {LOK_WORLD_NORTH, 7u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE},
+    {LOK_WORLD_WEST, 3u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 71u, false},
+    {LOK_WORLD_NORTH, 7u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 70u, false},
 };
 
 static const lok_world_enemy_spawn lok_room_4_enemies[] = {
-    {"cold-wisp", 208.0f, 144.0f, 2, 2, true, false},
-    {"brass-shell", 352.0f, 224.0f, 3, 4, false, false},
+    {"cold-wisp", 208.0f, 144.0f, 2, 2, -1, true, false},
+    {"brass-shell", 352.0f, 224.0f, 3, 4, -1, false, false},
 };
 
 static const lok_world_pickup lok_room_4_pickups[] = {
@@ -62,11 +62,12 @@ static const lok_world_pickup lok_room_4_pickups[] = {
 };
 
 static const lok_world_exit lok_room_5_exits[] = {
-    {LOK_WORLD_SOUTH, 2u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE},
+    {LOK_WORLD_SOUTH, 2u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 151u, false},
+    {LOK_WORLD_EAST, 15u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 26u, false},
 };
 
 static const lok_world_enemy_spawn lok_room_5_enemies[] = {
-    {"root-skipper", 352.0f, 176.0f, 2, 0, false, false},
+    {"root-skipper", 352.0f, 176.0f, 2, 0, -1, false, false},
 };
 
 static const lok_world_npc_spawn lok_room_5_npcs[] = {
@@ -74,7 +75,7 @@ static const lok_world_npc_spawn lok_room_5_npcs[] = {
 };
 
 static const lok_world_exit lok_room_6_exits[] = {
-    {LOK_WORLD_NORTH, 2u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE},
+    {LOK_WORLD_NORTH, 2u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 173u, false},
 };
 
 static const lok_world_npc_spawn lok_room_6_npcs[] = {
@@ -84,12 +85,12 @@ static const lok_world_npc_spawn lok_room_6_npcs[] = {
 };
 
 static const lok_world_exit lok_room_7_exits[] = {
-    {LOK_WORLD_SOUTH, 4u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE},
-    {LOK_WORLD_NORTH, 8u, 256.0f, 304.0f, LOK_WORLD_FLAG_ECHO_SCANNER},
+    {LOK_WORLD_SOUTH, 4u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 70u, false},
+    {LOK_WORLD_NORTH, 8u, 256.0f, 304.0f, (uint64_t)LOK_WORLD_FLAG_ECHO_SCANNER, 72u, false},
 };
 
 static const lok_world_enemy_spawn lok_room_7_enemies[] = {
-    {"cold-wisp", 336.0f, 160.0f, 2, 2, true, false},
+    {"cold-wisp", 336.0f, 160.0f, 2, 2, -1, true, false},
 };
 
 static const lok_world_pickup lok_room_7_pickups[] = {
@@ -97,22 +98,22 @@ static const lok_world_pickup lok_room_7_pickups[] = {
 };
 
 static const lok_world_exit lok_room_8_exits[] = {
-    {LOK_WORLD_SOUTH, 7u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE},
-    {LOK_WORLD_EAST, 9u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE},
+    {LOK_WORLD_SOUTH, 7u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 72u, false},
+    {LOK_WORLD_EAST, 9u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 74u, false},
 };
 
 static const lok_world_enemy_spawn lok_room_8_enemies[] = {
-    {"root-skipper", 304.0f, 176.0f, 2, 0, false, false},
+    {"root-skipper", 304.0f, 176.0f, 2, 0, -1, false, false},
 };
 
 static const lok_world_exit lok_room_9_exits[] = {
-    {LOK_WORLD_WEST, 8u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE},
-    {LOK_WORLD_EAST, 10u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE},
+    {LOK_WORLD_WEST, 8u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 74u, false},
+    {LOK_WORLD_EAST, 10u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 77u, false},
 };
 
 static const lok_world_enemy_spawn lok_room_9_enemies[] = {
-    {"cold-wisp", 192.0f, 128.0f, 2, 2, true, false},
-    {"root-skipper", 336.0f, 224.0f, 2, 0, false, false},
+    {"cold-wisp", 192.0f, 128.0f, 2, 2, -1, true, false},
+    {"root-skipper", 336.0f, 224.0f, 2, 0, -1, false, false},
 };
 
 static const lok_world_pickup lok_room_9_pickups[] = {
@@ -120,21 +121,21 @@ static const lok_world_pickup lok_room_9_pickups[] = {
 };
 
 static const lok_world_exit lok_room_10_exits[] = {
-    {LOK_WORLD_WEST, 9u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE},
-    {LOK_WORLD_SOUTH, 11u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE},
+    {LOK_WORLD_WEST, 9u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 77u, false},
+    {LOK_WORLD_SOUTH, 11u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 75u, false},
 };
 
 static const lok_world_enemy_spawn lok_room_10_enemies[] = {
-    {"brass-shell", 256.0f, 176.0f, 3, 4, false, false},
+    {"brass-shell", 256.0f, 176.0f, 3, 4, -1, false, false},
 };
 
 static const lok_world_exit lok_room_11_exits[] = {
-    {LOK_WORLD_NORTH, 10u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE},
-    {LOK_WORLD_EAST, 12u, 48.0f, 176.0f, LOK_WORLD_FLAG_CIRCUIT_KEY},
+    {LOK_WORLD_NORTH, 10u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 75u, false},
+    {LOK_WORLD_EAST, 12u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 76u, true},
 };
 
 static const lok_world_enemy_spawn lok_room_11_enemies[] = {
-    {"cold-wisp", 176.0f, 144.0f, 2, 2, true, false},
+    {"cold-wisp", 176.0f, 144.0f, 2, 2, -1, true, false},
 };
 
 static const lok_world_pickup lok_room_11_pickups[] = {
@@ -142,13 +143,13 @@ static const lok_world_pickup lok_room_11_pickups[] = {
 };
 
 static const lok_world_exit lok_room_12_exits[] = {
-    {LOK_WORLD_WEST, 11u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE},
-    {LOK_WORLD_NORTH, 13u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE},
+    {LOK_WORLD_WEST, 11u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 76u, true},
+    {LOK_WORLD_NORTH, 13u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 78u, false},
 };
 
 static const lok_world_enemy_spawn lok_room_12_enemies[] = {
-    {"root-skipper", 176.0f, 176.0f, 2, 0, false, false},
-    {"brass-shell", 352.0f, 176.0f, 3, 4, false, false},
+    {"root-skipper", 176.0f, 176.0f, 2, 0, -1, false, false},
+    {"brass-shell", 352.0f, 176.0f, 3, 4, -1, false, false},
 };
 
 static const lok_world_pickup lok_room_12_pickups[] = {
@@ -156,20 +157,2087 @@ static const lok_world_pickup lok_room_12_pickups[] = {
 };
 
 static const lok_world_exit lok_room_13_exits[] = {
-    {LOK_WORLD_SOUTH, 12u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE},
-    {LOK_WORLD_WEST, 14u, 464.0f, 176.0f, LOK_WORLD_FLAG_COLD_SPARK_CLEARED},
+    {LOK_WORLD_SOUTH, 12u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 78u, false},
+    {LOK_WORLD_WEST, 14u, 464.0f, 176.0f, (uint64_t)LOK_WORLD_FLAG_COLD_SPARK_CLEARED, 73u, false},
 };
 
 static const lok_world_enemy_spawn lok_room_13_enemies[] = {
-    {"signal-knot", 256.0f, 144.0f, 8, 24, true, true},
+    {"signal-knot", 256.0f, 144.0f, 8, 17, -1, true, true},
 };
 
 static const lok_world_exit lok_room_14_exits[] = {
-    {LOK_WORLD_EAST, 13u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE},
+    {LOK_WORLD_EAST, 13u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 73u, false},
 };
 
 static const lok_world_pickup lok_room_14_pickups[] = {
     {"venn-emitter", LOK_PICKUP_BEAM_EMITTER, 256.0f, 160.0f, 8u},
+};
+
+static const lok_world_exit lok_room_15_exits[] = {
+    {LOK_WORLD_WEST, 5u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 26u, false},
+    {LOK_WORLD_EAST, 16u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 28u, false},
+    {LOK_WORLD_NORTH, 20u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 27u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_15_enemies[] = {
+    {"ash-hopper", 176.0f, 136.0f, 2, 0, -1, false, false},
+};
+
+static const lok_world_exit lok_room_16_exits[] = {
+    {LOK_WORLD_WEST, 15u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 28u, false},
+    {LOK_WORLD_EAST, 17u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 60u, false},
+    {LOK_WORLD_SOUTH, 145u, 256.0f, 48.0f, (uint64_t)LOK_WORLD_FLAG_ECHO_SCANNER, 212u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_16_enemies[] = {
+    {"soot-sprig", 176.0f, 136.0f, 3, 1, -1, false, false},
+};
+
+static const lok_world_pickup lok_room_16_pickups[] = {
+    {"skiff-ridge-sparks", LOK_PICKUP_SPARKS, 368.0f, 112.0f, 9u},
+};
+
+static const lok_world_exit lok_room_17_exits[] = {
+    {LOK_WORLD_WEST, 16u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 60u, false},
+    {LOK_WORLD_EAST, 18u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 59u, false},
+    {LOK_WORLD_SOUTH, 146u, 256.0f, 48.0f, (uint64_t)LOK_WORLD_FLAG_CINDER_CHARGES, 58u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_17_enemies[] = {
+    {"relay-wisp", 176.0f, 136.0f, 4, 2, -1, true, false},
+    {"rail-tick", 336.0f, 216.0f, 2, 9, -1, false, false},
+};
+
+static const lok_world_exit lok_room_18_exits[] = {
+    {LOK_WORLD_WEST, 17u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 59u, false},
+    {LOK_WORLD_EAST, 19u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 179u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_18_enemies[] = {
+    {"copperjaw-crab", 176.0f, 136.0f, 2, 3, -1, false, false},
+};
+
+static const lok_world_pickup lok_room_18_pickups[] = {
+    {"kilnward-road-charge", LOK_PICKUP_CHARGE, 128.0f, 112.0f, 10u},
+};
+
+static const lok_world_exit lok_room_19_exits[] = {
+    {LOK_WORLD_WEST, 18u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 179u, false},
+    {LOK_WORLD_EAST, 20u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 153u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_19_enemies[] = {
+    {"pump-leech", 176.0f, 136.0f, 3, 4, -1, false, false},
+};
+
+static const lok_world_exit lok_room_20_exits[] = {
+    {LOK_WORLD_WEST, 19u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 153u, false},
+    {LOK_WORLD_EAST, 21u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 152u, false},
+    {LOK_WORLD_SOUTH, 15u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 27u, false},
+    {LOK_WORLD_NORTH, 147u, 256.0f, 304.0f, (uint64_t)LOK_WORLD_FLAG_MAGLINE, 5u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_20_enemies[] = {
+    {"current-skater", 176.0f, 136.0f, 4, 5, -1, true, false},
+};
+
+static const lok_world_exit lok_room_21_exits[] = {
+    {LOK_WORLD_WEST, 20u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 152u, false},
+    {LOK_WORLD_EAST, 22u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 6u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_21_enemies[] = {
+    {"glasswing-kite", 176.0f, 136.0f, 2, 6, -1, true, false},
+    {"aurora-moth", 336.0f, 216.0f, 3, 13, -1, true, false},
+};
+
+static const lok_world_pickup lok_room_21_pickups[] = {
+    {"old-switchyard-sparks", LOK_PICKUP_SPARKS, 368.0f, 112.0f, 11u},
+};
+
+static const lok_world_exit lok_room_22_exits[] = {
+    {LOK_WORLD_WEST, 21u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 6u, false},
+    {LOK_WORLD_EAST, 23u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 7u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_22_enemies[] = {
+    {"shard-roller", 176.0f, 136.0f, 3, 7, -1, false, false},
+};
+
+static const lok_world_exit lok_room_23_exits[] = {
+    {LOK_WORLD_WEST, 22u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 7u, false},
+    {LOK_WORLD_EAST, 24u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 84u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_23_enemies[] = {
+    {"bellows-bat", 176.0f, 136.0f, 4, 8, -1, true, false},
+};
+
+static const lok_world_exit lok_room_24_exits[] = {
+    {LOK_WORLD_WEST, 23u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 84u, false},
+    {LOK_WORLD_EAST, 25u, 48.0f, 176.0f, (uint64_t)LOK_WORLD_FLAG_COLD_SPARK_CLEARED | (uint64_t)LOK_WORLD_FLAG_BEAM_EMITTER, 86u, false},
+    {LOK_WORLD_SOUTH, 95u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 85u, false},
+    {LOK_WORLD_NORTH, 203u, 256.0f, 304.0f, (uint64_t)LOK_WORLD_FLAG_RAIL_CORE | (uint64_t)LOK_WORLD_FLAG_CROWN_CORE | (uint64_t)LOK_WORLD_FLAG_PHASE_DIAL, 83u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_24_enemies[] = {
+    {"briar-bulwark", 272.0f, 176.0f, 7, 18, -1, false, false},
+};
+
+static const lok_world_exit lok_room_25_exits[] = {
+    {LOK_WORLD_WEST, 24u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 86u, false},
+    {LOK_WORLD_EAST, 26u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 172u, false},
+    {LOK_WORLD_SOUTH, 32u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 54u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_25_enemies[] = {
+    {"copperjaw-crab", 176.0f, 136.0f, 2, 3, -1, false, false},
+};
+
+static const lok_world_exit lok_room_26_exits[] = {
+    {LOK_WORLD_WEST, 25u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 172u, false},
+    {LOK_WORLD_EAST, 27u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 171u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_26_enemies[] = {
+    {"pump-leech", 176.0f, 136.0f, 3, 4, -1, false, false},
+};
+
+static const lok_world_pickup lok_room_26_pickups[] = {
+    {"glowroot-path-sparks", LOK_PICKUP_SPARKS, 368.0f, 112.0f, 12u},
+};
+
+static const lok_world_exit lok_room_27_exits[] = {
+    {LOK_WORLD_WEST, 26u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 171u, false},
+    {LOK_WORLD_EAST, 28u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 181u, false},
+    {LOK_WORLD_SOUTH, 148u, 256.0f, 48.0f, (uint64_t)LOK_WORLD_FLAG_ECHO_SCANNER, 190u, false},
+};
+
+static const lok_world_npc_spawn lok_room_27_npcs[] = {
+    {"mallow-rootkeeper", 128.0f, 208.0f, 5},
+    {"toma-mosswire", 256.0f, 208.0f, 6},
+    {"purl-mosswire", 384.0f, 208.0f, 3},
+};
+
+static const lok_world_exit lok_room_28_exits[] = {
+    {LOK_WORLD_WEST, 27u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 181u, false},
+    {LOK_WORLD_EAST, 29u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 48u, false},
+    {LOK_WORLD_SOUTH, 149u, 256.0f, 48.0f, (uint64_t)LOK_WORLD_FLAG_CINDER_CHARGES, 170u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_28_enemies[] = {
+    {"glasswing-kite", 176.0f, 136.0f, 2, 6, -1, true, false},
+};
+
+static const lok_world_pickup lok_room_28_pickups[] = {
+    {"lanterncap-grove-charge", LOK_PICKUP_CHARGE, 128.0f, 112.0f, 13u},
+};
+
+static const lok_world_exit lok_room_29_exits[] = {
+    {LOK_WORLD_WEST, 28u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 48u, false},
+    {LOK_WORLD_EAST, 30u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 49u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_29_enemies[] = {
+    {"shard-roller", 176.0f, 136.0f, 3, 7, -1, false, false},
+};
+
+static const lok_world_exit lok_room_30_exits[] = {
+    {LOK_WORLD_WEST, 29u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 49u, false},
+    {LOK_WORLD_EAST, 31u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 199u, false},
+    {LOK_WORLD_NORTH, 163u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 206u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_30_enemies[] = {
+    {"bellows-bat", 176.0f, 136.0f, 4, 8, -1, true, false},
+};
+
+static const lok_world_exit lok_room_31_exits[] = {
+    {LOK_WORLD_WEST, 30u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 199u, false},
+    {LOK_WORLD_EAST, 32u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 53u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_31_enemies[] = {
+    {"rail-tick", 176.0f, 136.0f, 2, 9, -1, false, false},
+    {"null-eye", 336.0f, 216.0f, 3, 16, -1, true, false},
+};
+
+static const lok_world_pickup lok_room_31_pickups[] = {
+    {"pollen-viaduct-sparks", LOK_PICKUP_SPARKS, 368.0f, 112.0f, 14u},
+};
+
+static const lok_world_exit lok_room_32_exits[] = {
+    {LOK_WORLD_WEST, 31u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 53u, false},
+    {LOK_WORLD_EAST, 33u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 55u, false},
+    {LOK_WORLD_NORTH, 25u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 54u, false},
+    {LOK_WORLD_SOUTH, 74u, 256.0f, 48.0f, (uint64_t)LOK_WORLD_FLAG_PHASE_DIAL | (uint64_t)LOK_WORLD_FLAG_LEAF_SIGIL, 52u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_32_enemies[] = {
+    {"kiln-hound", 176.0f, 136.0f, 3, 10, -1, false, false},
+};
+
+static const lok_world_exit lok_room_33_exits[] = {
+    {LOK_WORLD_WEST, 32u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 55u, false},
+    {LOK_WORLD_EAST, 34u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 1u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_33_enemies[] = {
+    {"cinder-carriage", 176.0f, 136.0f, 4, 11, -1, true, false},
+};
+
+static const lok_world_exit lok_room_34_exits[] = {
+    {LOK_WORLD_WEST, 33u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 1u, false},
+    {LOK_WORLD_EAST, 35u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 0u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_34_enemies[] = {
+    {"delta-coilguard", 272.0f, 176.0f, 8, 19, -1, true, false},
+};
+
+static const lok_world_exit lok_room_35_exits[] = {
+    {LOK_WORLD_WEST, 34u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 0u, false},
+    {LOK_WORLD_EAST, 36u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 50u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_35_enemies[] = {
+    {"aurora-moth", 176.0f, 136.0f, 3, 13, -1, true, false},
+    {"relay-wisp", 336.0f, 216.0f, 4, 2, -1, true, false},
+};
+
+static const lok_world_pickup lok_room_35_pickups[] = {
+    {"hollow-trunk-road-charge", LOK_PICKUP_CHARGE, 128.0f, 112.0f, 15u},
+};
+
+static const lok_world_exit lok_room_36_exits[] = {
+    {LOK_WORLD_WEST, 35u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 50u, false},
+    {LOK_WORLD_EAST, 37u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 51u, false},
+    {LOK_WORLD_SOUTH, 150u, 256.0f, 48.0f, (uint64_t)LOK_WORLD_FLAG_FORGE_PAWS, 47u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_36_enemies[] = {
+    {"blackfrost-ram", 176.0f, 136.0f, 4, 14, -1, false, false},
+};
+
+static const lok_world_pickup lok_room_36_pickups[] = {
+    {"brittle-bark-gate-sparks", LOK_PICKUP_SPARKS, 368.0f, 112.0f, 16u},
+};
+
+static const lok_world_exit lok_room_37_exits[] = {
+    {LOK_WORLD_WEST, 36u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 51u, false},
+    {LOK_WORLD_EAST, 38u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 182u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_37_enemies[] = {
+    {"echo-husk", 176.0f, 136.0f, 2, 15, -1, false, false},
+};
+
+static const lok_world_exit lok_room_38_exits[] = {
+    {LOK_WORLD_WEST, 37u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 182u, false},
+    {LOK_WORLD_EAST, 39u, 48.0f, 176.0f, (uint64_t)LOK_WORLD_FLAG_LEAF_SIGIL | (uint64_t)LOK_WORLD_FLAG_CINDER_CHARGES, 98u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_38_enemies[] = {
+    {"null-eye", 176.0f, 136.0f, 3, 16, -1, true, false},
+};
+
+static const lok_world_exit lok_room_39_exits[] = {
+    {LOK_WORLD_WEST, 38u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 98u, false},
+    {LOK_WORLD_EAST, 40u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 100u, false},
+    {LOK_WORLD_NORTH, 46u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 99u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_39_enemies[] = {
+    {"glasswing-kite", 176.0f, 136.0f, 2, 6, -1, true, false},
+};
+
+static const lok_world_exit lok_room_40_exits[] = {
+    {LOK_WORLD_WEST, 39u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 100u, false},
+    {LOK_WORLD_EAST, 41u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 69u, false},
+    {LOK_WORLD_SOUTH, 153u, 256.0f, 48.0f, (uint64_t)LOK_WORLD_FLAG_MAGLINE, 201u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_40_enemies[] = {
+    {"shard-roller", 176.0f, 136.0f, 3, 7, -1, false, false},
+};
+
+static const lok_world_pickup lok_room_40_pickups[] = {
+    {"reedwire-bank-sparks", LOK_PICKUP_SPARKS, 368.0f, 112.0f, 17u},
+};
+
+static const lok_world_exit lok_room_41_exits[] = {
+    {LOK_WORLD_WEST, 40u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 69u, false},
+    {LOK_WORLD_EAST, 42u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 68u, false},
+    {LOK_WORLD_SOUTH, 151u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 67u, false},
+};
+
+static const lok_world_npc_spawn lok_room_41_npcs[] = {
+    {"nema-coil", 128.0f, 208.0f, 7},
+    {"saffi-weaver", 256.0f, 208.0f, 9},
+    {"purl-coilport", 384.0f, 208.0f, 3},
+};
+
+static const lok_world_exit lok_room_42_exits[] = {
+    {LOK_WORLD_WEST, 41u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 68u, false},
+    {LOK_WORLD_EAST, 43u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 200u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_42_enemies[] = {
+    {"rail-tick", 176.0f, 136.0f, 2, 9, -1, false, false},
+};
+
+static const lok_world_pickup lok_room_42_pickups[] = {
+    {"pumpwheel-lane-charge", LOK_PICKUP_CHARGE, 128.0f, 112.0f, 18u},
+};
+
+static const lok_world_exit lok_room_43_exits[] = {
+    {LOK_WORLD_WEST, 42u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 200u, false},
+    {LOK_WORLD_EAST, 44u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 224u, false},
+    {LOK_WORLD_NORTH, 82u, 256.0f, 304.0f, (uint64_t)LOK_WORLD_FLAG_MAGLINE | (uint64_t)LOK_WORLD_FLAG_ARCSTEP_SOLES, 214u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_43_enemies[] = {
+    {"kiln-hound", 176.0f, 136.0f, 3, 10, -1, false, false},
+};
+
+static const lok_world_exit lok_room_44_exits[] = {
+    {LOK_WORLD_WEST, 43u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 224u, false},
+    {LOK_WORLD_EAST, 45u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 90u, false},
+    {LOK_WORLD_NORTH, 171u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 219u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_44_enemies[] = {
+    {"cinder-carriage", 176.0f, 136.0f, 4, 11, -1, true, false},
+};
+
+static const lok_world_exit lok_room_45_exits[] = {
+    {LOK_WORLD_WEST, 44u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 90u, false},
+    {LOK_WORLD_EAST, 46u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 89u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_45_enemies[] = {
+    {"frost-siphon", 176.0f, 136.0f, 2, 12, -1, true, false},
+    {"soot-sprig", 336.0f, 216.0f, 3, 1, -1, false, false},
+};
+
+static const lok_world_pickup lok_room_45_pickups[] = {
+    {"copperjaw-marsh-sparks", LOK_PICKUP_SPARKS, 368.0f, 112.0f, 19u},
+};
+
+static const lok_world_exit lok_room_46_exits[] = {
+    {LOK_WORLD_WEST, 45u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 89u, false},
+    {LOK_WORLD_EAST, 47u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 88u, false},
+    {LOK_WORLD_SOUTH, 39u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 99u, false},
+    {LOK_WORLD_NORTH, 152u, 256.0f, 304.0f, (uint64_t)LOK_WORLD_FLAG_CURRENT_PROOF, 101u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_46_enemies[] = {
+    {"aurora-moth", 176.0f, 136.0f, 3, 13, -1, true, false},
+};
+
+static const lok_world_exit lok_room_47_exits[] = {
+    {LOK_WORLD_WEST, 46u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 88u, false},
+    {LOK_WORLD_EAST, 48u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 87u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_47_enemies[] = {
+    {"blackfrost-ram", 176.0f, 136.0f, 4, 14, -1, false, false},
+};
+
+static const lok_world_exit lok_room_48_exits[] = {
+    {LOK_WORLD_WEST, 47u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 87u, false},
+    {LOK_WORLD_EAST, 49u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 46u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_48_enemies[] = {
+    {"mesa-prismback", 272.0f, 176.0f, 9, 20, -1, false, false},
+};
+
+static const lok_world_exit lok_room_49_exits[] = {
+    {LOK_WORLD_WEST, 48u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 46u, false},
+    {LOK_WORLD_EAST, 50u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 45u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_49_enemies[] = {
+    {"null-eye", 176.0f, 136.0f, 3, 16, -1, true, false},
+    {"current-skater", 336.0f, 216.0f, 4, 5, -1, true, false},
+};
+
+static const lok_world_pickup lok_room_49_pickups[] = {
+    {"brass-reed-field-charge", LOK_PICKUP_CHARGE, 128.0f, 112.0f, 20u},
+};
+
+static const lok_world_exit lok_room_50_exits[] = {
+    {LOK_WORLD_WEST, 49u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 45u, false},
+    {LOK_WORLD_EAST, 51u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 96u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_50_enemies[] = {
+    {"signal-mimic", 176.0f, 136.0f, 4, 17, -1, true, false},
+};
+
+static const lok_world_pickup lok_room_50_pickups[] = {
+    {"current-garden-sparks", LOK_PICKUP_SPARKS, 368.0f, 112.0f, 21u},
+};
+
+static const lok_world_exit lok_room_51_exits[] = {
+    {LOK_WORLD_WEST, 50u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 96u, false},
+    {LOK_WORLD_EAST, 52u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 97u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_51_enemies[] = {
+    {"ash-hopper", 176.0f, 136.0f, 2, 0, -1, false, false},
+};
+
+static const lok_world_exit lok_room_52_exits[] = {
+    {LOK_WORLD_WEST, 51u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 97u, false},
+    {LOK_WORLD_EAST, 53u, 48.0f, 176.0f, (uint64_t)LOK_WORLD_FLAG_WAVE_SIGIL | (uint64_t)LOK_WORLD_FLAG_MAGLINE, 189u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_52_enemies[] = {
+    {"soot-sprig", 176.0f, 136.0f, 3, 1, -1, false, false},
+};
+
+static const lok_world_exit lok_room_53_exits[] = {
+    {LOK_WORLD_WEST, 52u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 189u, false},
+    {LOK_WORLD_EAST, 54u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 188u, false},
+    {LOK_WORLD_NORTH, 60u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 183u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_53_enemies[] = {
+    {"rail-tick", 176.0f, 136.0f, 2, 9, -1, false, false},
+};
+
+static const lok_world_exit lok_room_54_exits[] = {
+    {LOK_WORLD_WEST, 53u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 188u, false},
+    {LOK_WORLD_EAST, 55u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 42u, false},
+    {LOK_WORLD_SOUTH, 155u, 256.0f, 48.0f, (uint64_t)LOK_WORLD_FLAG_FORGE_PAWS, 211u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_54_enemies[] = {
+    {"kiln-hound", 176.0f, 136.0f, 3, 10, -1, false, false},
+};
+
+static const lok_world_pickup lok_room_54_pickups[] = {
+    {"shardstep-terrace-sparks", LOK_PICKUP_SPARKS, 368.0f, 112.0f, 22u},
+};
+
+static const lok_world_exit lok_room_55_exits[] = {
+    {LOK_WORLD_WEST, 54u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 42u, false},
+    {LOK_WORLD_EAST, 56u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 40u, false},
+    {LOK_WORLD_SOUTH, 154u, 256.0f, 48.0f, (uint64_t)LOK_WORLD_FLAG_ECHO_SCANNER, 41u, false},
+};
+
+static const lok_world_npc_spawn lok_room_55_npcs[] = {
+    {"professor-orris", 128.0f, 208.0f, 10},
+    {"dovo-bellows", 256.0f, 208.0f, 11},
+    {"purl-bellows", 384.0f, 208.0f, 3},
+};
+
+static const lok_world_exit lok_room_56_exits[] = {
+    {LOK_WORLD_WEST, 55u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 40u, false},
+    {LOK_WORLD_EAST, 57u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 180u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_56_enemies[] = {
+    {"frost-siphon", 176.0f, 136.0f, 2, 12, -1, true, false},
+};
+
+static const lok_world_pickup lok_room_56_pickups[] = {
+    {"kitewind-span-charge", LOK_PICKUP_CHARGE, 128.0f, 112.0f, 23u},
+};
+
+static const lok_world_exit lok_room_57_exits[] = {
+    {LOK_WORLD_WEST, 56u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 180u, false},
+    {LOK_WORLD_EAST, 58u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 39u, false},
+    {LOK_WORLD_NORTH, 68u, 256.0f, 304.0f, (uint64_t)LOK_WORLD_FLAG_FORGE_PAWS | (uint64_t)LOK_WORLD_FLAG_PHASE_DIAL, 213u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_57_enemies[] = {
+    {"aurora-moth", 176.0f, 136.0f, 3, 13, -1, true, false},
+};
+
+static const lok_world_exit lok_room_58_exits[] = {
+    {LOK_WORLD_WEST, 57u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 39u, false},
+    {LOK_WORLD_EAST, 59u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 38u, false},
+    {LOK_WORLD_NORTH, 179u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 33u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_58_enemies[] = {
+    {"blackfrost-ram", 176.0f, 136.0f, 4, 14, -1, false, false},
+};
+
+static const lok_world_exit lok_room_59_exits[] = {
+    {LOK_WORLD_WEST, 58u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 38u, false},
+    {LOK_WORLD_EAST, 60u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 185u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_59_enemies[] = {
+    {"echo-husk", 176.0f, 136.0f, 2, 15, -1, false, false},
+    {"pump-leech", 336.0f, 216.0f, 3, 4, -1, false, false},
+};
+
+static const lok_world_pickup lok_room_59_pickups[] = {
+    {"sunshard-vista-sparks", LOK_PICKUP_SPARKS, 368.0f, 112.0f, 24u},
+};
+
+static const lok_world_exit lok_room_60_exits[] = {
+    {LOK_WORLD_WEST, 59u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 185u, false},
+    {LOK_WORLD_EAST, 61u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 184u, false},
+    {LOK_WORLD_SOUTH, 53u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 183u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_60_enemies[] = {
+    {"null-eye", 176.0f, 136.0f, 3, 16, -1, true, false},
+};
+
+static const lok_world_exit lok_room_61_exits[] = {
+    {LOK_WORLD_WEST, 60u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 184u, false},
+    {LOK_WORLD_EAST, 62u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 81u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_61_enemies[] = {
+    {"signal-mimic", 176.0f, 136.0f, 4, 17, -1, true, false},
+};
+
+static const lok_world_exit lok_room_62_exits[] = {
+    {LOK_WORLD_WEST, 61u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 81u, false},
+    {LOK_WORLD_EAST, 63u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 79u, false},
+    {LOK_WORLD_SOUTH, 156u, 256.0f, 48.0f, (uint64_t)LOK_WORLD_FLAG_MAGLINE, 80u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_62_enemies[] = {
+    {"furnace-marshal", 272.0f, 176.0f, 10, 21, -1, true, false},
+};
+
+static const lok_world_exit lok_room_63_exits[] = {
+    {LOK_WORLD_WEST, 62u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 79u, false},
+    {LOK_WORLD_EAST, 64u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 169u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_63_enemies[] = {
+    {"soot-sprig", 176.0f, 136.0f, 3, 1, -1, false, false},
+    {"bellows-bat", 336.0f, 216.0f, 4, 8, -1, true, false},
+};
+
+static const lok_world_pickup lok_room_63_pickups[] = {
+    {"glassgrass-plain-charge", LOK_PICKUP_CHARGE, 128.0f, 112.0f, 25u},
+};
+
+static const lok_world_exit lok_room_64_exits[] = {
+    {LOK_WORLD_WEST, 63u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 169u, false},
+    {LOK_WORLD_EAST, 65u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 187u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_64_enemies[] = {
+    {"relay-wisp", 176.0f, 136.0f, 4, 2, -1, true, false},
+};
+
+static const lok_world_pickup lok_room_64_pickups[] = {
+    {"whistle-rock-sparks", LOK_PICKUP_SPARKS, 368.0f, 112.0f, 26u},
+};
+
+static const lok_world_exit lok_room_65_exits[] = {
+    {LOK_WORLD_WEST, 64u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 187u, false},
+    {LOK_WORLD_EAST, 66u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 186u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_65_enemies[] = {
+    {"copperjaw-crab", 176.0f, 136.0f, 2, 3, -1, false, false},
+};
+
+static const lok_world_exit lok_room_66_exits[] = {
+    {LOK_WORLD_WEST, 65u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 186u, false},
+    {LOK_WORLD_EAST, 67u, 48.0f, 176.0f, (uint64_t)LOK_WORLD_FLAG_LEAF_SIGIL | (uint64_t)LOK_WORLD_FLAG_WAVE_SIGIL | (uint64_t)LOK_WORLD_FLAG_PEAK_SIGIL | (uint64_t)LOK_WORLD_FLAG_PHASE_DIAL | (uint64_t)LOK_WORLD_FLAG_ECHO_STABILIZER, 25u, false},
+    {LOK_WORLD_SOUTH, 144u, 256.0f, 48.0f, (uint64_t)LOK_WORLD_FLAG_LEAF_SIGIL | (uint64_t)LOK_WORLD_FLAG_WAVE_SIGIL | (uint64_t)LOK_WORLD_FLAG_PEAK_SIGIL, 198u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_66_enemies[] = {
+    {"pump-leech", 176.0f, 136.0f, 3, 4, -1, false, false},
+};
+
+static const lok_world_exit lok_room_67_exits[] = {
+    {LOK_WORLD_WEST, 66u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 25u, false},
+    {LOK_WORLD_EAST, 68u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 24u, false},
+    {LOK_WORLD_NORTH, 74u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 23u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_67_enemies[] = {
+    {"frost-siphon", 176.0f, 136.0f, 2, 12, -1, true, false},
+};
+
+static const lok_world_exit lok_room_68_exits[] = {
+    {LOK_WORLD_WEST, 67u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 24u, false},
+    {LOK_WORLD_EAST, 69u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 66u, false},
+    {LOK_WORLD_SOUTH, 57u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 213u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_68_enemies[] = {
+    {"aurora-moth", 176.0f, 136.0f, 3, 13, -1, true, false},
+};
+
+static const lok_world_pickup lok_room_68_pickups[] = {
+    {"slagway-fork-sparks", LOK_PICKUP_SPARKS, 368.0f, 112.0f, 27u},
+};
+
+static const lok_world_exit lok_room_69_exits[] = {
+    {LOK_WORLD_WEST, 68u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 66u, false},
+    {LOK_WORLD_EAST, 70u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 64u, false},
+    {LOK_WORLD_SOUTH, 157u, 256.0f, 48.0f, (uint64_t)LOK_WORLD_FLAG_ARCSTEP_SOLES, 65u, false},
+};
+
+static const lok_world_npc_spawn lok_room_69_npcs[] = {
+    {"pepper-outpost", 144.0f, 208.0f, 2},
+    {"conductor-rook", 352.0f, 176.0f, 8},
+};
+
+static const lok_world_exit lok_room_70_exits[] = {
+    {LOK_WORLD_WEST, 69u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 64u, false},
+    {LOK_WORLD_EAST, 71u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 63u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_70_enemies[] = {
+    {"echo-husk", 176.0f, 136.0f, 2, 15, -1, false, false},
+};
+
+static const lok_world_pickup lok_room_70_pickups[] = {
+    {"kiln-hound-yard-charge", LOK_PICKUP_CHARGE, 128.0f, 112.0f, 28u},
+};
+
+static const lok_world_exit lok_room_71_exits[] = {
+    {LOK_WORLD_WEST, 70u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 63u, false},
+    {LOK_WORLD_EAST, 72u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 61u, false},
+    {LOK_WORLD_NORTH, 187u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 62u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_71_enemies[] = {
+    {"null-eye", 176.0f, 136.0f, 3, 16, -1, true, false},
+};
+
+static const lok_world_exit lok_room_72_exits[] = {
+    {LOK_WORLD_WEST, 71u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 61u, false},
+    {LOK_WORLD_EAST, 73u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 150u, false},
+    {LOK_WORLD_SOUTH, 159u, 256.0f, 48.0f, (uint64_t)LOK_WORLD_FLAG_ECHO_SCANNER, 149u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_72_enemies[] = {
+    {"signal-mimic", 176.0f, 136.0f, 4, 17, -1, true, false},
+};
+
+static const lok_world_exit lok_room_73_exits[] = {
+    {LOK_WORLD_WEST, 72u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 150u, false},
+    {LOK_WORLD_EAST, 74u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 57u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_73_enemies[] = {
+    {"ash-hopper", 176.0f, 136.0f, 2, 0, -1, false, false},
+    {"shard-roller", 336.0f, 216.0f, 3, 7, -1, false, false},
+};
+
+static const lok_world_pickup lok_room_73_pickups[] = {
+    {"relay-run-platform-sparks", LOK_PICKUP_SPARKS, 368.0f, 112.0f, 29u},
+};
+
+static const lok_world_exit lok_room_74_exits[] = {
+    {LOK_WORLD_WEST, 73u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 57u, false},
+    {LOK_WORLD_EAST, 75u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 56u, false},
+    {LOK_WORLD_SOUTH, 67u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 23u, false},
+    {LOK_WORLD_NORTH, 32u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 52u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_74_enemies[] = {
+    {"soot-sprig", 176.0f, 136.0f, 3, 1, -1, false, false},
+};
+
+static const lok_world_exit lok_room_75_exits[] = {
+    {LOK_WORLD_WEST, 74u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 56u, false},
+    {LOK_WORLD_EAST, 76u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 175u, false},
+    {LOK_WORLD_SOUTH, 158u, 256.0f, 48.0f, (uint64_t)LOK_WORLD_FLAG_HEARTH_PRISM, 174u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_75_enemies[] = {
+    {"relay-wisp", 176.0f, 136.0f, 4, 2, -1, true, false},
+};
+
+static const lok_world_exit lok_room_76_exits[] = {
+    {LOK_WORLD_WEST, 75u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 175u, false},
+    {LOK_WORLD_EAST, 77u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 168u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_76_enemies[] = {
+    {"crown-howler", 272.0f, 176.0f, 11, 22, -1, false, false},
+};
+
+static const lok_world_exit lok_room_77_exits[] = {
+    {LOK_WORLD_WEST, 76u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 168u, false},
+    {LOK_WORLD_EAST, 78u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 9u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_77_enemies[] = {
+    {"pump-leech", 176.0f, 136.0f, 3, 4, -1, false, false},
+    {"cinder-carriage", 336.0f, 216.0f, 4, 11, -1, true, false},
+};
+
+static const lok_world_pickup lok_room_77_pickups[] = {
+    {"furnace-overlook-charge", LOK_PICKUP_CHARGE, 128.0f, 112.0f, 30u},
+};
+
+static const lok_world_exit lok_room_78_exits[] = {
+    {LOK_WORLD_WEST, 77u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 9u, false},
+    {LOK_WORLD_EAST, 79u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 8u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_78_enemies[] = {
+    {"current-skater", 176.0f, 136.0f, 4, 5, -1, true, false},
+};
+
+static const lok_world_pickup lok_room_78_pickups[] = {
+    {"ashcar-turntable-sparks", LOK_PICKUP_SPARKS, 368.0f, 112.0f, 31u},
+};
+
+static const lok_world_exit lok_room_79_exits[] = {
+    {LOK_WORLD_WEST, 78u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 8u, false},
+    {LOK_WORLD_EAST, 80u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 22u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_79_enemies[] = {
+    {"glasswing-kite", 176.0f, 136.0f, 2, 6, -1, true, false},
+};
+
+static const lok_world_exit lok_room_80_exits[] = {
+    {LOK_WORLD_WEST, 79u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 22u, false},
+    {LOK_WORLD_EAST, 81u, 48.0f, 176.0f, (uint64_t)LOK_WORLD_FLAG_RAIL_CORE | (uint64_t)LOK_WORLD_FLAG_HEARTH_PRISM, 158u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_80_enemies[] = {
+    {"shard-roller", 176.0f, 136.0f, 3, 7, -1, false, false},
+};
+
+static const lok_world_exit lok_room_81_exits[] = {
+    {LOK_WORLD_WEST, 80u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 158u, false},
+    {LOK_WORLD_EAST, 82u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 159u, false},
+    {LOK_WORLD_NORTH, 88u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 92u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_81_enemies[] = {
+    {"echo-husk", 176.0f, 136.0f, 2, 15, -1, false, false},
+};
+
+static const lok_world_exit lok_room_82_exits[] = {
+    {LOK_WORLD_WEST, 81u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 159u, false},
+    {LOK_WORLD_EAST, 83u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 157u, false},
+    {LOK_WORLD_SOUTH, 43u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 214u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_82_enemies[] = {
+    {"null-eye", 176.0f, 136.0f, 3, 16, -1, true, false},
+};
+
+static const lok_world_pickup lok_room_82_pickups[] = {
+    {"snowmelt-stairs-sparks", LOK_PICKUP_SPARKS, 368.0f, 112.0f, 32u},
+};
+
+static const lok_world_exit lok_room_83_exits[] = {
+    {LOK_WORLD_WEST, 82u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 157u, false},
+    {LOK_WORLD_EAST, 84u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 44u, false},
+    {LOK_WORLD_SOUTH, 160u, 256.0f, 48.0f, (uint64_t)LOK_WORLD_FLAG_ARCSTEP_SOLES, 156u, false},
+};
+
+static const lok_world_npc_spawn lok_room_83_npcs[] = {
+    {"warden-sura", 144.0f, 208.0f, 4},
+    {"purl-refuge", 352.0f, 176.0f, 3},
+};
+
+static const lok_world_exit lok_room_84_exits[] = {
+    {LOK_WORLD_WEST, 83u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 44u, false},
+    {LOK_WORLD_EAST, 85u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 21u, false},
+    {LOK_WORLD_SOUTH, 161u, 256.0f, 48.0f, (uint64_t)LOK_WORLD_FLAG_HEARTH_PRISM | (uint64_t)LOK_WORLD_FLAG_ARCSTEP_SOLES, 43u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_84_enemies[] = {
+    {"ash-hopper", 176.0f, 136.0f, 2, 0, -1, false, false},
+};
+
+static const lok_world_pickup lok_room_84_pickups[] = {
+    {"blackfrost-ledge-charge", LOK_PICKUP_CHARGE, 128.0f, 112.0f, 33u},
+};
+
+static const lok_world_exit lok_room_85_exits[] = {
+    {LOK_WORLD_WEST, 84u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 21u, false},
+    {LOK_WORLD_EAST, 86u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 3u, false},
+    {LOK_WORLD_NORTH, 195u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 16u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_85_enemies[] = {
+    {"soot-sprig", 176.0f, 136.0f, 3, 1, -1, false, false},
+};
+
+static const lok_world_exit lok_room_86_exits[] = {
+    {LOK_WORLD_WEST, 85u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 3u, false},
+    {LOK_WORLD_EAST, 87u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 4u, false},
+    {LOK_WORLD_SOUTH, 162u, 256.0f, 48.0f, (uint64_t)LOK_WORLD_FLAG_ARCSTEP_SOLES, 2u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_86_enemies[] = {
+    {"relay-wisp", 176.0f, 136.0f, 4, 2, -1, true, false},
+};
+
+static const lok_world_exit lok_room_87_exits[] = {
+    {LOK_WORLD_WEST, 86u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 4u, false},
+    {LOK_WORLD_EAST, 88u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 94u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_87_enemies[] = {
+    {"copperjaw-crab", 176.0f, 136.0f, 2, 3, -1, false, false},
+    {"kiln-hound", 336.0f, 216.0f, 3, 10, -1, false, false},
+};
+
+static const lok_world_pickup lok_room_87_pickups[] = {
+    {"whitewire-bridge-sparks", LOK_PICKUP_SPARKS, 368.0f, 112.0f, 34u},
+};
+
+static const lok_world_exit lok_room_88_exits[] = {
+    {LOK_WORLD_WEST, 87u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 94u, false},
+    {LOK_WORLD_EAST, 89u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 93u, false},
+    {LOK_WORLD_SOUTH, 81u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 92u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_88_enemies[] = {
+    {"pump-leech", 176.0f, 136.0f, 3, 4, -1, false, false},
+};
+
+static const lok_world_exit lok_room_89_exits[] = {
+    {LOK_WORLD_WEST, 88u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 93u, false},
+    {LOK_WORLD_EAST, 90u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 177u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_89_enemies[] = {
+    {"current-skater", 176.0f, 136.0f, 4, 5, -1, true, false},
+};
+
+static const lok_world_exit lok_room_90_exits[] = {
+    {LOK_WORLD_WEST, 89u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 177u, false},
+    {LOK_WORLD_EAST, 91u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 178u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_90_enemies[] = {
+    {"null-rewriter", 272.0f, 176.0f, 12, 23, -1, true, false},
+};
+
+static const lok_world_exit lok_room_91_exits[] = {
+    {LOK_WORLD_WEST, 90u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 178u, false},
+    {LOK_WORLD_EAST, 92u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 176u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_91_enemies[] = {
+    {"shard-roller", 176.0f, 136.0f, 3, 7, -1, false, false},
+    {"blackfrost-ram", 336.0f, 216.0f, 4, 14, -1, false, false},
+};
+
+static const lok_world_pickup lok_room_91_pickups[] = {
+    {"upper-beacon-trail-charge", LOK_PICKUP_CHARGE, 128.0f, 112.0f, 35u},
+};
+
+static const lok_world_exit lok_room_92_exits[] = {
+    {LOK_WORLD_WEST, 91u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 176u, false},
+    {LOK_WORLD_EAST, 93u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 11u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_92_enemies[] = {
+    {"bellows-bat", 176.0f, 136.0f, 4, 8, -1, true, false},
+};
+
+static const lok_world_pickup lok_room_92_pickups[] = {
+    {"howler-basin-sparks", LOK_PICKUP_SPARKS, 368.0f, 112.0f, 36u},
+};
+
+static const lok_world_exit lok_room_93_exits[] = {
+    {LOK_WORLD_WEST, 92u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 11u, false},
+    {LOK_WORLD_EAST, 94u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 10u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_93_enemies[] = {
+    {"rail-tick", 176.0f, 136.0f, 2, 9, -1, false, false},
+};
+
+static const lok_world_exit lok_room_94_exits[] = {
+    {LOK_WORLD_WEST, 93u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 10u, false},
+    {LOK_WORLD_EAST, 95u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 95u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_94_enemies[] = {
+    {"kiln-hound", 176.0f, 136.0f, 3, 10, -1, false, false},
+};
+
+static const lok_world_exit lok_room_95_exits[] = {
+    {LOK_WORLD_WEST, 94u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 95u, false},
+    {LOK_WORLD_NORTH, 24u, 256.0f, 304.0f, (uint64_t)LOK_WORLD_FLAG_RAIL_CORE | (uint64_t)LOK_WORLD_FLAG_CROWN_CORE | (uint64_t)LOK_WORLD_FLAG_PHASE_DIAL, 85u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_95_enemies[] = {
+    {"cinder-carriage", 176.0f, 136.0f, 4, 11, -1, true, false},
+    {"ash-hopper", 336.0f, 216.0f, 2, 0, -1, false, false},
+};
+
+static const lok_world_exit lok_room_96_exits[] = {
+    {LOK_WORLD_EAST, 97u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 131u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_96_enemies[] = {
+    {"echo-husk", 176.0f, 136.0f, 3, 15, -1, false, false},
+};
+
+static const lok_world_exit lok_room_97_exits[] = {
+    {LOK_WORLD_WEST, 96u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 131u, false},
+    {LOK_WORLD_EAST, 98u, 48.0f, 176.0f, (uint64_t)LOK_WORLD_FLAG_ECHO_SCANNER, 126u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_97_enemies[] = {
+    {"null-eye", 176.0f, 136.0f, 4, 16, -1, true, false},
+};
+
+static const lok_world_exit lok_room_98_exits[] = {
+    {LOK_WORLD_WEST, 97u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 126u, false},
+    {LOK_WORLD_EAST, 99u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 107u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_98_enemies[] = {
+    {"signal-mimic", 176.0f, 136.0f, 5, 17, -1, true, false},
+};
+
+static const lok_world_exit lok_room_99_exits[] = {
+    {LOK_WORLD_WEST, 98u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 107u, false},
+    {LOK_WORLD_EAST, 100u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 108u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_99_enemies[] = {
+    {"ash-hopper", 176.0f, 136.0f, 3, 0, -1, false, false},
+};
+
+static const lok_world_exit lok_room_100_exits[] = {
+    {LOK_WORLD_WEST, 99u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 108u, false},
+    {LOK_WORLD_EAST, 101u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 145u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_100_enemies[] = {
+    {"soot-sprig", 176.0f, 136.0f, 4, 1, -1, false, false},
+    {"relay-wisp", 336.0f, 216.0f, 5, 2, -1, true, false},
+};
+
+static const lok_world_exit lok_room_101_exits[] = {
+    {LOK_WORLD_WEST, 100u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 145u, false},
+    {LOK_WORLD_EAST, 102u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 144u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_101_enemies[] = {
+    {"relay-wisp", 176.0f, 136.0f, 5, 2, -1, true, false},
+};
+
+static const lok_world_exit lok_room_102_exits[] = {
+    {LOK_WORLD_WEST, 101u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 144u, false},
+    {LOK_WORLD_EAST, 103u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 127u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_102_enemies[] = {
+    {"copperjaw-crab", 176.0f, 136.0f, 3, 3, -1, false, false},
+};
+
+static const lok_world_exit lok_room_103_exits[] = {
+    {LOK_WORLD_WEST, 102u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 127u, false},
+    {LOK_WORLD_EAST, 104u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 128u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_103_enemies[] = {
+    {"pump-leech", 176.0f, 136.0f, 4, 4, -1, false, false},
+};
+
+static const lok_world_exit lok_room_104_exits[] = {
+    {LOK_WORLD_WEST, 103u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 128u, false},
+    {LOK_WORLD_EAST, 105u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 138u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_104_enemies[] = {
+    {"current-skater", 176.0f, 136.0f, 5, 5, -1, true, false},
+};
+
+static const lok_world_exit lok_room_105_exits[] = {
+    {LOK_WORLD_WEST, 104u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 138u, false},
+    {LOK_WORLD_EAST, 106u, 48.0f, 176.0f, (uint64_t)LOK_WORLD_FLAG_CINDER_CHARGES, 137u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_105_enemies[] = {
+    {"glasswing-kite", 176.0f, 136.0f, 3, 6, -1, true, false},
+};
+
+static const lok_world_exit lok_room_106_exits[] = {
+    {LOK_WORLD_WEST, 105u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 137u, false},
+    {LOK_WORLD_EAST, 107u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 140u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_106_enemies[] = {
+    {"shard-roller", 176.0f, 136.0f, 4, 7, -1, false, false},
+    {"bellows-bat", 336.0f, 216.0f, 5, 8, -1, true, false},
+};
+
+static const lok_world_exit lok_room_107_exits[] = {
+    {LOK_WORLD_WEST, 106u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 140u, false},
+    {LOK_WORLD_EAST, 108u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 114u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_107_enemies[] = {
+    {"bellows-bat", 176.0f, 136.0f, 5, 8, -1, true, false},
+};
+
+static const lok_world_exit lok_room_108_exits[] = {
+    {LOK_WORLD_WEST, 107u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 114u, false},
+    {LOK_WORLD_EAST, 109u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 115u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_108_enemies[] = {
+    {"rail-tick", 176.0f, 136.0f, 3, 9, -1, false, false},
+};
+
+static const lok_world_exit lok_room_109_exits[] = {
+    {LOK_WORLD_WEST, 108u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 115u, false},
+    {LOK_WORLD_EAST, 110u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 146u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_109_enemies[] = {
+    {"kiln-hound", 176.0f, 136.0f, 4, 10, -1, false, false},
+};
+
+static const lok_world_exit lok_room_110_exits[] = {
+    {LOK_WORLD_WEST, 109u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 146u, false},
+    {LOK_WORLD_EAST, 111u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 117u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_110_enemies[] = {
+    {"cinder-carriage", 176.0f, 136.0f, 5, 11, -1, true, false},
+};
+
+static const lok_world_exit lok_room_111_exits[] = {
+    {LOK_WORLD_WEST, 110u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 117u, false},
+    {LOK_WORLD_EAST, 112u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 116u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_111_enemies[] = {
+    {"frost-siphon", 176.0f, 136.0f, 3, 12, -1, true, false},
+};
+
+static const lok_world_exit lok_room_112_exits[] = {
+    {LOK_WORLD_WEST, 111u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 116u, false},
+    {LOK_WORLD_EAST, 113u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 133u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_112_enemies[] = {
+    {"aurora-moth", 176.0f, 136.0f, 4, 13, -1, true, false},
+    {"blackfrost-ram", 336.0f, 216.0f, 5, 14, -1, false, false},
+};
+
+static const lok_world_exit lok_room_113_exits[] = {
+    {LOK_WORLD_WEST, 112u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 133u, false},
+    {LOK_WORLD_EAST, 114u, 48.0f, 176.0f, (uint64_t)LOK_WORLD_FLAG_MAGLINE, 125u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_113_enemies[] = {
+    {"blackfrost-ram", 176.0f, 136.0f, 5, 14, -1, false, false},
+};
+
+static const lok_world_exit lok_room_114_exits[] = {
+    {LOK_WORLD_WEST, 113u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 125u, false},
+    {LOK_WORLD_EAST, 115u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 124u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_114_enemies[] = {
+    {"echo-husk", 176.0f, 136.0f, 3, 15, -1, false, false},
+};
+
+static const lok_world_exit lok_room_115_exits[] = {
+    {LOK_WORLD_WEST, 114u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 124u, false},
+    {LOK_WORLD_EAST, 116u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 147u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_115_enemies[] = {
+    {"null-eye", 176.0f, 136.0f, 4, 16, -1, true, false},
+};
+
+static const lok_world_exit lok_room_116_exits[] = {
+    {LOK_WORLD_WEST, 115u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 147u, false},
+    {LOK_WORLD_EAST, 117u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 148u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_116_enemies[] = {
+    {"signal-mimic", 176.0f, 136.0f, 5, 17, -1, true, false},
+};
+
+static const lok_world_exit lok_room_117_exits[] = {
+    {LOK_WORLD_WEST, 116u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 148u, false},
+    {LOK_WORLD_EAST, 118u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 130u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_117_enemies[] = {
+    {"ash-hopper", 176.0f, 136.0f, 3, 0, -1, false, false},
+};
+
+static const lok_world_exit lok_room_118_exits[] = {
+    {LOK_WORLD_WEST, 117u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 130u, false},
+    {LOK_WORLD_EAST, 119u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 129u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_118_enemies[] = {
+    {"soot-sprig", 176.0f, 136.0f, 4, 1, -1, false, false},
+    {"relay-wisp", 336.0f, 216.0f, 5, 2, -1, true, false},
+};
+
+static const lok_world_exit lok_room_119_exits[] = {
+    {LOK_WORLD_WEST, 118u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 129u, false},
+    {LOK_WORLD_EAST, 120u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 142u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_119_enemies[] = {
+    {"relay-wisp", 176.0f, 136.0f, 5, 2, -1, true, false},
+};
+
+static const lok_world_exit lok_room_120_exits[] = {
+    {LOK_WORLD_WEST, 119u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 142u, false},
+    {LOK_WORLD_EAST, 121u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 143u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_120_enemies[] = {
+    {"copperjaw-crab", 176.0f, 136.0f, 3, 3, -1, false, false},
+};
+
+static const lok_world_exit lok_room_121_exits[] = {
+    {LOK_WORLD_WEST, 120u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 143u, false},
+    {LOK_WORLD_EAST, 122u, 48.0f, 176.0f, (uint64_t)LOK_WORLD_FLAG_FORGE_PAWS, 112u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_121_enemies[] = {
+    {"pump-leech", 176.0f, 136.0f, 4, 4, -1, false, false},
+};
+
+static const lok_world_exit lok_room_122_exits[] = {
+    {LOK_WORLD_WEST, 121u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 112u, false},
+    {LOK_WORLD_EAST, 123u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 111u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_122_enemies[] = {
+    {"current-skater", 176.0f, 136.0f, 5, 5, -1, true, false},
+};
+
+static const lok_world_exit lok_room_123_exits[] = {
+    {LOK_WORLD_WEST, 122u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 111u, false},
+    {LOK_WORLD_EAST, 124u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 139u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_123_enemies[] = {
+    {"glasswing-kite", 176.0f, 136.0f, 3, 6, -1, true, false},
+};
+
+static const lok_world_exit lok_room_124_exits[] = {
+    {LOK_WORLD_WEST, 123u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 139u, false},
+    {LOK_WORLD_EAST, 125u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 110u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_124_enemies[] = {
+    {"shard-roller", 176.0f, 136.0f, 4, 7, -1, false, false},
+    {"bellows-bat", 336.0f, 216.0f, 5, 8, -1, true, false},
+};
+
+static const lok_world_exit lok_room_125_exits[] = {
+    {LOK_WORLD_WEST, 124u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 110u, false},
+    {LOK_WORLD_EAST, 126u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 109u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_125_enemies[] = {
+    {"bellows-bat", 176.0f, 136.0f, 5, 8, -1, true, false},
+};
+
+static const lok_world_exit lok_room_126_exits[] = {
+    {LOK_WORLD_WEST, 125u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 109u, false},
+    {LOK_WORLD_EAST, 127u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 141u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_126_enemies[] = {
+    {"rail-tick", 176.0f, 136.0f, 3, 9, -1, false, false},
+};
+
+static const lok_world_exit lok_room_127_exits[] = {
+    {LOK_WORLD_WEST, 126u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 141u, false},
+    {LOK_WORLD_EAST, 128u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 105u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_127_enemies[] = {
+    {"kiln-hound", 176.0f, 136.0f, 4, 10, -1, false, false},
+};
+
+static const lok_world_exit lok_room_128_exits[] = {
+    {LOK_WORLD_WEST, 127u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 105u, false},
+    {LOK_WORLD_EAST, 129u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 106u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_128_enemies[] = {
+    {"cinder-carriage", 176.0f, 136.0f, 5, 11, -1, true, false},
+};
+
+static const lok_world_exit lok_room_129_exits[] = {
+    {LOK_WORLD_WEST, 128u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 106u, false},
+    {LOK_WORLD_EAST, 130u, 48.0f, 176.0f, (uint64_t)LOK_WORLD_FLAG_HEARTH_PRISM, 123u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_129_enemies[] = {
+    {"frost-siphon", 176.0f, 136.0f, 3, 12, -1, true, false},
+};
+
+static const lok_world_exit lok_room_130_exits[] = {
+    {LOK_WORLD_WEST, 129u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 123u, false},
+    {LOK_WORLD_EAST, 131u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 122u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_130_enemies[] = {
+    {"aurora-moth", 176.0f, 136.0f, 4, 13, -1, true, false},
+    {"blackfrost-ram", 336.0f, 216.0f, 5, 14, -1, false, false},
+};
+
+static const lok_world_exit lok_room_131_exits[] = {
+    {LOK_WORLD_WEST, 130u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 122u, false},
+    {LOK_WORLD_EAST, 132u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 121u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_131_enemies[] = {
+    {"blackfrost-ram", 176.0f, 136.0f, 5, 14, -1, false, false},
+};
+
+static const lok_world_exit lok_room_132_exits[] = {
+    {LOK_WORLD_WEST, 131u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 121u, false},
+    {LOK_WORLD_EAST, 133u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 120u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_132_enemies[] = {
+    {"echo-husk", 176.0f, 136.0f, 3, 15, -1, false, false},
+};
+
+static const lok_world_exit lok_room_133_exits[] = {
+    {LOK_WORLD_WEST, 132u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 120u, false},
+    {LOK_WORLD_EAST, 134u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 134u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_133_enemies[] = {
+    {"null-eye", 176.0f, 136.0f, 4, 16, -1, true, false},
+};
+
+static const lok_world_exit lok_room_134_exits[] = {
+    {LOK_WORLD_WEST, 133u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 134u, false},
+    {LOK_WORLD_EAST, 135u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 119u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_134_enemies[] = {
+    {"signal-mimic", 176.0f, 136.0f, 5, 17, -1, true, false},
+};
+
+static const lok_world_exit lok_room_135_exits[] = {
+    {LOK_WORLD_WEST, 134u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 119u, false},
+    {LOK_WORLD_EAST, 136u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 118u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_135_enemies[] = {
+    {"ash-hopper", 176.0f, 136.0f, 3, 0, -1, false, false},
+};
+
+static const lok_world_exit lok_room_136_exits[] = {
+    {LOK_WORLD_WEST, 135u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 118u, false},
+    {LOK_WORLD_EAST, 137u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 136u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_136_enemies[] = {
+    {"soot-sprig", 176.0f, 136.0f, 4, 1, -1, false, false},
+    {"relay-wisp", 336.0f, 216.0f, 5, 2, -1, true, false},
+};
+
+static const lok_world_exit lok_room_137_exits[] = {
+    {LOK_WORLD_WEST, 136u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 136u, false},
+    {LOK_WORLD_EAST, 138u, 48.0f, 176.0f, (uint64_t)LOK_WORLD_FLAG_ARCSTEP_SOLES, 135u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_137_enemies[] = {
+    {"relay-wisp", 176.0f, 136.0f, 5, 2, -1, true, false},
+};
+
+static const lok_world_exit lok_room_138_exits[] = {
+    {LOK_WORLD_WEST, 137u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 135u, false},
+    {LOK_WORLD_EAST, 139u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 113u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_138_enemies[] = {
+    {"copperjaw-crab", 176.0f, 136.0f, 3, 3, -1, false, false},
+};
+
+static const lok_world_exit lok_room_139_exits[] = {
+    {LOK_WORLD_WEST, 138u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 113u, false},
+    {LOK_WORLD_EAST, 140u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 104u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_139_enemies[] = {
+    {"pump-leech", 176.0f, 136.0f, 4, 4, -1, false, false},
+};
+
+static const lok_world_exit lok_room_140_exits[] = {
+    {LOK_WORLD_WEST, 139u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 104u, false},
+    {LOK_WORLD_EAST, 141u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 102u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_140_enemies[] = {
+    {"current-skater", 176.0f, 136.0f, 5, 5, -1, true, false},
+};
+
+static const lok_world_exit lok_room_141_exits[] = {
+    {LOK_WORLD_WEST, 140u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 102u, false},
+    {LOK_WORLD_EAST, 142u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 103u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_141_enemies[] = {
+    {"glasswing-kite", 176.0f, 136.0f, 3, 6, -1, true, false},
+};
+
+static const lok_world_exit lok_room_142_exits[] = {
+    {LOK_WORLD_WEST, 141u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 103u, false},
+    {LOK_WORLD_EAST, 143u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 132u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_142_enemies[] = {
+    {"shard-roller", 176.0f, 136.0f, 4, 7, -1, false, false},
+    {"bellows-bat", 336.0f, 216.0f, 5, 8, -1, true, false},
+};
+
+static const lok_world_exit lok_room_143_exits[] = {
+    {LOK_WORLD_WEST, 142u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 132u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_143_enemies[] = {
+    {"bellows-bat", 176.0f, 136.0f, 5, 8, -1, true, false},
+};
+
+static const lok_world_exit lok_room_144_exits[] = {
+    {LOK_WORLD_NORTH, 66u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 198u, false},
+};
+
+static const lok_world_npc_spawn lok_room_144_npcs[] = {
+    {"venn-parallax", 256.0f, 176.0f, 6},
+};
+
+static const lok_world_pickup lok_room_144_pickups[] = {
+    {"venn-echo-stabilizer", LOK_PICKUP_ECHO_STABILIZER, 160.0f, 144.0f, 37u},
+    {"venn-phase-dial", LOK_PICKUP_PHASE_DIAL, 256.0f, 144.0f, 38u},
+    {"venn-tuner-whistle", LOK_PICKUP_TUNER_WHISTLE, 352.0f, 144.0f, 39u},
+};
+
+static const lok_world_exit lok_room_145_exits[] = {
+    {LOK_WORLD_NORTH, 16u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 212u, false},
+};
+
+static const lok_world_npc_spawn lok_room_145_npcs[] = {
+    {"brann-field-note", 256.0f, 176.0f, 0},
+};
+
+static const lok_world_pickup lok_room_145_pickups[] = {
+    {"skiff-capacitor-shard", LOK_PICKUP_CAPACITOR_SHARD, 256.0f, 176.0f, 40u},
+};
+
+static const lok_world_exit lok_room_146_exits[] = {
+    {LOK_WORLD_NORTH, 17u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 58u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_146_enemies[] = {
+    {"glasswing-kite", 176.0f, 136.0f, 2, 6, -1, true, false},
+};
+
+static const lok_world_pickup lok_room_146_pickups[] = {
+    {"charcoal-focusing-coil", LOK_PICKUP_FOCUSING_COIL, 256.0f, 176.0f, 41u},
+};
+
+static const lok_world_exit lok_room_147_exits[] = {
+    {LOK_WORLD_SOUTH, 20u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 5u, false},
+};
+
+static const lok_world_pickup lok_room_147_pickups[] = {
+    {"aqueduct-sparks", LOK_PICKUP_SPARKS, 256.0f, 176.0f, 42u},
+};
+
+static const lok_world_exit lok_room_148_exits[] = {
+    {LOK_WORLD_NORTH, 27u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 190u, false},
+};
+
+static const lok_world_npc_spawn lok_room_148_npcs[] = {
+    {"mallow-at-tea", 256.0f, 176.0f, 5},
+};
+
+static const lok_world_pickup lok_room_148_pickups[] = {
+    {"teahouse-health", LOK_PICKUP_HEALTH, 256.0f, 176.0f, 43u},
+};
+
+static const lok_world_exit lok_room_149_exits[] = {
+    {LOK_WORLD_NORTH, 28u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 170u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_149_enemies[] = {
+    {"rail-tick", 176.0f, 136.0f, 2, 9, -1, false, false},
+};
+
+static const lok_world_pickup lok_room_149_pickups[] = {
+    {"glassroot-capacitor", LOK_PICKUP_CAPACITOR_SHARD, 256.0f, 176.0f, 44u},
+};
+
+static const lok_world_exit lok_room_150_exits[] = {
+    {LOK_WORLD_NORTH, 36u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 47u, false},
+};
+
+static const lok_world_pickup lok_room_150_pickups[] = {
+    {"briar-emberguard", LOK_PICKUP_EMBERGUARD_PLATE, 256.0f, 176.0f, 45u},
+};
+
+static const lok_world_exit lok_room_151_exits[] = {
+    {LOK_WORLD_NORTH, 41u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 67u, false},
+};
+
+static const lok_world_npc_spawn lok_room_151_npcs[] = {
+    {"nema-switchhouse", 256.0f, 176.0f, 7},
+};
+
+static const lok_world_pickup lok_room_151_pickups[] = {
+    {"switchhouse-charge", LOK_PICKUP_CHARGE, 256.0f, 176.0f, 46u},
+};
+
+static const lok_world_exit lok_room_152_exits[] = {
+    {LOK_WORLD_SOUTH, 46u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 101u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_152_enemies[] = {
+    {"frost-siphon", 176.0f, 136.0f, 2, 12, -1, true, false},
+};
+
+static const lok_world_pickup lok_room_152_pickups[] = {
+    {"pump-focusing-coil", LOK_PICKUP_FOCUSING_COIL, 256.0f, 176.0f, 47u},
+};
+
+static const lok_world_exit lok_room_153_exits[] = {
+    {LOK_WORLD_NORTH, 40u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 201u, false},
+};
+
+static const lok_world_pickup lok_room_153_pickups[] = {
+    {"reedwire-sparks", LOK_PICKUP_SPARKS, 256.0f, 176.0f, 48u},
+};
+
+static const lok_world_exit lok_room_154_exits[] = {
+    {LOK_WORLD_NORTH, 55u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 41u, false},
+};
+
+static const lok_world_npc_spawn lok_room_154_npcs[] = {
+    {"orris-annex", 256.0f, 176.0f, 10},
+};
+
+static const lok_world_pickup lok_room_154_pickups[] = {
+    {"annex-health", LOK_PICKUP_HEALTH, 256.0f, 176.0f, 49u},
+};
+
+static const lok_world_exit lok_room_155_exits[] = {
+    {LOK_WORLD_NORTH, 54u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 211u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_155_enemies[] = {
+    {"echo-husk", 176.0f, 136.0f, 2, 15, -1, false, false},
+};
+
+static const lok_world_pickup lok_room_155_pickups[] = {
+    {"shardfall-capacitor", LOK_PICKUP_CAPACITOR_SHARD, 256.0f, 176.0f, 50u},
+};
+
+static const lok_world_exit lok_room_156_exits[] = {
+    {LOK_WORLD_NORTH, 62u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 80u, false},
+};
+
+static const lok_world_pickup lok_room_156_pickups[] = {
+    {"lift-emberguard", LOK_PICKUP_EMBERGUARD_PLATE, 256.0f, 176.0f, 51u},
+};
+
+static const lok_world_exit lok_room_157_exits[] = {
+    {LOK_WORLD_NORTH, 69u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 65u, false},
+};
+
+static const lok_world_npc_spawn lok_room_157_npcs[] = {
+    {"pepper-bunkhouse", 256.0f, 176.0f, 2},
+};
+
+static const lok_world_pickup lok_room_157_pickups[] = {
+    {"bunkhouse-health", LOK_PICKUP_HEALTH, 256.0f, 176.0f, 52u},
+};
+
+static const lok_world_exit lok_room_158_exits[] = {
+    {LOK_WORLD_NORTH, 75u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 174u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_158_enemies[] = {
+    {"ash-hopper", 176.0f, 136.0f, 2, 0, -1, false, false},
+};
+
+static const lok_world_pickup lok_room_158_pickups[] = {
+    {"kiln-charge", LOK_PICKUP_CHARGE, 256.0f, 176.0f, 53u},
+};
+
+static const lok_world_exit lok_room_159_exits[] = {
+    {LOK_WORLD_NORTH, 72u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 149u, false},
+};
+
+static const lok_world_pickup lok_room_159_pickups[] = {
+    {"freight-sparks", LOK_PICKUP_SPARKS, 256.0f, 176.0f, 54u},
+};
+
+static const lok_world_exit lok_room_160_exits[] = {
+    {LOK_WORLD_NORTH, 83u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 156u, false},
+};
+
+static const lok_world_npc_spawn lok_room_160_npcs[] = {
+    {"sura-warmroom", 256.0f, 176.0f, 4},
+};
+
+static const lok_world_pickup lok_room_160_pickups[] = {
+    {"warmroom-health", LOK_PICKUP_HEALTH, 256.0f, 176.0f, 55u},
+};
+
+static const lok_world_exit lok_room_161_exits[] = {
+    {LOK_WORLD_NORTH, 84u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 43u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_161_enemies[] = {
+    {"copperjaw-crab", 176.0f, 136.0f, 2, 3, -1, false, false},
+};
+
+static const lok_world_pickup lok_room_161_pickups[] = {
+    {"den-capacitor", LOK_PICKUP_CAPACITOR_SHARD, 256.0f, 176.0f, 56u},
+};
+
+static const lok_world_exit lok_room_162_exits[] = {
+    {LOK_WORLD_NORTH, 86u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 2u, false},
+};
+
+static const lok_world_pickup lok_room_162_pickups[] = {
+    {"antenna-sparks", LOK_PICKUP_SPARKS, 256.0f, 176.0f, 57u},
+};
+
+static const lok_world_exit lok_room_163_exits[] = {
+    {LOK_WORLD_SOUTH, 30u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 206u, false},
+    {LOK_WORLD_EAST, 164u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 203u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_163_enemies[] = {
+    {"ash-hopper", 176.0f, 136.0f, 2, 0, -1, false, false},
+};
+
+static const lok_world_exit lok_room_164_exits[] = {
+    {LOK_WORLD_WEST, 163u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 203u, false},
+    {LOK_WORLD_NORTH, 165u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 205u, false},
+    {LOK_WORLD_EAST, 166u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 204u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_164_enemies[] = {
+    {"soot-sprig", 176.0f, 136.0f, 3, 1, -1, false, false},
+};
+
+static const lok_world_exit lok_room_165_exits[] = {
+    {LOK_WORLD_SOUTH, 164u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 205u, false},
+    {LOK_WORLD_EAST, 169u, 48.0f, 176.0f, (uint64_t)LOK_WORLD_FLAG_CINDER_CHARGES | (uint64_t)LOK_WORLD_FLAG_ECHO_SCANNER, 207u, false},
+};
+
+static const lok_world_pickup lok_room_165_pickups[] = {
+    {"rootglass-foundry-schematic", LOK_PICKUP_SITE_SCHEMATIC, 224.0f, 160.0f, 58u},
+    {"rootglass-foundry-locator", LOK_PICKUP_PULSE_LOCATOR, 304.0f, 160.0f, 59u},
+    {"rootglass-foundry-mastery-cache", LOK_PICKUP_CAPACITOR_SHARD, 256.0f, 224.0f, 60u},
+};
+
+static const lok_world_exit lok_room_166_exits[] = {
+    {LOK_WORLD_WEST, 164u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 204u, false},
+    {LOK_WORLD_SOUTH, 167u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 209u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_166_enemies[] = {
+    {"copperjaw-crab", 176.0f, 136.0f, 2, 3, -1, false, false},
+};
+
+static const lok_world_pickup lok_room_166_pickups[] = {
+    {"rootglass-foundry-circuit-key", LOK_PICKUP_CIRCUIT_KEY, 352.0f, 192.0f, 61u},
+};
+
+static const lok_world_exit lok_room_167_exits[] = {
+    {LOK_WORLD_NORTH, 166u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 209u, false},
+    {LOK_WORLD_EAST, 168u, 48.0f, 176.0f, (uint64_t)LOK_WORLD_FLAG_CINDER_CHARGES, 210u, true},
+};
+
+static const lok_world_enemy_spawn lok_room_167_enemies[] = {
+    {"pump-leech", 176.0f, 136.0f, 3, 4, -1, false, false},
+};
+
+static const lok_world_pickup lok_room_167_pickups[] = {
+    {"rootglass-foundry-cinder-charges", LOK_PICKUP_CINDER_CHARGES, 256.0f, 160.0f, 62u},
+};
+
+static const lok_world_exit lok_room_168_exits[] = {
+    {LOK_WORLD_WEST, 167u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 210u, true},
+    {LOK_WORLD_NORTH, 169u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 208u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_168_enemies[] = {
+    {"current-skater", 176.0f, 136.0f, 4, 5, -1, true, false},
+};
+
+static const lok_world_exit lok_room_169_exits[] = {
+    {LOK_WORLD_SOUTH, 168u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 208u, false},
+    {LOK_WORLD_EAST, 170u, 48.0f, 176.0f, (uint64_t)LOK_WORLD_FLAG_CINDER_CHARGES | (uint64_t)LOK_WORLD_FLAG_ECHO_SCANNER, 202u, false},
+    {LOK_WORLD_WEST, 165u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 207u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_169_enemies[] = {
+    {"briar-bulwark", 272.0f, 176.0f, 7, 18, -1, false, false},
+};
+
+static const lok_world_exit lok_room_170_exits[] = {
+    {LOK_WORLD_WEST, 169u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 202u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_170_enemies[] = {
+    {"rootglass-hart", 256.0f, 176.0f, 18, 17, 0, false, true},
+};
+
+static const lok_world_exit lok_room_171_exits[] = {
+    {LOK_WORLD_SOUTH, 44u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 219u, false},
+    {LOK_WORLD_EAST, 172u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 216u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_171_enemies[] = {
+    {"copperjaw-crab", 176.0f, 136.0f, 2, 3, -1, false, false},
+};
+
+static const lok_world_exit lok_room_172_exits[] = {
+    {LOK_WORLD_WEST, 171u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 216u, false},
+    {LOK_WORLD_NORTH, 173u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 218u, false},
+    {LOK_WORLD_EAST, 174u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 217u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_172_enemies[] = {
+    {"pump-leech", 176.0f, 136.0f, 3, 4, -1, false, false},
+};
+
+static const lok_world_exit lok_room_173_exits[] = {
+    {LOK_WORLD_SOUTH, 172u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 218u, false},
+    {LOK_WORLD_EAST, 177u, 48.0f, 176.0f, (uint64_t)LOK_WORLD_FLAG_MAGLINE | (uint64_t)LOK_WORLD_FLAG_CINDER_CHARGES, 220u, false},
+};
+
+static const lok_world_pickup lok_room_173_pickups[] = {
+    {"tidecoil-pumpworks-schematic", LOK_PICKUP_SITE_SCHEMATIC, 224.0f, 160.0f, 63u},
+    {"tidecoil-pumpworks-locator", LOK_PICKUP_PULSE_LOCATOR, 304.0f, 160.0f, 64u},
+    {"tidecoil-pumpworks-mastery-cache", LOK_PICKUP_CORE_FRAGMENT, 256.0f, 224.0f, 65u},
+    {"nema-currentproof-furweave", LOK_PICKUP_CURRENT_PROOF, 256.0f, 208.0f, 66u},
+};
+
+static const lok_world_exit lok_room_174_exits[] = {
+    {LOK_WORLD_WEST, 172u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 217u, false},
+    {LOK_WORLD_SOUTH, 175u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 222u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_174_enemies[] = {
+    {"glasswing-kite", 176.0f, 136.0f, 2, 6, -1, true, false},
+};
+
+static const lok_world_pickup lok_room_174_pickups[] = {
+    {"tidecoil-pumpworks-circuit-key", LOK_PICKUP_CIRCUIT_KEY, 352.0f, 192.0f, 67u},
+};
+
+static const lok_world_exit lok_room_175_exits[] = {
+    {LOK_WORLD_NORTH, 174u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 222u, false},
+    {LOK_WORLD_EAST, 176u, 48.0f, 176.0f, (uint64_t)LOK_WORLD_FLAG_MAGLINE, 223u, true},
+};
+
+static const lok_world_enemy_spawn lok_room_175_enemies[] = {
+    {"shard-roller", 176.0f, 136.0f, 3, 7, -1, false, false},
+};
+
+static const lok_world_pickup lok_room_175_pickups[] = {
+    {"tidecoil-pumpworks-magline", LOK_PICKUP_MAGLINE, 256.0f, 160.0f, 68u},
+};
+
+static const lok_world_exit lok_room_176_exits[] = {
+    {LOK_WORLD_WEST, 175u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 223u, true},
+    {LOK_WORLD_NORTH, 177u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 221u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_176_enemies[] = {
+    {"bellows-bat", 176.0f, 136.0f, 4, 8, -1, true, false},
+};
+
+static const lok_world_exit lok_room_177_exits[] = {
+    {LOK_WORLD_SOUTH, 176u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 221u, false},
+    {LOK_WORLD_EAST, 178u, 48.0f, 176.0f, (uint64_t)LOK_WORLD_FLAG_MAGLINE | (uint64_t)LOK_WORLD_FLAG_CINDER_CHARGES, 215u, false},
+    {LOK_WORLD_WEST, 173u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 220u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_177_enemies[] = {
+    {"delta-coilguard", 272.0f, 176.0f, 8, 19, -1, true, false},
+};
+
+static const lok_world_exit lok_room_178_exits[] = {
+    {LOK_WORLD_WEST, 177u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 215u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_178_enemies[] = {
+    {"tidecoil-leviathan", 256.0f, 176.0f, 22, 17, 1, true, true},
+};
+
+static const lok_world_exit lok_room_179_exits[] = {
+    {LOK_WORLD_SOUTH, 58u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 33u, false},
+    {LOK_WORLD_EAST, 180u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 30u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_179_enemies[] = {
+    {"glasswing-kite", 176.0f, 136.0f, 2, 6, -1, true, false},
+};
+
+static const lok_world_exit lok_room_180_exits[] = {
+    {LOK_WORLD_WEST, 179u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 30u, false},
+    {LOK_WORLD_NORTH, 181u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 32u, false},
+    {LOK_WORLD_EAST, 182u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 31u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_180_enemies[] = {
+    {"shard-roller", 176.0f, 136.0f, 3, 7, -1, false, false},
+};
+
+static const lok_world_exit lok_room_181_exits[] = {
+    {LOK_WORLD_SOUTH, 180u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 32u, false},
+    {LOK_WORLD_EAST, 185u, 48.0f, 176.0f, (uint64_t)LOK_WORLD_FLAG_FORGE_PAWS | (uint64_t)LOK_WORLD_FLAG_MAGLINE, 34u, false},
+};
+
+static const lok_world_pickup lok_room_181_pickups[] = {
+    {"bellows-engine-schematic", LOK_PICKUP_SITE_SCHEMATIC, 224.0f, 160.0f, 69u},
+    {"bellows-engine-locator", LOK_PICKUP_PULSE_LOCATOR, 304.0f, 160.0f, 70u},
+    {"bellows-engine-mastery-cache", LOK_PICKUP_CAPACITOR_SHARD, 256.0f, 224.0f, 71u},
+};
+
+static const lok_world_exit lok_room_182_exits[] = {
+    {LOK_WORLD_WEST, 180u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 31u, false},
+    {LOK_WORLD_SOUTH, 183u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 36u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_182_enemies[] = {
+    {"rail-tick", 176.0f, 136.0f, 2, 9, -1, false, false},
+};
+
+static const lok_world_pickup lok_room_182_pickups[] = {
+    {"bellows-engine-circuit-key", LOK_PICKUP_CIRCUIT_KEY, 352.0f, 192.0f, 72u},
+};
+
+static const lok_world_exit lok_room_183_exits[] = {
+    {LOK_WORLD_NORTH, 182u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 36u, false},
+    {LOK_WORLD_EAST, 184u, 48.0f, 176.0f, (uint64_t)LOK_WORLD_FLAG_FORGE_PAWS, 37u, true},
+};
+
+static const lok_world_enemy_spawn lok_room_183_enemies[] = {
+    {"kiln-hound", 176.0f, 136.0f, 3, 10, -1, false, false},
+};
+
+static const lok_world_pickup lok_room_183_pickups[] = {
+    {"bellows-engine-forge-paws", LOK_PICKUP_FORGE_PAWS, 256.0f, 160.0f, 73u},
+};
+
+static const lok_world_exit lok_room_184_exits[] = {
+    {LOK_WORLD_WEST, 183u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 37u, true},
+    {LOK_WORLD_NORTH, 185u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 35u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_184_enemies[] = {
+    {"cinder-carriage", 176.0f, 136.0f, 4, 11, -1, true, false},
+};
+
+static const lok_world_exit lok_room_185_exits[] = {
+    {LOK_WORLD_SOUTH, 184u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 35u, false},
+    {LOK_WORLD_EAST, 186u, 48.0f, 176.0f, (uint64_t)LOK_WORLD_FLAG_FORGE_PAWS | (uint64_t)LOK_WORLD_FLAG_MAGLINE, 29u, false},
+    {LOK_WORLD_WEST, 181u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 34u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_185_enemies[] = {
+    {"mesa-prismback", 272.0f, 176.0f, 9, 20, -1, false, false},
+};
+
+static const lok_world_exit lok_room_186_exits[] = {
+    {LOK_WORLD_WEST, 185u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 29u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_186_enemies[] = {
+    {"bellows-colossus", 256.0f, 176.0f, 26, 17, 2, false, true},
+};
+
+static const lok_world_exit lok_room_187_exits[] = {
+    {LOK_WORLD_SOUTH, 71u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 62u, false},
+    {LOK_WORLD_EAST, 188u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 161u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_187_enemies[] = {
+    {"rail-tick", 176.0f, 136.0f, 2, 9, -1, false, false},
+};
+
+static const lok_world_exit lok_room_188_exits[] = {
+    {LOK_WORLD_WEST, 187u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 161u, false},
+    {LOK_WORLD_NORTH, 189u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 163u, false},
+    {LOK_WORLD_EAST, 190u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 162u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_188_enemies[] = {
+    {"kiln-hound", 176.0f, 136.0f, 3, 10, -1, false, false},
+};
+
+static const lok_world_exit lok_room_189_exits[] = {
+    {LOK_WORLD_SOUTH, 188u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 163u, false},
+    {LOK_WORLD_EAST, 193u, 48.0f, 176.0f, (uint64_t)LOK_WORLD_FLAG_HEARTH_PRISM | (uint64_t)LOK_WORLD_FLAG_FORGE_PAWS, 164u, false},
+};
+
+static const lok_world_pickup lok_room_189_pickups[] = {
+    {"furnace-cathedral-schematic", LOK_PICKUP_SITE_SCHEMATIC, 224.0f, 160.0f, 74u},
+    {"furnace-cathedral-locator", LOK_PICKUP_PULSE_LOCATOR, 304.0f, 160.0f, 75u},
+    {"furnace-cathedral-mastery-cache", LOK_PICKUP_CORE_FRAGMENT, 256.0f, 224.0f, 76u},
+};
+
+static const lok_world_exit lok_room_190_exits[] = {
+    {LOK_WORLD_WEST, 188u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 162u, false},
+    {LOK_WORLD_SOUTH, 191u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 166u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_190_enemies[] = {
+    {"frost-siphon", 176.0f, 136.0f, 2, 12, -1, true, false},
+};
+
+static const lok_world_pickup lok_room_190_pickups[] = {
+    {"furnace-cathedral-circuit-key", LOK_PICKUP_CIRCUIT_KEY, 352.0f, 192.0f, 77u},
+};
+
+static const lok_world_exit lok_room_191_exits[] = {
+    {LOK_WORLD_NORTH, 190u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 166u, false},
+    {LOK_WORLD_EAST, 192u, 48.0f, 176.0f, (uint64_t)LOK_WORLD_FLAG_HEARTH_PRISM, 167u, true},
+};
+
+static const lok_world_enemy_spawn lok_room_191_enemies[] = {
+    {"aurora-moth", 176.0f, 136.0f, 3, 13, -1, true, false},
+};
+
+static const lok_world_pickup lok_room_191_pickups[] = {
+    {"furnace-cathedral-hearth-prism", LOK_PICKUP_HEARTH_PRISM, 256.0f, 160.0f, 78u},
+};
+
+static const lok_world_exit lok_room_192_exits[] = {
+    {LOK_WORLD_WEST, 191u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 167u, true},
+    {LOK_WORLD_NORTH, 193u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 165u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_192_enemies[] = {
+    {"blackfrost-ram", 176.0f, 136.0f, 4, 14, -1, false, false},
+};
+
+static const lok_world_exit lok_room_193_exits[] = {
+    {LOK_WORLD_SOUTH, 192u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 165u, false},
+    {LOK_WORLD_EAST, 194u, 48.0f, 176.0f, (uint64_t)LOK_WORLD_FLAG_HEARTH_PRISM | (uint64_t)LOK_WORLD_FLAG_FORGE_PAWS, 160u, false},
+    {LOK_WORLD_WEST, 189u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 164u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_193_enemies[] = {
+    {"furnace-marshal", 272.0f, 176.0f, 10, 21, -1, true, false},
+};
+
+static const lok_world_exit lok_room_194_exits[] = {
+    {LOK_WORLD_WEST, 193u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 160u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_194_enemies[] = {
+    {"furnace-choir", 256.0f, 176.0f, 30, 17, 3, true, true},
+};
+
+static const lok_world_exit lok_room_195_exits[] = {
+    {LOK_WORLD_SOUTH, 85u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 16u, false},
+    {LOK_WORLD_EAST, 196u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 13u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_195_enemies[] = {
+    {"frost-siphon", 176.0f, 136.0f, 2, 12, -1, true, false},
+};
+
+static const lok_world_exit lok_room_196_exits[] = {
+    {LOK_WORLD_WEST, 195u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 13u, false},
+    {LOK_WORLD_NORTH, 197u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 15u, false},
+    {LOK_WORLD_EAST, 198u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 14u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_196_enemies[] = {
+    {"aurora-moth", 176.0f, 136.0f, 3, 13, -1, true, false},
+};
+
+static const lok_world_exit lok_room_197_exits[] = {
+    {LOK_WORLD_SOUTH, 196u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 15u, false},
+    {LOK_WORLD_EAST, 201u, 48.0f, 176.0f, (uint64_t)LOK_WORLD_FLAG_ARCSTEP_SOLES | (uint64_t)LOK_WORLD_FLAG_HEARTH_PRISM, 17u, false},
+};
+
+static const lok_world_pickup lok_room_197_pickups[] = {
+    {"aurora-array-schematic", LOK_PICKUP_SITE_SCHEMATIC, 224.0f, 160.0f, 79u},
+    {"aurora-array-locator", LOK_PICKUP_PULSE_LOCATOR, 304.0f, 160.0f, 80u},
+    {"aurora-array-mastery-cache", LOK_PICKUP_CAPACITOR_SHARD, 256.0f, 224.0f, 81u},
+    {"isen-currentproof-furweave", LOK_PICKUP_CURRENT_PROOF, 256.0f, 208.0f, 82u},
+};
+
+static const lok_world_exit lok_room_198_exits[] = {
+    {LOK_WORLD_WEST, 196u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 14u, false},
+    {LOK_WORLD_SOUTH, 199u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 19u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_198_enemies[] = {
+    {"echo-husk", 176.0f, 136.0f, 2, 15, -1, false, false},
+};
+
+static const lok_world_pickup lok_room_198_pickups[] = {
+    {"aurora-array-circuit-key", LOK_PICKUP_CIRCUIT_KEY, 352.0f, 192.0f, 83u},
+};
+
+static const lok_world_exit lok_room_199_exits[] = {
+    {LOK_WORLD_NORTH, 198u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 19u, false},
+    {LOK_WORLD_EAST, 200u, 48.0f, 176.0f, (uint64_t)LOK_WORLD_FLAG_ARCSTEP_SOLES, 20u, true},
+};
+
+static const lok_world_enemy_spawn lok_room_199_enemies[] = {
+    {"null-eye", 176.0f, 136.0f, 3, 16, -1, true, false},
+};
+
+static const lok_world_pickup lok_room_199_pickups[] = {
+    {"aurora-array-arcstep-soles", LOK_PICKUP_ARCSTEP_SOLES, 256.0f, 160.0f, 84u},
+};
+
+static const lok_world_exit lok_room_200_exits[] = {
+    {LOK_WORLD_WEST, 199u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 20u, true},
+    {LOK_WORLD_NORTH, 201u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 18u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_200_enemies[] = {
+    {"signal-mimic", 176.0f, 136.0f, 4, 17, -1, true, false},
+};
+
+static const lok_world_exit lok_room_201_exits[] = {
+    {LOK_WORLD_SOUTH, 200u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 18u, false},
+    {LOK_WORLD_EAST, 202u, 48.0f, 176.0f, (uint64_t)LOK_WORLD_FLAG_ARCSTEP_SOLES | (uint64_t)LOK_WORLD_FLAG_HEARTH_PRISM, 12u, false},
+    {LOK_WORLD_WEST, 197u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 17u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_201_enemies[] = {
+    {"crown-howler", 272.0f, 176.0f, 11, 22, -1, false, false},
+};
+
+static const lok_world_exit lok_room_202_exits[] = {
+    {LOK_WORLD_WEST, 201u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 12u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_202_enemies[] = {
+    {"aurora-crown-roc", 256.0f, 176.0f, 34, 17, 4, false, true},
+};
+
+static const lok_world_exit lok_room_203_exits[] = {
+    {LOK_WORLD_SOUTH, 24u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 83u, false},
+    {LOK_WORLD_EAST, 204u, 48.0f, 176.0f, (uint64_t)LOK_WORLD_FLAG_ECHO_SCANNER | (uint64_t)LOK_WORLD_FLAG_CINDER_CHARGES, 193u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_203_enemies[] = {
+    {"echo-husk", 176.0f, 136.0f, 4, 15, -1, false, false},
+    {"null-eye", 336.0f, 216.0f, 4, 16, -1, true, false},
+};
+
+static const lok_world_exit lok_room_204_exits[] = {
+    {LOK_WORLD_WEST, 203u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 193u, false},
+    {LOK_WORLD_NORTH, 205u, 256.0f, 304.0f, (uint64_t)LOK_WORLD_FLAG_PHASE_DIAL | (uint64_t)LOK_WORLD_FLAG_ECHO_STABILIZER, 191u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_204_enemies[] = {
+    {"null-eye", 176.0f, 136.0f, 5, 16, -1, true, false},
+    {"signal-mimic", 336.0f, 216.0f, 5, 17, -1, true, false},
+};
+
+static const lok_world_exit lok_room_205_exits[] = {
+    {LOK_WORLD_SOUTH, 204u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 191u, false},
+    {LOK_WORLD_EAST, 206u, 48.0f, 176.0f, (uint64_t)LOK_WORLD_FLAG_MAGLINE | (uint64_t)LOK_WORLD_FLAG_FORGE_PAWS, 192u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_205_enemies[] = {
+    {"signal-mimic", 176.0f, 136.0f, 6, 17, -1, true, false},
+    {"ash-hopper", 336.0f, 216.0f, 3, 0, -1, false, false},
+};
+
+static const lok_world_exit lok_room_206_exits[] = {
+    {LOK_WORLD_WEST, 205u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 192u, false},
+    {LOK_WORLD_SOUTH, 207u, 256.0f, 48.0f, (uint64_t)LOK_WORLD_FLAG_HEARTH_PRISM, 194u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_206_enemies[] = {
+    {"ash-hopper", 176.0f, 136.0f, 4, 0, -1, false, false},
+    {"soot-sprig", 336.0f, 216.0f, 4, 1, -1, false, false},
+};
+
+static const lok_world_exit lok_room_207_exits[] = {
+    {LOK_WORLD_NORTH, 206u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 194u, false},
+    {LOK_WORLD_EAST, 208u, 48.0f, 176.0f, LOK_WORLD_FLAG_NONE, 195u, true},
+};
+
+static const lok_world_enemy_spawn lok_room_207_enemies[] = {
+    {"soot-sprig", 176.0f, 136.0f, 5, 1, -1, false, false},
+    {"relay-wisp", 336.0f, 216.0f, 5, 2, -1, true, false},
+};
+
+static const lok_world_pickup lok_room_207_pickups[] = {
+    {"null-hearth-circuit-key", LOK_PICKUP_CIRCUIT_KEY, 352.0f, 192.0f, 85u},
+};
+
+static const lok_world_exit lok_room_208_exits[] = {
+    {LOK_WORLD_WEST, 207u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 195u, true},
+    {LOK_WORLD_NORTH, 209u, 256.0f, 304.0f, (uint64_t)LOK_WORLD_FLAG_ARCSTEP_SOLES | (uint64_t)LOK_WORLD_FLAG_CURRENT_PROOF, 196u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_208_enemies[] = {
+    {"relay-wisp", 176.0f, 136.0f, 6, 2, -1, true, false},
+    {"copperjaw-crab", 336.0f, 216.0f, 3, 3, -1, false, false},
+};
+
+static const lok_world_exit lok_room_209_exits[] = {
+    {LOK_WORLD_SOUTH, 208u, 256.0f, 48.0f, LOK_WORLD_FLAG_NONE, 196u, false},
+    {LOK_WORLD_EAST, 210u, 48.0f, 176.0f, (uint64_t)LOK_WORLD_FLAG_RAIL_CORE | (uint64_t)LOK_WORLD_FLAG_CROWN_CORE, 197u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_209_enemies[] = {
+    {"copperjaw-crab", 176.0f, 136.0f, 4, 3, -1, false, false},
+    {"pump-leech", 336.0f, 216.0f, 4, 4, -1, false, false},
+};
+
+static const lok_world_pickup lok_room_209_pickups[] = {
+    {"null-core-fragment", LOK_PICKUP_CORE_FRAGMENT, 160.0f, 144.0f, 86u},
+};
+
+static const lok_world_exit lok_room_210_exits[] = {
+    {LOK_WORLD_WEST, 209u, 464.0f, 176.0f, LOK_WORLD_FLAG_NONE, 197u, false},
+    {LOK_WORLD_SOUTH, 211u, 256.0f, 48.0f, (uint64_t)LOK_WORLD_FLAG_SOVEREIGN_DEFEATED, 82u, false},
+};
+
+static const lok_world_enemy_spawn lok_room_210_enemies[] = {
+    {"null-hearth-sovereign", 256.0f, 176.0f, 48, 23, 5, true, true},
+};
+
+static const lok_world_exit lok_room_211_exits[] = {
+    {LOK_WORLD_NORTH, 210u, 256.0f, 304.0f, LOK_WORLD_FLAG_NONE, 82u, false},
+};
+
+static const lok_world_npc_spawn lok_room_211_npcs[] = {
+    {"aster-common-hearth", 128.0f, 224.0f, 1},
+    {"venn-common-hearth", 384.0f, 224.0f, 6},
+};
+
+static const lok_world_pickup lok_room_211_pickups[] = {
+    {"restored-hearth-core", LOK_PICKUP_HEARTH_CORE, 256.0f, 160.0f, 87u},
 };
 
 const lok_world_room lok_world_rooms[] = {
@@ -177,158 +2245,2341 @@ const lok_world_room lok_world_rooms[] = {
         "crash-hollow", LOK_WORLD_OVERWORLD,
         "hearthside", 7, 4,
         "embercross-basin", "hearthside",
+        NULL, -1,
         lok_room_0_exits, 1u,
         NULL, 0u,
         NULL, 0u,
         lok_room_0_pickups, 1u,
-        LOK_WORLD_FLAG_NONE, false, false
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
     },
     {
         "embercross-west", LOK_WORLD_OVERWORLD,
         "hearthside", 6, 4,
         "embercross-basin", "hearthside",
+        NULL, -1,
         lok_room_1_exits, 2u,
         lok_room_1_enemies, 2u,
         NULL, 0u,
         lok_room_1_pickups, 1u,
-        LOK_WORLD_FLAG_NONE, false, false
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
     },
     {
         "hearthmarket-crossroads", LOK_WORLD_OVERWORLD,
         "hearthside", 8, 4,
         "embercross-basin", "hearthside",
+        NULL, -1,
         lok_room_2_exits, 4u,
         NULL, 0u,
         lok_room_2_npcs, 1u,
         NULL, 0u,
-        LOK_WORLD_FLAG_NONE, false, false
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
     },
     {
         "embercross-east", LOK_WORLD_OVERWORLD,
         "hearthside", 9, 4,
         "embercross-basin", "hearthside",
+        NULL, -1,
         lok_room_3_exits, 2u,
         lok_room_3_enemies, 1u,
         NULL, 0u,
         lok_room_3_pickups, 1u,
-        LOK_WORLD_FLAG_NONE, false, false
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
     },
     {
         "cold-spark-approach", LOK_WORLD_OVERWORLD,
         "hearthside", 10, 4,
         "embercross-basin", "hearthside",
+        NULL, -1,
         lok_room_4_exits, 2u,
         lok_room_4_enemies, 2u,
         NULL, 0u,
         lok_room_4_pickups, 1u,
-        LOK_WORLD_FLAG_NONE, false, false
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
     },
     {
         "ember-range-yard", LOK_WORLD_OVERWORLD,
         "hearthside", 8, 3,
         "embercross-basin", "hearthside",
-        lok_room_5_exits, 1u,
+        NULL, -1,
+        lok_room_5_exits, 2u,
         lok_room_5_enemies, 1u,
         lok_room_5_npcs, 1u,
         NULL, 0u,
-        LOK_WORLD_FLAG_NONE, false, false
+        LOK_WORLD_FLAG_NONE, false, false, false, "ember-range"
     },
     {
         "hearthmarket-forge-row", LOK_WORLD_SETTLEMENT,
         "hearthside", 8, 5,
         "embercross-basin", "hearthside",
+        NULL, -1,
         lok_room_6_exits, 1u,
         NULL, 0u,
         lok_room_6_npcs, 3u,
         NULL, 0u,
-        LOK_WORLD_FLAG_NONE, true, false
+        LOK_WORLD_FLAG_NONE, true, false, false, NULL
     },
     {
         "cold-spark-cave", LOK_WORLD_CAVE,
         "hearthside", 10, 3,
         "embercross-basin", "interiors",
+        "cold-spark", 0,
         lok_room_7_exits, 2u,
         lok_room_7_enemies, 1u,
         NULL, 0u,
         lok_room_7_pickups, 1u,
-        LOK_WORLD_FLAG_NONE, false, false
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
     },
     {
         "cold-spark-entry", LOK_WORLD_LAIR,
         "hearthside", 9, 0,
         "embercross-basin", "lairs",
+        "cold-spark", 0,
         lok_room_8_exits, 2u,
         lok_room_8_enemies, 1u,
         NULL, 0u,
         NULL, 0u,
-        LOK_WORLD_FLAG_NONE, false, false
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
     },
     {
         "cold-spark-relay-hall", LOK_WORLD_LAIR,
         "hearthside", 10, 0,
         "embercross-basin", "lairs",
+        "cold-spark", 0,
         lok_room_9_exits, 2u,
         lok_room_9_enemies, 2u,
         NULL, 0u,
         lok_room_9_pickups, 1u,
-        LOK_WORLD_FLAG_NONE, false, false
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
     },
     {
         "cold-spark-scanner-vault", LOK_WORLD_LAIR,
         "hearthside", 11, 0,
         "embercross-basin", "lairs",
+        "cold-spark", 0,
         lok_room_10_exits, 2u,
         lok_room_10_enemies, 1u,
         NULL, 0u,
         NULL, 0u,
-        LOK_WORLD_FLAG_NONE, false, false
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
     },
     {
         "cold-spark-keyworks", LOK_WORLD_LAIR,
         "hearthside", 11, 1,
         "embercross-basin", "lairs",
+        "cold-spark", 0,
         lok_room_11_exits, 2u,
         lok_room_11_enemies, 1u,
         NULL, 0u,
         lok_room_11_pickups, 1u,
-        LOK_WORLD_FLAG_NONE, false, false
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
     },
     {
         "cold-spark-sealed-gallery", LOK_WORLD_LAIR,
         "hearthside", 12, 1,
         "embercross-basin", "lairs",
+        "cold-spark", 0,
         lok_room_12_exits, 2u,
         lok_room_12_enemies, 2u,
         NULL, 0u,
         lok_room_12_pickups, 1u,
-        LOK_WORLD_FLAG_NONE, false, false
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
     },
     {
         "cold-spark-signal-knot", LOK_WORLD_LAIR,
         "hearthside", 12, 0,
         "embercross-basin", "lairs",
+        "cold-spark", 0,
         lok_room_13_exits, 2u,
         lok_room_13_enemies, 1u,
         NULL, 0u,
         NULL, 0u,
-        LOK_WORLD_FLAG_COLD_SPARK_CLEARED, false, true
+        (uint64_t)LOK_WORLD_FLAG_COLD_SPARK_CLEARED, false, true, false, NULL
     },
     {
         "cold-spark-emitter-cache", LOK_WORLD_LAIR,
         "hearthside", 11, 2,
         "embercross-basin", "lairs",
+        "cold-spark", 0,
         lok_room_14_exits, 1u,
         NULL, 0u,
         NULL, 0u,
         lok_room_14_pickups, 1u,
-        LOK_WORLD_FLAG_NONE, false, false
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "beacon-terrace", LOK_WORLD_OVERWORLD,
+        "hearthside", 5, 4,
+        "embercross-basin", "hearthside",
+        NULL, -1,
+        lok_room_15_exits, 3u,
+        lok_room_15_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "skiff-ridge", LOK_WORLD_OVERWORLD,
+        "hearthside", 11, 4,
+        "embercross-basin", "hearthside",
+        NULL, -1,
+        lok_room_16_exits, 3u,
+        lok_room_16_enemies, 1u,
+        NULL, 0u,
+        lok_room_16_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "charcoal-orchard", LOK_WORLD_OVERWORLD,
+        "hearthside", 12, 4,
+        "embercross-basin", "hearthside",
+        NULL, -1,
+        lok_room_17_exits, 3u,
+        lok_room_17_enemies, 2u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "kilnward-road", LOK_WORLD_OVERWORLD,
+        "hearthside", 13, 4,
+        "embercross-basin", "hearthside",
+        NULL, -1,
+        lok_room_18_exits, 2u,
+        lok_room_18_enemies, 1u,
+        NULL, 0u,
+        lok_room_18_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "signal-overlook", LOK_WORLD_OVERWORLD,
+        "hearthside", 14, 4,
+        "embercross-basin", "hearthside",
+        NULL, -1,
+        lok_room_19_exits, 2u,
+        lok_room_19_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "embercross-aqueduct", LOK_WORLD_OVERWORLD,
+        "hearthside", 15, 4,
+        "embercross-basin", "hearthside",
+        NULL, -1,
+        lok_room_20_exits, 4u,
+        lok_room_20_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "old-switchyard", LOK_WORLD_OVERWORLD,
+        "hearthside", 5, 5,
+        "embercross-basin", "hearthside",
+        NULL, -1,
+        lok_room_21_exits, 2u,
+        lok_room_21_enemies, 2u,
+        NULL, 0u,
+        lok_room_21_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "ashbell-field", LOK_WORLD_OVERWORLD,
+        "hearthside", 6, 5,
+        "embercross-basin", "hearthside",
+        NULL, -1,
+        lok_room_22_exits, 2u,
+        lok_room_22_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "parallax-gate", LOK_WORLD_OVERWORLD,
+        "hearthside", 7, 5,
+        "embercross-basin", "hearthside",
+        NULL, -1,
+        lok_room_23_exits, 2u,
+        lok_room_23_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, true, NULL
+    },
+    {
+        "common-hearth-door", LOK_WORLD_OVERWORLD,
+        "hearthside", 9, 5,
+        "embercross-basin", "hearthside",
+        NULL, -1,
+        lok_room_24_exits, 4u,
+        lok_room_24_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, true, NULL
+    },
+    {
+        "sootbloom-west-bough", LOK_WORLD_OVERWORLD,
+        "hearthside", 0, 2,
+        "sootbloom-canopy", "hearthside",
+        NULL, -1,
+        lok_room_25_exits, 3u,
+        lok_room_25_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "glowroot-path", LOK_WORLD_OVERWORLD,
+        "hearthside", 1, 2,
+        "sootbloom-canopy", "hearthside",
+        NULL, -1,
+        lok_room_26_exits, 2u,
+        lok_room_26_enemies, 1u,
+        NULL, 0u,
+        lok_room_26_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "mosswire-square", LOK_WORLD_SETTLEMENT,
+        "hearthside", 2, 2,
+        "sootbloom-canopy", "hearthside",
+        NULL, -1,
+        lok_room_27_exits, 3u,
+        NULL, 0u,
+        lok_room_27_npcs, 3u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, true, false, true, NULL
+    },
+    {
+        "lanterncap-grove", LOK_WORLD_OVERWORLD,
+        "hearthside", 3, 2,
+        "sootbloom-canopy", "hearthside",
+        NULL, -1,
+        lok_room_28_exits, 3u,
+        lok_room_28_enemies, 1u,
+        NULL, 0u,
+        lok_room_28_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "briar-switchback", LOK_WORLD_OVERWORLD,
+        "hearthside", 4, 2,
+        "sootbloom-canopy", "hearthside",
+        NULL, -1,
+        lok_room_29_exits, 2u,
+        lok_room_29_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "rootglass-verge", LOK_WORLD_OVERWORLD,
+        "hearthside", 5, 2,
+        "sootbloom-canopy", "hearthside",
+        NULL, -1,
+        lok_room_30_exits, 3u,
+        lok_room_30_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "pollen-viaduct", LOK_WORLD_OVERWORLD,
+        "hearthside", 6, 2,
+        "sootbloom-canopy", "hearthside",
+        NULL, -1,
+        lok_room_31_exits, 2u,
+        lok_room_31_enemies, 2u,
+        NULL, 0u,
+        lok_room_31_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "canopy-cistern", LOK_WORLD_OVERWORLD,
+        "hearthside", 0, 3,
+        "sootbloom-canopy", "hearthside",
+        NULL, -1,
+        lok_room_32_exits, 4u,
+        lok_room_32_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "sporebell-clearing", LOK_WORLD_OVERWORLD,
+        "hearthside", 1, 3,
+        "sootbloom-canopy", "hearthside",
+        NULL, -1,
+        lok_room_33_exits, 2u,
+        lok_room_33_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "amber-vineyard", LOK_WORLD_OVERWORLD,
+        "hearthside", 2, 3,
+        "sootbloom-canopy", "hearthside",
+        NULL, -1,
+        lok_room_34_exits, 2u,
+        lok_room_34_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "hollow-trunk-road", LOK_WORLD_OVERWORLD,
+        "hearthside", 3, 3,
+        "sootbloom-canopy", "hearthside",
+        NULL, -1,
+        lok_room_35_exits, 2u,
+        lok_room_35_enemies, 2u,
+        NULL, 0u,
+        lok_room_35_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "brittle-bark-gate", LOK_WORLD_OVERWORLD,
+        "hearthside", 4, 3,
+        "sootbloom-canopy", "hearthside",
+        NULL, -1,
+        lok_room_36_exits, 3u,
+        lok_room_36_enemies, 1u,
+        NULL, 0u,
+        lok_room_36_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "mosswire-east-bough", LOK_WORLD_OVERWORLD,
+        "hearthside", 5, 3,
+        "sootbloom-canopy", "hearthside",
+        NULL, -1,
+        lok_room_37_exits, 2u,
+        lok_room_37_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "leaf-relay-rise", LOK_WORLD_OVERWORLD,
+        "hearthside", 6, 3,
+        "sootbloom-canopy", "hearthside",
+        NULL, -1,
+        lok_room_38_exits, 2u,
+        lok_room_38_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "delta-west-lock", LOK_WORLD_OVERWORLD,
+        "hearthside", 9, 6,
+        "copperwash-delta", "hearthside",
+        NULL, -1,
+        lok_room_39_exits, 3u,
+        lok_room_39_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "reedwire-bank", LOK_WORLD_OVERWORLD,
+        "hearthside", 10, 6,
+        "copperwash-delta", "hearthside",
+        NULL, -1,
+        lok_room_40_exits, 3u,
+        lok_room_40_enemies, 1u,
+        NULL, 0u,
+        lok_room_40_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "coilport-quay", LOK_WORLD_SETTLEMENT,
+        "hearthside", 11, 6,
+        "copperwash-delta", "hearthside",
+        NULL, -1,
+        lok_room_41_exits, 3u,
+        NULL, 0u,
+        lok_room_41_npcs, 3u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, true, false, true, NULL
+    },
+    {
+        "pumpwheel-lane", LOK_WORLD_OVERWORLD,
+        "hearthside", 12, 6,
+        "copperwash-delta", "hearthside",
+        NULL, -1,
+        lok_room_42_exits, 2u,
+        lok_room_42_enemies, 1u,
+        NULL, 0u,
+        lok_room_42_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "tideglass-bank", LOK_WORLD_OVERWORLD,
+        "hearthside", 13, 6,
+        "copperwash-delta", "hearthside",
+        NULL, -1,
+        lok_room_43_exits, 3u,
+        lok_room_43_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "tidecoil-spillway", LOK_WORLD_OVERWORLD,
+        "hearthside", 14, 6,
+        "copperwash-delta", "hearthside",
+        NULL, -1,
+        lok_room_44_exits, 3u,
+        lok_room_44_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "copperjaw-marsh", LOK_WORLD_OVERWORLD,
+        "hearthside", 15, 6,
+        "copperwash-delta", "hearthside",
+        NULL, -1,
+        lok_room_45_exits, 2u,
+        lok_room_45_enemies, 2u,
+        NULL, 0u,
+        lok_room_45_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "lowwater-crossing", LOK_WORLD_OVERWORLD,
+        "hearthside", 9, 7,
+        "copperwash-delta", "hearthside",
+        NULL, -1,
+        lok_room_46_exits, 4u,
+        lok_room_46_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "conduit-islet", LOK_WORLD_OVERWORLD,
+        "hearthside", 10, 7,
+        "copperwash-delta", "hearthside",
+        NULL, -1,
+        lok_room_47_exits, 2u,
+        lok_room_47_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "ferry-signal", LOK_WORLD_OVERWORLD,
+        "hearthside", 11, 7,
+        "copperwash-delta", "hearthside",
+        NULL, -1,
+        lok_room_48_exits, 2u,
+        lok_room_48_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "brass-reed-field", LOK_WORLD_OVERWORLD,
+        "hearthside", 12, 7,
+        "copperwash-delta", "hearthside",
+        NULL, -1,
+        lok_room_49_exits, 2u,
+        lok_room_49_enemies, 2u,
+        NULL, 0u,
+        lok_room_49_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "current-garden", LOK_WORLD_OVERWORLD,
+        "hearthside", 13, 7,
+        "copperwash-delta", "hearthside",
+        NULL, -1,
+        lok_room_50_exits, 2u,
+        lok_room_50_enemies, 1u,
+        NULL, 0u,
+        lok_room_50_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "delta-east-lock", LOK_WORLD_OVERWORLD,
+        "hearthside", 14, 7,
+        "copperwash-delta", "hearthside",
+        NULL, -1,
+        lok_room_51_exits, 2u,
+        lok_room_51_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "wave-relay-rise", LOK_WORLD_OVERWORLD,
+        "hearthside", 15, 7,
+        "copperwash-delta", "hearthside",
+        NULL, -1,
+        lok_room_52_exits, 2u,
+        lok_room_52_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "mesa-west-lift", LOK_WORLD_OVERWORLD,
+        "hearthside", 8, 0,
+        "glasswind-mesa", "hearthside",
+        NULL, -1,
+        lok_room_53_exits, 3u,
+        lok_room_53_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "shardstep-terrace", LOK_WORLD_OVERWORLD,
+        "hearthside", 9, 0,
+        "glasswind-mesa", "hearthside",
+        NULL, -1,
+        lok_room_54_exits, 3u,
+        lok_room_54_enemies, 1u,
+        NULL, 0u,
+        lok_room_54_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "bellows-reach-observatory", LOK_WORLD_SETTLEMENT,
+        "hearthside", 10, 0,
+        "glasswind-mesa", "hearthside",
+        NULL, -1,
+        lok_room_55_exits, 3u,
+        NULL, 0u,
+        lok_room_55_npcs, 3u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, true, false, true, NULL
+    },
+    {
+        "kitewind-span", LOK_WORLD_OVERWORLD,
+        "hearthside", 11, 0,
+        "glasswind-mesa", "hearthside",
+        NULL, -1,
+        lok_room_56_exits, 2u,
+        lok_room_56_enemies, 1u,
+        NULL, 0u,
+        lok_room_56_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "windbreak-steps", LOK_WORLD_OVERWORLD,
+        "hearthside", 12, 0,
+        "glasswind-mesa", "hearthside",
+        NULL, -1,
+        lok_room_57_exits, 3u,
+        lok_room_57_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "bellows-gantry", LOK_WORLD_OVERWORLD,
+        "hearthside", 13, 0,
+        "glasswind-mesa", "hearthside",
+        NULL, -1,
+        lok_room_58_exits, 3u,
+        lok_room_58_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "sunshard-vista", LOK_WORLD_OVERWORLD,
+        "hearthside", 14, 0,
+        "glasswind-mesa", "hearthside",
+        NULL, -1,
+        lok_room_59_exits, 2u,
+        lok_room_59_enemies, 2u,
+        NULL, 0u,
+        lok_room_59_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "low-gravity-shelf", LOK_WORLD_OVERWORLD,
+        "hearthside", 15, 0,
+        "glasswind-mesa", "hearthside",
+        NULL, -1,
+        lok_room_60_exits, 3u,
+        lok_room_60_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "prismback-pass", LOK_WORLD_OVERWORLD,
+        "hearthside", 8, 1,
+        "glasswind-mesa", "hearthside",
+        NULL, -1,
+        lok_room_61_exits, 2u,
+        lok_room_61_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "collapsed-lift", LOK_WORLD_OVERWORLD,
+        "hearthside", 9, 1,
+        "glasswind-mesa", "hearthside",
+        NULL, -1,
+        lok_room_62_exits, 3u,
+        lok_room_62_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "glassgrass-plain", LOK_WORLD_OVERWORLD,
+        "hearthside", 10, 1,
+        "glasswind-mesa", "hearthside",
+        NULL, -1,
+        lok_room_63_exits, 2u,
+        lok_room_63_enemies, 2u,
+        NULL, 0u,
+        lok_room_63_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "whistle-rock", LOK_WORLD_OVERWORLD,
+        "hearthside", 11, 1,
+        "glasswind-mesa", "hearthside",
+        NULL, -1,
+        lok_room_64_exits, 2u,
+        lok_room_64_enemies, 1u,
+        NULL, 0u,
+        lok_room_64_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "mesa-east-lift", LOK_WORLD_OVERWORLD,
+        "hearthside", 12, 1,
+        "glasswind-mesa", "hearthside",
+        NULL, -1,
+        lok_room_65_exits, 2u,
+        lok_room_65_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "storm-calibrator", LOK_WORLD_OVERWORLD,
+        "hearthside", 13, 1,
+        "glasswind-mesa", "hearthside",
+        NULL, -1,
+        lok_room_66_exits, 3u,
+        lok_room_66_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "barrens-west-signal", LOK_WORLD_OVERWORLD,
+        "hearthside", 0, 6,
+        "cinderrail-barrens", "hearthside",
+        NULL, -1,
+        lok_room_67_exits, 3u,
+        lok_room_67_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "slagway-fork", LOK_WORLD_OVERWORLD,
+        "hearthside", 1, 6,
+        "cinderrail-barrens", "hearthside",
+        NULL, -1,
+        lok_room_68_exits, 3u,
+        lok_room_68_enemies, 1u,
+        NULL, 0u,
+        lok_room_68_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "cinderrail-outpost", LOK_WORLD_OVERWORLD,
+        "hearthside", 2, 6,
+        "cinderrail-barrens", "hearthside",
+        NULL, -1,
+        lok_room_69_exits, 3u,
+        NULL, 0u,
+        lok_room_69_npcs, 2u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, true, false, true, NULL
+    },
+    {
+        "kiln-hound-yard", LOK_WORLD_OVERWORLD,
+        "hearthside", 3, 6,
+        "cinderrail-barrens", "hearthside",
+        NULL, -1,
+        lok_room_70_exits, 2u,
+        lok_room_70_enemies, 1u,
+        NULL, 0u,
+        lok_room_70_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "choir-switchyard", LOK_WORLD_OVERWORLD,
+        "hearthside", 4, 6,
+        "cinderrail-barrens", "hearthside",
+        NULL, -1,
+        lok_room_71_exits, 3u,
+        lok_room_71_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "ember-freight-cut", LOK_WORLD_OVERWORLD,
+        "hearthside", 5, 6,
+        "cinderrail-barrens", "hearthside",
+        NULL, -1,
+        lok_room_72_exits, 3u,
+        lok_room_72_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "relay-run-platform", LOK_WORLD_OVERWORLD,
+        "hearthside", 6, 6,
+        "cinderrail-barrens", "hearthside",
+        NULL, -1,
+        lok_room_73_exits, 2u,
+        lok_room_73_enemies, 2u,
+        NULL, 0u,
+        lok_room_73_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, "relay-run"
+    },
+    {
+        "caravan-spur", LOK_WORLD_OVERWORLD,
+        "hearthside", 0, 7,
+        "cinderrail-barrens", "hearthside",
+        NULL, -1,
+        lok_room_74_exits, 4u,
+        lok_room_74_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "heatless-kiln", LOK_WORLD_OVERWORLD,
+        "hearthside", 1, 7,
+        "cinderrail-barrens", "hearthside",
+        NULL, -1,
+        lok_room_75_exits, 3u,
+        lok_room_75_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "rail-tick-yard", LOK_WORLD_OVERWORLD,
+        "hearthside", 2, 7,
+        "cinderrail-barrens", "hearthside",
+        NULL, -1,
+        lok_room_76_exits, 2u,
+        lok_room_76_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "furnace-overlook", LOK_WORLD_OVERWORLD,
+        "hearthside", 3, 7,
+        "cinderrail-barrens", "hearthside",
+        NULL, -1,
+        lok_room_77_exits, 2u,
+        lok_room_77_enemies, 2u,
+        NULL, 0u,
+        lok_room_77_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "ashcar-turntable", LOK_WORLD_OVERWORLD,
+        "hearthside", 4, 7,
+        "cinderrail-barrens", "hearthside",
+        NULL, -1,
+        lok_room_78_exits, 2u,
+        lok_room_78_enemies, 1u,
+        NULL, 0u,
+        lok_room_78_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "barrens-east-signal", LOK_WORLD_OVERWORLD,
+        "hearthside", 5, 7,
+        "cinderrail-barrens", "hearthside",
+        NULL, -1,
+        lok_room_79_exits, 2u,
+        lok_room_79_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "lower-beacon-rise", LOK_WORLD_OVERWORLD,
+        "hearthside", 6, 7,
+        "cinderrail-barrens", "hearthside",
+        NULL, -1,
+        lok_room_80_exits, 2u,
+        lok_room_80_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "frostline-south-gate", LOK_WORLD_OVERWORLD,
+        "hearthside", 0, 0,
+        "frostline-crown", "hearthside",
+        NULL, -1,
+        lok_room_81_exits, 3u,
+        lok_room_81_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "snowmelt-stairs", LOK_WORLD_OVERWORLD,
+        "hearthside", 1, 0,
+        "frostline-crown", "hearthside",
+        NULL, -1,
+        lok_room_82_exits, 3u,
+        lok_room_82_enemies, 1u,
+        NULL, 0u,
+        lok_room_82_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "frostline-refuge", LOK_WORLD_OVERWORLD,
+        "hearthside", 2, 0,
+        "frostline-crown", "hearthside",
+        NULL, -1,
+        lok_room_83_exits, 3u,
+        NULL, 0u,
+        lok_room_83_npcs, 2u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, true, false, true, NULL
+    },
+    {
+        "blackfrost-ledge", LOK_WORLD_OVERWORLD,
+        "hearthside", 3, 0,
+        "frostline-crown", "hearthside",
+        NULL, -1,
+        lok_room_84_exits, 3u,
+        lok_room_84_enemies, 1u,
+        NULL, 0u,
+        lok_room_84_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "aurora-roost", LOK_WORLD_OVERWORLD,
+        "hearthside", 4, 0,
+        "frostline-crown", "hearthside",
+        NULL, -1,
+        lok_room_85_exits, 3u,
+        lok_room_85_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "antenna-ruins", LOK_WORLD_OVERWORLD,
+        "hearthside", 5, 0,
+        "frostline-crown", "hearthside",
+        NULL, -1,
+        lok_room_86_exits, 3u,
+        lok_room_86_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "whitewire-bridge", LOK_WORLD_OVERWORLD,
+        "hearthside", 6, 0,
+        "frostline-crown", "hearthside",
+        NULL, -1,
+        lok_room_87_exits, 2u,
+        lok_room_87_enemies, 2u,
+        NULL, 0u,
+        lok_room_87_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "crown-shelter", LOK_WORLD_OVERWORLD,
+        "hearthside", 7, 0,
+        "frostline-crown", "hearthside",
+        NULL, -1,
+        lok_room_88_exits, 3u,
+        lok_room_88_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "signal-snowfield", LOK_WORLD_OVERWORLD,
+        "hearthside", 0, 1,
+        "frostline-crown", "hearthside",
+        NULL, -1,
+        lok_room_89_exits, 2u,
+        lok_room_89_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "icebell-pass", LOK_WORLD_OVERWORLD,
+        "hearthside", 1, 1,
+        "frostline-crown", "hearthside",
+        NULL, -1,
+        lok_room_90_exits, 2u,
+        lok_room_90_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "upper-beacon-trail", LOK_WORLD_OVERWORLD,
+        "hearthside", 2, 1,
+        "frostline-crown", "hearthside",
+        NULL, -1,
+        lok_room_91_exits, 2u,
+        lok_room_91_enemies, 2u,
+        NULL, 0u,
+        lok_room_91_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "howler-basin", LOK_WORLD_OVERWORLD,
+        "hearthside", 3, 1,
+        "frostline-crown", "hearthside",
+        NULL, -1,
+        lok_room_92_exits, 2u,
+        lok_room_92_enemies, 1u,
+        NULL, 0u,
+        lok_room_92_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "aurora-alignment", LOK_WORLD_OVERWORLD,
+        "hearthside", 4, 1,
+        "frostline-crown", "hearthside",
+        NULL, -1,
+        lok_room_93_exits, 2u,
+        lok_room_93_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "crown-summit", LOK_WORLD_OVERWORLD,
+        "hearthside", 5, 1,
+        "frostline-crown", "hearthside",
+        NULL, -1,
+        lok_room_94_exits, 2u,
+        lok_room_94_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "returning-star-vista", LOK_WORLD_OVERWORLD,
+        "hearthside", 6, 1,
+        "frostline-crown", "hearthside",
+        NULL, -1,
+        lok_room_95_exits, 2u,
+        lok_room_95_enemies, 2u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-crash-hollow", LOK_WORLD_OVERWORLD,
+        "echo", 7, 4,
+        "embercross-basin", "echo",
+        NULL, -1,
+        lok_room_96_exits, 1u,
+        lok_room_96_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-embercross-east", LOK_WORLD_OVERWORLD,
+        "echo", 9, 4,
+        "embercross-basin", "echo",
+        NULL, -1,
+        lok_room_97_exits, 2u,
+        lok_room_97_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-cold-spark-approach", LOK_WORLD_OVERWORLD,
+        "echo", 10, 4,
+        "embercross-basin", "echo",
+        NULL, -1,
+        lok_room_98_exits, 2u,
+        lok_room_98_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-beacon-terrace", LOK_WORLD_OVERWORLD,
+        "echo", 5, 4,
+        "embercross-basin", "echo",
+        NULL, -1,
+        lok_room_99_exits, 2u,
+        lok_room_99_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-signal-overlook", LOK_WORLD_OVERWORLD,
+        "echo", 14, 4,
+        "embercross-basin", "echo",
+        NULL, -1,
+        lok_room_100_exits, 2u,
+        lok_room_100_enemies, 2u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-old-switchyard", LOK_WORLD_OVERWORLD,
+        "echo", 5, 5,
+        "embercross-basin", "echo",
+        NULL, -1,
+        lok_room_101_exits, 2u,
+        lok_room_101_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-parallax-gate", LOK_WORLD_OVERWORLD,
+        "echo", 7, 5,
+        "embercross-basin", "echo",
+        NULL, -1,
+        lok_room_102_exits, 2u,
+        lok_room_102_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, true, NULL
+    },
+    {
+        "echo-common-hearth-door", LOK_WORLD_OVERWORLD,
+        "echo", 9, 5,
+        "embercross-basin", "echo",
+        NULL, -1,
+        lok_room_103_exits, 2u,
+        lok_room_103_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, true, NULL
+    },
+    {
+        "echo-sootbloom-west-bough", LOK_WORLD_OVERWORLD,
+        "echo", 0, 2,
+        "sootbloom-canopy", "echo",
+        NULL, -1,
+        lok_room_104_exits, 2u,
+        lok_room_104_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-glowroot-path", LOK_WORLD_OVERWORLD,
+        "echo", 1, 2,
+        "sootbloom-canopy", "echo",
+        NULL, -1,
+        lok_room_105_exits, 2u,
+        lok_room_105_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-mosswire-square", LOK_WORLD_OVERWORLD,
+        "echo", 2, 2,
+        "sootbloom-canopy", "echo",
+        NULL, -1,
+        lok_room_106_exits, 2u,
+        lok_room_106_enemies, 2u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, true, NULL
+    },
+    {
+        "echo-lanterncap-grove", LOK_WORLD_OVERWORLD,
+        "echo", 3, 2,
+        "sootbloom-canopy", "echo",
+        NULL, -1,
+        lok_room_107_exits, 2u,
+        lok_room_107_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-briar-switchback", LOK_WORLD_OVERWORLD,
+        "echo", 4, 2,
+        "sootbloom-canopy", "echo",
+        NULL, -1,
+        lok_room_108_exits, 2u,
+        lok_room_108_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-rootglass-verge", LOK_WORLD_OVERWORLD,
+        "echo", 5, 2,
+        "sootbloom-canopy", "echo",
+        NULL, -1,
+        lok_room_109_exits, 2u,
+        lok_room_109_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-pollen-viaduct", LOK_WORLD_OVERWORLD,
+        "echo", 6, 2,
+        "sootbloom-canopy", "echo",
+        NULL, -1,
+        lok_room_110_exits, 2u,
+        lok_room_110_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-canopy-cistern", LOK_WORLD_OVERWORLD,
+        "echo", 0, 3,
+        "sootbloom-canopy", "echo",
+        NULL, -1,
+        lok_room_111_exits, 2u,
+        lok_room_111_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-delta-west-lock", LOK_WORLD_OVERWORLD,
+        "echo", 9, 6,
+        "copperwash-delta", "echo",
+        NULL, -1,
+        lok_room_112_exits, 2u,
+        lok_room_112_enemies, 2u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-reedwire-bank", LOK_WORLD_OVERWORLD,
+        "echo", 10, 6,
+        "copperwash-delta", "echo",
+        NULL, -1,
+        lok_room_113_exits, 2u,
+        lok_room_113_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-coilport-quay", LOK_WORLD_OVERWORLD,
+        "echo", 11, 6,
+        "copperwash-delta", "echo",
+        NULL, -1,
+        lok_room_114_exits, 2u,
+        lok_room_114_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, true, NULL
+    },
+    {
+        "echo-pumpwheel-lane", LOK_WORLD_OVERWORLD,
+        "echo", 12, 6,
+        "copperwash-delta", "echo",
+        NULL, -1,
+        lok_room_115_exits, 2u,
+        lok_room_115_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-tideglass-bank", LOK_WORLD_OVERWORLD,
+        "echo", 13, 6,
+        "copperwash-delta", "echo",
+        NULL, -1,
+        lok_room_116_exits, 2u,
+        lok_room_116_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-tidecoil-spillway", LOK_WORLD_OVERWORLD,
+        "echo", 14, 6,
+        "copperwash-delta", "echo",
+        NULL, -1,
+        lok_room_117_exits, 2u,
+        lok_room_117_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-copperjaw-marsh", LOK_WORLD_OVERWORLD,
+        "echo", 15, 6,
+        "copperwash-delta", "echo",
+        NULL, -1,
+        lok_room_118_exits, 2u,
+        lok_room_118_enemies, 2u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-lowwater-crossing", LOK_WORLD_OVERWORLD,
+        "echo", 9, 7,
+        "copperwash-delta", "echo",
+        NULL, -1,
+        lok_room_119_exits, 2u,
+        lok_room_119_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-mesa-west-lift", LOK_WORLD_OVERWORLD,
+        "echo", 8, 0,
+        "glasswind-mesa", "echo",
+        NULL, -1,
+        lok_room_120_exits, 2u,
+        lok_room_120_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-shardstep-terrace", LOK_WORLD_OVERWORLD,
+        "echo", 9, 0,
+        "glasswind-mesa", "echo",
+        NULL, -1,
+        lok_room_121_exits, 2u,
+        lok_room_121_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-bellows-reach-observatory", LOK_WORLD_OVERWORLD,
+        "echo", 10, 0,
+        "glasswind-mesa", "echo",
+        NULL, -1,
+        lok_room_122_exits, 2u,
+        lok_room_122_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, true, NULL
+    },
+    {
+        "echo-kitewind-span", LOK_WORLD_OVERWORLD,
+        "echo", 11, 0,
+        "glasswind-mesa", "echo",
+        NULL, -1,
+        lok_room_123_exits, 2u,
+        lok_room_123_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-windbreak-steps", LOK_WORLD_OVERWORLD,
+        "echo", 12, 0,
+        "glasswind-mesa", "echo",
+        NULL, -1,
+        lok_room_124_exits, 2u,
+        lok_room_124_enemies, 2u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-bellows-gantry", LOK_WORLD_OVERWORLD,
+        "echo", 13, 0,
+        "glasswind-mesa", "echo",
+        NULL, -1,
+        lok_room_125_exits, 2u,
+        lok_room_125_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-sunshard-vista", LOK_WORLD_OVERWORLD,
+        "echo", 14, 0,
+        "glasswind-mesa", "echo",
+        NULL, -1,
+        lok_room_126_exits, 2u,
+        lok_room_126_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-low-gravity-shelf", LOK_WORLD_OVERWORLD,
+        "echo", 15, 0,
+        "glasswind-mesa", "echo",
+        NULL, -1,
+        lok_room_127_exits, 2u,
+        lok_room_127_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-barrens-west-signal", LOK_WORLD_OVERWORLD,
+        "echo", 0, 6,
+        "cinderrail-barrens", "echo",
+        NULL, -1,
+        lok_room_128_exits, 2u,
+        lok_room_128_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-slagway-fork", LOK_WORLD_OVERWORLD,
+        "echo", 1, 6,
+        "cinderrail-barrens", "echo",
+        NULL, -1,
+        lok_room_129_exits, 2u,
+        lok_room_129_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-cinderrail-outpost", LOK_WORLD_OVERWORLD,
+        "echo", 2, 6,
+        "cinderrail-barrens", "echo",
+        NULL, -1,
+        lok_room_130_exits, 2u,
+        lok_room_130_enemies, 2u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, true, NULL
+    },
+    {
+        "echo-kiln-hound-yard", LOK_WORLD_OVERWORLD,
+        "echo", 3, 6,
+        "cinderrail-barrens", "echo",
+        NULL, -1,
+        lok_room_131_exits, 2u,
+        lok_room_131_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-choir-switchyard", LOK_WORLD_OVERWORLD,
+        "echo", 4, 6,
+        "cinderrail-barrens", "echo",
+        NULL, -1,
+        lok_room_132_exits, 2u,
+        lok_room_132_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-ember-freight-cut", LOK_WORLD_OVERWORLD,
+        "echo", 5, 6,
+        "cinderrail-barrens", "echo",
+        NULL, -1,
+        lok_room_133_exits, 2u,
+        lok_room_133_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-relay-run-platform", LOK_WORLD_OVERWORLD,
+        "echo", 6, 6,
+        "cinderrail-barrens", "echo",
+        NULL, -1,
+        lok_room_134_exits, 2u,
+        lok_room_134_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-caravan-spur", LOK_WORLD_OVERWORLD,
+        "echo", 0, 7,
+        "cinderrail-barrens", "echo",
+        NULL, -1,
+        lok_room_135_exits, 2u,
+        lok_room_135_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-frostline-south-gate", LOK_WORLD_OVERWORLD,
+        "echo", 0, 0,
+        "frostline-crown", "echo",
+        NULL, -1,
+        lok_room_136_exits, 2u,
+        lok_room_136_enemies, 2u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-snowmelt-stairs", LOK_WORLD_OVERWORLD,
+        "echo", 1, 0,
+        "frostline-crown", "echo",
+        NULL, -1,
+        lok_room_137_exits, 2u,
+        lok_room_137_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-frostline-refuge", LOK_WORLD_OVERWORLD,
+        "echo", 2, 0,
+        "frostline-crown", "echo",
+        NULL, -1,
+        lok_room_138_exits, 2u,
+        lok_room_138_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, true, NULL
+    },
+    {
+        "echo-blackfrost-ledge", LOK_WORLD_OVERWORLD,
+        "echo", 3, 0,
+        "frostline-crown", "echo",
+        NULL, -1,
+        lok_room_139_exits, 2u,
+        lok_room_139_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-aurora-roost", LOK_WORLD_OVERWORLD,
+        "echo", 4, 0,
+        "frostline-crown", "echo",
+        NULL, -1,
+        lok_room_140_exits, 2u,
+        lok_room_140_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-antenna-ruins", LOK_WORLD_OVERWORLD,
+        "echo", 5, 0,
+        "frostline-crown", "echo",
+        NULL, -1,
+        lok_room_141_exits, 2u,
+        lok_room_141_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-whitewire-bridge", LOK_WORLD_OVERWORLD,
+        "echo", 6, 0,
+        "frostline-crown", "echo",
+        NULL, -1,
+        lok_room_142_exits, 2u,
+        lok_room_142_enemies, 2u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "echo-crown-shelter", LOK_WORLD_OVERWORLD,
+        "echo", 7, 0,
+        "frostline-crown", "echo",
+        NULL, -1,
+        lok_room_143_exits, 1u,
+        lok_room_143_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "parallax-station", LOK_WORLD_CAVE,
+        "hearthside", 0, 0,
+        "glasswind-mesa", "interiors",
+        NULL, -1,
+        lok_room_144_exits, 1u,
+        NULL, 0u,
+        lok_room_144_npcs, 1u,
+        lok_room_144_pickups, 3u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "skiff-workshop", LOK_WORLD_CAVE,
+        "hearthside", 1, 1,
+        "embercross-basin", "interiors",
+        NULL, -1,
+        lok_room_145_exits, 1u,
+        NULL, 0u,
+        lok_room_145_npcs, 1u,
+        lok_room_145_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "charcoal-cellar", LOK_WORLD_CAVE,
+        "hearthside", 2, 2,
+        "embercross-basin", "interiors",
+        NULL, -1,
+        lok_room_146_exits, 1u,
+        lok_room_146_enemies, 1u,
+        NULL, 0u,
+        lok_room_146_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "aqueduct-cache", LOK_WORLD_CAVE,
+        "hearthside", 3, 3,
+        "embercross-basin", "interiors",
+        NULL, -1,
+        lok_room_147_exits, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        lok_room_147_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "mosswire-teahouse", LOK_WORLD_CAVE,
+        "hearthside", 4, 4,
+        "sootbloom-canopy", "interiors",
+        NULL, -1,
+        lok_room_148_exits, 1u,
+        NULL, 0u,
+        lok_room_148_npcs, 1u,
+        lok_room_148_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "glassroot-hollow", LOK_WORLD_CAVE,
+        "hearthside", 5, 5,
+        "sootbloom-canopy", "interiors",
+        NULL, -1,
+        lok_room_149_exits, 1u,
+        lok_room_149_enemies, 1u,
+        NULL, 0u,
+        lok_room_149_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "briar-cache", LOK_WORLD_CAVE,
+        "hearthside", 6, 6,
+        "sootbloom-canopy", "interiors",
+        NULL, -1,
+        lok_room_150_exits, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        lok_room_150_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "coilport-switchhouse", LOK_WORLD_CAVE,
+        "hearthside", 7, 7,
+        "copperwash-delta", "interiors",
+        NULL, -1,
+        lok_room_151_exits, 1u,
+        NULL, 0u,
+        lok_room_151_npcs, 1u,
+        lok_room_151_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, "circuit-weave"
+    },
+    {
+        "drained-pump-room", LOK_WORLD_CAVE,
+        "hearthside", 8, 0,
+        "copperwash-delta", "interiors",
+        NULL, -1,
+        lok_room_152_exits, 1u,
+        lok_room_152_enemies, 1u,
+        NULL, 0u,
+        lok_room_152_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "reedwire-grotto", LOK_WORLD_CAVE,
+        "hearthside", 9, 1,
+        "copperwash-delta", "interiors",
+        NULL, -1,
+        lok_room_153_exits, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        lok_room_153_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "observatory-annex", LOK_WORLD_CAVE,
+        "hearthside", 10, 2,
+        "glasswind-mesa", "interiors",
+        NULL, -1,
+        lok_room_154_exits, 1u,
+        NULL, 0u,
+        lok_room_154_npcs, 1u,
+        lok_room_154_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "shardfall-cave", LOK_WORLD_CAVE,
+        "hearthside", 11, 3,
+        "glasswind-mesa", "interiors",
+        NULL, -1,
+        lok_room_155_exits, 1u,
+        lok_room_155_enemies, 1u,
+        NULL, 0u,
+        lok_room_155_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "lift-counterweight-room", LOK_WORLD_CAVE,
+        "hearthside", 12, 4,
+        "glasswind-mesa", "interiors",
+        NULL, -1,
+        lok_room_156_exits, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        lok_room_156_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "outpost-bunkhouse", LOK_WORLD_CAVE,
+        "hearthside", 13, 5,
+        "cinderrail-barrens", "interiors",
+        NULL, -1,
+        lok_room_157_exits, 1u,
+        NULL, 0u,
+        lok_room_157_npcs, 1u,
+        lok_room_157_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "kiln-inspection-bay", LOK_WORLD_CAVE,
+        "hearthside", 14, 6,
+        "cinderrail-barrens", "interiors",
+        NULL, -1,
+        lok_room_158_exits, 1u,
+        lok_room_158_enemies, 1u,
+        NULL, 0u,
+        lok_room_158_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "freight-ledger-room", LOK_WORLD_CAVE,
+        "hearthside", 15, 7,
+        "cinderrail-barrens", "interiors",
+        NULL, -1,
+        lok_room_159_exits, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        lok_room_159_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "refuge-warmroom", LOK_WORLD_CAVE,
+        "hearthside", 0, 0,
+        "frostline-crown", "interiors",
+        NULL, -1,
+        lok_room_160_exits, 1u,
+        NULL, 0u,
+        lok_room_160_npcs, 1u,
+        lok_room_160_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "blackfrost-den", LOK_WORLD_CAVE,
+        "hearthside", 1, 1,
+        "frostline-crown", "interiors",
+        NULL, -1,
+        lok_room_161_exits, 1u,
+        lok_room_161_enemies, 1u,
+        NULL, 0u,
+        lok_room_161_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "antenna-maintenance-room", LOK_WORLD_CAVE,
+        "hearthside", 2, 2,
+        "frostline-crown", "interiors",
+        NULL, -1,
+        lok_room_162_exits, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        lok_room_162_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "rootglass-foundry-entry", LOK_WORLD_LAIR,
+        "hearthside", 0, 1,
+        "sootbloom-canopy", "lairs",
+        "rootglass-foundry", 1,
+        lok_room_163_exits, 2u,
+        lok_room_163_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "rootglass-foundry-conduit", LOK_WORLD_LAIR,
+        "hearthside", 1, 1,
+        "sootbloom-canopy", "lairs",
+        "rootglass-foundry", 1,
+        lok_room_164_exits, 3u,
+        lok_room_164_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "rootglass-foundry-schematic-cache", LOK_WORLD_LAIR,
+        "hearthside", 2, 1,
+        "sootbloom-canopy", "lairs",
+        "rootglass-foundry", 1,
+        lok_room_165_exits, 2u,
+        NULL, 0u,
+        NULL, 0u,
+        lok_room_165_pickups, 3u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "rootglass-foundry-keyworks", LOK_WORLD_LAIR,
+        "hearthside", 3, 1,
+        "sootbloom-canopy", "lairs",
+        "rootglass-foundry", 1,
+        lok_room_166_exits, 2u,
+        lok_room_166_enemies, 1u,
+        NULL, 0u,
+        lok_room_166_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "rootglass-foundry-tool-vault", LOK_WORLD_LAIR,
+        "hearthside", 0, 1,
+        "sootbloom-canopy", "lairs",
+        "rootglass-foundry", 1,
+        lok_room_167_exits, 2u,
+        lok_room_167_enemies, 1u,
+        NULL, 0u,
+        lok_room_167_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "rootglass-foundry-sealed-crossing", LOK_WORLD_LAIR,
+        "hearthside", 1, 1,
+        "sootbloom-canopy", "lairs",
+        "rootglass-foundry", 1,
+        lok_room_168_exits, 2u,
+        lok_room_168_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "rootglass-foundry-heartworks", LOK_WORLD_LAIR,
+        "hearthside", 2, 1,
+        "sootbloom-canopy", "lairs",
+        "rootglass-foundry", 1,
+        lok_room_169_exits, 3u,
+        lok_room_169_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "rootglass-foundry-boss", LOK_WORLD_LAIR,
+        "hearthside", 3, 1,
+        "sootbloom-canopy", "lairs",
+        "rootglass-foundry", 1,
+        lok_room_170_exits, 1u,
+        lok_room_170_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        (uint64_t)LOK_WORLD_FLAG_LEAF_SIGIL | (uint64_t)LOK_WORLD_FLAG_RELAY_ANY, false, true, false, NULL
+    },
+    {
+        "tidecoil-pumpworks-entry", LOK_WORLD_LAIR,
+        "hearthside", 0, 2,
+        "copperwash-delta", "lairs",
+        "tidecoil-pumpworks", 2,
+        lok_room_171_exits, 2u,
+        lok_room_171_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "tidecoil-pumpworks-conduit", LOK_WORLD_LAIR,
+        "hearthside", 1, 2,
+        "copperwash-delta", "lairs",
+        "tidecoil-pumpworks", 2,
+        lok_room_172_exits, 3u,
+        lok_room_172_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "tidecoil-pumpworks-schematic-cache", LOK_WORLD_LAIR,
+        "hearthside", 2, 2,
+        "copperwash-delta", "lairs",
+        "tidecoil-pumpworks", 2,
+        lok_room_173_exits, 2u,
+        NULL, 0u,
+        NULL, 0u,
+        lok_room_173_pickups, 4u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "tidecoil-pumpworks-keyworks", LOK_WORLD_LAIR,
+        "hearthside", 3, 2,
+        "copperwash-delta", "lairs",
+        "tidecoil-pumpworks", 2,
+        lok_room_174_exits, 2u,
+        lok_room_174_enemies, 1u,
+        NULL, 0u,
+        lok_room_174_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "tidecoil-pumpworks-tool-vault", LOK_WORLD_LAIR,
+        "hearthside", 0, 2,
+        "copperwash-delta", "lairs",
+        "tidecoil-pumpworks", 2,
+        lok_room_175_exits, 2u,
+        lok_room_175_enemies, 1u,
+        NULL, 0u,
+        lok_room_175_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "tidecoil-pumpworks-sealed-crossing", LOK_WORLD_LAIR,
+        "hearthside", 1, 2,
+        "copperwash-delta", "lairs",
+        "tidecoil-pumpworks", 2,
+        lok_room_176_exits, 2u,
+        lok_room_176_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "tidecoil-pumpworks-heartworks", LOK_WORLD_LAIR,
+        "hearthside", 2, 2,
+        "copperwash-delta", "lairs",
+        "tidecoil-pumpworks", 2,
+        lok_room_177_exits, 3u,
+        lok_room_177_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "tidecoil-pumpworks-boss", LOK_WORLD_LAIR,
+        "hearthside", 3, 2,
+        "copperwash-delta", "lairs",
+        "tidecoil-pumpworks", 2,
+        lok_room_178_exits, 1u,
+        lok_room_178_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        (uint64_t)LOK_WORLD_FLAG_WAVE_SIGIL | (uint64_t)LOK_WORLD_FLAG_RELAY_ANY, false, true, false, NULL
+    },
+    {
+        "bellows-engine-entry", LOK_WORLD_LAIR,
+        "hearthside", 0, 3,
+        "glasswind-mesa", "lairs",
+        "bellows-engine", 3,
+        lok_room_179_exits, 2u,
+        lok_room_179_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "bellows-engine-conduit", LOK_WORLD_LAIR,
+        "hearthside", 1, 3,
+        "glasswind-mesa", "lairs",
+        "bellows-engine", 3,
+        lok_room_180_exits, 3u,
+        lok_room_180_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "bellows-engine-schematic-cache", LOK_WORLD_LAIR,
+        "hearthside", 2, 3,
+        "glasswind-mesa", "lairs",
+        "bellows-engine", 3,
+        lok_room_181_exits, 2u,
+        NULL, 0u,
+        NULL, 0u,
+        lok_room_181_pickups, 3u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "bellows-engine-keyworks", LOK_WORLD_LAIR,
+        "hearthside", 3, 3,
+        "glasswind-mesa", "lairs",
+        "bellows-engine", 3,
+        lok_room_182_exits, 2u,
+        lok_room_182_enemies, 1u,
+        NULL, 0u,
+        lok_room_182_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "bellows-engine-tool-vault", LOK_WORLD_LAIR,
+        "hearthside", 0, 3,
+        "glasswind-mesa", "lairs",
+        "bellows-engine", 3,
+        lok_room_183_exits, 2u,
+        lok_room_183_enemies, 1u,
+        NULL, 0u,
+        lok_room_183_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "bellows-engine-sealed-crossing", LOK_WORLD_LAIR,
+        "hearthside", 1, 3,
+        "glasswind-mesa", "lairs",
+        "bellows-engine", 3,
+        lok_room_184_exits, 2u,
+        lok_room_184_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "bellows-engine-heartworks", LOK_WORLD_LAIR,
+        "hearthside", 2, 3,
+        "glasswind-mesa", "lairs",
+        "bellows-engine", 3,
+        lok_room_185_exits, 3u,
+        lok_room_185_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "bellows-engine-boss", LOK_WORLD_LAIR,
+        "hearthside", 3, 3,
+        "glasswind-mesa", "lairs",
+        "bellows-engine", 3,
+        lok_room_186_exits, 1u,
+        lok_room_186_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        (uint64_t)LOK_WORLD_FLAG_PEAK_SIGIL | (uint64_t)LOK_WORLD_FLAG_RELAY_ANY, false, true, false, NULL
+    },
+    {
+        "furnace-cathedral-entry", LOK_WORLD_LAIR,
+        "hearthside", 0, 4,
+        "cinderrail-barrens", "lairs",
+        "furnace-cathedral", 4,
+        lok_room_187_exits, 2u,
+        lok_room_187_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "furnace-cathedral-conduit", LOK_WORLD_LAIR,
+        "hearthside", 1, 4,
+        "cinderrail-barrens", "lairs",
+        "furnace-cathedral", 4,
+        lok_room_188_exits, 3u,
+        lok_room_188_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "furnace-cathedral-schematic-cache", LOK_WORLD_LAIR,
+        "hearthside", 2, 4,
+        "cinderrail-barrens", "lairs",
+        "furnace-cathedral", 4,
+        lok_room_189_exits, 2u,
+        NULL, 0u,
+        NULL, 0u,
+        lok_room_189_pickups, 3u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "furnace-cathedral-keyworks", LOK_WORLD_LAIR,
+        "hearthside", 3, 4,
+        "cinderrail-barrens", "lairs",
+        "furnace-cathedral", 4,
+        lok_room_190_exits, 2u,
+        lok_room_190_enemies, 1u,
+        NULL, 0u,
+        lok_room_190_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "furnace-cathedral-tool-vault", LOK_WORLD_LAIR,
+        "hearthside", 0, 4,
+        "cinderrail-barrens", "lairs",
+        "furnace-cathedral", 4,
+        lok_room_191_exits, 2u,
+        lok_room_191_enemies, 1u,
+        NULL, 0u,
+        lok_room_191_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "furnace-cathedral-sealed-crossing", LOK_WORLD_LAIR,
+        "hearthside", 1, 4,
+        "cinderrail-barrens", "lairs",
+        "furnace-cathedral", 4,
+        lok_room_192_exits, 2u,
+        lok_room_192_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "furnace-cathedral-heartworks", LOK_WORLD_LAIR,
+        "hearthside", 2, 4,
+        "cinderrail-barrens", "lairs",
+        "furnace-cathedral", 4,
+        lok_room_193_exits, 3u,
+        lok_room_193_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "furnace-cathedral-boss", LOK_WORLD_LAIR,
+        "hearthside", 3, 4,
+        "cinderrail-barrens", "lairs",
+        "furnace-cathedral", 4,
+        lok_room_194_exits, 1u,
+        lok_room_194_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        (uint64_t)LOK_WORLD_FLAG_RAIL_CORE, false, true, false, NULL
+    },
+    {
+        "aurora-array-entry", LOK_WORLD_LAIR,
+        "hearthside", 0, 5,
+        "frostline-crown", "lairs",
+        "aurora-array", 5,
+        lok_room_195_exits, 2u,
+        lok_room_195_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "aurora-array-conduit", LOK_WORLD_LAIR,
+        "hearthside", 1, 5,
+        "frostline-crown", "lairs",
+        "aurora-array", 5,
+        lok_room_196_exits, 3u,
+        lok_room_196_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "aurora-array-schematic-cache", LOK_WORLD_LAIR,
+        "hearthside", 2, 5,
+        "frostline-crown", "lairs",
+        "aurora-array", 5,
+        lok_room_197_exits, 2u,
+        NULL, 0u,
+        NULL, 0u,
+        lok_room_197_pickups, 4u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "aurora-array-keyworks", LOK_WORLD_LAIR,
+        "hearthside", 3, 5,
+        "frostline-crown", "lairs",
+        "aurora-array", 5,
+        lok_room_198_exits, 2u,
+        lok_room_198_enemies, 1u,
+        NULL, 0u,
+        lok_room_198_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "aurora-array-tool-vault", LOK_WORLD_LAIR,
+        "hearthside", 0, 5,
+        "frostline-crown", "lairs",
+        "aurora-array", 5,
+        lok_room_199_exits, 2u,
+        lok_room_199_enemies, 1u,
+        NULL, 0u,
+        lok_room_199_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "aurora-array-sealed-crossing", LOK_WORLD_LAIR,
+        "hearthside", 1, 5,
+        "frostline-crown", "lairs",
+        "aurora-array", 5,
+        lok_room_200_exits, 2u,
+        lok_room_200_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "aurora-array-heartworks", LOK_WORLD_LAIR,
+        "hearthside", 2, 5,
+        "frostline-crown", "lairs",
+        "aurora-array", 5,
+        lok_room_201_exits, 3u,
+        lok_room_201_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "aurora-array-boss", LOK_WORLD_LAIR,
+        "hearthside", 3, 5,
+        "frostline-crown", "lairs",
+        "aurora-array", 5,
+        lok_room_202_exits, 1u,
+        lok_room_202_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        (uint64_t)LOK_WORLD_FLAG_CROWN_CORE, false, true, false, NULL
+    },
+    {
+        "null-hearth-entry", LOK_WORLD_LAIR,
+        "hearthside", 8, 6,
+        "embercross-basin", "lairs",
+        "null-hearth", 6,
+        lok_room_203_exits, 2u,
+        lok_room_203_enemies, 2u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "null-archive-hearth", LOK_WORLD_LAIR,
+        "hearthside", 9, 6,
+        "embercross-basin", "lairs",
+        "null-hearth", 6,
+        lok_room_204_exits, 2u,
+        lok_room_204_enemies, 2u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "null-archive-echo", LOK_WORLD_LAIR,
+        "echo", 10, 6,
+        "embercross-basin", "echo",
+        "null-hearth", 6,
+        lok_room_205_exits, 2u,
+        lok_room_205_enemies, 2u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "null-counterweight", LOK_WORLD_LAIR,
+        "echo", 11, 6,
+        "embercross-basin", "echo",
+        "null-hearth", 6,
+        lok_room_206_exits, 2u,
+        lok_room_206_enemies, 2u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "null-keyworks", LOK_WORLD_LAIR,
+        "hearthside", 8, 6,
+        "embercross-basin", "lairs",
+        "null-hearth", 6,
+        lok_room_207_exits, 2u,
+        lok_room_207_enemies, 2u,
+        NULL, 0u,
+        lok_room_207_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "null-sealed-bridge", LOK_WORLD_LAIR,
+        "hearthside", 9, 6,
+        "embercross-basin", "lairs",
+        "null-hearth", 6,
+        lok_room_208_exits, 2u,
+        lok_room_208_enemies, 2u,
+        NULL, 0u,
+        NULL, 0u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "null-memory-vault", LOK_WORLD_LAIR,
+        "echo", 10, 6,
+        "embercross-basin", "echo",
+        "null-hearth", 6,
+        lok_room_209_exits, 2u,
+        lok_room_209_enemies, 2u,
+        NULL, 0u,
+        lok_room_209_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
+    },
+    {
+        "null-sovereign-chamber", LOK_WORLD_LAIR,
+        "echo", 11, 6,
+        "embercross-basin", "echo",
+        "null-hearth", 6,
+        lok_room_210_exits, 2u,
+        lok_room_210_enemies, 1u,
+        NULL, 0u,
+        NULL, 0u,
+        (uint64_t)LOK_WORLD_FLAG_SOVEREIGN_DEFEATED, false, true, false, NULL
+    },
+    {
+        "common-hearth", LOK_WORLD_LAIR,
+        "hearthside", 8, 6,
+        "embercross-basin", "lairs",
+        "null-hearth", 6,
+        lok_room_211_exits, 1u,
+        NULL, 0u,
+        lok_room_211_npcs, 2u,
+        lok_room_211_pickups, 1u,
+        LOK_WORLD_FLAG_NONE, false, false, false, NULL
     },
 };
 
 const size_t lok_world_room_count =
     sizeof lok_world_rooms / sizeof lok_world_rooms[0];
-const size_t lok_world_pickup_count = 9u;
+const size_t lok_world_pickup_count = 88u;
+const size_t lok_world_exit_count = 225u;
 const size_t lok_world_start_room = 0u;
 const float lok_world_start_x = 96.0f;
 const float lok_world_start_y = 176.0f;
-const char lok_world_source_sha256[] = "65a8118c937056679533e9b4f811aad7db60b5157ba6d9d5974a9b47761b6666";
+const char lok_world_source_sha256[] = "0c8fad20ffc067a441c7d7afbc7e3a583350f4d65b55bf6ba4df9593ff9c25fc";

@@ -1,11 +1,11 @@
 # Production asset notice
 
-`src/render.c` now draws the live room, Kilix animation, HUD icons, laser,
-rifle-butt effects, props, residents, and enemies from the production graphics
-library under `assets/graphics/`. The library also contains the remaining
-exact-size atlases, portraits, UI, world maps, title art, minigame fields, and
-twelve regional landscapes for later gameplay screens, plus eleven illustrated
-story plates for the native cinematic player.
+`src/render.c` draws the full Hearthside/Echo campaign, Kilix animation, HUD,
+inventory, shops, beacon transit, maps, all three minigames, laser/rifle-butt
+effects, props, residents, enemies, and bosses from the production graphics
+library under `assets/graphics/`. The library also contains portraits, UI,
+world maps, title art, three minigame fields, twelve regional landscapes, and
+eleven illustrated story plates for the native cinematic player.
 
 The raster masters were created with OpenAI's built-in image-generation tool.
 Kilix identity continuity used only the user's original Kilix Rancher, Kilix
@@ -18,7 +18,7 @@ assembly.
 
 `assets/graphics/manifest.json` records dimensions, formats, roles, content
 totals, and SHA-256 for 45 runtime images, 57 retained source masters, and the
-seven PNG atlases loaded through `kilix-assets`. Seven deterministic
+eleven PNG atlases loaded through `kilix-assets`. Seven deterministic
 `LOKRGBA1` interoperability exports are also retained and verified.
 `assets/graphics/PROVENANCE.md` records visual inputs, prompt families,
 processing, and the clean-room boundary. `tools/verify_graphics.py` validates

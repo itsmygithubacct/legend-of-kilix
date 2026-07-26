@@ -1,0 +1,318 @@
+{
+  "schema_version": 2,
+  "logical_room": {
+    "width": 512,
+    "height": 352,
+    "tile_size": 32,
+    "columns": 16,
+    "rows": 11
+  },
+  "address_grid": {
+    "columns": 16,
+    "rows": 8
+  },
+  "layers": [
+    "hearthside",
+    "echo"
+  ],
+  "start": {
+    "room": "crash-hollow",
+    "spawn": [96, 176]
+  },
+  "regions": [
+    "embercross-basin",
+    "sootbloom-canopy",
+    "copperwash-delta",
+    "glasswind-mesa",
+    "cinderrail-barrens",
+    "frostline-crown"
+  ],
+  "vertical_slice": {
+    "overworld_rooms": 6,
+    "settlement_rooms": 1,
+    "cave_rooms": 1,
+    "lair_rooms": 7,
+    "required_enemy_archetypes": 3,
+    "required_bosses": 1
+  },
+  "rooms": [
+    {
+      "id": "crash-hollow",
+      "kind": "overworld",
+      "layer": "hearthside",
+      "address": [7, 4],
+      "region": "embercross-basin",
+      "theme": "hearthside",
+      "exits": [
+        {"direction": "east", "target": "embercross-west", "spawn": [48, 176]}
+      ],
+      "enemies": [],
+      "npcs": [],
+      "pickups": [
+        {"id": "crash-rifle", "kind": "salvaged-rifle", "position": [96, 176]}
+      ]
+    },
+    {
+      "id": "embercross-west",
+      "kind": "overworld",
+      "layer": "hearthside",
+      "address": [6, 4],
+      "region": "embercross-basin",
+      "theme": "hearthside",
+      "exits": [
+        {"direction": "west", "target": "crash-hollow", "spawn": [464, 176]},
+        {"direction": "east", "target": "hearthmarket-crossroads", "spawn": [48, 176]}
+      ],
+      "enemies": [
+        {"archetype": "cold-wisp", "position": [192, 128], "vitality": 2, "atlas_index": 2, "ranged": true},
+        {"archetype": "root-skipper", "position": [352, 224], "vitality": 2, "atlas_index": 0, "ranged": false}
+      ],
+      "npcs": [],
+      "pickups": [
+        {"id": "west-charge", "kind": "charge", "position": [272, 112]}
+      ]
+    },
+    {
+      "id": "hearthmarket-crossroads",
+      "kind": "overworld",
+      "layer": "hearthside",
+      "address": [8, 4],
+      "region": "embercross-basin",
+      "theme": "hearthside",
+      "exits": [
+        {"direction": "west", "target": "embercross-west", "spawn": [464, 176]},
+        {"direction": "east", "target": "embercross-east", "spawn": [48, 176]},
+        {"direction": "north", "target": "ember-range-yard", "spawn": [256, 304]},
+        {"direction": "south", "target": "hearthmarket-forge-row", "spawn": [256, 48]}
+      ],
+      "enemies": [],
+      "npcs": [
+        {"id": "aster-wick", "position": [120, 240], "atlas_index": 1}
+      ],
+      "pickups": []
+    },
+    {
+      "id": "embercross-east",
+      "kind": "overworld",
+      "layer": "hearthside",
+      "address": [9, 4],
+      "region": "embercross-basin",
+      "theme": "hearthside",
+      "exits": [
+        {"direction": "west", "target": "hearthmarket-crossroads", "spawn": [464, 176]},
+        {"direction": "east", "target": "cold-spark-approach", "spawn": [48, 176]}
+      ],
+      "enemies": [
+        {"archetype": "brass-shell", "position": [288, 176], "vitality": 3, "atlas_index": 4, "ranged": false}
+      ],
+      "npcs": [],
+      "pickups": [
+        {"id": "east-sparks", "kind": "sparks", "position": [384, 112]}
+      ]
+    },
+    {
+      "id": "cold-spark-approach",
+      "kind": "overworld",
+      "layer": "hearthside",
+      "address": [10, 4],
+      "region": "embercross-basin",
+      "theme": "hearthside",
+      "exits": [
+        {"direction": "west", "target": "embercross-east", "spawn": [464, 176]},
+        {"direction": "north", "target": "cold-spark-cave", "spawn": [256, 304]}
+      ],
+      "enemies": [
+        {"archetype": "cold-wisp", "position": [208, 144], "vitality": 2, "atlas_index": 2, "ranged": true},
+        {"archetype": "brass-shell", "position": [352, 224], "vitality": 3, "atlas_index": 4, "ranged": false}
+      ],
+      "npcs": [],
+      "pickups": [
+        {"id": "approach-health", "kind": "health", "position": [112, 112]}
+      ]
+    },
+    {
+      "id": "ember-range-yard",
+      "kind": "overworld",
+      "layer": "hearthside",
+      "address": [8, 3],
+      "region": "embercross-basin",
+      "theme": "hearthside",
+      "exits": [
+        {"direction": "south", "target": "hearthmarket-crossroads", "spawn": [256, 48]}
+      ],
+      "enemies": [
+        {"archetype": "root-skipper", "position": [352, 176], "vitality": 2, "atlas_index": 0, "ranged": false}
+      ],
+      "npcs": [
+        {"id": "vexa-flint", "position": [128, 176], "atlas_index": 11}
+      ],
+      "pickups": []
+    },
+    {
+      "id": "hearthmarket-forge-row",
+      "kind": "settlement",
+      "layer": "hearthside",
+      "address": [8, 5],
+      "region": "embercross-basin",
+      "theme": "hearthside",
+      "shop": true,
+      "exits": [
+        {"direction": "north", "target": "hearthmarket-crossroads", "spawn": [256, 304]}
+      ],
+      "enemies": [],
+      "npcs": [
+        {"id": "brann-emberhand", "position": [128, 224], "atlas_index": 0},
+        {"id": "purl-shopkeeper", "position": [256, 144], "atlas_index": 3},
+        {"id": "tavi-reed", "position": [384, 224], "atlas_index": 2}
+      ],
+      "pickups": []
+    },
+    {
+      "id": "cold-spark-cave",
+      "kind": "cave",
+      "layer": "hearthside",
+      "address": [10, 3],
+      "region": "embercross-basin",
+      "theme": "interiors",
+      "exits": [
+        {"direction": "south", "target": "cold-spark-approach", "spawn": [256, 48]},
+        {"direction": "north", "target": "cold-spark-entry", "spawn": [256, 304], "requires": "echo-scanner"}
+      ],
+      "enemies": [
+        {"archetype": "cold-wisp", "position": [336, 160], "vitality": 2, "atlas_index": 2, "ranged": true}
+      ],
+      "npcs": [],
+      "pickups": [
+        {"id": "venn-scanner", "kind": "echo-scanner", "position": [176, 144]}
+      ]
+    },
+    {
+      "id": "cold-spark-entry",
+      "kind": "lair",
+      "layer": "hearthside",
+      "address": [9, 0],
+      "region": "embercross-basin",
+      "theme": "lairs",
+      "exits": [
+        {"direction": "south", "target": "cold-spark-cave", "spawn": [256, 48]},
+        {"direction": "east", "target": "cold-spark-relay-hall", "spawn": [48, 176]}
+      ],
+      "enemies": [
+        {"archetype": "root-skipper", "position": [304, 176], "vitality": 2, "atlas_index": 0, "ranged": false}
+      ],
+      "npcs": [],
+      "pickups": []
+    },
+    {
+      "id": "cold-spark-relay-hall",
+      "kind": "lair",
+      "layer": "hearthside",
+      "address": [10, 0],
+      "region": "embercross-basin",
+      "theme": "lairs",
+      "exits": [
+        {"direction": "west", "target": "cold-spark-entry", "spawn": [464, 176]},
+        {"direction": "east", "target": "cold-spark-scanner-vault", "spawn": [48, 176]}
+      ],
+      "enemies": [
+        {"archetype": "cold-wisp", "position": [192, 128], "vitality": 2, "atlas_index": 2, "ranged": true},
+        {"archetype": "root-skipper", "position": [336, 224], "vitality": 2, "atlas_index": 0, "ranged": false}
+      ],
+      "npcs": [],
+      "pickups": [
+        {"id": "relay-charge", "kind": "charge", "position": [256, 176]}
+      ]
+    },
+    {
+      "id": "cold-spark-scanner-vault",
+      "kind": "lair",
+      "layer": "hearthside",
+      "address": [11, 0],
+      "region": "embercross-basin",
+      "theme": "lairs",
+      "exits": [
+        {"direction": "west", "target": "cold-spark-relay-hall", "spawn": [464, 176]},
+        {"direction": "south", "target": "cold-spark-keyworks", "spawn": [256, 48]}
+      ],
+      "enemies": [
+        {"archetype": "brass-shell", "position": [256, 176], "vitality": 3, "atlas_index": 4, "ranged": false}
+      ],
+      "npcs": [],
+      "pickups": []
+    },
+    {
+      "id": "cold-spark-keyworks",
+      "kind": "lair",
+      "layer": "hearthside",
+      "address": [11, 1],
+      "region": "embercross-basin",
+      "theme": "lairs",
+      "exits": [
+        {"direction": "north", "target": "cold-spark-scanner-vault", "spawn": [256, 304]},
+        {"direction": "east", "target": "cold-spark-sealed-gallery", "spawn": [48, 176], "requires": "circuit-key"}
+      ],
+      "enemies": [
+        {"archetype": "cold-wisp", "position": [176, 144], "vitality": 2, "atlas_index": 2, "ranged": true}
+      ],
+      "npcs": [],
+      "pickups": [
+        {"id": "cold-spark-key", "kind": "circuit-key", "position": [368, 208]}
+      ]
+    },
+    {
+      "id": "cold-spark-sealed-gallery",
+      "kind": "lair",
+      "layer": "hearthside",
+      "address": [12, 1],
+      "region": "embercross-basin",
+      "theme": "lairs",
+      "exits": [
+        {"direction": "west", "target": "cold-spark-keyworks", "spawn": [464, 176]},
+        {"direction": "north", "target": "cold-spark-signal-knot", "spawn": [256, 304]}
+      ],
+      "enemies": [
+        {"archetype": "root-skipper", "position": [176, 176], "vitality": 2, "atlas_index": 0, "ranged": false},
+        {"archetype": "brass-shell", "position": [352, 176], "vitality": 3, "atlas_index": 4, "ranged": false}
+      ],
+      "npcs": [],
+      "pickups": [
+        {"id": "gallery-sparks", "kind": "sparks", "position": [256, 112]}
+      ]
+    },
+    {
+      "id": "cold-spark-signal-knot",
+      "kind": "lair",
+      "layer": "hearthside",
+      "address": [12, 0],
+      "region": "embercross-basin",
+      "theme": "lairs",
+      "boss": true,
+      "grants": "cold-spark-cleared",
+      "exits": [
+        {"direction": "south", "target": "cold-spark-sealed-gallery", "spawn": [256, 48]},
+        {"direction": "west", "target": "cold-spark-emitter-cache", "spawn": [464, 176], "requires": "cold-spark-cleared"}
+      ],
+      "enemies": [
+        {"archetype": "signal-knot", "position": [256, 144], "vitality": 8, "atlas_index": 24, "ranged": true, "boss": true}
+      ],
+      "npcs": [],
+      "pickups": []
+    },
+    {
+      "id": "cold-spark-emitter-cache",
+      "kind": "lair",
+      "layer": "hearthside",
+      "address": [11, 2],
+      "region": "embercross-basin",
+      "theme": "lairs",
+      "exits": [
+        {"direction": "east", "target": "cold-spark-signal-knot", "spawn": [48, 176]}
+      ],
+      "enemies": [],
+      "npcs": [],
+      "pickups": [
+        {"id": "venn-emitter", "kind": "beam-emitter", "position": [256, 160]}
+      ]
+    }
+  ]
+}

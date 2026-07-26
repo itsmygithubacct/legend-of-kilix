@@ -25,6 +25,9 @@ typedef struct lok_json_reader {
     size_t depth;
 } lok_json_reader;
 
+#if defined(__GNUC__) || defined(__clang__)
+__attribute__((format(printf, 2, 3)))
+#endif
 static void lok_cinematic_set_error(lok_cinematic *cinematic,
                                     const char *format, ...)
 {

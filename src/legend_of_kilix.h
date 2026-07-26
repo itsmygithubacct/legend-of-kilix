@@ -26,10 +26,15 @@
 #define LOK_RIFLE_FIRE_ANIMATION_SECONDS 0.385f
 #define LOK_HURT_ANIMATION_SECONDS 0.20f
 #define LOK_MAX_ROOM_ENEMIES 16
-#define LOK_MAX_WORLD_ROOMS 128
+#define LOK_MAX_WORLD_ROOMS 256
 #define LOK_WORLD_ROOM_WORDS (LOK_MAX_WORLD_ROOMS / 64)
 #define LOK_MAX_WORLD_PICKUPS 512
 #define LOK_WORLD_PICKUP_WORDS (LOK_MAX_WORLD_PICKUPS / 64)
+#define LOK_MAX_WORLD_EXITS 512
+#define LOK_WORLD_EXIT_WORDS (LOK_MAX_WORLD_EXITS / 64)
+#define LOK_LAIR_SITE_COUNT 7
+#define LOK_MAX_CANISTERS 3
+#define LOK_TRANSIT_STOP_COUNT 6
 #define LOK_ENEMY_ATTACK_SECONDS 0.62f
 #define LOK_ENEMY_ATTACK_IMPACT_SECONDS 0.14f
 #define LOK_ENEMY_INITIAL_COOLDOWN_SECONDS 1.15f
@@ -41,6 +46,7 @@
 #define LOK_CAMERA_SHAKE_SECONDS 0.16f
 #define LOK_KNOCKOUT_RECOVERY_SECONDS 1.50f
 #define LOK_ITEM_RAISE_SECONDS 0.72f
+#define LOK_TOOL_EFFECT_SECONDS 0.34f
 #define LOK_CINEMATIC_MAX_SCENES 32
 #define LOK_CINEMATIC_ID_SIZE 64
 #define LOK_CINEMATIC_PATH_SIZE 256
@@ -64,6 +70,57 @@ typedef enum lok_attack_kind {
     LOK_ATTACK_LASER = 2
 } lok_attack_kind;
 
+typedef enum lok_tool {
+    LOK_TOOL_ECHO_SCANNER = 0,
+    LOK_TOOL_CINDER_CHARGES,
+    LOK_TOOL_FORGE_PAWS,
+    LOK_TOOL_MAGLINE,
+    LOK_TOOL_HEARTH_PRISM,
+    LOK_TOOL_ARCSTEP_SOLES,
+    LOK_TOOL_COUNT
+} lok_tool;
+
+typedef enum lok_minigame_kind {
+    LOK_MINIGAME_NONE = 0,
+    LOK_MINIGAME_EMBER_RANGE,
+    LOK_MINIGAME_CIRCUIT_WEAVE,
+    LOK_MINIGAME_RELAY_RUN,
+    LOK_MINIGAME_COUNT
+} lok_minigame_kind;
+
+typedef enum lok_minigame_phase {
+    LOK_MINIGAME_PHASE_NONE = 0,
+    LOK_MINIGAME_PHASE_ENTER,
+    LOK_MINIGAME_PHASE_BRIEFING,
+    LOK_MINIGAME_PHASE_PLAY,
+    LOK_MINIGAME_PHASE_RESULT,
+    LOK_MINIGAME_PHASE_RETRY,
+    LOK_MINIGAME_PHASE_EXIT,
+    LOK_MINIGAME_PHASE_COUNT
+} lok_minigame_phase;
+
+typedef enum lok_canister_content {
+    LOK_CANISTER_EMPTY = 0,
+    LOK_CANISTER_EMBER_GEL,
+    LOK_CANISTER_CHARGE_COOLANT,
+    LOK_CANISTER_UTILITY_MOTE,
+    LOK_CANISTER_CONTENT_COUNT
+} lok_canister_content;
+
+typedef enum lok_story_event {
+    LOK_STORY_OPENING = UINT16_C(1) << 0,
+    LOK_STORY_COLD_SPARK_VISION = UINT16_C(1) << 1,
+    LOK_STORY_SOOTBLOOM_RESTORED = UINT16_C(1) << 2,
+    LOK_STORY_COPPERWASH_RESTORED = UINT16_C(1) << 3,
+    LOK_STORY_GLASSWIND_RESTORED = UINT16_C(1) << 4,
+    LOK_STORY_VENN_RESCUED = UINT16_C(1) << 5,
+    LOK_STORY_CINDERRAIL_RESTORED = UINT16_C(1) << 6,
+    LOK_STORY_FROSTLINE_RESTORED = UINT16_C(1) << 7,
+    LOK_STORY_SOVEREIGN_CONFRONTED = UINT16_C(1) << 8,
+    LOK_STORY_COMMON_HEARTH = UINT16_C(1) << 9,
+    LOK_STORY_EPILOGUE = UINT16_C(1) << 10
+} lok_story_event;
+
 typedef enum lok_audio_cue {
     LOK_AUDIO_RIFLE_BUTT = 0,
     LOK_AUDIO_LASER,
@@ -85,11 +142,33 @@ typedef enum lok_audio_cue {
     LOK_AUDIO_ENEMY_DEFEAT,
     LOK_AUDIO_ENCOUNTER_CLEAR,
     LOK_AUDIO_BOSS_DEFEAT,
+    LOK_AUDIO_TOOL_SCANNER,
+    LOK_AUDIO_TOOL_CINDER,
+    LOK_AUDIO_TOOL_FORGE,
+    LOK_AUDIO_TOOL_MAGLINE,
+    LOK_AUDIO_TOOL_PRISM,
+    LOK_AUDIO_TOOL_ARCSTEP,
+    LOK_AUDIO_PHASE_ENTER,
+    LOK_AUDIO_PHASE_RETURN,
+    LOK_AUDIO_TRANSIT,
+    LOK_AUDIO_DOOR_OPEN,
+    LOK_AUDIO_DOOR_LOCKED,
+    LOK_AUDIO_MINIGAME_START,
+    LOK_AUDIO_MINIGAME_SCORE,
+    LOK_AUDIO_MINIGAME_MEDAL,
+    LOK_AUDIO_MINIGAME_FAIL,
+    LOK_AUDIO_BOSS_PHASE,
+    LOK_AUDIO_BEACON_RESTORED,
+    LOK_AUDIO_OBJECTIVE,
     LOK_AUDIO_MUSIC_TITLE,
     LOK_AUDIO_MUSIC_OVERWORLD,
     LOK_AUDIO_MUSIC_SETTLEMENT,
     LOK_AUDIO_MUSIC_LAIR,
     LOK_AUDIO_MUSIC_BOSS,
+    LOK_AUDIO_MUSIC_ECHO,
+    LOK_AUDIO_MUSIC_MINIGAME,
+    LOK_AUDIO_MUSIC_DEFEAT,
+    LOK_AUDIO_MUSIC_VICTORY,
     LOK_AUDIO_CUE_COUNT
 } lok_audio_cue;
 
@@ -99,6 +178,10 @@ typedef enum lok_music_scene {
     LOK_MUSIC_SCENE_SETTLEMENT,
     LOK_MUSIC_SCENE_LAIR,
     LOK_MUSIC_SCENE_BOSS,
+    LOK_MUSIC_SCENE_ECHO,
+    LOK_MUSIC_SCENE_MINIGAME,
+    LOK_MUSIC_SCENE_DEFEAT,
+    LOK_MUSIC_SCENE_VICTORY,
     LOK_MUSIC_SCENE_COUNT
 } lok_music_scene;
 
@@ -120,9 +203,8 @@ typedef struct lok_input {
     int move_y;
     bool attack_pressed;
     bool interact_pressed;
-    bool toggle_emitter_pressed;
-    bool damage_pressed;
-    bool refill_pressed;
+    bool tool_pressed;
+    bool help_pressed;
     bool cinematic_confirm_pressed;
     bool cinematic_previous_pressed;
     bool cinematic_gallery_pressed;
@@ -155,7 +237,10 @@ typedef struct lok_enemy {
     int vitality;
     int maximum_vitality;
     int atlas_index;
+    int boss_atlas_index;
+    int boss_phase;
     bool ranged;
+    bool boss;
     bool alive;
 } lok_enemy;
 
@@ -186,8 +271,34 @@ typedef struct lok_game {
     uint64_t visited_rooms[LOK_WORLD_ROOM_WORDS];
     uint64_t cleared_rooms[LOK_WORLD_ROOM_WORDS];
     uint64_t collected_pickups[LOK_WORLD_PICKUP_WORDS];
+    uint64_t opened_exits[LOK_WORLD_EXIT_WORDS];
+    uint64_t inspected_exits[LOK_WORLD_EXIT_WORDS];
+    uint8_t lair_keys[LOK_LAIR_SITE_COUNT];
+    uint8_t site_schematics;
+    uint8_t pulse_locators;
+    uint16_t story_events;
     int sparks;
     int circuit_keys;
+    lok_tool selected_tool;
+    float tool_cooldown;
+    float tool_effect_timer;
+    float scanner_timer;
+    bool inventory_active;
+    int inventory_cursor;
+    bool transit_active;
+    int transit_selection;
+    uint8_t canister_slots;
+    uint8_t canister_contents[LOK_MAX_CANISTERS];
+    lok_minigame_kind minigame_kind;
+    lok_minigame_phase minigame_phase;
+    int minigame_score;
+    int minigame_cursor;
+    int minigame_target;
+    int minigame_steps;
+    float minigame_timer;
+    bool minigame_practice;
+    bool minigame_result_medal;
+    uint32_t minigame_records[LOK_MINIGAME_COUNT - 1];
     float notice_timer;
     char notice[64];
     float item_raise_timer;
@@ -250,6 +361,11 @@ typedef struct lok_renderer {
     int width;
     int height;
     int hud_height;
+    uint32_t *room_background;
+    size_t room_background_pixels;
+    size_t room_background_room;
+    uint64_t room_background_flags;
+    bool room_background_valid;
     struct lok_runtime_assets *assets;
     char asset_error[256];
 } lok_renderer;
@@ -269,9 +385,18 @@ bool lok_game_enemy_position(const lok_game *game, int enemy_index,
                              float *x, float *y);
 bool lok_game_enemy_is_ranged(const lok_game *game, int enemy_index);
 bool lok_game_enemy_alive(const lok_game *game, int enemy_index);
-void lok_game_toggle_emitter(lok_game *game);
-void lok_game_toggle_demo_damage(lok_game *game);
-void lok_game_refill(lok_game *game);
+bool lok_game_tool_unlocked(const lok_game *game, lok_tool tool);
+bool lok_game_use_selected_tool(lok_game *game);
+bool lok_game_use_canister(lok_game *game, size_t slot);
+const char *lok_game_tool_name(lok_tool tool);
+const char *lok_game_canister_name(lok_canister_content content);
+bool lok_game_transit_unlocked(const lok_game *game);
+const char *lok_game_transit_stop_name(size_t stop);
+size_t lok_game_transit_stop_room(size_t stop);
+const char *lok_game_objective(const lok_game *game);
+const char *lok_game_claim_cinematic(
+    lok_game *game, size_t previous_room, uint64_t previous_flags,
+    bool *sequence);
 bool lok_game_validate(const lok_game *game, char *error, size_t error_size);
 lok_save_status lok_game_save_slot(const lok_game *game, unsigned int slot,
                                    const char *base_directory, char *error,
@@ -319,9 +444,13 @@ void lok_renderer_destroy(lok_renderer *renderer);
 bool lok_renderer_assets_ready(const lok_renderer *renderer);
 const char *lok_renderer_asset_error(const lok_renderer *renderer);
 void lok_render_frame(lok_renderer *renderer, const lok_game *game);
-void lok_render_title(lok_renderer *renderer, bool has_save,
-                      bool continue_selected, const char *message);
-void lok_render_map(lok_renderer *renderer, const lok_game *game);
+void lok_render_title(lok_renderer *renderer,
+                      const bool has_saves[3],
+                      unsigned int selected_slot,
+                      const char *message);
+void lok_render_map(lok_renderer *renderer, const lok_game *game,
+                    bool show_echo_layer);
+void lok_render_help(lok_renderer *renderer, const lok_game *game);
 void lok_render_pause(lok_renderer *renderer, const lok_game *game,
                       bool save_selected, const char *message);
 void lok_render_cinematic(lok_renderer *renderer,

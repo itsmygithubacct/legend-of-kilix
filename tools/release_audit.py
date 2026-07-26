@@ -64,9 +64,12 @@ TEXT_SUFFIXES = {
     ".txt",
 }
 SECRET_PATTERNS = (
-    re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE[ ]KEY-----"),
-    re.compile(r"\bgh[p]_[A-Za-z0-9]{24,}\b"),
-    re.compile(r"\bgithub_pat_[A-Za-z0-9_]{24,}\b"),
+    re.compile(
+        r"-----BEGIN (?:RSA |EC |OPENSSH )?"
+        + "PRIVATE" + " KEY-----"
+    ),
+    re.compile(r"\b" + "gh" + r"p_[A-Za-z0-9]{24,}\b"),
+    re.compile(r"\bgithub_" + r"pat_[A-Za-z0-9_]{24,}\b"),
 )
 
 

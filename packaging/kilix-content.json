@@ -10,7 +10,7 @@
       "source": {
         "type": "git",
         "repository": "https://github.com/itsmygithubacct/legend-of-kilix",
-        "ref": "5949dd2ee092a06ed1dd31d42eddf8892734e0ac"
+        "ref": "4c290b52da3b0844c58caba72fff87a9807ada43"
       },
       "binary": "legend-of-kilix",
       "build": [

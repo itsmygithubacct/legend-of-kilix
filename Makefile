@@ -25,7 +25,7 @@ KILIX_GAME_TOOLS_DIR ?= third_party/kilix-game-tools
 KILIX_GAME_TOOLS_ROOT := $(abspath $(KILIX_GAME_TOOLS_DIR))
 KILIX_GAME_TOOLS_PYTHONPATH := $(KILIX_GAME_TOOLS_ROOT)/src:$(abspath $(KILIX_CONTENT_DIR))/src
 
-SOUND_GENERATOR_DIR ?= ../../python_sound_generator
+SOUND_GENERATOR_DIR ?= ../../kilix-apps/python-sound-generator
 AUDIO_MANIFEST := assets/audio/manifest.json
 GRAPHICS_MANIFEST := assets/graphics/manifest.json
 GRAPHICS_RUNTIME_INDEX := assets/graphics/runtime/index.json

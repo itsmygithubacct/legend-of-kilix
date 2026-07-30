@@ -59,8 +59,8 @@ make audio
 make verify-audio
 ```
 
-`make audio` expects the sibling checkout at `../../python_sound_generator`.
-Set `SOUND_GENERATOR_DIR=/path/to/python_sound_generator` to override it. The
+`make audio` expects the workspace checkout at `../../kilix-apps/python-sound-generator`.
+Set `SOUND_GENERATOR_DIR=/path/to/python-sound-generator` to override it. The
 project-owned cue map and original score patterns live in
 `tools/generate_audio.py`; the generator repository is not modified.
 

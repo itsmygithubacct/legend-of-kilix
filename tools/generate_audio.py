@@ -1311,8 +1311,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--generator-root",
         type=Path,
-        default=(game_root.parents[1] / "python_sound_generator"),
-        help="python_sound_generator checkout",
+        default=(
+            game_root.parents[1]
+            / "kilix-apps"
+            / "python-sound-generator"
+        ),
+        help="python-sound-generator checkout",
     )
     parser.add_argument(
         "--out", type=Path, default=(game_root / "assets/audio"),

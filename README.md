@@ -125,7 +125,8 @@ Graphics compilation is deterministic and local. It does not call an image
 generation service.
 
 The mastered audio bank is checked in, so ordinary builds do not require its
-generator. To regenerate it from a sibling `python_sound_generator` checkout:
+generator. To regenerate it from the workspace
+`kilix-apps/python-sound-generator` checkout:
 
 ```sh
 make audio

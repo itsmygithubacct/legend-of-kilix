@@ -120,6 +120,118 @@ static void test_movement_and_validation(void)
           "position outside the shared room grid was accepted");
 }
 
+static void test_boundary_collision_and_fallbacks(void)
+{
+    lok_game game;
+    lok_input input;
+    size_t settlement;
+    float movement_step = 128.0f * LOK_TICK_SECONDS;
+    float previous_x;
+
+    lok_game_init(&game);
+    settlement = lok_world_find_room("hearthmarket-forge-row");
+    CHECK(settlement != SIZE_MAX && lok_game_enter_room(
+              &game, settlement, 256.0f, 176.0f),
+          "feet-bottom spawn touching the market counter was rejected");
+    CHECK(!lok_game_enter_room(
+              &game, settlement, 256.0f, 180.0f),
+          "room entry accepted a feet box inside a solid prop");
+
+    game.player_x = 214.9f;
+    game.player_y = 180.0f;
+    (void)memset(&input, 0, sizeof input);
+    input.move_x = 1;
+    lok_game_update(&game, &input, LOK_TICK_SECONDS);
+    CHECK(fabsf(game.player_x - (214.9f + movement_step * 0.5f)) <
+              0.001f && game.player_y == 180.0f,
+          "blocked full movement did not accept its clear half-step");
+
+    game.player_x = 215.0f;
+    game.player_y = 178.0f;
+    lok_game_update(&game, &input, LOK_TICK_SECONDS);
+    CHECK(game.player_x == 215.0f &&
+          fabsf(game.player_y - (178.0f - movement_step)) < 0.001f,
+          "single-axis movement did not nudge around a blocked corner");
+
+    game.player_x = 215.0f;
+    game.player_y = 180.0f;
+    input.move_y = -1;
+    lok_game_update(&game, &input, LOK_TICK_SECONDS);
+    CHECK(game.player_x == 215.0f &&
+          fabsf(game.player_y - (180.0f - movement_step)) < 0.001f,
+          "diagonal movement did not slide along a blocked axis");
+
+    game.player_x = 300.0f;
+    game.player_y = 240.0f;
+    input.move_y = 1;
+    lok_game_update(&game, &input, LOK_TICK_SECONDS);
+    CHECK(game.player_x > 300.0f && game.player_y > 240.0f,
+          "clear diagonal input did not resolve both axes");
+
+    game.player_x = 164.0f;
+    game.player_y = 180.0f;
+    game.world_flags |= LOK_WORLD_FLAG_ARCSTEP_SOLES;
+    game.selected_tool = LOK_TOOL_ARCSTEP_SOLES;
+    game.tool_cooldown = 0.0f;
+    game.facing = LOK_DIRECTION_RIGHT;
+    CHECK(lok_game_use_selected_tool(&game) &&
+          game.player_x == 164.0f &&
+          strcmp(game.notice, "NO LANDING") == 0,
+          "Arcstep landed inside a solid prop feet box");
+
+    game.player_x = 215.0f;
+    game.player_y = 180.0f;
+    game.hurt_animation_timer = LOK_HURT_ANIMATION_SECONDS;
+    game.player_knockback_x = 128.0f;
+    game.player_knockback_y = 0.0f;
+    (void)memset(&input, 0, sizeof input);
+    lok_game_update(&game, &input, LOK_TICK_SECONDS);
+    CHECK(game.player_x == 215.0f &&
+          game.player_knockback_x == 0.0f,
+          "player knockback entered a solid prop feet box");
+
+    game.player_x = 231.0f;
+    game.player_y = 144.0f;
+    game.hurt_animation_timer = 0.0f;
+    game.movement_lock_timer = 0.0f;
+    input.move_y = 0;
+    input.move_x = 1;
+    previous_x = game.player_x;
+    lok_game_update(&game, &input, LOK_TICK_SECONDS);
+    CHECK(game.player_x == previous_x,
+          "player movement entered an NPC feet box");
+
+    enter_combat_room(&game);
+    game.player_x = game.enemies[0].x - 25.0f;
+    game.player_y = game.enemies[0].y;
+    previous_x = game.player_x;
+    (void)memset(&input, 0, sizeof input);
+    input.move_x = 1;
+    lok_game_update(&game, &input, LOK_TICK_SECONDS);
+    CHECK(game.player_x == previous_x,
+          "player movement entered a live enemy feet box");
+    game.enemies[0].vitality = 0;
+    game.enemies[0].alive = false;
+    lok_game_update(&game, &input, LOK_TICK_SECONDS);
+    CHECK(game.player_x > previous_x,
+          "a defeated enemy incorrectly remained solid");
+
+    game.player_x = 100.0f;
+    game.player_y = 250.0f;
+    game.enemies[0].vitality = game.enemies[0].maximum_vitality;
+    game.enemies[0].alive = true;
+    game.enemies[0].x = 200.0f;
+    game.enemies[0].y = 200.0f;
+    game.enemies[0].knockback_x = 128.0f;
+    game.enemies[1].x = 225.0f;
+    game.enemies[1].y = 200.0f;
+    (void)memset(&input, 0, sizeof input);
+    lok_game_update(&game, &input, LOK_TICK_SECONDS);
+    CHECK(game.enemies[0].x == 200.0f &&
+          game.enemies[0].knockback_x == 0.0f,
+          "enemy knockback entered another enemy feet box");
+}
+
 static void advance_ticks(lok_game *game, int ticks)
 {
     lok_input input;
@@ -566,7 +678,7 @@ static void test_settlement_dialogue_and_shop(void)
 
     lok_game_init(&game);
     CHECK(lok_game_enter_room(
-              &game, settlement, 256.0f, 192.0f),
+              &game, settlement, 256.0f, 200.0f),
           "could not enter Hearthmarket shop test room");
     game.sparks = 10;
     (void)memset(&input, 0, sizeof input);
@@ -1395,6 +1507,8 @@ static void test_render_is_deterministic_and_pure(void)
 {
     lok_game game;
     lok_game snapshot;
+    lok_game tie_game;
+    lok_enemy swapped_enemy;
     lok_renderer renderer;
     uint64_t first_hash;
     uint64_t second_hash;
@@ -1410,6 +1524,8 @@ static void test_render_is_deterministic_and_pure(void)
     uint64_t title_continue_hash;
     uint64_t map_hash;
     uint64_t dialogue_hash;
+    uint64_t equal_tie_hash;
+    uint64_t reordered_tie_hash;
 
     enter_combat_room(&game);
     snapshot = game;
@@ -1429,6 +1545,23 @@ static void test_render_is_deterministic_and_pure(void)
     CHECK(first_hash != 0u, "render hash is empty");
     CHECK(first_hash == second_hash,
           "identical state did not produce an identical frame");
+    tie_game = game;
+    tie_game.simulation_tick = 0u;
+    tie_game.player_x = 320.0f;
+    tie_game.player_y = 280.0f;
+    tie_game.enemies[0].x = 250.0f;
+    tie_game.enemies[0].y = 200.0f;
+    tie_game.enemies[1].x = 260.0f;
+    tie_game.enemies[1].y = 200.0f;
+    lok_render_frame(&renderer, &tie_game);
+    equal_tie_hash = lok_renderer_hash(&renderer);
+    swapped_enemy = tie_game.enemies[0];
+    tie_game.enemies[0] = tie_game.enemies[1];
+    tie_game.enemies[1] = swapped_enemy;
+    lok_render_frame(&renderer, &tie_game);
+    reordered_tie_hash = lok_renderer_hash(&renderer);
+    CHECK(equal_tie_hash != 0u && equal_tie_hash == reordered_tie_hash,
+          "equal-Y draw order depended on enemy storage order");
     game.last_attack = LOK_ATTACK_LASER;
     game.attack_animation_timer = LOK_RIFLE_FIRE_ANIMATION_SECONDS;
     game.muzzle_flash_timer = 0.0f;
@@ -1995,6 +2128,7 @@ int main(void)
 {
     test_attack_decision_table();
     test_movement_and_validation();
+    test_boundary_collision_and_fallbacks();
     test_player_combat_hits_and_clear();
     test_enemy_retaliation();
     test_campaign_world();

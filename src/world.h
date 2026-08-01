@@ -112,6 +112,15 @@ typedef struct lok_world_npc_spawn {
     int atlas_index;
 } lok_world_npc_spawn;
 
+typedef struct lok_world_prop_spawn {
+    int atlas_index;
+    float x;
+    float y;
+    float collision_half_width;
+    float collision_height;
+    uint64_t stable_key;
+} lok_world_prop_spawn;
+
 typedef struct lok_world_pickup {
     const char *id;
     lok_world_pickup_kind kind;
@@ -155,6 +164,8 @@ extern const float lok_world_start_y;
 extern const char lok_world_source_sha256[];
 
 const lok_world_room *lok_world_room_at(size_t room_index);
+const lok_world_prop_spawn *lok_world_room_props(
+    const lok_world_room *room, size_t *prop_count);
 size_t lok_world_find_room(const char *room_id);
 const lok_world_exit *lok_world_find_exit(
     const lok_world_room *room, lok_world_direction direction);

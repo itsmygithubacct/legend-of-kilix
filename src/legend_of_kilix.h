@@ -239,6 +239,7 @@ typedef struct lok_enemy {
     int atlas_index;
     int boss_atlas_index;
     int boss_phase;
+    uint64_t stable_key;
     bool ranged;
     bool boss;
     bool alive;

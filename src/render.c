@@ -32,7 +32,20 @@ typedef struct lok_scene_sprite {
     int actor_index;
     float x;
     float y;
+    uint64_t stable_key;
 } lok_scene_sprite;
+
+static uint64_t lok_scene_text_key(const char *text)
+{
+    uint64_t hash = UINT64_C(1469598103934665603);
+    if (text == NULL) return hash;
+    while (*text != '\0') {
+        hash ^= (uint64_t)(unsigned char)*text;
+        hash *= UINT64_C(1099511628211);
+        ++text;
+    }
+    return hash;
+}
 
 static void lok_draw_interaction_overlay(
     lok_renderer *renderer, const lok_game *game);
@@ -240,9 +253,6 @@ static void lok_draw_foot_sprite(lok_renderer *renderer,
                                  int columns, float foot_x, float foot_y,
                                  float alpha)
 {
-    ki_td_soft_fill_ellipse(&renderer->backend, &renderer->world_view,
-                            foot_x, foot_y - 3.0f, 17.0f, 6.0f,
-                            0x081117u, 0.32f);
     lok_draw_cell(renderer, &renderer->world_view, asset, 64, 64, index,
                   columns, foot_x - 32.0f, foot_y - 60.0f, alpha);
 }
@@ -552,58 +562,32 @@ static size_t lok_collect_room_sprites(lok_scene_sprite *sprites,
                                        size_t capacity,
                                        const lok_game *game)
 {
-    static const lok_scene_sprite overworld_props[] = {
-        {LOK_SCENE_PROP, 18, -1, 54.0f, 112.0f},
-        {LOK_SCENE_PROP, 18, -1, 458.0f, 112.0f},
-        {LOK_SCENE_PROP, 6, -1, 256.0f, 105.0f},
-        {LOK_SCENE_PROP, 12, -1, 82.0f, 184.0f},
-        {LOK_SCENE_PROP, 30, -1, 448.0f, 190.0f},
-        {LOK_SCENE_PROP, 19, -1, 50.0f, 303.0f},
-        {LOK_SCENE_PROP, 14, -1, 118.0f, 304.0f},
-        {LOK_SCENE_PROP, 15, -1, 414.0f, 300.0f},
-        {LOK_SCENE_PROP, 16, -1, 470.0f, 304.0f}
-    };
-    static const lok_scene_sprite settlement_props[] = {
-        {LOK_SCENE_PROP, 13, -1, 256.0f, 94.0f},
-        {LOK_SCENE_PROP, 14, -1, 256.0f, 184.0f},
-        {LOK_SCENE_PROP, 15, -1, 82.0f, 266.0f},
-        {LOK_SCENE_PROP, 16, -1, 430.0f, 276.0f}
-    };
-    static const lok_scene_sprite cave_props[] = {
-        {LOK_SCENE_PROP, 21, -1, 82.0f, 118.0f},
-        {LOK_SCENE_PROP, 22, -1, 430.0f, 118.0f},
-        {LOK_SCENE_PROP, 23, -1, 82.0f, 294.0f},
-        {LOK_SCENE_PROP, 21, -1, 430.0f, 294.0f}
-    };
     const lok_world_room *room =
         lok_world_room_at(game->current_room);
-    const lok_scene_sprite *room_props = overworld_props;
-    size_t prop_count =
-        sizeof overworld_props / sizeof overworld_props[0];
+    const lok_world_prop_spawn *room_props;
+    size_t prop_count;
     size_t count = 0u;
     size_t index;
 
     if (sprites == NULL || game == NULL || room == NULL) {
         return 0u;
     }
-    if (room->kind == LOK_WORLD_SETTLEMENT) {
-        room_props = settlement_props;
-        prop_count =
-            sizeof settlement_props / sizeof settlement_props[0];
-    } else if (room->kind == LOK_WORLD_CAVE ||
-               room->kind == LOK_WORLD_LAIR) {
-        room_props = cave_props;
-        prop_count = sizeof cave_props / sizeof cave_props[0];
-    }
+    room_props = lok_world_room_props(room, &prop_count);
     if (capacity < prop_count + room->npc_count +
                    room->pickup_count + game->enemy_count + 1u)
         return 0u;
-    for (index = 0u; index < prop_count; ++index)
-        sprites[count++] = room_props[index];
+    for (index = 0u; index < prop_count; ++index) {
+        const lok_world_prop_spawn *prop = &room_props[index];
+        sprites[count++] = (lok_scene_sprite){
+            LOK_SCENE_PROP, prop->atlas_index, -1,
+            prop->x, prop->y, prop->stable_key
+        };
+    }
     for (index = 0u; index < room->npc_count; ++index) {
         sprites[count++] = (lok_scene_sprite){
             LOK_SCENE_NPC, room->npcs[index].atlas_index, -1,
-            room->npcs[index].x, room->npcs[index].y
+            room->npcs[index].x, room->npcs[index].y,
+            lok_scene_text_key(room->npcs[index].id)
         };
     }
     for (index = 0u; index < room->pickup_count; ++index) {
@@ -614,7 +598,7 @@ static size_t lok_collect_room_sprites(lok_scene_sprite *sprites,
         atlas_index = lok_pickup_atlas_index(pickup->kind);
         sprites[count++] = (lok_scene_sprite){
             LOK_SCENE_PICKUP, atlas_index, -1,
-            pickup->x, pickup->y
+            pickup->x, pickup->y, pickup->state_index
         };
     }
     for (index = 0u; index < game->enemy_count; ++index) {
@@ -624,12 +608,12 @@ static size_t lok_collect_room_sprites(lok_scene_sprite *sprites,
         lok_enemy_render_position(game, (int)index, &x, &y);
         sprites[count] = (lok_scene_sprite){
             LOK_SCENE_ENEMY, game->enemies[index].atlas_index,
-            (int)index, x, y
+            (int)index, x, y, game->enemies[index].stable_key
         };
         count += 1u;
     }
     sprites[count] = (lok_scene_sprite){
-        LOK_SCENE_PLAYER, 0, -1, game->player_x, game->player_y
+        LOK_SCENE_PLAYER, 0, -1, game->player_x, game->player_y, 0u
     };
     count += 1u;
 
@@ -638,7 +622,12 @@ static size_t lok_collect_room_sprites(lok_scene_sprite *sprites,
         size_t insertion = index;
 
         while (insertion > 0u &&
-               sprites[insertion - 1u].y > current.y) {
+               (sprites[insertion - 1u].y > current.y ||
+                (sprites[insertion - 1u].y == current.y &&
+                 (sprites[insertion - 1u].kind > current.kind ||
+                  (sprites[insertion - 1u].kind == current.kind &&
+                   sprites[insertion - 1u].stable_key >
+                       current.stable_key))))) {
             sprites[insertion] = sprites[insertion - 1u];
             insertion -= 1u;
         }
@@ -907,9 +896,6 @@ static void lok_draw_player(lok_renderer *renderer, const lok_game *game)
             ((game->simulation_tick / UINT64_C(3)) & UINT64_C(1)) != 0u ?
             0.42f : 1.0f;
     lok_rifle_recoil_offset(game, &recoil_x, &recoil_y);
-    ki_td_soft_fill_ellipse(&renderer->backend, &renderer->world_view,
-                            game->player_x, game->player_y,
-                            18.0f, 5.0f, 0x071017u, 0.38f);
     if (rifle_pose &&
         frame.width >= LOK_PLAYER_CELL &&
         frame.height >= LOK_RIFLE_SOURCE_HEIGHT) {
@@ -948,6 +934,31 @@ static void lok_draw_room_sprites(lok_renderer *renderer,
 
     for (index = 0u; index < count; ++index) {
         const lok_scene_sprite *sprite = &sprites[index];
+        if (sprite->kind == LOK_SCENE_PLAYER) {
+            ki_td_soft_fill_ellipse(
+                &renderer->backend, &renderer->world_view,
+                sprite->x, sprite->y, 18.0f, 5.0f,
+                UINT32_C(0x071017), 0.38f);
+        } else if (sprite->kind == LOK_SCENE_PICKUP) {
+            ki_td_soft_fill_ellipse(
+                &renderer->backend, &renderer->world_view,
+                sprite->x, sprite->y + 11.0f, 13.0f, 4.0f,
+                UINT32_C(0x66eaff), 0.28f);
+        } else if (sprite->kind == LOK_SCENE_ENEMY &&
+                   game->enemies[sprite->actor_index].boss_atlas_index >= 0) {
+            ki_td_soft_fill_ellipse(
+                &renderer->backend, &renderer->world_view,
+                sprite->x, sprite->y - 5.0f, 62.0f, 15.0f,
+                UINT32_C(0x03070b), 0.52f);
+        } else {
+            ki_td_soft_fill_ellipse(
+                &renderer->backend, &renderer->world_view,
+                sprite->x, sprite->y - 3.0f, 17.0f, 6.0f,
+                UINT32_C(0x081117), 0.32f);
+        }
+    }
+    for (index = 0u; index < count; ++index) {
+        const lok_scene_sprite *sprite = &sprites[index];
 
         if (sprite->kind == LOK_SCENE_PLAYER) {
             lok_draw_player(renderer, game);
@@ -962,10 +973,6 @@ static void lok_draw_room_sprites(lok_renderer *renderer,
         } else if (sprite->kind == LOK_SCENE_PICKUP) {
             float bob = (float)((game->simulation_tick / UINT64_C(10)) &
                                 UINT64_C(1)) * 2.0f;
-            ki_td_soft_fill_ellipse(
-                &renderer->backend, &renderer->world_view,
-                sprite->x, sprite->y + 11.0f, 13.0f, 4.0f,
-                UINT32_C(0x66eaff), 0.28f);
             lok_draw_cell(renderer, &renderer->world_view,
                           &renderer->assets->items, 32, 32,
                           sprite->index, 8, sprite->x - 16.0f,
@@ -978,10 +985,6 @@ static void lok_draw_room_sprites(lok_renderer *renderer,
                 ((game->simulation_tick / UINT64_C(2)) &
                  UINT64_C(1)) != 0u ? 0.32f : 1.0f;
             if (enemy->boss_atlas_index >= 0) {
-                ki_td_soft_fill_ellipse(
-                    &renderer->backend, &renderer->world_view,
-                    sprite->x, sprite->y - 5.0f, 62.0f, 15.0f,
-                    UINT32_C(0x03070b), 0.52f);
                 lok_draw_cell(
                     renderer, &renderer->world_view,
                     &renderer->assets->bosses, 192, 192,

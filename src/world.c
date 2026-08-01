@@ -62,6 +62,37 @@
      (uint64_t)LOK_WORLD_FLAG_SOVEREIGN_DEFEATED | \
      (uint64_t)LOK_WORLD_FLAG_COMMON_HEARTH_LIT)
 
+/*
+ * Room props are authored once because their foot anchors serve both the
+ * renderer's depth queue and the simulation's solid base rectangles.
+ */
+static const lok_world_prop_spawn LOK_OVERWORLD_PROPS[] = {
+    {18, 54.0f, 112.0f, 22.0f, 12.0f, UINT64_C(0)},
+    {18, 458.0f, 112.0f, 22.0f, 12.0f, UINT64_C(1)},
+    {6, 256.0f, 105.0f, 22.0f, 10.0f, UINT64_C(2)},
+    /* The crash pickup is staged beside this decorative route marker. */
+    {12, 82.0f, 184.0f, 0.0f, 0.0f, UINT64_C(3)},
+    {30, 448.0f, 190.0f, 18.0f, 10.0f, UINT64_C(4)},
+    {19, 50.0f, 303.0f, 22.0f, 10.0f, UINT64_C(5)},
+    {14, 118.0f, 304.0f, 28.0f, 8.0f, UINT64_C(6)},
+    {15, 414.0f, 300.0f, 22.0f, 10.0f, UINT64_C(7)},
+    {16, 470.0f, 304.0f, 28.0f, 8.0f, UINT64_C(8)}
+};
+
+static const lok_world_prop_spawn LOK_SETTLEMENT_PROPS[] = {
+    {13, 256.0f, 94.0f, 18.0f, 10.0f, UINT64_C(0)},
+    {14, 256.0f, 184.0f, 28.0f, 8.0f, UINT64_C(1)},
+    {15, 82.0f, 266.0f, 22.0f, 10.0f, UINT64_C(2)},
+    {16, 430.0f, 276.0f, 28.0f, 8.0f, UINT64_C(3)}
+};
+
+static const lok_world_prop_spawn LOK_CAVE_PROPS[] = {
+    {21, 82.0f, 118.0f, 14.0f, 10.0f, UINT64_C(0)},
+    {22, 430.0f, 118.0f, 16.0f, 10.0f, UINT64_C(1)},
+    {23, 82.0f, 294.0f, 18.0f, 10.0f, UINT64_C(2)},
+    {21, 430.0f, 294.0f, 14.0f, 10.0f, UINT64_C(3)}
+};
+
 #if defined(__GNUC__) || defined(__clang__)
 __attribute__((format(printf, 3, 4)))
 #endif
@@ -81,6 +112,28 @@ const lok_world_room *lok_world_room_at(size_t room_index)
 {
     return room_index < lok_world_room_count ?
            &lok_world_rooms[room_index] : NULL;
+}
+
+const lok_world_prop_spawn *lok_world_room_props(
+    const lok_world_room *room, size_t *prop_count)
+{
+    const lok_world_prop_spawn *props = LOK_OVERWORLD_PROPS;
+    size_t count = sizeof LOK_OVERWORLD_PROPS /
+                   sizeof LOK_OVERWORLD_PROPS[0];
+    if (room == NULL) {
+        props = NULL;
+        count = 0u;
+    } else if (room->kind == LOK_WORLD_SETTLEMENT) {
+        props = LOK_SETTLEMENT_PROPS;
+        count = sizeof LOK_SETTLEMENT_PROPS /
+                sizeof LOK_SETTLEMENT_PROPS[0];
+    } else if (room->kind == LOK_WORLD_CAVE ||
+               room->kind == LOK_WORLD_LAIR) {
+        props = LOK_CAVE_PROPS;
+        count = sizeof LOK_CAVE_PROPS / sizeof LOK_CAVE_PROPS[0];
+    }
+    if (prop_count != NULL) *prop_count = count;
+    return props;
 }
 
 size_t lok_world_find_room(const char *room_id)

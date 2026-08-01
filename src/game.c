@@ -6,7 +6,11 @@
 
 #define LOK_PLAYER_MARGIN 20.0f
 #define LOK_PLAYER_COLLISION_HALF_WIDTH 12.0f
-#define LOK_PLAYER_COLLISION_HALF_HEIGHT 8.0f
+#define LOK_PLAYER_COLLISION_HEIGHT 16.0f
+#define LOK_CHARACTER_COLLISION_HALF_WIDTH 12.0f
+#define LOK_CHARACTER_COLLISION_HEIGHT 16.0f
+#define LOK_BOSS_COLLISION_HALF_WIDTH 30.0f
+#define LOK_BOSS_COLLISION_HEIGHT 24.0f
 #define LOK_PLAYER_SPEED 128.0f
 #define LOK_LASER_SPEED 420.0f
 #define LOK_LASER_HIT_RADIUS 25.0f
@@ -53,6 +57,13 @@
 
 static void lok_game_notice(lok_game *game, const char *text);
 
+typedef struct lok_collision_box {
+    float left;
+    float top;
+    float right;
+    float bottom;
+} lok_collision_box;
+
 static const char *const LOK_TRANSIT_ROOM_IDS[LOK_TRANSIT_STOP_COUNT] = {
     "parallax-gate",
     "mosswire-square",
@@ -95,20 +106,171 @@ static bool lok_room_point_walkable(float x, float y)
            kilix_world_cell_walkable(&grid, cell);
 }
 
-static bool lok_player_position_walkable(float x, float y)
+static lok_collision_box lok_feet_box(float x, float y,
+                                      float half_width, float height)
 {
-    return lok_room_point_walkable(
-               x - LOK_PLAYER_COLLISION_HALF_WIDTH,
-               y - LOK_PLAYER_COLLISION_HALF_HEIGHT) &&
-           lok_room_point_walkable(
-               x + LOK_PLAYER_COLLISION_HALF_WIDTH,
-               y - LOK_PLAYER_COLLISION_HALF_HEIGHT) &&
-           lok_room_point_walkable(
-               x - LOK_PLAYER_COLLISION_HALF_WIDTH,
-               y + LOK_PLAYER_COLLISION_HALF_HEIGHT) &&
-           lok_room_point_walkable(
-               x + LOK_PLAYER_COLLISION_HALF_WIDTH,
-               y + LOK_PLAYER_COLLISION_HALF_HEIGHT);
+    return (lok_collision_box){
+        x - half_width, y - height, x + half_width, y
+    };
+}
+
+static lok_collision_box lok_player_box(float x, float y)
+{
+    return lok_feet_box(x, y, LOK_PLAYER_COLLISION_HALF_WIDTH,
+                        LOK_PLAYER_COLLISION_HEIGHT);
+}
+
+static lok_collision_box lok_enemy_box(const lok_enemy *enemy,
+                                       float x, float y)
+{
+    bool boss = enemy != NULL && enemy->boss;
+    return lok_feet_box(
+        x, y,
+        boss ? LOK_BOSS_COLLISION_HALF_WIDTH :
+               LOK_CHARACTER_COLLISION_HALF_WIDTH,
+        boss ? LOK_BOSS_COLLISION_HEIGHT :
+               LOK_CHARACTER_COLLISION_HEIGHT);
+}
+
+static lok_collision_box lok_enemy_spawn_box(
+    const lok_world_enemy_spawn *enemy)
+{
+    bool boss = enemy != NULL && enemy->boss;
+    return lok_feet_box(
+        enemy != NULL ? enemy->x : 0.0f,
+        enemy != NULL ? enemy->y : 0.0f,
+        boss ? LOK_BOSS_COLLISION_HALF_WIDTH :
+               LOK_CHARACTER_COLLISION_HALF_WIDTH,
+        boss ? LOK_BOSS_COLLISION_HEIGHT :
+               LOK_CHARACTER_COLLISION_HEIGHT);
+}
+
+static bool lok_collision_boxes_intersect(lok_collision_box first,
+                                          lok_collision_box second)
+{
+    return first.left < second.right && first.right > second.left &&
+           first.top < second.bottom && first.bottom > second.top;
+}
+
+static bool lok_room_box_walkable(lok_collision_box box)
+{
+    float width = box.right - box.left;
+    float height = box.bottom - box.top;
+    if (!lok_room_point_walkable(box.left, box.top) ||
+        !lok_room_point_walkable(box.right, box.top) ||
+        !lok_room_point_walkable(box.left, box.bottom) ||
+        !lok_room_point_walkable(box.right, box.bottom))
+        return false;
+    if (width > (float)LOK_TILE_SIZE &&
+        (!lok_room_point_walkable(
+             (box.left + box.right) * 0.5f, box.top) ||
+         !lok_room_point_walkable(
+             (box.left + box.right) * 0.5f, box.bottom)))
+        return false;
+    return height <= (float)LOK_TILE_SIZE ||
+           (lok_room_point_walkable(
+                box.left, (box.top + box.bottom) * 0.5f) &&
+            lok_room_point_walkable(
+                box.right, (box.top + box.bottom) * 0.5f));
+}
+
+static bool lok_box_clear_of_room(const lok_world_room *room,
+                                  lok_collision_box box)
+{
+    const lok_world_prop_spawn *props;
+    size_t prop_count;
+    size_t index;
+    if (room == NULL || !lok_room_box_walkable(box)) return false;
+    props = lok_world_room_props(room, &prop_count);
+    for (index = 0u; index < prop_count; ++index) {
+        const lok_world_prop_spawn *prop = &props[index];
+        lok_collision_box prop_box;
+        if (prop->collision_half_width <= 0.0f ||
+            prop->collision_height <= 0.0f)
+            continue;
+        prop_box = lok_feet_box(
+            prop->x, prop->y, prop->collision_half_width,
+            prop->collision_height);
+        if (lok_collision_boxes_intersect(box, prop_box)) return false;
+    }
+    for (index = 0u; index < room->npc_count; ++index) {
+        lok_collision_box npc_box = lok_feet_box(
+            room->npcs[index].x, room->npcs[index].y,
+            LOK_CHARACTER_COLLISION_HALF_WIDTH,
+            LOK_CHARACTER_COLLISION_HEIGHT);
+        if (lok_collision_boxes_intersect(box, npc_box)) return false;
+    }
+    return true;
+}
+
+static bool lok_player_tile_position_walkable(float x, float y)
+{
+    return lok_room_box_walkable(lok_player_box(x, y));
+}
+
+static bool lok_player_spawn_position_clear(const lok_game *game,
+                                            size_t room_index,
+                                            float x, float y)
+{
+    const lok_world_room *room = lok_world_room_at(room_index);
+    lok_collision_box box = lok_player_box(x, y);
+    size_t index;
+    if (!lok_box_clear_of_room(room, box)) return false;
+    if (game != NULL && lok_game_room_cleared(game, room_index)) return true;
+    for (index = 0u; room != NULL && index < room->enemy_count; ++index) {
+        if (lok_collision_boxes_intersect(
+                box, lok_enemy_spawn_box(&room->enemies[index])))
+            return false;
+    }
+    return true;
+}
+
+static bool lok_player_box_clear(const lok_game *game,
+                                 lok_collision_box box)
+{
+    const lok_world_room *room;
+    size_t index;
+    if (game == NULL) return false;
+    room = lok_world_room_at(game->current_room);
+    if (!lok_box_clear_of_room(room, box)) return false;
+    for (index = 0u; index < game->enemy_count; ++index) {
+        const lok_enemy *enemy = &game->enemies[index];
+        if (enemy->alive && lok_collision_boxes_intersect(
+                box, lok_enemy_box(enemy, enemy->x, enemy->y)))
+            return false;
+    }
+    return true;
+}
+
+static bool lok_player_position_clear(const lok_game *game,
+                                      float x, float y)
+{
+    return lok_player_box_clear(game, lok_player_box(x, y));
+}
+
+static bool lok_enemy_position_clear(const lok_game *game,
+                                     size_t enemy_index,
+                                     float x, float y)
+{
+    const lok_enemy *enemy;
+    lok_collision_box box;
+    size_t index;
+    if (game == NULL || enemy_index >= game->enemy_count) return false;
+    enemy = &game->enemies[enemy_index];
+    box = lok_enemy_box(enemy, x, y);
+    if (!lok_box_clear_of_room(
+            lok_world_room_at(game->current_room), box) ||
+        lok_collision_boxes_intersect(
+            box, lok_player_box(game->player_x, game->player_y)))
+        return false;
+    for (index = 0u; index < game->enemy_count; ++index) {
+        const lok_enemy *other = &game->enemies[index];
+        if (index != enemy_index && other->alive &&
+            lok_collision_boxes_intersect(
+                box, lok_enemy_box(other, other->x, other->y)))
+            return false;
+    }
+    return true;
 }
 
 static float lok_clampf(float value, float minimum, float maximum)
@@ -431,7 +593,8 @@ static void lok_direction_vector(lok_direction direction, float *x, float *y)
 
 static void lok_enemy_init(lok_enemy *enemy, float x, float y,
                            int vitality, int atlas_index,
-                           int boss_atlas_index, bool ranged, bool boss)
+                           int boss_atlas_index, uint64_t stable_key,
+                           bool ranged, bool boss)
 {
     (void)memset(enemy, 0, sizeof *enemy);
     enemy->x = x;
@@ -441,6 +604,7 @@ static void lok_enemy_init(lok_enemy *enemy, float x, float y,
     enemy->atlas_index = atlas_index;
     enemy->boss_atlas_index = boss_atlas_index;
     enemy->boss_phase = 1;
+    enemy->stable_key = stable_key;
     enemy->ranged = ranged;
     enemy->boss = boss;
     enemy->alive = true;
@@ -513,7 +677,8 @@ bool lok_game_enter_room(lok_game *game, size_t room_index,
     if (game == NULL || room_index >= lok_world_room_count ||
         room_index >= LOK_MAX_WORLD_ROOMS ||
         !isfinite(spawn_x) || !isfinite(spawn_y) ||
-        !lok_player_position_walkable(spawn_x, spawn_y))
+        !lok_player_spawn_position_clear(
+            game, room_index, spawn_x, spawn_y))
         return false;
     room = &lok_world_rooms[room_index];
     if (room->enemy_count > LOK_MAX_ROOM_ENEMIES) return false;
@@ -541,7 +706,7 @@ bool lok_game_enter_room(lok_game *game, size_t room_index,
                 &game->enemies[game->enemy_count],
                 spawn->x, spawn->y, spawn->vitality,
                 spawn->atlas_index, spawn->boss_atlas_index,
-                spawn->ranged, spawn->boss);
+                (uint64_t)enemy_index, spawn->ranged, spawn->boss);
             game->enemy_count += 1u;
         }
     }
@@ -816,8 +981,8 @@ bool lok_game_use_selected_tool(lok_game *game)
             destination_y = lok_clampf(
                 destination_y, LOK_PLAYER_MARGIN,
                 (float)LOK_ROOM_HEIGHT - LOK_PLAYER_MARGIN);
-            if (lok_player_position_walkable(
-                    destination_x, destination_y)) {
+            if (lok_player_position_clear(
+                    game, destination_x, destination_y)) {
                 game->player_x = destination_x;
                 game->player_y = destination_y;
                 game->player_invulnerability_timer = 0.30f;
@@ -1084,30 +1249,54 @@ static void lok_recover_from_knockout(lok_game *game)
         (float)LOK_ROOM_HEIGHT * 0.55f);
 }
 
+static bool lok_try_enemy_step(lok_game *game, size_t enemy_index,
+                               float step_x, float step_y)
+{
+    lok_enemy *enemy = &game->enemies[enemy_index];
+    float proposed_x = enemy->x + step_x;
+    float proposed_y = enemy->y + step_y;
+    if (lok_enemy_position_clear(
+            game, enemy_index, proposed_x, proposed_y)) {
+        enemy->x = proposed_x;
+        enemy->y = proposed_y;
+        return true;
+    }
+    proposed_x = enemy->x + step_x * 0.5f;
+    proposed_y = enemy->y + step_y * 0.5f;
+    if (lok_enemy_position_clear(
+            game, enemy_index, proposed_x, proposed_y)) {
+        enemy->x = proposed_x;
+        enemy->y = proposed_y;
+        return true;
+    }
+    return false;
+}
+
 static void lok_update_enemy_motion(lok_game *game, float seconds)
 {
     size_t index;
     float decay = lok_clampf(1.0f - seconds * 9.0f, 0.0f, 1.0f);
     for (index = 0u; index < game->enemy_count; ++index) {
         lok_enemy *enemy = &game->enemies[index];
-        float previous_x = enemy->x;
-        float previous_y = enemy->y;
+        float step_x;
+        float step_y;
         enemy->hurt_timer =
             lok_timer_advance(enemy->hurt_timer, seconds);
         enemy->invulnerability_timer =
             lok_timer_advance(enemy->invulnerability_timer, seconds);
         if (!enemy->alive) continue;
-        enemy->x += enemy->knockback_x * seconds;
-        enemy->y += enemy->knockback_y * seconds;
-        if (!lok_room_point_walkable(enemy->x, enemy->y)) {
-            enemy->x = previous_x;
-            enemy->y = previous_y;
+        step_x = enemy->knockback_x * seconds;
+        step_y = enemy->knockback_y * seconds;
+        if (step_x != 0.0f &&
+            !lok_try_enemy_step(game, index, step_x, 0.0f))
             enemy->knockback_x = 0.0f;
-            enemy->knockback_y = 0.0f;
-        } else {
+        else
             enemy->knockback_x *= decay;
+        if (step_y != 0.0f &&
+            !lok_try_enemy_step(game, index, 0.0f, step_y))
+            enemy->knockback_y = 0.0f;
+        else
             enemy->knockback_y *= decay;
-        }
     }
 }
 
@@ -2122,13 +2311,94 @@ static bool lok_try_room_transition(lok_game *game,
     return true;
 }
 
+static bool lok_try_player_step(lok_game *game,
+                                float step_x, float step_y)
+{
+    float proposed_x = game->player_x + step_x;
+    float proposed_y = game->player_y + step_y;
+    if (lok_player_position_clear(game, proposed_x, proposed_y)) {
+        game->player_x = proposed_x;
+        game->player_y = proposed_y;
+        return true;
+    }
+    proposed_x = game->player_x + step_x * 0.5f;
+    proposed_y = game->player_y + step_y * 0.5f;
+    if (lok_player_position_clear(game, proposed_x, proposed_y)) {
+        game->player_x = proposed_x;
+        game->player_y = proposed_y;
+        return true;
+    }
+    return false;
+}
+
+static bool lok_try_player_corner_nudge(lok_game *game,
+                                        float step_x, float step_y)
+{
+    lok_collision_box current = lok_player_box(
+        game->player_x, game->player_y);
+    lok_collision_box proposed = current;
+    lok_collision_box first_probe;
+    lok_collision_box second_probe;
+    float nudge_x = 0.0f;
+    float nudge_y = 0.0f;
+    bool first_blocked;
+    bool second_blocked;
+    proposed.left += step_x;
+    proposed.right += step_x;
+    proposed.top += step_y;
+    proposed.bottom += step_y;
+    if (step_x != 0.0f) {
+        float probe_left = step_x < 0.0f ? proposed.left : current.right;
+        float probe_right = step_x < 0.0f ? current.left : proposed.right;
+        float quarter = (current.bottom - current.top) * 0.25f;
+        first_probe = (lok_collision_box){
+            probe_left, proposed.top, probe_right,
+            proposed.top + quarter
+        };
+        second_probe = (lok_collision_box){
+            probe_left, proposed.bottom - quarter, probe_right,
+            proposed.bottom
+        };
+        first_blocked = !lok_player_box_clear(game, first_probe);
+        second_blocked = !lok_player_box_clear(game, second_probe);
+        if (first_blocked == second_blocked) return false;
+        nudge_y = first_blocked ? fabsf(step_x) : -fabsf(step_x);
+    } else if (step_y != 0.0f) {
+        float probe_top = step_y < 0.0f ? proposed.top : current.bottom;
+        float probe_bottom = step_y < 0.0f ? current.top : proposed.bottom;
+        float quarter = (current.right - current.left) * 0.25f;
+        first_probe = (lok_collision_box){
+            proposed.left, probe_top, proposed.left + quarter,
+            probe_bottom
+        };
+        second_probe = (lok_collision_box){
+            proposed.right - quarter, probe_top, proposed.right,
+            probe_bottom
+        };
+        first_blocked = !lok_player_box_clear(game, first_probe);
+        second_blocked = !lok_player_box_clear(game, second_probe);
+        if (first_blocked == second_blocked) return false;
+        nudge_x = first_blocked ? fabsf(step_y) : -fabsf(step_y);
+    } else {
+        return false;
+    }
+    if (!lok_player_position_clear(
+            game, game->player_x + nudge_x,
+            game->player_y + nudge_y))
+        return false;
+    game->player_x += nudge_x;
+    game->player_y += nudge_y;
+    return true;
+}
+
 static void lok_update_player_position(lok_game *game,
                                        const lok_input *input,
                                        float seconds)
 {
-    float previous_x = game->player_x;
-    float previous_y = game->player_y;
     float decay = lok_clampf(1.0f - seconds * 11.0f, 0.0f, 1.0f);
+    float movement_step = LOK_PLAYER_SPEED * seconds;
+    int move_x = input->move_x < 0 ? -1 : input->move_x > 0 ? 1 : 0;
+    int move_y = input->move_y < 0 ? -1 : input->move_y > 0 ? 1 : 0;
     bool can_control =
         game->vitality > 0 && game->movement_lock_timer <= 0.0f &&
         game->hurt_animation_timer <= 0.0f &&
@@ -2157,36 +2427,34 @@ static void lok_update_player_position(lok_game *game,
         game->hurt_animation_timer <= 0.0f &&
         game->item_raise_timer <= 0.0f;
     if (can_control) {
-        if (input->move_x < 0) {
-            game->player_x -= LOK_PLAYER_SPEED * seconds;
+        float step_x = movement_step * (float)move_x;
+        float step_y = movement_step * (float)move_y;
+        if (move_x != 0 &&
+            (lok_try_player_step(game, step_x, 0.0f) ||
+             (move_y == 0 && lok_try_player_corner_nudge(
+                  game, step_x, 0.0f)))) {
             game->player_moving = true;
-        } else if (input->move_x > 0) {
-            game->player_x += LOK_PLAYER_SPEED * seconds;
-            game->player_moving = true;
-        } else if (input->move_y < 0) {
-            game->player_y -= LOK_PLAYER_SPEED * seconds;
-            game->player_moving = true;
-        } else if (input->move_y > 0) {
-            game->player_y += LOK_PLAYER_SPEED * seconds;
+        }
+        if (move_y != 0 &&
+            (lok_try_player_step(game, 0.0f, step_y) ||
+             (move_x == 0 && lok_try_player_corner_nudge(
+                  game, 0.0f, step_y)))) {
             game->player_moving = true;
         }
     }
     if (game->hurt_animation_timer > 0.0f) {
-        game->player_x += game->player_knockback_x * seconds;
-        game->player_y += game->player_knockback_y * seconds;
-        game->player_knockback_x *= decay;
-        game->player_knockback_y *= decay;
-    }
-    game->player_x = lok_clampf(game->player_x, LOK_PLAYER_MARGIN,
-                                (float)LOK_ROOM_WIDTH - LOK_PLAYER_MARGIN);
-    game->player_y = lok_clampf(game->player_y, LOK_PLAYER_MARGIN,
-                                (float)LOK_ROOM_HEIGHT - LOK_PLAYER_MARGIN);
-    if (!lok_player_position_walkable(game->player_x, game->player_y)) {
-        game->player_x = previous_x;
-        game->player_y = previous_y;
-        game->player_knockback_x = 0.0f;
-        game->player_knockback_y = 0.0f;
-        game->player_moving = false;
+        float knockback_x = game->player_knockback_x * seconds;
+        float knockback_y = game->player_knockback_y * seconds;
+        if (knockback_x != 0.0f &&
+            !lok_try_player_step(game, knockback_x, 0.0f))
+            game->player_knockback_x = 0.0f;
+        else
+            game->player_knockback_x *= decay;
+        if (knockback_y != 0.0f &&
+            !lok_try_player_step(game, 0.0f, knockback_y))
+            game->player_knockback_y = 0.0f;
+        else
+            game->player_knockback_y *= decay;
     }
 }
 
@@ -2353,7 +2621,7 @@ bool lok_game_validate(const lok_game *game, char *error, size_t error_size)
         message = "world progression state is invalid";
     } else if (!isfinite(game->player_x) || !isfinite(game->player_y)) {
         message = "player position is not finite";
-    } else if (!lok_player_position_walkable(
+    } else if (!lok_player_tile_position_walkable(
                    game->player_x, game->player_y)) {
         message = "player position is outside the room grid";
     } else if (game->vitality < 0 ||

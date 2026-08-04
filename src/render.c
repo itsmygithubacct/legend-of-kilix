@@ -2923,7 +2923,7 @@ static void lok_draw_interaction_overlay(
             "FIELD KIT", UINT32_C(0xffd37a), 1.0f, scale);
         sr_text_shadow(
             canvas, (float)(panel_x + 18 * scale),
-            (float)(panel_y + 31 * scale),
+            (float)(panel_y + 32 * scale),
             "TOOLS", UINT32_C(0x9bcbd1), 1.0f, scale);
         for (index = 0; index < (int)LOK_TOOL_COUNT; ++index) {
             bool unlocked =
@@ -2934,7 +2934,8 @@ static void lok_draw_interaction_overlay(
             int card_x =
                 panel_x +
                 (16 + column * (tool_card_width + 12)) * scale;
-            int card_y = panel_y + (42 + row * 46) * scale;
+            /* Clear of the TOOLS heading, which the old 42 overran. */
+            int card_y = panel_y + (48 + row * 46) * scale;
             char name[48];
             const char *status =
                 !unlocked ? "LOCKED" :
@@ -2979,7 +2980,7 @@ static void lok_draw_interaction_overlay(
         }
         sr_text_shadow(
             canvas, (float)(panel_x + 18 * scale),
-            (float)(panel_y + 181 * scale),
+            (float)(panel_y + 192 * scale),
             "CANISTERS", UINT32_C(0x9bcbd1), 1.0f, scale);
         for (index = 0; index < LOK_MAX_CANISTERS; ++index) {
             bool acquired = index < (int)game->canister_slots;
@@ -2993,13 +2994,17 @@ static void lok_draw_interaction_overlay(
             int card_x =
                 panel_x +
                 (16 + index * (canister_card_width + 4)) * scale;
-            int card_y = panel_y + 193 * scale;
+            int card_y = panel_y + 208 * scale;
             char label[32];
             const char *content_name =
                 acquired ? lok_game_canister_name(content) : "NO SLOT";
+            /*
+             * No cursor glyph: the card already carries a selection bar, and
+             * the two characters it cost pushed the longest content name -
+             * CHARGE COOLANT - out of the card and under the next one's icon.
+             */
             (void)snprintf(
-                label, sizeof label, "%c CANISTER %d",
-                selected ? '>' : ' ', index + 1);
+                label, sizeof label, "CANISTER %d", index + 1);
             sr_fill_rect(
                 canvas, (float)card_x, (float)card_y,
                 (float)(canister_card_width * scale),
@@ -3016,18 +3021,18 @@ static void lok_draw_interaction_overlay(
                 renderer, &screen_view, &renderer->assets->items,
                 32, 32, lok_canister_atlas_index(content), 8,
                 (float)(card_x + 5 * scale),
-                (float)(card_y + 8 * scale),
-                32 * scale, 32 * scale,
+                (float)(card_y + 4 * scale),
+                26 * scale, 26 * scale,
                 acquired ? 1.0f : 0.25f);
             sr_text_shadow(
-                canvas, (float)(card_x + 43 * scale),
-                (float)(card_y + 7 * scale), label,
+                canvas, (float)(card_x + 36 * scale),
+                (float)(card_y + 8 * scale), label,
                 acquired ? UINT32_C(0xf4ead5) :
                            UINT32_C(0x66727b),
                 1.0f, scale);
             sr_text_shadow(
-                canvas, (float)(card_x + 43 * scale),
-                (float)(card_y + 25 * scale), content_name,
+                canvas, (float)(card_x + 6 * scale),
+                (float)(card_y + 31 * scale), content_name,
                 selected ? UINT32_C(0xffd37a) :
                 acquired ? UINT32_C(0x69f7b2) :
                            UINT32_C(0x66727b),
@@ -3044,7 +3049,7 @@ static void lok_draw_interaction_overlay(
             (unsigned int)game->site_schematics);
         sr_text_shadow(
             canvas, (float)(panel_x + 18 * scale),
-            (float)(panel_y + 255 * scale),
+            (float)(panel_y + 270 * scale),
             progress, UINT32_C(0x9bcbd1), 1.0f, scale);
         sr_text_shadow(
             canvas, (float)(panel_x + 18 * scale),

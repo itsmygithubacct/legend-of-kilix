@@ -117,7 +117,14 @@ typedef struct lok_world_prop {
     float x;
     float y;
     float collision_half_width;
-    float collision_half_height;
+    /*
+     * Bottom-anchored: the box rises `collision_height` from the prop's
+     * feet rather than extending half that far either side of its centre.
+     * Movement tests it at the proposed position, so the two must agree.
+     */
+    float collision_height;
+    /* Breaks draw-order ties at equal ground Y, independent of storage. */
+    uint64_t stable_key;
 } lok_world_prop;
 
 /*

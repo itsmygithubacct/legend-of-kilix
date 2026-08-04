@@ -615,8 +615,28 @@ def parse_props(label: str, value: Any, page: str, band: int,
             "y": y,
             "half_width": float(footprint[0]),
             "half_height": float(footprint[1]),
+            # Rooms are authored with a centred half-extent, but the engine
+            # tests a feet box rising from the prop's anchor.  Taking the
+            # half-extent as the box height keeps the solid region on the
+            # ground side of the anchor, and matches the proportions the
+            # hand-authored prop tables used (height ~= 0.55 * half_width).
+            "height": float(footprint[1]),
         })
     return props
+
+
+def prop_stable_key(prop: dict) -> int:
+    """Draw-order tie-break that survives reordering the prop array.
+
+    Derived from the authored identity and position rather than the index, so
+    two rooms listing the same props in a different order still sort - and
+    therefore render - identically.
+    """
+    seed = f"{prop['kind']}:{prop['slot']}:{prop['x']:.3f}:{prop['y']:.3f}"
+    digest = 0xCBF29CE484222325
+    for byte in seed.encode("utf-8"):
+        digest = ((digest ^ byte) * 0x100000001B3) & 0xFFFFFFFFFFFFFFFF
+    return digest
 
 
 def parse_entry_safety(label: str, value: Any,
@@ -1977,7 +1997,8 @@ def emit_room_layers(room_index: int, entry: RoomLayers) -> list[str]:
                 f"{prop['atlas_index']}, "
                 f"{c_float(prop['x'])}, {c_float(prop['y'])}, "
                 f"{c_float(prop['half_width'])}, "
-                f"{c_float(prop['half_height'])}"
+                f"{c_float(prop['height'])}, "
+                f"UINT64_C({prop_stable_key(prop)})"
                 "},")
         lines.extend(["};", ""])
     if entry.entry_safety:

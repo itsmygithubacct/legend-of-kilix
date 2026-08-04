@@ -457,7 +457,7 @@ static bool lok_world_validate_layers(const lok_world_room *room,
     for (index = 0u; index < layers->prop_count; ++index) {
         const lok_world_prop *prop = &layers->props[index];
         if (prop->collision_half_width < 0.0f ||
-            prop->collision_half_height < 0.0f)
+            prop->collision_height < 0.0f)
             return lok_world_error(
                 error, error_size,
                 "room %s prop %zu has a negative footprint",

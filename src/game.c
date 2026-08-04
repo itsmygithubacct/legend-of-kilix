@@ -279,6 +279,15 @@ static bool lok_box_clear_of_room(const lok_world_room *room,
     return true;
 }
 
+/* Room rectangle only: the spawn gate, which must not consult geometry. */
+static bool lok_room_bounds_contain(float x, float y)
+{
+    return x >= LOK_PLAYER_MARGIN &&
+           x <= (float)LOK_ROOM_WIDTH - LOK_PLAYER_MARGIN &&
+           y >= LOK_PLAYER_MARGIN &&
+           y <= (float)LOK_ROOM_HEIGHT - LOK_PLAYER_MARGIN;
+}
+
 static bool lok_player_tile_position_walkable(const lok_game *game,
                                              float x, float y)
 {
@@ -308,7 +317,9 @@ static bool lok_player_spawn_position_clear(const lok_game *game,
     return true;
 }
 
-/* Defined below; the escape scan calls it before its definition. */
+/* Both defined below; the escape and settle scans call them earlier. */
+static bool lok_player_position_clear(const lok_game *game,
+                                      float x, float y);
 static bool lok_room_nearest_open_position(
     const lok_game *game, float x, float y, float *out_x, float *out_y,
     float *out_distance_squared);
@@ -339,7 +350,7 @@ static float lok_room_escape_distance_squared(const lok_game *game,
                                               float x, float y)
 {
     float distance = INFINITY;
-    if (lok_player_tile_position_walkable(game, x, y)) return 0.0f;
+    if (lok_player_position_clear(game, x, y)) return 0.0f;
     (void)lok_room_nearest_open_position(
         game, x, y, NULL, NULL, &distance);
     return distance;
@@ -350,9 +361,15 @@ static float lok_room_escape_distance_squared(const lok_game *game,
  * recovery scan for a position that is already inside authored geometry, so
  * it never runs while Kilix is standing somewhere legal.
  */
-static bool lok_room_nearest_open_position(
+/*
+ * `strict` asks for somewhere the player fully fits - clear of tiles, props,
+ * NPCs and live enemies.  A crowded room may offer no such cell, and being
+ * stuck inside a wall is worse than standing in someone, so the caller falls
+ * back to tile clearance alone rather than leaving the player nowhere to go.
+ */
+static bool lok_room_nearest_open_position_where(
     const lok_game *game, float x, float y, float *out_x, float *out_y,
-    float *out_distance_squared)
+    float *out_distance_squared, bool strict)
 {
     float best = 0.0f;
     bool found = false;
@@ -367,8 +384,10 @@ static bool lok_room_nearest_open_position(
             float dx = centre_x - x;
             float dy = centre_y - y;
             float distance = dx * dx + dy * dy;
-            if ((found && distance >= best) ||
-                !lok_player_tile_position_walkable(game, centre_x, centre_y))
+            if (found && distance >= best) continue;
+            if (strict ? !lok_player_position_clear(game, centre_x, centre_y)
+                       : !lok_player_tile_position_walkable(
+                             game, centre_x, centre_y))
                 continue;
             best = distance;
             found = true;
@@ -379,6 +398,16 @@ static bool lok_room_nearest_open_position(
     if (found && out_distance_squared != NULL)
         *out_distance_squared = best;
     return found;
+}
+
+static bool lok_room_nearest_open_position(
+    const lok_game *game, float x, float y, float *out_x, float *out_y,
+    float *out_distance_squared)
+{
+    return lok_room_nearest_open_position_where(
+               game, x, y, out_x, out_y, out_distance_squared, true) ||
+           lok_room_nearest_open_position_where(
+               game, x, y, out_x, out_y, out_distance_squared, false);
 }
 
 /*
@@ -392,7 +421,7 @@ static void lok_room_settle_position(const lok_game *game,
     float settled_x;
     float settled_y;
 
-    if (lok_player_tile_position_walkable(game, *x, *y)) return;
+    if (lok_player_position_clear(game, *x, *y)) return;
     if (!lok_room_nearest_open_position(
             game, *x, *y, &settled_x, &settled_y, NULL))
         return;
@@ -853,12 +882,17 @@ bool lok_game_enter_room(lok_game *game, size_t room_index,
     if (game == NULL || room_index >= lok_world_room_count ||
         room_index >= LOK_MAX_WORLD_ROOMS ||
         !isfinite(spawn_x) || !isfinite(spawn_y) ||
-        !lok_player_spawn_position_clear(
-            game, room_index, spawn_x, spawn_y))
+        !lok_room_bounds_contain(spawn_x, spawn_y))
         return false;
     room = &lok_world_rooms[room_index];
     if (room->enemy_count > LOK_MAX_ROOM_ENEMIES) return false;
     game->current_room = room_index;
+    /*
+     * Authored geometry settles the spawn rather than refusing it.  A room
+     * whose entry point has drifted into a prop, an NPC, or a wall would
+     * otherwise be unreachable, and a restored save standing in one would
+     * strand the player there for good.
+     */
     lok_room_settle_position(game, &spawn_x, &spawn_y);
     game->player_x = spawn_x;
     game->player_y = spawn_y;
@@ -2511,6 +2545,23 @@ static bool lok_try_player_step(lok_game *game,
         game->player_x = proposed_x;
         game->player_y = proposed_y;
         return true;
+    }
+    /*
+     * Standing somewhere illegal already - a restored save inside a wall, a
+     * spawn the content pipeline has not fixed - must not be a life sentence.
+     * Every legal step has been refused above, so accept one that gets closer
+     * to open ground; refusing it would pin Kilix there for good.
+     */
+    if (!lok_player_position_clear(game, game->player_x, game->player_y)) {
+        float here = lok_room_escape_distance_squared(
+            game, game->player_x, game->player_y);
+        float there = lok_room_escape_distance_squared(
+            game, game->player_x + step_x, game->player_y + step_y);
+        if (there < here) {
+            game->player_x += step_x;
+            game->player_y += step_y;
+            return true;
+        }
     }
     return false;
 }

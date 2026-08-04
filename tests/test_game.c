@@ -2114,6 +2114,7 @@ static size_t check_room_prop_collisions_at(size_t room_index)
         float start_x;
         int tick;
         bool overlapped;
+        bool left_room;
 
         CHECK(half_width >= 0.0f && height >= 0.0f,
               "placed prop declares a negative collision footprint");
@@ -2123,6 +2124,9 @@ static size_t check_room_prop_collisions_at(size_t room_index)
         start_x = left_edge - 24.0f;
         if (start_x < 20.0f || left_edge >= 464.0f) continue;
         if (!lok_test_stance_open(room, start_x, props[index].y)) continue;
+        /* The stance guard only clears tiles.  Starting inside a different
+           prop would report an overlap that this prop never caused. */
+        if (lok_test_prop_covers(room, start_x, props[index].y)) continue;
         game.current_room = room_index;
         game.player_x = start_x;
         game.player_y = props[index].y;
@@ -2138,11 +2142,15 @@ static size_t check_room_prop_collisions_at(size_t room_index)
          * having gone around it; what he must never do is stand inside it.
          */
         overlapped = false;
+        left_room = false;
         for (tick = 0; tick < 48; ++tick) {
             lok_game_update(&game, &input, LOK_TICK_SECONDS);
+            if (game.current_room != room_index) { left_room = true; break; }
             if (lok_test_prop_covers(room, game.player_x, game.player_y))
                 overlapped = true;
         }
+        /* Reaching an exit before the prop proves nothing either way. */
+        if (left_room) continue;
         CHECK(game.current_room == room_index && !overlapped,
               "Kilix walked through a placed environmental prop");
     }

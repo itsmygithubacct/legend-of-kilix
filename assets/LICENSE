@@ -1,0 +1,47 @@
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+(CC BY-NC-SA 4.0)
+
+Copyright (c) 2026 itsmygithubacct
+
+Everything in this `assets/` directory — the character and enemy atlases, room
+and scene art, audio cues, and the manifests that describe them — is licensed
+under CC BY-NC-SA 4.0. The source code of Legend of Kilix is licensed
+separately under the MIT License; see the `LICENSE` file at the repository
+root.
+
+The authoritative text of this license is published by Creative Commons at:
+
+  https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+  (summary: https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+That text governs. The summary below is for orientation only and is not a
+substitute for it.
+
+You are free to share and adapt this material, provided that:
+
+  Attribution   — you give appropriate credit, link to the license, and
+                  indicate if changes were made.
+  NonCommercial — you do not use the material for commercial purposes.
+  ShareAlike    — if you remix or build upon the material, you distribute your
+                  contributions under this same license.
+
+No warranties are given. The license may not give you all of the permissions
+necessary for your intended use.
+
+## Provenance
+
+None of these assets are third-party works. Their origin is documented
+elsewhere in the repository rather than restated here:
+
+- `ASSET-NOTICE.md` at the repository root records the production boundary and
+  the license chain of every input that went into generation, including the
+  enumerated CC0/public-domain recordings.
+- `graphics/PROVENANCE.md` and `graphics/manifest.json` record how each image
+  was produced and its SHA-256.
+- `audio/provenance.json` and `audio/manifest.json` do the same for audio.
+
+That notice describes where the material came from; this file states the terms
+it is offered under. Copies of this art and audio also appear in the Kilix Land
+and Kilix Land Desktop projects, kept byte-identical by their source-parity
+tooling. Those copies are covered by this same license, which does not enlarge
+any rights in this game beyond what is granted here.

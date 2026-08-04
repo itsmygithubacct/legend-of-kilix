@@ -2305,7 +2305,11 @@ def _interior_wall_slot(canvas: Canvas, row: int, column: int) -> int:
 def _scatter_decoration(canvas: Canvas, plan: RoomPlan) -> None:
     rng = _rng("deco", plan.room_id)
     interior = plan.interior
-    budget = rng.randint(10, 18)
+    # Ten to eighteen cells out of a hundred and seventy-six left rooms
+    # decorated around their edges and hollow through the middle.  Decoration
+    # is a presentation layer - collision is authored separately - so this is
+    # free to raise.
+    budget = rng.randint(16, 26)
     cells = [cell for cell in canvas.cells()
              if cell not in canvas.protect]
     rng.shuffle(cells)
@@ -2330,7 +2334,12 @@ def _scatter_decoration(canvas: Canvas, plan: RoomPlan) -> None:
             slot = plan.kit.deco[0]
         else:
             slot = plan.kit.deco[(row + column) % len(plan.kit.deco)]
-        if material == MAT_GROUND and not near_mass and rng.random() < 0.5:
+        # Open ground away from any wall was skipped half the time, which is
+        # the middle of the room specifically: measured across the world,
+        # decoration reached 10.2% of perimeter cells but only 6.3% of
+        # interior ones.  Thin it still, so detail continues to gather near
+        # structure, but not to the point of an empty floor.
+        if material == MAT_GROUND and not near_mass and rng.random() < 0.28:
             continue
         canvas.deco_low[cell] = slot
         budget -= 1

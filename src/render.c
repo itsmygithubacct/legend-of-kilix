@@ -2622,15 +2622,35 @@ void lok_render_map(lok_renderer *renderer, const lok_game *game,
         if (revealed && landmark) {
             char name[48];
             char line[56];
+            /*
+             * The list is drawn at 68% of the width, so what fits depends on
+             * the resolution.  A fixed 34-character cut ran the longest names
+             * - HEARTHMARKET FORGE ROW - off the right edge of the screen
+             * entirely, so measure the room that is actually left and trim
+             * the name to it.
+             */
+            int list_x = (int)((float)renderer->width * 0.68f);
+            int room_for_text = renderer->width - list_x - 12 * scale;
+            size_t limit = sizeof name - 1u;
             lok_map_display_name(room->id, name, sizeof name);
             (void)snprintf(
-                line, sizeof line, "%c %.34s",
+                line, sizeof line, "%c %s",
                 room_index == current_marker ? '>' :
                 room->boss ? '!' :
                 room->phase_gate ? '*' : '+',
                 name);
+            while (limit > 0u && sr_text_width(line, scale) > room_for_text) {
+                limit -= 1u;
+                name[limit] = '\0';
+                (void)snprintf(
+                    line, sizeof line, "%c %s",
+                    room_index == current_marker ? '>' :
+                    room->boss ? '!' :
+                    room->phase_gate ? '*' : '+',
+                    name);
+            }
             sr_text_shadow(
-                canvas, (float)renderer->width * 0.68f,
+                canvas, (float)list_x,
                 header_height +
                 (42.0f + 18.0f * (float)landmark_count) *
                 (float)scale,

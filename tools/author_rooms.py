@@ -2178,7 +2178,14 @@ def _off_map_is_lane(plan: RoomPlan, row: int, column: int) -> bool:
 def _ground_variant(plan: RoomPlan, row: int, column: int,
                     palette: tuple[int, ...]) -> int:
     value = _seed("ground", plan.room_id, str(row), str(column))
-    if value % 100 < 74:
+    # Three cells in four came back as the base slot, which is why floors
+    # read as one flat colour with detail only around the edges: an outdoor
+    # hollow and a built interior were dominated by their base cell at 50%
+    # and 60% of the visible playfield.  The kit carries eight ground slots
+    # and every one of them is walkable, so spending them costs nothing in
+    # collision terms.  The base stays the single most common cell - this is
+    # ground texture, not noise - but no longer swamps the rest.
+    if value % 100 < 42:
         return palette[0]
     return palette[1 + (value >> 8) % (len(palette) - 1)]
 

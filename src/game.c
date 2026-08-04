@@ -173,13 +173,25 @@ static bool lok_room_footprint_cells(const kilix_world_grid *grid,
 static bool lok_room_point_walkable(const lok_world_room *room,
                                     uint64_t world_flags, float x, float y)
 {
-    int column = lok_room_cell_index(x, LOK_ROOM_COLUMNS);
-    int row = lok_room_cell_index(y, LOK_ROOM_ROWS);
+    lok_room_collision collision;
+    kilix_world_grid grid;
+    kilix_world_td_layout layout;
+    kilix_world_cell cell;
 
-    if (column <= 0 || column >= LOK_ROOM_COLUMNS - 1 ||
-        row <= 0 || row >= LOK_ROOM_ROWS - 1)
+    collision.room = room;
+    collision.world_flags = world_flags;
+    if (kilix_world_grid_init(
+            &grid, LOK_ROOM_COLUMNS, LOK_ROOM_ROWS, &collision,
+            lok_demo_cell_walkable, NULL, NULL) != KILIX_WORLD_OK)
         return false;
-    return lok_world_cell_walkable(room, column, row, world_flags);
+    if (!kilix_world_td_layout_init(
+            &layout, 0.0f, 0.0f,
+            (float)LOK_TILE_SIZE, (float)LOK_TILE_SIZE))
+        return false;
+    if (kilix_world_td_point_cell(&grid, &layout, x, y, &cell) !=
+        KILIX_WORLD_OK)
+        return false;
+    return kilix_world_cell_walkable(&grid, cell);
 }
 
 static lok_collision_box lok_feet_box(float x, float y,
@@ -320,6 +332,9 @@ static bool lok_player_spawn_position_clear(const lok_game *game,
 /* Both defined below; the escape and settle scans call them earlier. */
 static bool lok_player_position_clear(const lok_game *game,
                                       float x, float y);
+static bool lok_player_leap_path_clear(const lok_game *game,
+                                       float from_x, float from_y,
+                                       float to_x, float to_y);
 static bool lok_room_nearest_open_position(
     const lok_game *game, float x, float y, float *out_x, float *out_y,
     float *out_distance_squared);
@@ -1189,18 +1204,31 @@ bool lok_game_use_selected_tool(lok_game *game)
         break;
     case LOK_TOOL_ARCSTEP_SOLES:
         {
-            float destination_x =
-                game->player_x + direction_x * 92.0f;
-            float destination_y =
-                game->player_y + direction_y * 92.0f;
-            destination_x = lok_clampf(
-                destination_x, LOK_PLAYER_MARGIN,
-                (float)LOK_ROOM_WIDTH - LOK_PLAYER_MARGIN);
-            destination_y = lok_clampf(
-                destination_y, LOK_PLAYER_MARGIN,
-                (float)LOK_ROOM_HEIGHT - LOK_PLAYER_MARGIN);
-            if (lok_player_position_clear(
-                    game, destination_x, destination_y)) {
+            /*
+             * The burst carries Kilix over gap floor - a pit, a current, an
+             * unstable seam - and lands him on ground the room can hold.  It
+             * starts at full reach and shortens until such a landing exists,
+             * because authored rooms rarely leave a whole dash clear, and it
+             * never crosses structure, an NPC or a solid prop on the way.
+             */
+            float reach;
+            for (reach = LOK_ARCSTEP_REACH;
+                 reach >= LOK_ARCSTEP_REACH * 0.25f && !affected;
+                 reach -= LOK_TILE_SWEEP_STEP) {
+                float destination_x = lok_clampf(
+                    game->player_x + direction_x * reach,
+                    LOK_PLAYER_MARGIN,
+                    (float)LOK_ROOM_WIDTH - LOK_PLAYER_MARGIN);
+                float destination_y = lok_clampf(
+                    game->player_y + direction_y * reach,
+                    LOK_PLAYER_MARGIN,
+                    (float)LOK_ROOM_HEIGHT - LOK_PLAYER_MARGIN);
+                if (!lok_player_position_clear(
+                        game, destination_x, destination_y) ||
+                    !lok_player_leap_path_clear(
+                        game, game->player_x, game->player_y,
+                        destination_x, destination_y))
+                    continue;
                 game->player_x = destination_x;
                 game->player_y = destination_y;
                 game->player_invulnerability_timer = 0.30f;
@@ -2529,6 +2557,122 @@ static bool lok_try_room_transition(lok_game *game,
     return true;
 }
 
+/*
+ * An Arcstep burst clears gap floor but never structure, an NPC or a solid
+ * prop.  Only the landing was checked before, so a full-reach dash could pass
+ * straight through a body standing between.
+ */
+static bool lok_player_leap_path_clear(const lok_game *game,
+                                       float from_x, float from_y,
+                                       float to_x, float to_y)
+{
+    const lok_world_room *room =
+        game != NULL ? lok_world_room_at(game->current_room) : NULL;
+    float dx = to_x - from_x;
+    float dy = to_y - from_y;
+    float span = sqrtf(dx * dx + dy * dy);
+    int steps = (int)(span / LOK_TILE_SWEEP_STEP) + 1;
+    int step;
+
+    if (room == NULL) return false;
+    for (step = 1; step <= steps; ++step) {
+        float ratio = (float)step / (float)steps;
+        float x = from_x + dx * ratio;
+        float y = from_y + dy * ratio;
+        lok_collision_box box = lok_player_box(x, y);
+        size_t index;
+        for (index = 0u; index < room->npc_count; ++index) {
+            if (lok_collision_boxes_intersect(
+                    box, lok_feet_box(
+                             room->npcs[index].x, room->npcs[index].y,
+                             LOK_CHARACTER_COLLISION_HALF_WIDTH,
+                             LOK_CHARACTER_COLLISION_HEIGHT)))
+                return false;
+        }
+        if (!lok_room_point_open(game, x, y)) return false;
+    }
+    return true;
+}
+
+/*
+ * How far two boxes are from separating, summed per axis.  Overlap depth
+ * alone does not work: a prop shorter than the player box keeps a constant
+ * vertical overlap while he walks clear of it, so a measure built on it
+ * never falls and the escape below refuses every step.  Centre separation
+ * always falls as the boxes move apart.
+ */
+static float lok_box_separation_deficit(lok_collision_box first,
+                                        lok_collision_box second)
+{
+    float first_half_x = (first.right - first.left) * 0.5f;
+    float first_half_y = (first.bottom - first.top) * 0.5f;
+    float second_half_x = (second.right - second.left) * 0.5f;
+    float second_half_y = (second.bottom - second.top) * 0.5f;
+    float delta_x = fabsf((first.left + first.right) * 0.5f -
+                          (second.left + second.right) * 0.5f);
+    float delta_y = fabsf((first.top + first.bottom) * 0.5f -
+                          (second.top + second.bottom) * 0.5f);
+    float gap_x = (first_half_x + second_half_x) - delta_x;
+    float gap_y = (first_half_y + second_half_y) - delta_y;
+    if (gap_x <= 0.0f || gap_y <= 0.0f) return 0.0f;
+    return gap_x + gap_y;
+}
+
+
+/*
+ * How deeply the player box at a position sits inside the room's solid
+ * bodies, summed over each.  Used only to escape an already-illegal
+ * position: distance to the nearest open cell centre cannot answer that,
+ * because the nearest centre is rarely the way the player is walking, but
+ * penetration falls in whichever direction actually leaves the body.
+ */
+static float lok_player_penetration(const lok_game *game, float x, float y)
+{
+    const lok_world_room *room =
+        game != NULL ? lok_world_room_at(game->current_room) : NULL;
+    lok_collision_box box = lok_player_box(x, y);
+    const lok_world_prop *props;
+    size_t prop_count = 0u;
+    size_t index;
+    float total = 0.0f;
+
+    if (room == NULL) return INFINITY;
+    /* Graded rather than binary, so stepping partly clear of a wall counts. */
+    {
+        int sample_x;
+        int sample_y;
+        for (sample_y = 0; sample_y <= 2; ++sample_y) {
+            for (sample_x = 0; sample_x <= 2; ++sample_x) {
+                float px = box.left +
+                           (box.right - box.left) * (float)sample_x * 0.5f;
+                float py = box.top +
+                           (box.bottom - box.top) * (float)sample_y * 0.5f;
+                if (!lok_room_point_walkable(room, game->world_flags,
+                                             px, py))
+                    total += 4.0f;
+            }
+        }
+    }
+    props = lok_world_room_props(room, &prop_count);
+    for (index = 0u; index < prop_count; ++index) {
+        lok_collision_box other;
+        if (props[index].collision_half_width <= 0.0f ||
+            props[index].collision_height <= 0.0f)
+            continue;
+        other = lok_feet_box(props[index].x, props[index].y,
+                             props[index].collision_half_width,
+                             props[index].collision_height);
+        total += lok_box_separation_deficit(box, other);
+    }
+    for (index = 0u; index < room->npc_count; ++index) {
+        total += lok_box_separation_deficit(
+            box, lok_feet_box(room->npcs[index].x, room->npcs[index].y,
+                              LOK_CHARACTER_COLLISION_HALF_WIDTH,
+                              LOK_CHARACTER_COLLISION_HEIGHT));
+    }
+    return total;
+}
+
 static bool lok_try_player_step(lok_game *game,
                                 float step_x, float step_y)
 {
@@ -2549,18 +2693,37 @@ static bool lok_try_player_step(lok_game *game,
     /*
      * Standing somewhere illegal already - a restored save inside a wall, a
      * spawn the content pipeline has not fixed - must not be a life sentence.
-     * Every legal step has been refused above, so accept one that gets closer
-     * to open ground; refusing it would pin Kilix there for good.
+     * Every legal step has been refused above, so allow one that heads at
+     * open ground close by.
+     *
+     * Penetration cannot decide this.  The player box is taller than a low
+     * prop and hangs above it, so the first step towards the open side
+     * increases the overlap before it clears, and a measure that must fall
+     * on every step refuses exactly the escape the player is attempting.
+     * The probe reaches one tile plus the player's height, enough to walk
+     * out of the wall or prop he is standing in and no further, so this
+     * frees someone already stuck without opening a route through solid
+     * ground he was never inside.
      */
     if (!lok_player_position_clear(game, game->player_x, game->player_y)) {
-        float here = lok_room_escape_distance_squared(
-            game, game->player_x, game->player_y);
-        float there = lok_room_escape_distance_squared(
-            game, game->player_x + step_x, game->player_y + step_y);
-        if (there < here) {
-            game->player_x += step_x;
-            game->player_y += step_y;
-            return true;
+        float escape_x = game->player_x + step_x;
+        float escape_y = game->player_y + step_y;
+        float length = sqrtf(step_x * step_x + step_y * step_y);
+        if (lok_room_bounds_contain(escape_x, escape_y) && length > 0.0f) {
+            float unit_x = step_x / length;
+            float unit_y = step_y / length;
+            float probe;
+            for (probe = LOK_TILE_SWEEP_STEP;
+                 probe <= (float)LOK_TILE_SIZE + LOK_PLAYER_COLLISION_HEIGHT;
+                 probe += LOK_TILE_SWEEP_STEP) {
+                if (lok_player_position_clear(
+                        game, game->player_x + unit_x * probe,
+                        game->player_y + unit_y * probe)) {
+                    game->player_x = escape_x;
+                    game->player_y = escape_y;
+                    return true;
+                }
+            }
         }
     }
     return false;

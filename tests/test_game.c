@@ -1497,8 +1497,14 @@ static bool lok_test_move_to_pickup(lok_game *game, size_t room_index,
 }
 
 /* The runtime collider and earshot figures src/game.c gates behaviour on. */
-#define LOK_TEST_NPC_HALF_WIDTH 28.0f
-#define LOK_TEST_NPC_HALF_HEIGHT 18.0f
+/*
+ * Combined half-extents of the player and NPC feet boxes: 12 + 12 across,
+ * and 8 + 8 down.  Both boxes rise from their owner's feet and are the same
+ * height, so the vertical centre offset cancels and the separation below can
+ * compare positions directly.
+ */
+#define LOK_TEST_NPC_HALF_WIDTH 24.0f
+#define LOK_TEST_NPC_HALF_HEIGHT 16.0f
 #define LOK_TEST_EARSHOT 58.0f
 #define LOK_TEST_ARCSTEP_REACH 92.0f
 
@@ -1516,12 +1522,20 @@ static const lok_world_npc_spawn *lok_test_room_npc(
 }
 
 /* Normalised distance to an NPC body: below 1.0 is inside the collider. */
+/*
+ * Separation from an NPC's feet box, normalised so >= 1 is clear of it and 0
+ * is dead centre.  This was a radial ellipse measure while collision was
+ * elliptical.  Boxes separate on whichever axis clears first, so the max-norm
+ * is what agrees with lok_collision_boxes_intersect; a radial measure calls
+ * positions outside the box overlapping, which is exactly where these tests
+ * come to rest.
+ */
 static float lok_test_npc_overlap(const lok_world_npc_spawn *npc,
                                   float x, float y)
 {
-    float dx = (x - npc->x) / LOK_TEST_NPC_HALF_WIDTH;
-    float dy = (y - npc->y) / LOK_TEST_NPC_HALF_HEIGHT;
-    return dx * dx + dy * dy;
+    float dx = fabsf(x - npc->x) / LOK_TEST_NPC_HALF_WIDTH;
+    float dy = fabsf(y - npc->y) / LOK_TEST_NPC_HALF_HEIGHT;
+    return dx > dy ? dx : dy;
 }
 
 /* Floor Kilix can legally occupy: open tiles, no prop and no body. */

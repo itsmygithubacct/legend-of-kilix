@@ -9,9 +9,9 @@ without teaching a general-purpose generator about one game's content model.
 from __future__ import annotations
 
 import argparse
+import array
 import hashlib
 import json
-import math
 import random
 import subprocess
 import sys
@@ -22,6 +22,23 @@ from typing import Any, Sequence
 
 BASE_SEED = 0x4B494C4958  # ASCII-ish "KILIX"; stable-v2 derives every take.
 SAMPLE_RATE = 44_100
+GAME_ROOT = Path(__file__).resolve().parents[1]
+MINIMAX_MUSIC_SOURCE = Path(
+    "assets/audio/source/minimax/common-roads.mp3"
+)
+MINIMAX_MUSIC_MODEL = "music-2.5+"
+MINIMAX_MUSIC_PROMPT = (
+    "Original instrumental video-game exploration theme for an offbeat "
+    "post-industrial cat wanderer called Kilix. Warm adventurous psychedelic "
+    "folk-electronica with a memorable four-note rising spark motif, plucked "
+    "dulcimer and guitar, hand percussion, woody bass, luminous analog "
+    "synthesizers, and occasional restrained brass. Cinematic but playful, "
+    "rich organic studio production, moderate 104 BPM in D minor with hopeful "
+    "modal shifts. Designed as seamless background music: immediate musical "
+    "opening, steady energy, no long intro, no finale or fade, no vocals, no "
+    "lyrics, and no sound effects. A cohesive soundtrack suite with distinct "
+    "exploration, town, mystery, and action passages."
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -203,16 +220,13 @@ def _specs() -> tuple[CueSpec, ...]:
     # Rifle, player, enemies, and bosses ---------------------------------
     specs += [
         cue("combat.rifle_butt_swing", "sfx/combat", "Air and gear arc of the rifle-butt swing.",
-            layer("ninja", "katana_swing", 0.78, style="shadow", intensity=0.75,
-                  foley_mix=0.52),
-            layer("cyber", "melee_swing", 0.52, 0.012, style="noir",
-                  intensity=0.72),
+            layer("cyber", "melee_swing", style="noir", intensity=0.78,
+                  foley_mix=0.96),
             variations=5, priority=80, max_instances=3, cooldown_ms=80,
             peak_db=-2.5),
         cue("combat.rifle_butt_hit_enemy", "sfx/combat", "Rifle stock connects with an enemy.",
-            layer("ninja", "blade_hit", 0.80, style="cinematic", intensity=0.76,
-                  foley_mix=0.88),
-            layer("cyber", "melee_hit", 0.46, 0.008, style="noir", intensity=0.72),
+            layer("cyber", "melee_hit", style="noir", intensity=0.82,
+                  foley_mix=0.96),
             variations=5, priority=82, max_instances=4, cooldown_ms=35,
             peak_db=-2.0),
         cue("combat.rifle_butt_hit_metal", "sfx/combat", "Rifle stock glances off metal.",
@@ -224,9 +238,7 @@ def _specs() -> tuple[CueSpec, ...]:
                   foley_mix=0.92),
             variations=4, priority=80, peak_db=-3.0),
         cue("combat.laser_launch", "sfx/combat", "Bright orange rifle muzzle pulse and beam launch.",
-            layer("magic", "beam", 0.92, style="holy", intensity=0.90),
-            layer("cyber", "program_attack", 0.52, 0.006, style="electric",
-                  intensity=0.86),
+            layer("weapons", "laser", intensity=0.92),
             variations=5, priority=90, max_instances=3, cooldown_ms=70,
             peak_db=-1.5),
         cue("combat.laser_impact_enemy", "sfx/combat", "Laser energy lands on a vulnerable enemy.",
@@ -257,11 +269,13 @@ def _specs() -> tuple[CueSpec, ...]:
             layer("cyber", "armor_hit", style="noir", intensity=0.78),
             variations=4, priority=82, peak_db=-3.0),
         cue("combat.kilix_hurt", "sfx/combat", "Kilix takes damage.",
-            layer("rpg", "player_hurt", theme="fantasy", intensity=0.82),
+            layer("rpg", "player_hurt", theme="fantasy", intensity=0.82,
+                  foley_mix=0.96),
             variations=5, priority=95, max_instances=1, cooldown_ms=150,
             peak_db=-2.5),
         cue("combat.kilix_defeat", "sfx/combat", "Kilix is defeated.",
-            layer("quirky", "party_down", 0.66, style="lofi", intensity=0.75),
+            layer("quirky", "party_down", 0.66, style="lofi", intensity=0.75,
+                  foley_mix=0.94),
             layer("magic", "dissolve", 0.72, 0.08, style="nature", intensity=0.62),
             priority=100, max_instances=1, peak_db=-3.5),
         cue("combat.enemy_notice", "sfx/combat", "Enemy notices Kilix.",
@@ -270,16 +284,18 @@ def _specs() -> tuple[CueSpec, ...]:
             variations=3, priority=70, max_instances=2, cooldown_ms=180,
             peak_db=-6.0),
         cue("combat.enemy_attack", "sfx/combat", "Generic enemy projectile or committed attack.",
-            layer("ninja", "kunai_throw", style="arcade", intensity=0.72,
-                  foley_mix=0.35),
+            layer("rpg", "enemy_attack", theme="dark", intensity=0.78,
+                  foley_mix=0.96),
             variations=4, priority=72, max_instances=4, cooldown_ms=60,
             peak_db=-5.0),
         cue("combat.enemy_hit", "sfx/combat", "Standard enemy damage response.",
-            layer("quirky", "enemy_hit", style="lofi", intensity=0.75),
+            layer("rpg", "attack_hit", theme="dark", intensity=0.78,
+                  foley_mix=0.96),
             variations=5, priority=76, max_instances=4, cooldown_ms=28,
             peak_db=-4.0),
         cue("combat.enemy_defeat", "sfx/combat", "Standard enemy defeat burst.",
-            layer("rpg", "enemy_defeat", 0.76, theme="retro", intensity=0.76),
+            layer("rpg", "enemy_defeat", 0.76, theme="retro", intensity=0.76,
+                  foley_mix=0.96),
             layer("magic", "dissolve", 0.55, 0.015, style="shadow", intensity=0.58),
             variations=5, priority=78, max_instances=4, cooldown_ms=40,
             peak_db=-3.0),
@@ -699,22 +715,30 @@ def _specs() -> tuple[CueSpec, ...]:
             max_instances=1, peak_db=-16.0),
     ]
 
-    # Original project-local score: one Kilix motif is reharmonized and
-    # re-orchestrated for every required gameplay scene by the generator DSP.
-    for mood, description, gain in (
-        ("title", "Title and save-select loop.", 0.58),
-        ("overworld", "Exploration loop for Hearthside routes.", 0.62),
-        ("settlement", "Playful settlement loop.", 0.58),
-        ("lair", "Puzzle-lair loop.", 0.60),
-        ("boss", "Boss battle loop.", 0.66),
-        ("echo", "Echo Layer exploration loop.", 0.56),
-        ("minigame", "Fast minigame loop.", 0.62),
+    # MiniMax produced one original four-minute suite from the project prompt.
+    # Phrase-aligned passages are mastered into distinct seamless scene loops.
+    loop_seconds = 36.923077
+    crossfade_seconds = 2.307692
+    for mood, description, gain, start_seconds in (
+        ("title", "Title and save-select loop.", 0.58, 0.0),
+        ("settlement", "Playful settlement loop.", 0.58, 36.923077),
+        ("echo", "Echo Layer exploration loop.", 0.56, 71.538462),
+        ("lair", "Puzzle-lair loop.", 0.60, 110.769231),
+        ("overworld", "Exploration loop for Hearthside routes.",
+         0.62, 147.692308),
+        ("boss", "Boss battle loop.", 0.66, 184.615385),
+        ("minigame", "Fast minigame loop.", 0.62, 212.307692),
     ):
         specs.append(cue(
             f"music.{mood}", "music", description,
-            layer("kilix_music", mood, seconds=12.0),
+            layer(
+                "minimax_music", "common-roads",
+                start_seconds=start_seconds,
+                seconds=loop_seconds,
+                crossfade_seconds=crossfade_seconds,
+            ),
             loop=True, bus="music", gain=gain, priority=10,
-            max_instances=1, peak_db=-17.0,
+            max_instances=1, peak_db=-14.0,
         ))
     specs += [
         cue("music.defeat", "music", "Defeat scene sting.",
@@ -766,47 +790,6 @@ REQUIRED_COVERAGE: dict[str, tuple[str, ...]] = {
 }
 
 
-MUSIC_PATTERNS: dict[str, dict[str, Any]] = {
-    # The first four degrees (D-F-A-C) form Kilix's rising spark motif. Every
-    # scene transforms it rather than quoting a commercial melody.
-    "title": {
-        "lead": (62, None, 65, 69, 72, 69, 65, 62, 60, None, 62, 65, 69, 65, 64, 62),
-        "bass": (38, 38, 41, 41, 43, 43, 36, 36, 38, 38, 41, 41, 45, 43, 41, 38),
-        "wave": "triangle", "tempo": 0.86, "brightness": 0.58,
-    },
-    "overworld": {
-        "lead": (62, 65, 69, 72, 74, 72, 69, 65, 67, 70, 74, 77, 74, 70, 67, 65),
-        "bass": (38, 38, 41, 41, 43, 43, 45, 45, 36, 36, 41, 41, 43, 43, 38, 38),
-        "wave": "pulse", "tempo": 1.00, "brightness": 0.76,
-    },
-    "settlement": {
-        "lead": (65, 69, 72, 69, 67, 70, 74, 70, 65, 69, 76, 72, 70, 67, 64, 65),
-        "bass": (41, 41, 45, 45, 43, 43, 46, 46, 41, 41, 48, 48, 46, 43, 40, 41),
-        "wave": "triangle", "tempo": 1.08, "brightness": 0.72,
-    },
-    "lair": {
-        "lead": (62, None, 63, None, 69, 66, 63, None, 60, None, 61, None, 67, 64, 61, None),
-        "bass": (38, 38, 39, 39, 34, 34, 35, 35, 36, 36, 37, 37, 33, 33, 38, 38),
-        "wave": "saw", "tempo": 0.92, "brightness": 0.44,
-    },
-    "boss": {
-        "lead": (62, 62, 65, 63, 69, 68, 65, 63, 62, 74, 72, 69, 68, 65, 63, 61),
-        "bass": (38, 38, 38, 37, 34, 34, 34, 37, 38, 38, 36, 36, 34, 34, 37, 37),
-        "wave": "saw", "tempo": 1.34, "brightness": 0.88,
-    },
-    "echo": {
-        "lead": (74, None, 69, None, 75, None, 70, None, 72, None, 67, None, 73, 70, 65, 74),
-        "bass": (38, 38, 34, 34, 39, 39, 35, 35, 36, 36, 31, 31, 37, 34, 33, 33),
-        "wave": "sine", "tempo": 0.78, "brightness": 0.36,
-    },
-    "minigame": {
-        "lead": (74, 77, 81, 77, 76, 79, 83, 79, 74, 77, 84, 81, 79, 76, 72, 74),
-        "bass": (38, 45, 41, 45, 40, 47, 43, 47, 38, 45, 48, 45, 43, 40, 36, 38),
-        "wave": "pulse", "tempo": 1.52, "brightness": 0.92,
-    },
-}
-
-
 class SoundGenerator:
     def __init__(self, root: Path) -> None:
         self.root = root.resolve()
@@ -814,7 +797,7 @@ class SoundGenerator:
             raise ValueError(f"not a python_sound_generator checkout: {self.root}")
         sys.path.insert(0, str(self.root))
 
-        from python_sound_generator._audio import chiptune, dsp, loops, runtime
+        from python_sound_generator._audio import dsp, loops, runtime
         from python_sound_generator.generators import cyberpunk_sound_generator
         from python_sound_generator.generators import fire_sound_generator
         from python_sound_generator.generators import footstep_generator
@@ -823,12 +806,12 @@ class SoundGenerator:
         from python_sound_generator.generators import quirky_rpg_sound_generator
         from python_sound_generator.generators import rpg_sound_generator
         from python_sound_generator.generators import water_sounds_generator
+        from python_sound_generator.generators import weapons_destruction_generator
         from python_sound_generator.generators.environment_ambience_generator import (
             Options as AmbienceOptions,
             render as render_ambience,
         )
 
-        self.chiptune = chiptune
         self.dsp = dsp
         self.loops = loops
         self.runtime = runtime
@@ -839,6 +822,7 @@ class SoundGenerator:
         self.magic = magic_sound_generator
         self.fire = fire_sound_generator
         self.water = water_sounds_generator
+        self.weapons = weapons_destruction_generator
         self.footsteps = footstep_generator
         self.AmbienceOptions = AmbienceOptions
         self.render_ambience = render_ambience
@@ -865,6 +849,16 @@ class SoundGenerator:
             result = self.quirky.generate_with_sources(item.cue, seed=seed, **options)
         elif provider == "ninja":
             result = self.ninja.generate_with_sources(item.cue, seed=seed, **options)
+        elif provider == "weapons":
+            weapon_options = self.weapons.Options(
+                intensity=float(options.pop("intensity", 0.85)),
+            )
+            if options:
+                raise ValueError(f"unused weapons options: {sorted(options)}")
+            samples = self.weapons.render(
+                item.cue, weapon_options, random.Random(seed)
+            )
+            return self._as_list(samples), ()
         elif provider == "magic":
             magic_options = self.magic.Options(
                 style=self.magic.STYLES[options.pop("style", "arcane")],
@@ -919,87 +913,78 @@ class SoundGenerator:
             if options:
                 raise ValueError(f"unused footstep options: {sorted(options)}")
             return self._as_list(audio.channels[0]), ()
-        elif provider == "kilix_music":
-            seconds = float(options.pop("seconds", 12.0))
+        elif provider == "minimax_music":
+            start_seconds = float(options.pop("start_seconds"))
+            seconds = float(options.pop("seconds"))
+            crossfade_seconds = float(options.pop("crossfade_seconds"))
             if options:
-                raise ValueError(f"unused Kilix music options: {sorted(options)}")
-            return self.render_music(item.cue, seconds, seed), ()
+                raise ValueError(
+                    f"unused MiniMax music options: {sorted(options)}"
+                )
+            return self.render_minimax_music(
+                item.cue, start_seconds, seconds, crossfade_seconds
+            ), ()
         else:
             raise ValueError(f"unknown audio provider {provider!r}")
 
         return self._as_list(result.samples), tuple(result.sources)
 
-    def _tone(
+    def render_minimax_music(
         self,
-        note: int,
-        duration: float,
-        waveform: str,
-        gain: float,
-        brightness: float,
+        cue_name: str,
+        start_seconds: float,
+        seconds: float,
+        crossfade_seconds: float,
     ) -> list[float]:
-        frequency = 440.0 * (2.0 ** ((note - 69) / 12.0))
-        frame_count = self.dsp.samples(duration)
-        voice = self.chiptune.oscillator_track(
-            [frequency] * frame_count, waveform=waveform, duty=0.28
+        if cue_name != "common-roads":
+            raise ValueError(f"unknown MiniMax score source {cue_name!r}")
+        if (
+            start_seconds < 0.0 or seconds <= 0.0 or
+            crossfade_seconds <= 0.0 or crossfade_seconds >= seconds
+        ):
+            raise ValueError("invalid MiniMax score window")
+        source = GAME_ROOT / MINIMAX_MUSIC_SOURCE
+        if not source.is_file():
+            raise ValueError(
+                f"missing project music source: {MINIMAX_MUSIC_SOURCE}"
+            )
+        frame_count = round(seconds * SAMPLE_RATE)
+        fade_frames = round(crossfade_seconds * SAMPLE_RATE)
+        decode_seconds = seconds + crossfade_seconds
+        result = subprocess.run(
+            [
+                "ffmpeg", "-v", "error", "-nostdin",
+                "-i", str(source),
+                "-ss", f"{start_seconds:.6f}",
+                "-t", f"{decode_seconds:.6f}",
+                "-map", "0:a:0", "-ac", "1", "-ar", str(SAMPLE_RATE),
+                "-f", "f32le", "-c:a", "pcm_f32le", "pipe:1",
+            ],
+            check=True,
+            capture_output=True,
         )
-        attack = max(2, round(0.035 * SAMPLE_RATE))
-        release = max(2, round((0.07 + 0.04 * (1.0 - brightness)) * SAMPLE_RATE))
-        envelope = [1.0] * frame_count
-        for index in range(min(attack, frame_count)):
-            envelope[index] = 0.5 - 0.5 * math.cos(
-                math.pi * index / max(1, attack - 1)
+        decoded = array.array("f")
+        decoded.frombytes(result.stdout)
+        if sys.byteorder != "little":
+            decoded.byteswap()
+        required_frames = frame_count + fade_frames
+        if len(decoded) < required_frames:
+            raise ValueError(
+                f"MiniMax score window is short: wanted {required_frames}, "
+                f"decoded {len(decoded)} frames"
             )
-        for index in range(min(release, frame_count)):
-            envelope[frame_count - release + index] = 0.5 + 0.5 * math.cos(
-                math.pi * index / max(1, release - 1)
+
+        # The material immediately after the loop boundary becomes the head.
+        # Over one four-beat phrase it yields to the original opening, making
+        # the wrap sample-continuous without a synthetic fade to silence.
+        output = list(decoded[:frame_count])
+        for index in range(fade_frames):
+            ratio = index / max(1, fade_frames - 1)
+            output[index] = (
+                output[index] * ratio ** 0.5 +
+                decoded[frame_count + index] * (1.0 - ratio) ** 0.5
             )
-        signal = [sample * env * gain for sample, env in zip(voice, envelope)]
-        return self.dsp.lowpass(signal, 1_500.0 + 5_500.0 * brightness, 2)
-
-    def render_music(self, mood: str, seconds: float, seed: int) -> list[float]:
-        if mood not in MUSIC_PATTERNS:
-            raise ValueError(f"unknown Kilix music mood {mood!r}")
-        if abs(seconds - 12.0) > 1e-9:
-            raise ValueError("Kilix score loops are authored for exactly 12 seconds")
-        pattern = MUSIC_PATTERNS[mood]
-        rng = random.Random(seed)
-        steps = 16
-        step = seconds / steps
-        output = self.dsp.silence(seconds)
-        brightness = float(pattern["brightness"])
-        lead_gain = 0.20 + 0.05 * brightness
-        for index, note in enumerate(pattern["lead"]):
-            if note is not None:
-                tone = self._tone(int(note), step, str(pattern["wave"]),
-                                  lead_gain, brightness)
-                self.dsp.add_at(output, index * step, tone)
-        for index, note in enumerate(pattern["bass"]):
-            tone = self._tone(int(note), step, "triangle", 0.22,
-                              max(0.18, brightness * 0.48))
-            self.dsp.add_at(output, index * step, tone)
-
-        # A quiet offbeat ember arpeggio makes the shared motif recognizable
-        # without forcing every scene into the same instrumentation.
-        motif = (74, 77, 81, 84)
-        half_step = step * 0.5
-        for index in range(steps * 2):
-            note = motif[(index + (1 if mood in {"lair", "echo"} else 0)) % 4]
-            tone = self._tone(note, half_step, "sine", 0.055,
-                              min(1.0, brightness + 0.08))
-            self.dsp.add_at(output, index * half_step, tone)
-
-        # Synthesized noise percussion; no sample bank. Tempo changes density,
-        # while the 16-step grid always lands exactly on the loop boundary.
-        tempo = float(pattern["tempo"])
-        for index in range(steps):
-            if index % (1 if tempo >= 1.3 else 2) != 0:
-                continue
-            duration = 0.10
-            noise = self.dsp.highpass(self.dsp.noise(duration, rng), 1_800.0, 2)
-            hit = self.dsp.mul(noise, self.dsp.exp_env(duration, 0.018, 0.001))
-            self.dsp.add_at(output, index * step, hit, 0.025 + 0.018 * tempo)
-
-        return self.loops.master(output, -17.0, drive=1.08)
+        return output
 
 
 def _filename(spec: CueSpec, variation: int) -> Path:
@@ -1028,7 +1013,11 @@ def _mix(
     )
 
 
-def _normalise_source(provider: str, source: str) -> str:
+def _normalise_source(provider: str, source: str) -> str | None:
+    if source.startswith(
+        ("generator:", "generated-space:", "suppression-balance:")
+    ):
+        return None
     if "/" in source:
         return source
     names = {
@@ -1062,6 +1051,11 @@ def _provenance(
     aliases = catalog["aliases"]
     source_rows: dict[str, Any] = {}
     ledgers: dict[str, Any] = {}
+    music_source = GAME_ROOT / MINIMAX_MUSIC_SOURCE
+    if not music_source.is_file():
+        raise ValueError(
+            f"missing project music source: {MINIMAX_MUSIC_SOURCE}"
+        )
     for source in sorted(used_sources):
         catalog_row = aliases.get(source)
         if catalog_row is not None:
@@ -1123,17 +1117,30 @@ def _provenance(
             "code_license": "MIT",
         },
         "policy": (
-            "Production audio uses original procedural synthesis and only the "
-            "generator's catalogued CC0/public-domain recording inputs. No "
-            "commercial reference-game audio is an input."
+            "Production audio uses an original MiniMax-generated instrumental "
+            "suite, original procedural synthesis, and only the generator's "
+            "catalogued CC0/public-domain recording inputs. No commercial "
+            "reference-game audio is an input."
         ),
         "rendered_output_licensing": (
             "Provider-defined procedural output follows the generator author's "
-            "CC0 dedication to the extent applicable. The project-authored "
-            "Kilix score patterns and renders are original game production "
-            "assets. Hybrid renders contain only the CC0/public-domain "
-            "recordings enumerated below."
+            "CC0 dedication to the extent applicable. The Kilix instrumental "
+            "suite was generated from the original project prompt recorded "
+            "here, with no reference audio, under the production account's "
+            "applicable MiniMax terms. Hybrid procedural renders contain only "
+            "the CC0/public-domain recordings enumerated below."
         ),
+        "generated_music_source": {
+            "provider": "MiniMax Music",
+            "model": MINIMAX_MUSIC_MODEL,
+            "generated_on": "2026-07-26",
+            "source": MINIMAX_MUSIC_SOURCE.as_posix(),
+            "sha256": hashlib.sha256(music_source.read_bytes()).hexdigest(),
+            "bytes": music_source.stat().st_size,
+            "prompt": MINIMAX_MUSIC_PROMPT,
+            "reference_audio_used": False,
+            "vocals_requested": False,
+        },
         "recording_sources": source_rows,
         "authoritative_ledgers": ledgers,
     }
@@ -1185,8 +1192,18 @@ def build(
                     variation=variation,
                 )
                 samples, sources = generator.render_layer(item, seed)
+                procedural_sources = [
+                    source for source in sources
+                    if source.startswith(
+                        ("generator:", "generated-space:",
+                         "suppression-balance:")
+                    )
+                ]
                 normalised = [
-                    _normalise_source(item.provider, source) for source in sources
+                    value for source in sources
+                    if (value := _normalise_source(
+                        item.provider, source
+                    )) is not None
                 ]
                 recording_sources.extend(normalised)
                 used_sources.update(normalised)
@@ -1199,6 +1216,7 @@ def build(
                     "offset_seconds": item.offset,
                     "options": item.options,
                     "recording_sources": normalised,
+                    "procedural_sources": procedural_sources,
                 })
             samples = _mix(generator, layers_rendered, spec.peak_db, spec.loop)
             generator.dsp.write_wav(target, samples)
@@ -1261,6 +1279,8 @@ def build(
             "base_seed": base_seed,
             "seed_scheme": "stable-v2",
             "rebuild": "make audio",
+            "music_provider": "MiniMax Music",
+            "music_model": MINIMAX_MUSIC_MODEL,
         },
         "format": {
             "container": "RIFF/WAVE",
@@ -1269,7 +1289,10 @@ def build(
             "channels": 1,
             "bits_per_sample": 16,
         },
-        "source_policy": "original procedural synthesis plus catalogued CC0/public-domain Foley only",
+        "source_policy": (
+            "original MiniMax-generated score and procedural synthesis, plus "
+            "catalogued CC0/public-domain Foley only"
+        ),
         "commercial_reference_audio_used": False,
         "freesound_download_required": False,
         "coverage": {key: list(value) for key, value in REQUIRED_COVERAGE.items()},

@@ -36,9 +36,9 @@ typedef struct lok_asset_spec {
 
 static const lok_asset_spec LOK_ASSET_SPECS[] = {
     {"player", 1024u, 512u, 16u, 8u},
-    {"hearthside-overworld", 256u, 256u, 8u, 8u},
-    {"echo-overworld", 256u, 256u, 8u, 8u},
-    {"interiors-lairs", 256u, 256u, 8u, 8u},
+    {"hearthside-overworld", 1024u, 576u, 32u, 18u},
+    {"echo-overworld", 1024u, 576u, 32u, 18u},
+    {"interiors-lairs", 1024u, 576u, 32u, 18u},
     {"world-props", 384u, 384u, 6u, 6u},
     {"npcs", 256u, 256u, 4u, 4u},
     {"enemies", 384u, 256u, 6u, 4u},

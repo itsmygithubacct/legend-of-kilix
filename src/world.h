@@ -112,6 +112,65 @@ typedef struct lok_world_npc_spawn {
     int atlas_index;
 } lok_world_npc_spawn;
 
+typedef struct lok_world_prop {
+    int atlas_index;
+    float x;
+    float y;
+    float collision_half_width;
+    float collision_half_height;
+} lok_world_prop;
+
+/*
+ * Authored room layers.  Every playable room carries one compiled visual and
+ * collision definition; the renderer and the movement system read it instead
+ * of deriving a layout from the room kind.  Tile values are global atlas
+ * indices, already band-resolved by tools/compile_world.py, so no consumer
+ * repeats the region/theme arithmetic.
+ */
+#define LOK_WORLD_ROOM_COLUMNS 16
+#define LOK_WORLD_ROOM_ROWS 11
+#define LOK_ROOM_CELL_COUNT \
+    (LOK_WORLD_ROOM_COLUMNS * LOK_WORLD_ROOM_ROWS)
+
+typedef enum lok_world_collision_class {
+    LOK_COLLISION_WALKABLE = 0,
+    LOK_COLLISION_SOLID,
+    LOK_COLLISION_HAZARD,
+    LOK_COLLISION_LEDGE
+} lok_world_collision_class;
+
+typedef enum lok_world_tile_page {
+    LOK_TILE_PAGE_HEARTHSIDE = 0,
+    LOK_TILE_PAGE_ECHO,
+    LOK_TILE_PAGE_INTERIORS
+} lok_world_tile_page;
+
+typedef struct lok_world_entry_safety {
+    lok_world_direction direction;
+    float x;
+    float y;
+    float radius;
+} lok_world_entry_safety;
+
+typedef struct lok_world_layers {
+    lok_world_tile_page page;
+    int band;
+    /* 176 entries each; -1 means no cell on that layer.  ground is never -1. */
+    const int16_t *ground;
+    const int16_t *structure;
+    const int16_t *decoration_low;
+    const int16_t *decoration_high;
+    /* 176 entries of lok_world_collision_class. */
+    const uint8_t *collision;
+    const lok_world_prop *props;
+    size_t prop_count;
+    const lok_world_entry_safety *entry_safety;
+    size_t entry_safety_count;
+    const char *music_scene;
+    const char *ambient_scene;
+    uint32_t signature;
+} lok_world_layers;
+
 typedef struct lok_world_pickup {
     const char *id;
     lok_world_pickup_kind kind;
@@ -143,6 +202,7 @@ typedef struct lok_world_room {
     bool boss;
     bool phase_gate;
     const char *minigame;
+    const lok_world_layers *layers;
 } lok_world_room;
 
 extern const lok_world_room lok_world_rooms[];
@@ -158,6 +218,15 @@ const lok_world_room *lok_world_room_at(size_t room_index);
 size_t lok_world_find_room(const char *room_id);
 const lok_world_exit *lok_world_find_exit(
     const lok_world_room *room, lok_world_direction direction);
+const lok_world_prop *lok_world_room_props(
+    const lok_world_room *room, size_t *prop_count);
+void lok_world_room_display_name(const lok_world_room *room,
+                                 char *output, size_t output_size);
+const lok_world_layers *lok_world_room_layers(const lok_world_room *room);
+lok_world_collision_class lok_world_cell_collision(
+    const lok_world_room *room, int column, int row);
+bool lok_world_cell_walkable(const lok_world_room *room, int column, int row,
+                             uint64_t world_flags);
 lok_world_direction lok_world_opposite_direction(
     lok_world_direction direction);
 uint64_t lok_world_pickup_flag(lok_world_pickup_kind kind);

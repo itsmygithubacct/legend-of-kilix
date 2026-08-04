@@ -3,7 +3,17 @@
 ## Generation mode
 
 The raster masters were created on 2026-07-22 with OpenAI's built-in image
-generation tool. New asset families used generation mode. The Echo world map
+generation tool, with a clean-ground refinement generated on 2026-07-26 and six
+overhead regional scenes generated on 2026-07-27. New asset families used
+generation mode. The three construction-kit tile pages are NOT generated: every
+cell is authored procedurally by `tools/compile_graphics.py` on a 16x16 base
+canvas and enlarged exactly 2x with nearest-neighbour sampling. The 36 world
+props are NOT generated either: since 2026-07-28 every prop is authored
+procedurally by the same compiler on a 32x32 base canvas and enlarged exactly
+2x, because the generated prop master was drawn from a three-quarter camera
+that the look-and-feel parity contract rejects for a top-down game. The six
+overhead regional scenes are retained only as concept and palette-derivation
+material for those kits; they are no longer runtime assets. The Echo world map
 and six Echo landscapes used image-edit mode against their corresponding
 Legend of Kilix Hearthside images so geography and landmark placement remained
 paired. Eleven cinematic plates used illustration/story-image generation mode
@@ -49,13 +59,15 @@ uniform chroma where required, constraints, and explicit avoid lists.
 | Bosses | `source/bosses/bosses-chroma.png`, `atlases/bosses-master.png` | Six non-humanoid regional/final bosses with readable cores and tells |
 | Inventory | `source/items/items-chroma.png`, `atlases/items-master.png` | Forty-eight icons matching the locked equipment, tool, key, reward, and pickup roster |
 | Effects | `source/effects/vfx-chroma.png`, `effects/vfx-master.png` | Forty-eight rifle, fire, scanner, tool, layer, and status effects |
-| World props | `source/props/world-props-chroma.png`, `atlases/world-props-master.png` | Thirty-six interaction, structure, nature, machinery, and minigame props |
-| Terrain | `source/tilesets/*-master.png` | Three exact 8×8 visual grids for Hearthside, Echo, interiors, and all lairs |
+| World props (retired as a pixel source) | `source/props/world-props-chroma.png`, `atlases/world-props-master.png` | Thirty-six interaction, structure, nature, machinery, and venue props. Retained as concept material only, like the regional overhead masters: the plate is three-quarter/isometric and its chroma key left a magenta matte, so no master pixel reaches a runtime cell |
+| World props (runtime) | authored in `tools/compile_graphics.py`; no image input | Thirty-six props on 32×32 base canvases enlarged exactly 2× into the unchanged 6×6 grid of 64×64 cells. One orthographic top-down projection throughout: dominant top surface, at most a shallow south-facing vertical face, light from the upper left, darkest-step contour, one compact hard-edged contact row, and one authored palette shared by every region. Cell order, and therefore every authored-room atlas index, is unchanged |
+| Construction kits | authored in `tools/compile_graphics.py`; palettes derived from `source/backgrounds/playable/hearthside/*-master.png` | Three 32×18 pages of 32×32 cells (1728 total): 96 slots per region for Hearthside and Echo, 64 per interior/lair theme, each slot a distinct purposeful cell with a published collision class |
 | Interface | `source/ui/ui-kit-chroma.png`, `ui/ui-kit-master.png` | Empty runtime-typography fields for HUD, inventory, maps, dialogue, shops, saves, bosses, and minigames |
 | Portraits | `source/portraits/dialogue-portraits-chroma.png`, `portraits/dialogue-portraits-master.png` | Twelve busts tied directly to the generated cast identities |
 | World maps | `source/maps/*-master.png` | Original six-region loop; Echo edit preserves exact geography and transforms material/routing state |
 | Title | `source/title/*`, `ui/legend-of-kilix-wordmark-master.png` | Separate scenic plate and correctly spelled two-line wordmark for flexible composition |
 | Region vistas | `source/backgrounds/hearthside/*`, `source/backgrounds/echo/*` | Six original Hearthside landscapes and six corresponding Echo edits |
+| Regional palette sources | `source/backgrounds/playable/hearthside/*-master.png` | Six directly overhead regional scenes, retained as concept and palette-derivation material only. Each is box-downsampled and quantized to pick six role anchors for its region's kit ramps; no master pixel reaches a runtime cell |
 | Cinematic scenes | `source/cinematics/*-master.png` | Eleven crop-safe story illustrations spanning the crash, first Echo vision, guardian releases, Venn rescue, finale, Common Hearth, and departure |
 | Minigame fields | `source/backgrounds/minigames/*` | Top-down range, relay course, and 7×5 circuit surface |
 | Circuit pieces | `source/minigames/circuit-pieces*.png` | Sixteen edge-aligned rotatable, node, hot, blocked, bonus, and empty tiles |
@@ -85,12 +97,26 @@ not from direct visual derivation.
 3. Magenta contamination touching transparent edges was removed; transparent
    RGB was cleared.
 4. Runtime alpha was hardened to 0/255 for predictable terminal compositing.
-5. Tile cells were individually normalized to 32×32.
-6. Maps and minigames were resized to 512×352; landscapes, title plates, and
-   cinematics to 1280×800.
-7. The separate wordmark was composited into `backgrounds/title-screen.png`.
-8. Every output was decoded, dimension-checked, indexed, and SHA-256 recorded.
-9. The seven live-renderer PNGs were exported to deterministic `LOKRGBA1`
+5. World props are authored at 32×32 from the same primitive set as the kits
+   (rect/disc/ellipse masks, stepped shards, side lips, contour masks, south
+   extrusion) and expanded exactly 2× with nearest-neighbour sampling. Small
+   props measure (12–20)×(12–24) base pixels and landmarks 24–28, so a crate
+   reads as clearly smaller than Kilix at (20–24)×(24–30). Every prop is
+   centred on base column 16 and its lowest opaque row is base row 29, which is
+   what the renderer's 60-pixel foot offset expects. Alpha is strictly 0 or 255
+   with transparent RGB cleared, so no matte can survive.
+6. Construction-kit cells are authored at 16×16 from a shared primitive set
+   (fills, value ramps, edge bands, autotile corner masks, cluster textures,
+   wall faces, water edges, road surfaces) and expanded exactly 2× with
+   nearest-neighbour sampling. Transition slots and wall slots are genuine
+   autotile sets that meet on the same base pixel. Echo uses authored cold
+   ramps and its own cell geometry, never a recolour of the Hearthside cell.
+   The slot contract is published to `tilesets/kit-layout.json`.
+7. Maps and minigame fields were resized to 512×352. Landscapes, title plates,
+   and cinematics were resized to 1280×800.
+8. The separate wordmark was composited into `backgrounds/title-screen.png`.
+9. Every output was decoded, dimension-checked, indexed, and SHA-256 recorded.
+10. The seven live-renderer PNGs were exported to deterministic `LOKRGBA1`
    straight-alpha packages; verification compares every packaged pixel with
    its recorded PNG source.
 

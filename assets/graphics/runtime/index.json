@@ -24,13 +24,13 @@
       "source": "assets/graphics/tilesets/hearthside-overworld.png",
       "format": "LOKRGBA1",
       "pixel_format": "straight-alpha RGBA8",
-      "width": 256,
-      "height": 256,
-      "stride": 1024,
+      "width": 1024,
+      "height": 576,
+      "stride": 4096,
       "header_bytes": 16,
-      "payload_bytes": 262144,
-      "sha256": "136f0cab6fc5e4634220acc1424a71e324f3be64002fb1ce272ab60045101770",
-      "source_sha256": "c3d71983794e87c10fcfff0b2685ef36792676bb507fb1d8e55514699cdf8f8c"
+      "payload_bytes": 2359296,
+      "sha256": "765e3b1793307e21b3997f28a563007aeb2fa1b7af4972aad4d6566644487a65",
+      "source_sha256": "f4398a6addd2e0c053d36c510ab326a0d4ba475e80bac5eb354f68e3f8b7ba66"
     },
     {
       "name": "world-props",
@@ -43,8 +43,8 @@
       "stride": 1536,
       "header_bytes": 16,
       "payload_bytes": 589824,
-      "sha256": "2fddc73d333350cdab0af8b5cd581030af3c55675e110c4da7db0b32d07daa1a",
-      "source_sha256": "a5293b3adbc905f3402ee3a632790fd7e72b2718466d59b371276bfcaba24705"
+      "sha256": "63f4555e51d071a108dd3bc1b56fc0e3c3924719d928520b90899186e2353c8b",
+      "source_sha256": "6707237e9fad72d41b4ea0eb9edbdb8c04773574914aeb2cfcc2539bf3cfd9b4"
     },
     {
       "name": "npcs",
@@ -85,8 +85,8 @@
       "stride": 1024,
       "header_bytes": 16,
       "payload_bytes": 196608,
-      "sha256": "d02efba4c77e3113f109d4fb3ba468e77522fbe4b45652b521db92a9e476f946",
-      "source_sha256": "b12faca0450556f3900c2f3a88bebf4092ac8245f8e030f81984cb4ecdf3788a"
+      "sha256": "3bcae2543b613bb529e892c78841be58ec3b58e6b35e7809909cbc679511938e",
+      "source_sha256": "2fc272b132875c092789fc82fdc3df53965bb71021e5e238a6c0d06ca064aeeb"
     },
     {
       "name": "vfx",

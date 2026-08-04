@@ -15,6 +15,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+import author_rooms
+
 
 OPPOSITE = {
     "north": "south",
@@ -751,6 +753,7 @@ def build_campaign(base: dict[str, Any]) -> dict[str, Any]:
         value.setdefault("echo_changed", False)
         value.setdefault("shop", False)
         value.setdefault("boss", False)
+    author_rooms.author_all(data)
     return data
 
 

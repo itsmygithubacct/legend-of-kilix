@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 static void lok_print_usage(FILE *stream, const char *program)
 {
@@ -13,6 +14,8 @@ static void lok_print_usage(FILE *stream, const char *program)
                   "usage: %s [--help | --smoke-test | --audio-test | "
                   "--route-test | --performance-test | --snapshot FILE | "
                   "--title-snapshot FILE | --map-snapshot FILE | "
+                  "--inventory-snapshot FILE | "
+                  "--room-snapshot ROOM_ID FILE | "
                   "--cinematic [SCENE|all] | "
                   "--cinematic-test | "
                   "--cinematic-snapshot SCENE FILE]\n",
@@ -100,6 +103,131 @@ static int lok_ui_snapshot(bool title, const char *path)
     return hash == 0u ? 1 : 0;
 }
 
+static int lok_inventory_snapshot(const char *path)
+{
+    lok_game game;
+    lok_renderer renderer;
+    uint64_t hash;
+
+    lok_game_init(&game);
+    game.world_flags |=
+        (uint64_t)LOK_WORLD_FLAG_ECHO_SCANNER |
+        (uint64_t)LOK_WORLD_FLAG_CINDER_CHARGES |
+        (uint64_t)LOK_WORLD_FLAG_FORGE_PAWS |
+        (uint64_t)LOK_WORLD_FLAG_MAGLINE |
+        (uint64_t)LOK_WORLD_FLAG_HEARTH_PRISM |
+        (uint64_t)LOK_WORLD_FLAG_ARCSTEP_SOLES |
+        (uint64_t)LOK_WORLD_FLAG_LEAF_SIGIL |
+        (uint64_t)LOK_WORLD_FLAG_WAVE_SIGIL |
+        (uint64_t)LOK_WORLD_FLAG_RAIL_CORE;
+    game.selected_tool = LOK_TOOL_HEARTH_PRISM;
+    game.inventory_cursor = (int)LOK_TOOL_HEARTH_PRISM;
+    game.inventory_active = true;
+    game.canister_slots = (uint8_t)LOK_MAX_CANISTERS;
+    game.canister_contents[0] = (uint8_t)LOK_CANISTER_EMBER_GEL;
+    game.canister_contents[1] =
+        (uint8_t)LOK_CANISTER_CHARGE_COOLANT;
+    game.canister_contents[2] =
+        (uint8_t)LOK_CANISTER_UTILITY_MOTE;
+    if (!lok_renderer_init(&renderer, 1280, 800)) {
+        (void)fprintf(stderr,
+                      "legend-of-kilix: renderer initialization failed\n");
+        return 1;
+    }
+    lok_render_frame(&renderer, &game);
+    hash = lok_renderer_hash(&renderer);
+    if (!lok_renderer_write_ppm(&renderer, path)) {
+        (void)fprintf(stderr, "legend-of-kilix: could not write %s: %s\n",
+                      path, strerror(errno));
+        lok_renderer_destroy(&renderer);
+        return 1;
+    }
+    (void)printf(
+        "PASS: ui=inventory frame_hash=%016llx snapshot=%s\n",
+        (unsigned long long)hash, path);
+    lok_renderer_destroy(&renderer);
+    return hash == 0u ? 1 : 0;
+}
+
+/*
+ * Room review tooling. The spawn search walks the room's authored entry
+ * volumes, then its exit lanes, then every cell, so a layout with no standable
+ * cell fails loudly instead of producing a misleading picture.
+ */
+static int lok_room_snapshot(const char *room_id, const char *path)
+{
+    lok_game game;
+    lok_renderer renderer;
+    const lok_world_room *room;
+    const lok_world_layers *layers;
+    size_t room_index;
+    size_t index;
+    uint64_t hash;
+    bool entered = false;
+
+    room_index = lok_world_find_room(room_id);
+    room = lok_world_room_at(room_index);
+    if (room == NULL) {
+        (void)fprintf(stderr, "legend-of-kilix: unknown room: %s\n",
+                      room_id);
+        return 1;
+    }
+    lok_game_init(&game);
+    layers = lok_world_room_layers(room);
+    if (layers != NULL) {
+        for (index = 0u;
+             index < layers->entry_safety_count && !entered; ++index)
+            entered = lok_game_enter_room(
+                &game, room_index, layers->entry_safety[index].x,
+                layers->entry_safety[index].y);
+    }
+    for (index = 0u; index < room->exit_count && !entered; ++index)
+        entered = lok_game_enter_room(
+            &game, room_index, room->exits[index].spawn_x,
+            room->exits[index].spawn_y);
+    if (!entered)
+        entered = lok_game_enter_room(
+            &game, room_index, (float)LOK_ROOM_WIDTH * 0.5f,
+            (float)LOK_ROOM_HEIGHT * 0.5f);
+    for (index = 0u;
+         index < (size_t)(LOK_ROOM_COLUMNS * LOK_ROOM_ROWS) && !entered;
+         ++index)
+        entered = lok_game_enter_room(
+            &game, room_index,
+            (float)(index % LOK_ROOM_COLUMNS) *
+                (float)LOK_TILE_SIZE + (float)LOK_TILE_SIZE * 0.5f,
+            (float)(index / LOK_ROOM_COLUMNS) *
+                (float)LOK_TILE_SIZE + (float)LOK_TILE_SIZE * 0.5f);
+    if (!entered) {
+        (void)fprintf(
+            stderr,
+            "legend-of-kilix: room %s has no standable spawn cell\n",
+            room->id);
+        return 1;
+    }
+    if (!lok_renderer_init(&renderer, 1280, 800)) {
+        (void)fprintf(
+            stderr, "legend-of-kilix: renderer initialization failed%s%s\n",
+            lok_renderer_asset_error(&renderer)[0] != '\0' ? ": " : "",
+            lok_renderer_asset_error(&renderer));
+        return 1;
+    }
+    lok_render_frame(&renderer, &game);
+    hash = lok_renderer_hash(&renderer);
+    if (!lok_renderer_write_ppm(&renderer, path)) {
+        (void)fprintf(stderr, "legend-of-kilix: could not write %s: %s\n",
+                      path, strerror(errno));
+        lok_renderer_destroy(&renderer);
+        return 1;
+    }
+    (void)printf(
+        "PASS: room=%s spawn=%.1f,%.1f frame_hash=%016llx snapshot=%s\n",
+        room->id, (double)game.player_x, (double)game.player_y,
+        (unsigned long long)hash, path);
+    lok_renderer_destroy(&renderer);
+    return hash == 0u ? 1 : 0;
+}
+
 static int lok_headless_run(const char *snapshot_path)
 {
     lok_game game;
@@ -151,6 +279,20 @@ static int lok_compare_i64(const void *left, const void *right)
     return a < b ? -1 : a > b ? 1 : 0;
 }
 
+/*
+ * PROJECT_SCOPE states the target as "CPU render-plus-pack ... under 16 ms at
+ * the 95th percentile", so the budget is judged on process CPU time.  Wall
+ * time is still reported, but on a loaded machine it measures the scheduler
+ * rather than the renderer and would turn the gate into a coin flip.
+ */
+static int64_t lok_cpu_ns(void)
+{
+    struct timespec now;
+    if (clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &now) != 0) return 0;
+    return (int64_t)now.tv_sec * INT64_C(1000000000) +
+           (int64_t)now.tv_nsec;
+}
+
 static int lok_performance_test(void)
 {
     enum {
@@ -160,8 +302,10 @@ static int lok_performance_test(void)
     lok_game game;
     lok_renderer renderer;
     int64_t samples[LOK_PERFORMANCE_SAMPLES];
+    int64_t cpu_samples[LOK_PERFORMANCE_SAMPLES];
     int64_t render_samples[LOK_PERFORMANCE_SAMPLES];
     int64_t pack_samples[LOK_PERFORMANCE_SAMPLES];
+    int64_t uncached_cpu[LOK_PERFORMANCE_SAMPLES];
     int64_t total = 0;
     int sample;
     size_t room_index =
@@ -191,16 +335,20 @@ static int lok_performance_test(void)
     for (sample = -LOK_PERFORMANCE_WARMUP;
          sample < LOK_PERFORMANCE_SAMPLES; ++sample) {
         int64_t started;
+        int64_t cpu_started;
         int64_t rendered;
         int64_t elapsed;
+        int64_t cpu_elapsed;
         const uint8_t *pixels;
         game.simulation_tick += 1u;
         game.player_moving = (game.simulation_tick & UINT64_C(1)) != 0u;
+        cpu_started = lok_cpu_ns();
         started = kilix_game_monotonic_ns();
         lok_render_frame(&renderer, &game);
         rendered = kilix_game_monotonic_ns();
         pixels = lok_renderer_pixels(&renderer);
         elapsed = kilix_game_monotonic_ns() - started;
+        cpu_elapsed = lok_cpu_ns() - cpu_started;
         if (pixels == NULL || elapsed < 0) {
             lok_renderer_destroy(&renderer);
             (void)fprintf(
@@ -214,12 +362,44 @@ static int lok_performance_test(void)
         aggregate *= UINT64_C(1099511628211);
         if (sample >= 0) {
             samples[sample] = elapsed;
+            cpu_samples[sample] = cpu_elapsed;
             render_samples[sample] = rendered - started;
             pack_samples[sample] =
                 elapsed - render_samples[sample];
             total += elapsed;
         }
     }
+    /*
+     * Second fixture: force a background-cache miss every frame by cycling
+     * rooms.  The cached fixture above only ever measures the steady state, so
+     * without this the cost of composing the authored layers is never measured
+     * at all - which is exactly where a layered renderer can regress.
+     */
+    for (sample = -LOK_PERFORMANCE_WARMUP;
+         sample < LOK_PERFORMANCE_SAMPLES; ++sample) {
+        size_t cycle = (size_t)(sample + LOK_PERFORMANCE_WARMUP);
+        int64_t cpu_started;
+        const lok_world_layers *layers;
+        size_t target = cycle % lok_world_room_count;
+        const lok_world_room *room = lok_world_room_at(target);
+        if (room == NULL) continue;
+        layers = lok_world_room_layers(room);
+        if (layers == NULL || layers->entry_safety_count == 0u) continue;
+        if (!lok_game_enter_room(
+                &game, target, layers->entry_safety[0].x,
+                layers->entry_safety[0].y))
+            continue;
+        game.simulation_tick += 1u;
+        cpu_started = lok_cpu_ns();
+        lok_render_frame(&renderer, &game);
+        (void)lok_renderer_pixels(&renderer);
+        if (sample >= 0)
+            uncached_cpu[sample] = lok_cpu_ns() - cpu_started;
+    }
+    qsort(cpu_samples, LOK_PERFORMANCE_SAMPLES,
+          sizeof cpu_samples[0], lok_compare_i64);
+    qsort(uncached_cpu, LOK_PERFORMANCE_SAMPLES,
+          sizeof uncached_cpu[0], lok_compare_i64);
     qsort(samples, LOK_PERFORMANCE_SAMPLES,
           sizeof samples[0], lok_compare_i64);
     qsort(render_samples, LOK_PERFORMANCE_SAMPLES,
@@ -242,22 +422,30 @@ static int lok_performance_test(void)
         const double mean_ms =
             (double)total /
             (double)LOK_PERFORMANCE_SAMPLES / 1000000.0;
+        const int64_t cpu_p95 =
+            cpu_samples[(LOK_PERFORMANCE_SAMPLES * 95 + 99) / 100 - 1];
+        const int64_t uncached_p95 =
+            uncached_cpu[(LOK_PERFORMANCE_SAMPLES * 95 + 99) / 100 - 1];
         const double median_ms = (double)median / 1000000.0;
         const double p95_ms = (double)p95 / 1000000.0;
         const double maximum_ms = (double)maximum / 1000000.0;
         (void)printf(
             "%s: render-pack 1280x800 samples=%d "
-            "mean=%.3fms median=%.3fms p95=%.3fms max=%.3fms "
-            "render-p95=%.3fms pack-p95=%.3fms "
-            "budget=16.000ms hash=%016llx\n",
-            p95 <= INT64_C(16000000) ? "PASS" : "FAIL",
-            LOK_PERFORMANCE_SAMPLES, mean_ms, median_ms,
-            p95_ms, maximum_ms,
+            "cpu-p95=%.3fms budget=16.000ms "
+            "uncached-cpu-p95=%.3fms "
+            "wall-mean=%.3fms wall-median=%.3fms wall-p95=%.3fms "
+            "wall-max=%.3fms wall-render-p95=%.3fms "
+            "wall-pack-p95=%.3fms hash=%016llx\n",
+            cpu_p95 <= INT64_C(16000000) ? "PASS" : "FAIL",
+            LOK_PERFORMANCE_SAMPLES,
+            (double)cpu_p95 / 1000000.0,
+            (double)uncached_p95 / 1000000.0,
+            mean_ms, median_ms, p95_ms, maximum_ms,
             (double)render_p95 / 1000000.0,
             (double)pack_p95 / 1000000.0,
             (unsigned long long)aggregate);
         lok_renderer_destroy(&renderer);
-        return p95 <= INT64_C(16000000) ? 0 : 1;
+        return cpu_p95 <= INT64_C(16000000) ? 0 : 1;
     }
 }
 
@@ -845,6 +1033,8 @@ static int lok_interactive_run(const char *requested_scene,
                     lok_enemy_vitality_total(&game);
                 int boss_phase_before =
                     lok_enemy_boss_phase_total(&game);
+                float enemy_attack_timer_before =
+                    game.enemy_attack_timer;
                 size_t enemies_alive_before =
                     lok_enemy_alive_count(&game);
                 size_t room_before = game.current_room;
@@ -926,6 +1116,9 @@ static int lok_interactive_run(const char *requested_scene,
                         game.last_attack == LOK_ATTACK_LASER ?
                         LOK_AUDIO_LASER : LOK_AUDIO_RIFLE_BUTT);
                 }
+                if (enemy_attack_timer_before <= 0.0f &&
+                    game.enemy_attack_timer > 0.0f)
+                    lok_audio_play(&audio, LOK_AUDIO_ENEMY_ATTACK);
                 if (tool_effect_before <= 0.0f &&
                     game.tool_effect_timer > 0.0f)
                     lok_audio_play(
@@ -1200,11 +1393,18 @@ int main(int argc, char **argv)
     if (argc == 3 && strcmp(argv[1], "--map-snapshot") == 0) {
         return lok_ui_snapshot(false, argv[2]);
     }
+    if (argc == 3 &&
+        strcmp(argv[1], "--inventory-snapshot") == 0) {
+        return lok_inventory_snapshot(argv[2]);
+    }
     if (argc == 3 && strcmp(argv[1], "--cinematic") == 0) {
         if (strcmp(argv[2], "all") == 0) {
             return lok_interactive_run(NULL, true, true);
         }
         return lok_interactive_run(argv[2], false, true);
+    }
+    if (argc == 4 && strcmp(argv[1], "--room-snapshot") == 0) {
+        return lok_room_snapshot(argv[2], argv[3]);
     }
     if (argc == 4 &&
         strcmp(argv[1], "--cinematic-snapshot") == 0) {

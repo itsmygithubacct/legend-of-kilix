@@ -14,10 +14,12 @@ from the new Legend of Kilix Hearthside art. Only the recorded original
 Kilix-owned material and new Legend of Kilix masters were supplied to
 generation. Chroma keying used the installed image-generation skill helper;
 `tools/compile_graphics.py` performs deterministic local normalization and atlas
-assembly.
+assembly. The retained clean-ground sheet supplies six low-contrast regional
+surfaces; compilation turns each into phase-matched ground quadrants and
+wrap-seamless path/plaza tiles for both Hearthside and Echo.
 
 `assets/graphics/manifest.json` records dimensions, formats, roles, content
-totals, and SHA-256 for 45 runtime images, 57 retained source masters, and the
+totals, and SHA-256 for 45 runtime images, 58 retained source masters, and the
 eleven PNG atlases loaded through `kilix-assets`. Seven deterministic
 `LOKRGBA1` interoperability exports are also retained and verified.
 `assets/graphics/PROVENANCE.md` records visual inputs, prompt families,
@@ -28,20 +30,23 @@ source PNGs.
 
 The production audio bank under `assets/audio/` was rendered with
 `python-sound-generator` revision
-`0814dc1ee401e7fae7e5a08ae0189660950619df`. It combines original procedural
-synthesis with 61 exact recording inputs already bundled by that project under
-CC0 1.0 or public-domain terms. No new Freesound download was required and no
-account credentials were accessed. Every audio input is enumerated in the
-production provenance ledger.
+`0814dc1ee401e7fae7e5a08ae0189660950619df`. Its adaptive score comes from the
+original Common Roads instrumental suite generated with MiniMax Music
+`music-2.5+`; the exact prompt, model, source hash, and no-reference-audio
+boundary are recorded in the production provenance ledger. The remaining bank
+combines original procedural synthesis with 66 exact recording inputs already
+bundled by the generator under CC0 1.0 or public-domain terms. No new Freesound
+download was required. No account credential is retained in the repository.
 
 Every artifact records its generator layers, deterministic seeds, exact input
 recordings, checksum, level measurements, and loop measurements in
 `assets/audio/manifest.json`. `assets/audio/provenance.json` embeds the relevant
 authoritative ledgers, including author, source page, license, and source hashes.
 Provider-defined procedural output follows the generator author's CC0
-dedication to the extent applicable. The project-authored Kilix score patterns
-and renders are original game production assets. Hybrid renders contain only
-the enumerated CC0/public-domain recordings. The generator's source code is MIT
+dedication to the extent applicable. The Common Roads source was generated
+under the production account's applicable MiniMax terms from an original text
+prompt without reference audio. Hybrid procedural renders contain only the
+enumerated CC0/public-domain recordings. The generator's source code is MIT
 licensed.
 
 Future shipping assets must be original or carry a compatible, recorded

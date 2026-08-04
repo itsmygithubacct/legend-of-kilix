@@ -146,10 +146,14 @@ Override `SOUND_GENERATOR_DIR` when the generator lives elsewhere.
 ./legend-of-kilix --snapshot build/campaign.ppm
 ./legend-of-kilix --title-snapshot build/title.ppm
 ./legend-of-kilix --map-snapshot build/map.ppm
+./legend-of-kilix --inventory-snapshot build/inventory.ppm
+./legend-of-kilix --room-snapshot mosswire-square build/mosswire.ppm
 ./legend-of-kilix --cinematic-snapshot opening-crash build/opening.ppm
 ```
 
 `--route-test` proves every campaign room reachable from a fresh legal state.
+`--room-snapshot` enters any campaign room by id from a fresh legal state and
+renders it, so authored rooms can be reviewed without playing to them.
 `--cinematic-test` decodes, renders, hashes, and releases all 11 plates without
 changing completion state. Snapshot commands render production assets without
 opening a terminal.
@@ -243,20 +247,28 @@ state through the shared terminal-session runtime.
 
 ## Production assets
 
-The graphics package contains 45 runtime images, 57 retained source masters,
-11 validated PNG atlases, 128 directional player frames, 192 terrain tiles,
-12 paired regional landscapes, three minigame fields, two world maps, and 11
-cinematic plates. The renderer loads atlases for Kilix, three terrain families,
-props, NPCs, enemies, bosses, items, effects, and portraits. A one-frame room
-background cache keeps repeated 1280×800 rendering under budget and is
-transactionally replaced only on explicit resize.
+The graphics package contains 45 runtime images, 64 retained source masters,
+11 validated PNG atlases, 128 directional player frames, 1728 construction-kit
+cells, 12 paired regional landscapes, three minigame fields, two world maps, and
+11 cinematic plates. The three construction-kit pages carry 96 authored cells
+per region for Hearthside and Echo and 64 per interior or lair theme; every cell
+is authored at 16×16 and enlarged exactly 2× with nearest-neighbour sampling, so
+a gameplay pixel is always a 2×2 logical block. The renderer loads atlases for
+Kilix, the three kit pages, props, NPCs, enemies, bosses, items, effects, and
+portraits.
+
+Each room's ground, structure and low decoration are composed once into a
+one-frame room background cache, so steady-state rendering costs a single blit
+and the per-frame work is limited to shadows, foot-sorted actors, effects,
+overhead decoration and the HUD. Camera shake reuses that cache at a whole-pixel
+offset rather than recomposing the layers.
 
 See [graphics notes](assets/graphics/README.md),
 [graphics provenance](assets/graphics/PROVENANCE.md), and the
 [graphics manifest](assets/graphics/manifest.json).
 
 The audio library contains 153 logical source-bank cues and 381 mastered WAV
-files. The game maps 47 semantic runtime cues to 108 variants, including all
+files. The game maps 48 semantic runtime cues to 112 variants, including all
 six tools, phase and beacon transit, combat, doors, pickups, UI, minigames,
 adaptive area music, Echo, defeat, and victory.
 

@@ -1,5 +1,6 @@
 #include "world.h"
 
+#include <ctype.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -105,6 +106,95 @@ const lok_world_exit *lok_world_find_exit(
             return &room->exits[index];
     }
     return NULL;
+}
+
+/*
+ * Prop feet are shared by simulation and rendering.  The collision extents
+ * describe only each object's solid base; the player footprint is added by
+ * the movement system so Kilix can still walk behind tall art such as trees
+ * and signal masts.
+ */
+const lok_world_prop *lok_world_room_props(
+    const lok_world_room *room, size_t *prop_count)
+{
+    const lok_world_layers *layers = lok_world_room_layers(room);
+    const lok_world_prop *props = NULL;
+    size_t count = 0u;
+
+    if (layers != NULL && layers->props != NULL) {
+        props = layers->props;
+        count = layers->prop_count;
+    }
+    if (prop_count != NULL) *prop_count = count;
+    return props;
+}
+
+/*
+ * Room identifiers are internal slugs.  The player-facing presentation only
+ * ever shows this prettified form, as a brief arrival toast; the raw id must
+ * never reach the playfield.
+ */
+void lok_world_room_display_name(const lok_world_room *room,
+                                 char *output, size_t output_size)
+{
+    size_t index = 0u;
+
+    if (output == NULL || output_size == 0u) return;
+    if (room == NULL || room->id == NULL) {
+        output[0] = '\0';
+        return;
+    }
+    while (room->id[index] != '\0' && index + 1u < output_size) {
+        unsigned char byte = (unsigned char)room->id[index];
+        output[index] = byte == '-' ? ' ' : (char)toupper(byte);
+        ++index;
+    }
+    output[index] = '\0';
+}
+
+const lok_world_layers *lok_world_room_layers(const lok_world_room *room)
+{
+    return room != NULL ? room->layers : NULL;
+}
+
+/*
+ * Cells outside the room read as solid so callers never have to bounds check
+ * before sampling.  A room whose layers have not been compiled yet reads as
+ * open floor: the catalog validator rejects that state, but the movement
+ * system must not trap Kilix while a partial world table is loaded.
+ */
+lok_world_collision_class lok_world_cell_collision(
+    const lok_world_room *room, int column, int row)
+{
+    const lok_world_layers *layers;
+    uint8_t value;
+
+    if (column < 0 || column >= LOK_WORLD_ROOM_COLUMNS ||
+        row < 0 || row >= LOK_WORLD_ROOM_ROWS)
+        return LOK_COLLISION_SOLID;
+    layers = lok_world_room_layers(room);
+    if (layers == NULL || layers->collision == NULL)
+        return LOK_COLLISION_WALKABLE;
+    value = layers->collision[
+        (size_t)row * (size_t)LOK_WORLD_ROOM_COLUMNS + (size_t)column];
+    return value <= (uint8_t)LOK_COLLISION_LEDGE ?
+           (lok_world_collision_class)value : LOK_COLLISION_SOLID;
+}
+
+bool lok_world_cell_walkable(const lok_world_room *room, int column, int row,
+                             uint64_t world_flags)
+{
+    switch (lok_world_cell_collision(room, column, row)) {
+    case LOK_COLLISION_WALKABLE:
+    case LOK_COLLISION_LEDGE:
+        return true;
+    case LOK_COLLISION_HAZARD:
+        return (world_flags &
+                (uint64_t)LOK_WORLD_FLAG_CURRENT_PROOF) != 0u;
+    case LOK_COLLISION_SOLID:
+    default:
+        return false;
+    }
 }
 
 lok_world_direction lok_world_opposite_direction(
@@ -301,6 +391,81 @@ bool lok_world_progression_reachable(uint64_t initial_flags,
     return true;
 }
 
+/*
+ * The compiled layer tables are the only description of a room's floor,
+ * so a table that is missing, ragged, or out of range would silently turn
+ * into open ground at runtime.  Every failure names the room and the cell
+ * so tools/compile_world.py can be pointed at the offending source.
+ */
+static bool lok_world_validate_layers(const lok_world_room *room,
+                                      char *error, size_t error_size)
+{
+    const lok_world_layers *layers = room->layers;
+    int band_count;
+    size_t index;
+
+    if (layers == NULL)
+        return lok_world_error(
+            error, error_size, "room %s has no authored layers", room->id);
+    if (layers->page < LOK_TILE_PAGE_HEARTHSIDE ||
+        layers->page > LOK_TILE_PAGE_INTERIORS)
+        return lok_world_error(
+            error, error_size, "room %s has an unknown tile page", room->id);
+    band_count = layers->page == LOK_TILE_PAGE_INTERIORS ? 9 : 6;
+    if (layers->band < 0 || layers->band >= band_count)
+        return lok_world_error(
+            error, error_size, "room %s has band %d outside its page",
+            room->id, layers->band);
+    if (layers->ground == NULL || layers->structure == NULL ||
+        layers->decoration_low == NULL ||
+        layers->decoration_high == NULL || layers->collision == NULL ||
+        layers->music_scene == NULL || layers->ambient_scene == NULL ||
+        (layers->prop_count > 0u && layers->props == NULL) ||
+        (layers->entry_safety_count > 0u && layers->entry_safety == NULL))
+        return lok_world_error(
+            error, error_size, "room %s has incomplete layer tables",
+            room->id);
+    for (index = 0u; index < (size_t)LOK_ROOM_CELL_COUNT; ++index) {
+        size_t column = index % (size_t)LOK_WORLD_ROOM_COLUMNS;
+        size_t row = index / (size_t)LOK_WORLD_ROOM_COLUMNS;
+        if (layers->ground[index] < 0)
+            return lok_world_error(
+                error, error_size,
+                "room %s has no ground cell at column %zu row %zu",
+                room->id, column, row);
+        if (layers->collision[index] > (uint8_t)LOK_COLLISION_LEDGE)
+            return lok_world_error(
+                error, error_size,
+                "room %s has collision class %u at column %zu row %zu",
+                room->id, (unsigned)layers->collision[index], column, row);
+    }
+    for (index = 0u; index < layers->entry_safety_count; ++index) {
+        const lok_world_entry_safety *volume =
+            &layers->entry_safety[index];
+        if (volume->direction < LOK_WORLD_NORTH ||
+            volume->direction > LOK_WORLD_EAST ||
+            !(volume->radius > 0.0f) ||
+            volume->x - volume->radius < 0.0f ||
+            volume->y - volume->radius < 0.0f ||
+            volume->x + volume->radius > LOK_WORLD_ROOM_WIDTH ||
+            volume->y + volume->radius > LOK_WORLD_ROOM_HEIGHT)
+            return lok_world_error(
+                error, error_size,
+                "room %s entry safety volume %zu leaves the room",
+                room->id, index);
+    }
+    for (index = 0u; index < layers->prop_count; ++index) {
+        const lok_world_prop *prop = &layers->props[index];
+        if (prop->collision_half_width < 0.0f ||
+            prop->collision_half_height < 0.0f)
+            return lok_world_error(
+                error, error_size,
+                "room %s prop %zu has a negative footprint",
+                room->id, index);
+    }
+    return true;
+}
+
 bool lok_world_catalog_validate(char *error, size_t error_size)
 {
     uint64_t visited[(256u + 63u) / 64u] = {0};
@@ -360,6 +525,8 @@ bool lok_world_catalog_validate(char *error, size_t error_size)
             return lok_world_error(
                 error, error_size, "room %s has invalid data",
                 room->id);
+        if (!lok_world_validate_layers(room, error, error_size))
+            return false;
         for (other_index = room_index + 1u;
              other_index < lok_world_room_count; ++other_index) {
             const lok_world_room *other =

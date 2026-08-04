@@ -1,0 +1,1092 @@
+{
+  "schema_version": 1,
+  "base_tile": 16,
+  "logical_tile": 32,
+  "art_scale": 2,
+  "grid": {
+    "columns": 32,
+    "rows": 18,
+    "cells": 576
+  },
+  "index_formula": "index = band * band_slots + slot; column = index % 32; row = index // 32",
+  "pages": [
+    {
+      "id": "hearthside-overworld",
+      "band_kind": "region",
+      "band_slots": 96,
+      "bands": [
+        "embercross-basin",
+        "sootbloom-canopy",
+        "copperwash-delta",
+        "glasswind-mesa",
+        "cinderrail-barrens",
+        "frostline-crown"
+      ]
+    },
+    {
+      "id": "echo-overworld",
+      "band_kind": "region",
+      "band_slots": 96,
+      "bands": [
+        "echo-embercross-basin",
+        "echo-sootbloom-canopy",
+        "echo-copperwash-delta",
+        "echo-glasswind-mesa",
+        "echo-cinderrail-barrens",
+        "echo-frostline-crown"
+      ]
+    },
+    {
+      "id": "interiors-lairs",
+      "band_kind": "theme",
+      "band_slots": 64,
+      "bands": [
+        "homes-shops",
+        "caves",
+        "cold-spark",
+        "rootglass-foundry",
+        "tidecoil-pumpworks",
+        "bellows-engine",
+        "furnace-cathedral",
+        "aurora-array",
+        "null-hearth"
+      ]
+    }
+  ],
+  "surface_slots": [
+    {
+      "slot": 0,
+      "name": "ground_base",
+      "family": "ground",
+      "collision": "walkable"
+    },
+    {
+      "slot": 1,
+      "name": "ground_drift_light",
+      "family": "ground",
+      "collision": "walkable"
+    },
+    {
+      "slot": 2,
+      "name": "ground_drift_dark",
+      "family": "ground",
+      "collision": "walkable"
+    },
+    {
+      "slot": 3,
+      "name": "ground_seam",
+      "family": "ground",
+      "collision": "walkable"
+    },
+    {
+      "slot": 4,
+      "name": "ground_grain_fine",
+      "family": "ground",
+      "collision": "walkable"
+    },
+    {
+      "slot": 5,
+      "name": "ground_grain_dense",
+      "family": "ground",
+      "collision": "walkable"
+    },
+    {
+      "slot": 6,
+      "name": "ground_worn_patch",
+      "family": "ground",
+      "collision": "walkable"
+    },
+    {
+      "slot": 7,
+      "name": "ground_accent",
+      "family": "ground",
+      "collision": "walkable"
+    },
+    {
+      "slot": 8,
+      "name": "road_fill_a",
+      "family": "road",
+      "collision": "walkable"
+    },
+    {
+      "slot": 9,
+      "name": "road_fill_b",
+      "family": "road",
+      "collision": "walkable"
+    },
+    {
+      "slot": 10,
+      "name": "road_fill_c",
+      "family": "road",
+      "collision": "walkable"
+    },
+    {
+      "slot": 11,
+      "name": "road_fill_d",
+      "family": "road",
+      "collision": "walkable"
+    },
+    {
+      "slot": 12,
+      "name": "plaza_fill_a",
+      "family": "road",
+      "collision": "walkable"
+    },
+    {
+      "slot": 13,
+      "name": "plaza_fill_b",
+      "family": "road",
+      "collision": "walkable"
+    },
+    {
+      "slot": 14,
+      "name": "plaza_fill_c",
+      "family": "road",
+      "collision": "walkable"
+    },
+    {
+      "slot": 15,
+      "name": "plaza_fill_d",
+      "family": "road",
+      "collision": "walkable"
+    },
+    {
+      "slot": 16,
+      "name": "bridge_h",
+      "family": "road",
+      "collision": "walkable"
+    },
+    {
+      "slot": 17,
+      "name": "bridge_v",
+      "family": "road",
+      "collision": "walkable"
+    },
+    {
+      "slot": 18,
+      "name": "stair",
+      "family": "road",
+      "collision": "walkable"
+    },
+    {
+      "slot": 19,
+      "name": "threshold",
+      "family": "road",
+      "collision": "walkable"
+    },
+    {
+      "slot": 20,
+      "name": "mass_fill",
+      "family": "blocking-terrain",
+      "collision": "solid"
+    },
+    {
+      "slot": 21,
+      "name": "mass_face_n",
+      "family": "blocking-terrain",
+      "collision": "solid"
+    },
+    {
+      "slot": 22,
+      "name": "mass_face_s",
+      "family": "blocking-terrain",
+      "collision": "solid"
+    },
+    {
+      "slot": 23,
+      "name": "mass_face_w",
+      "family": "blocking-terrain",
+      "collision": "solid"
+    },
+    {
+      "slot": 24,
+      "name": "mass_face_e",
+      "family": "blocking-terrain",
+      "collision": "solid"
+    },
+    {
+      "slot": 25,
+      "name": "mass_outer_nw",
+      "family": "blocking-terrain",
+      "collision": "solid"
+    },
+    {
+      "slot": 26,
+      "name": "mass_outer_ne",
+      "family": "blocking-terrain",
+      "collision": "solid"
+    },
+    {
+      "slot": 27,
+      "name": "mass_outer_sw",
+      "family": "blocking-terrain",
+      "collision": "solid"
+    },
+    {
+      "slot": 28,
+      "name": "mass_outer_se",
+      "family": "blocking-terrain",
+      "collision": "solid"
+    },
+    {
+      "slot": 29,
+      "name": "mass_inner_nw",
+      "family": "blocking-terrain",
+      "collision": "solid"
+    },
+    {
+      "slot": 30,
+      "name": "mass_inner_ne",
+      "family": "blocking-terrain",
+      "collision": "solid"
+    },
+    {
+      "slot": 31,
+      "name": "mass_inner_sw",
+      "family": "blocking-terrain",
+      "collision": "solid"
+    },
+    {
+      "slot": 32,
+      "name": "mass_inner_se",
+      "family": "blocking-terrain",
+      "collision": "solid"
+    },
+    {
+      "slot": 33,
+      "name": "mass_solitary",
+      "family": "blocking-terrain",
+      "collision": "solid"
+    },
+    {
+      "slot": 34,
+      "name": "mass_ridge_h",
+      "family": "blocking-terrain",
+      "collision": "solid"
+    },
+    {
+      "slot": 35,
+      "name": "mass_ridge_v",
+      "family": "blocking-terrain",
+      "collision": "solid"
+    },
+    {
+      "slot": 36,
+      "name": "building_wall",
+      "family": "structure",
+      "collision": "solid"
+    },
+    {
+      "slot": 37,
+      "name": "roof_field",
+      "family": "structure",
+      "collision": "solid"
+    },
+    {
+      "slot": 38,
+      "name": "roof_edge_w",
+      "family": "structure",
+      "collision": "solid"
+    },
+    {
+      "slot": 39,
+      "name": "roof_edge_e",
+      "family": "structure",
+      "collision": "solid"
+    },
+    {
+      "slot": 40,
+      "name": "fence_h",
+      "family": "structure",
+      "collision": "solid"
+    },
+    {
+      "slot": 41,
+      "name": "fence_v",
+      "family": "structure",
+      "collision": "solid"
+    },
+    {
+      "slot": 42,
+      "name": "rail_h",
+      "family": "structure",
+      "collision": "solid"
+    },
+    {
+      "slot": 43,
+      "name": "rail_v",
+      "family": "structure",
+      "collision": "solid"
+    },
+    {
+      "slot": 44,
+      "name": "door_open",
+      "family": "structure-threshold",
+      "collision": "walkable"
+    },
+    {
+      "slot": 45,
+      "name": "doorway",
+      "family": "structure-threshold",
+      "collision": "walkable"
+    },
+    {
+      "slot": 46,
+      "name": "gate_open",
+      "family": "structure-threshold",
+      "collision": "walkable"
+    },
+    {
+      "slot": 47,
+      "name": "porch_step",
+      "family": "structure-threshold",
+      "collision": "walkable"
+    },
+    {
+      "slot": 48,
+      "name": "edge_n",
+      "family": "transition",
+      "collision": "walkable"
+    },
+    {
+      "slot": 49,
+      "name": "edge_s",
+      "family": "transition",
+      "collision": "walkable"
+    },
+    {
+      "slot": 50,
+      "name": "edge_w",
+      "family": "transition",
+      "collision": "walkable"
+    },
+    {
+      "slot": 51,
+      "name": "edge_e",
+      "family": "transition",
+      "collision": "walkable"
+    },
+    {
+      "slot": 52,
+      "name": "outer_nw",
+      "family": "transition",
+      "collision": "walkable"
+    },
+    {
+      "slot": 53,
+      "name": "outer_ne",
+      "family": "transition",
+      "collision": "walkable"
+    },
+    {
+      "slot": 54,
+      "name": "outer_sw",
+      "family": "transition",
+      "collision": "walkable"
+    },
+    {
+      "slot": 55,
+      "name": "outer_se",
+      "family": "transition",
+      "collision": "walkable"
+    },
+    {
+      "slot": 56,
+      "name": "inner_nw",
+      "family": "transition",
+      "collision": "walkable"
+    },
+    {
+      "slot": 57,
+      "name": "inner_ne",
+      "family": "transition",
+      "collision": "walkable"
+    },
+    {
+      "slot": 58,
+      "name": "inner_sw",
+      "family": "transition",
+      "collision": "walkable"
+    },
+    {
+      "slot": 59,
+      "name": "inner_se",
+      "family": "transition",
+      "collision": "walkable"
+    },
+    {
+      "slot": 60,
+      "name": "end_n",
+      "family": "transition",
+      "collision": "walkable"
+    },
+    {
+      "slot": 61,
+      "name": "end_s",
+      "family": "transition",
+      "collision": "walkable"
+    },
+    {
+      "slot": 62,
+      "name": "end_w",
+      "family": "transition",
+      "collision": "walkable"
+    },
+    {
+      "slot": 63,
+      "name": "end_e",
+      "family": "transition",
+      "collision": "walkable"
+    },
+    {
+      "slot": 64,
+      "name": "junction_t_n",
+      "family": "transition",
+      "collision": "walkable"
+    },
+    {
+      "slot": 65,
+      "name": "junction_t_s",
+      "family": "transition",
+      "collision": "walkable"
+    },
+    {
+      "slot": 66,
+      "name": "junction_t_w",
+      "family": "transition",
+      "collision": "walkable"
+    },
+    {
+      "slot": 67,
+      "name": "junction_t_e",
+      "family": "transition",
+      "collision": "walkable"
+    },
+    {
+      "slot": 68,
+      "name": "junction_x",
+      "family": "transition",
+      "collision": "walkable"
+    },
+    {
+      "slot": 69,
+      "name": "straight_h",
+      "family": "transition",
+      "collision": "walkable"
+    },
+    {
+      "slot": 70,
+      "name": "straight_v",
+      "family": "transition",
+      "collision": "walkable"
+    },
+    {
+      "slot": 71,
+      "name": "special_boundary",
+      "family": "transition",
+      "collision": "walkable"
+    },
+    {
+      "slot": 72,
+      "name": "water_fill",
+      "family": "water",
+      "collision": "solid"
+    },
+    {
+      "slot": 73,
+      "name": "water_edge",
+      "family": "water",
+      "collision": "solid"
+    },
+    {
+      "slot": 74,
+      "name": "pit_fill",
+      "family": "water",
+      "collision": "solid"
+    },
+    {
+      "slot": 75,
+      "name": "pit_edge",
+      "family": "water",
+      "collision": "solid"
+    },
+    {
+      "slot": 76,
+      "name": "hazard_current",
+      "family": "hazard",
+      "collision": "hazard"
+    },
+    {
+      "slot": 77,
+      "name": "hazard_coolant",
+      "family": "hazard",
+      "collision": "hazard"
+    },
+    {
+      "slot": 78,
+      "name": "hazard_ember",
+      "family": "hazard",
+      "collision": "hazard"
+    },
+    {
+      "slot": 79,
+      "name": "hazard_ice",
+      "family": "hazard",
+      "collision": "hazard"
+    },
+    {
+      "slot": 80,
+      "name": "decor_grass",
+      "family": "decoration",
+      "collision": "walkable"
+    },
+    {
+      "slot": 81,
+      "name": "decor_debris",
+      "family": "decoration",
+      "collision": "walkable"
+    },
+    {
+      "slot": 82,
+      "name": "decor_crack",
+      "family": "decoration",
+      "collision": "walkable"
+    },
+    {
+      "slot": 83,
+      "name": "decor_canopy",
+      "family": "decoration",
+      "collision": "walkable"
+    },
+    {
+      "slot": 84,
+      "name": "decor_sign_mount",
+      "family": "decoration",
+      "collision": "walkable"
+    },
+    {
+      "slot": 85,
+      "name": "decor_scuff",
+      "family": "decoration",
+      "collision": "walkable"
+    },
+    {
+      "slot": 86,
+      "name": "decor_pebbles",
+      "family": "decoration",
+      "collision": "walkable"
+    },
+    {
+      "slot": 87,
+      "name": "decor_overhead",
+      "family": "decoration",
+      "collision": "walkable"
+    },
+    {
+      "slot": 88,
+      "name": "anim_water",
+      "family": "animated",
+      "collision": "walkable"
+    },
+    {
+      "slot": 89,
+      "name": "anim_flame",
+      "family": "animated",
+      "collision": "walkable"
+    },
+    {
+      "slot": 90,
+      "name": "anim_relay",
+      "family": "animated",
+      "collision": "walkable"
+    },
+    {
+      "slot": 91,
+      "name": "anim_vent",
+      "family": "animated",
+      "collision": "walkable"
+    },
+    {
+      "slot": 92,
+      "name": "anim_brazier",
+      "family": "animated",
+      "collision": "solid"
+    },
+    {
+      "slot": 93,
+      "name": "anim_machinery",
+      "family": "animated",
+      "collision": "solid"
+    },
+    {
+      "slot": 94,
+      "name": "anim_beacon",
+      "family": "animated",
+      "collision": "solid"
+    },
+    {
+      "slot": 95,
+      "name": "anim_signature",
+      "family": "animated",
+      "collision": "solid"
+    }
+  ],
+  "interior_slots": [
+    {
+      "slot": 0,
+      "name": "floor_base",
+      "family": "floor",
+      "collision": "walkable"
+    },
+    {
+      "slot": 1,
+      "name": "floor_worn",
+      "family": "floor",
+      "collision": "walkable"
+    },
+    {
+      "slot": 2,
+      "name": "floor_seam",
+      "family": "floor",
+      "collision": "walkable"
+    },
+    {
+      "slot": 3,
+      "name": "floor_stain",
+      "family": "floor",
+      "collision": "walkable"
+    },
+    {
+      "slot": 4,
+      "name": "lane_base",
+      "family": "floor",
+      "collision": "walkable"
+    },
+    {
+      "slot": 5,
+      "name": "lane_worn",
+      "family": "floor",
+      "collision": "walkable"
+    },
+    {
+      "slot": 6,
+      "name": "lane_seam",
+      "family": "floor",
+      "collision": "walkable"
+    },
+    {
+      "slot": 7,
+      "name": "lane_grit",
+      "family": "floor",
+      "collision": "walkable"
+    },
+    {
+      "slot": 8,
+      "name": "wall_fill",
+      "family": "wall",
+      "collision": "solid"
+    },
+    {
+      "slot": 9,
+      "name": "wall_face_n",
+      "family": "wall",
+      "collision": "solid"
+    },
+    {
+      "slot": 10,
+      "name": "wall_face_s",
+      "family": "wall",
+      "collision": "solid"
+    },
+    {
+      "slot": 11,
+      "name": "wall_face_w",
+      "family": "wall",
+      "collision": "solid"
+    },
+    {
+      "slot": 12,
+      "name": "wall_face_e",
+      "family": "wall",
+      "collision": "solid"
+    },
+    {
+      "slot": 13,
+      "name": "wall_outer_nw",
+      "family": "wall",
+      "collision": "solid"
+    },
+    {
+      "slot": 14,
+      "name": "wall_outer_ne",
+      "family": "wall",
+      "collision": "solid"
+    },
+    {
+      "slot": 15,
+      "name": "wall_outer_sw",
+      "family": "wall",
+      "collision": "solid"
+    },
+    {
+      "slot": 16,
+      "name": "wall_outer_se",
+      "family": "wall",
+      "collision": "solid"
+    },
+    {
+      "slot": 17,
+      "name": "wall_inner_nw",
+      "family": "wall",
+      "collision": "solid"
+    },
+    {
+      "slot": 18,
+      "name": "wall_inner_ne",
+      "family": "wall",
+      "collision": "solid"
+    },
+    {
+      "slot": 19,
+      "name": "wall_inner_sw",
+      "family": "wall",
+      "collision": "solid"
+    },
+    {
+      "slot": 20,
+      "name": "wall_inner_se",
+      "family": "wall",
+      "collision": "solid"
+    },
+    {
+      "slot": 21,
+      "name": "wall_pillar",
+      "family": "wall",
+      "collision": "solid"
+    },
+    {
+      "slot": 22,
+      "name": "wall_ridge_h",
+      "family": "wall",
+      "collision": "solid"
+    },
+    {
+      "slot": 23,
+      "name": "wall_ridge_v",
+      "family": "wall",
+      "collision": "solid"
+    },
+    {
+      "slot": 24,
+      "name": "door_open",
+      "family": "door",
+      "collision": "walkable"
+    },
+    {
+      "slot": 25,
+      "name": "door_locked",
+      "family": "door",
+      "collision": "solid"
+    },
+    {
+      "slot": 26,
+      "name": "door_sealed",
+      "family": "door",
+      "collision": "solid"
+    },
+    {
+      "slot": 27,
+      "name": "door_shuttered",
+      "family": "door",
+      "collision": "solid"
+    },
+    {
+      "slot": 28,
+      "name": "door_broken",
+      "family": "door",
+      "collision": "solid"
+    },
+    {
+      "slot": 29,
+      "name": "door_threshold",
+      "family": "door",
+      "collision": "walkable"
+    },
+    {
+      "slot": 30,
+      "name": "hazard_pit",
+      "family": "hazard",
+      "collision": "solid"
+    },
+    {
+      "slot": 31,
+      "name": "hazard_coolant",
+      "family": "hazard",
+      "collision": "solid"
+    },
+    {
+      "slot": 32,
+      "name": "hazard_rail",
+      "family": "hazard",
+      "collision": "hazard"
+    },
+    {
+      "slot": 33,
+      "name": "hazard_current",
+      "family": "hazard",
+      "collision": "hazard"
+    },
+    {
+      "slot": 34,
+      "name": "hazard_vent",
+      "family": "hazard",
+      "collision": "hazard"
+    },
+    {
+      "slot": 35,
+      "name": "hazard_ice",
+      "family": "hazard",
+      "collision": "hazard"
+    },
+    {
+      "slot": 36,
+      "name": "hazard_signal",
+      "family": "hazard",
+      "collision": "hazard"
+    },
+    {
+      "slot": 37,
+      "name": "hazard_spike",
+      "family": "hazard",
+      "collision": "hazard"
+    },
+    {
+      "slot": 38,
+      "name": "mech_switch",
+      "family": "mechanism",
+      "collision": "walkable"
+    },
+    {
+      "slot": 39,
+      "name": "mech_plate",
+      "family": "mechanism",
+      "collision": "walkable"
+    },
+    {
+      "slot": 40,
+      "name": "mech_relay",
+      "family": "mechanism",
+      "collision": "solid"
+    },
+    {
+      "slot": 41,
+      "name": "mech_lever",
+      "family": "mechanism",
+      "collision": "solid"
+    },
+    {
+      "slot": 42,
+      "name": "mech_terminal",
+      "family": "mechanism",
+      "collision": "solid"
+    },
+    {
+      "slot": 43,
+      "name": "mech_lift",
+      "family": "mechanism",
+      "collision": "solid"
+    },
+    {
+      "slot": 44,
+      "name": "mech_valve",
+      "family": "mechanism",
+      "collision": "solid"
+    },
+    {
+      "slot": 45,
+      "name": "mech_brazier",
+      "family": "mechanism",
+      "collision": "solid"
+    },
+    {
+      "slot": 46,
+      "name": "decor_crate",
+      "family": "decoration",
+      "collision": "walkable"
+    },
+    {
+      "slot": 47,
+      "name": "decor_barrel",
+      "family": "decoration",
+      "collision": "walkable"
+    },
+    {
+      "slot": 48,
+      "name": "decor_shelf",
+      "family": "decoration",
+      "collision": "walkable"
+    },
+    {
+      "slot": 49,
+      "name": "decor_pipe",
+      "family": "decoration",
+      "collision": "walkable"
+    },
+    {
+      "slot": 50,
+      "name": "decor_stain",
+      "family": "decoration",
+      "collision": "walkable"
+    },
+    {
+      "slot": 51,
+      "name": "decor_banner",
+      "family": "decoration",
+      "collision": "walkable"
+    },
+    {
+      "slot": 52,
+      "name": "decor_cable",
+      "family": "decoration",
+      "collision": "walkable"
+    },
+    {
+      "slot": 53,
+      "name": "decor_sign",
+      "family": "decoration",
+      "collision": "walkable"
+    },
+    {
+      "slot": 54,
+      "name": "over_beam",
+      "family": "overhead",
+      "collision": "walkable"
+    },
+    {
+      "slot": 55,
+      "name": "over_arch",
+      "family": "overhead",
+      "collision": "walkable"
+    },
+    {
+      "slot": 56,
+      "name": "over_canopy",
+      "family": "overhead",
+      "collision": "walkable"
+    },
+    {
+      "slot": 57,
+      "name": "over_duct",
+      "family": "overhead",
+      "collision": "walkable"
+    },
+    {
+      "slot": 58,
+      "name": "over_smoke",
+      "family": "overhead",
+      "collision": "walkable"
+    },
+    {
+      "slot": 59,
+      "name": "over_rim",
+      "family": "overhead",
+      "collision": "walkable"
+    },
+    {
+      "slot": 60,
+      "name": "signature_a",
+      "family": "signature",
+      "collision": "solid"
+    },
+    {
+      "slot": 61,
+      "name": "signature_b",
+      "family": "signature",
+      "collision": "solid"
+    },
+    {
+      "slot": 62,
+      "name": "signature_c",
+      "family": "signature",
+      "collision": "solid"
+    },
+    {
+      "slot": 63,
+      "name": "signature_d",
+      "family": "signature",
+      "collision": "solid"
+    }
+  ],
+  "geometry": {
+    "transition_inset": 4,
+    "path_low": 4,
+    "path_high": 12,
+    "mass_inset": 3,
+    "wall_inset": 2
+  },
+  "autotiles": {
+    "surface_mass": {
+      "fill": 20,
+      "face_north": 21,
+      "face_south": 22,
+      "face_west": 23,
+      "face_east": 24,
+      "outer_NW": 25,
+      "outer_NE": 26,
+      "outer_SW": 27,
+      "outer_SE": 28,
+      "inner_NW": 29,
+      "inner_NE": 30,
+      "inner_SW": 31,
+      "inner_SE": 32,
+      "solitary": 33,
+      "ridge_H": 34,
+      "ridge_V": 35
+    },
+    "surface_path": {
+      "edge_north": 48,
+      "edge_south": 49,
+      "edge_west": 50,
+      "edge_east": 51,
+      "outer_NW": 52,
+      "outer_NE": 53,
+      "outer_SW": 54,
+      "outer_SE": 55,
+      "inner_NW": 56,
+      "inner_NE": 57,
+      "inner_SW": 58,
+      "inner_SE": 59,
+      "end_north": 60,
+      "end_south": 61,
+      "end_west": 62,
+      "end_east": 63,
+      "tee_north": 64,
+      "tee_south": 65,
+      "tee_west": 66,
+      "tee_east": 67,
+      "junction": 68,
+      "straight_H": 69,
+      "straight_V": 70,
+      "boundary": 71
+    },
+    "interior_wall": {
+      "fill": 8,
+      "face_north": 9,
+      "face_south": 10,
+      "face_west": 11,
+      "face_east": 12,
+      "outer_NW": 13,
+      "outer_NE": 14,
+      "outer_SW": 15,
+      "outer_SE": 16,
+      "inner_NW": 17,
+      "inner_NE": 18,
+      "inner_SW": 19,
+      "inner_SE": 20,
+      "solitary": 21,
+      "ridge_H": 22,
+      "ridge_V": 23
+    }
+  },
+  "transition_convention": "One rule covers every directional slot in this kit: the name records the side on which the OTHER material lies, never the side the material itself occupies.  Surface area pieces 48-59: edge_n is a path with ground to its north, outer_nw has ground to the north AND the west (a convex corner of the path region), inner_nw has ground only in the north-west diagonal (a concave corner); every boundary sits at base-pixel inset 4.  Surface lane pieces 60-71 name their arms instead: end_n reaches the north edge only, junction_T_n is a T whose stem points north, junction_X has four arms, and special_boundary is an isolated patch; the lane spans base pixels 4..11, the same coordinate, so an area edge and a lane side meet exactly.  Blocking terrain 20-35 and interior walls 8-23 use the same naming: the silhouette retracts 3 (surface) or 2 (interior) base pixels on each named side and runs to the cell edge everywhere else, so a mass is continuous across cells; outer_* retracts two adjacent sides, inner_* removes only the named diagonal notch, *_fill is the interior of the mass, *_ridge_h/v is one cell thick, and mass_solitary / wall_pillar is a free-standing block.  Both families answer to the same 16 keys, published under \"autotiles\"."
+}

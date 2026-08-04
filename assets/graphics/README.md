@@ -15,11 +15,11 @@ cinematic scenes.
 | Enemies | `atlases/enemies.png`, 6×4 cells at 64×64 | 18 standard archetypes and six regional elites |
 | Bosses | `atlases/bosses.png`, 3×2 cells at 192×192 | Six main-complex bosses |
 | Items | `atlases/items.png`, 8×6 cells at 32×32 | 48 equipment, tool, key, reward, and pickup icons |
-| Props | `atlases/world-props.png`, 6×6 cells at 64×64 | 36 doors, beacons, shops, natural props, machines, and minigame devices |
+| Props | `atlases/world-props.png`, 6×6 cells at 64×64 | 36 procedurally authored top-down doors, beacons, shops, natural props, machines, and venue devices; each is a 32×32 base cell enlarged 2×, small props (12–20)×(12–24) base and landmarks 24–28 base, all anchored on the `[32, 60]` foot offset |
 | Effects | `effects/vfx.png`, 8×6 cells at 64×64 | 48 rifle, fire, scanner, tool, traversal, layer, and status effects |
 | Portraits | `portraits/dialogue-portraits.png`, 4×3 cells at 96×96 | Kilix expressions and ten recurring residents |
 | Circuit pieces | `atlases/minigames/circuit-pieces.png`, 4×4 cells at 48×48 | 16 rotatable, hot, blocked, node, and empty pieces |
-| Terrain | three 8×8 atlases at 32×32 per tile | 192 Hearthside, Echo, interior, and lair tiles |
+| Construction kits | three 32×18 atlases at 32×32 per cell | 1728 cells: 96 per region for Hearthside and Echo, 64 per interior/lair theme |
 | Maps | two 512×352 maps | Corresponding Hearthside and Echo geography |
 | Minigames | three 512×352 playfields | Ember Range, Relay Run, and Circuit Weave |
 | Landscapes | twelve 1280×800 backgrounds | Six matched Hearthside/Echo region pairs |
@@ -90,18 +90,32 @@ make graphics
 make verify-graphics
 ```
 
-The compiler crops each source grid independently. This matters for the tile
-masters: image generation returned visually correct 8×8 grids on a 3:2 canvas,
-so each source cell is normalized separately to a square 32×32 tile instead of
-distorting or resampling across adjacent cells. RGBA runtime sheets use binary
+Every construction-kit cell is authored procedurally on a 16×16 base canvas and
+enlarged exactly 2× with nearest-neighbour sampling, so a gameplay pixel is
+always a 2×2 logical block. The 36 world props are authored the same way on a
+32×32 base canvas — the base form of their 64×64 atlas cell — from the same
+primitive set, with one authored prop palette shared by every region. They use
+one orthographic top-down projection: a dominant top surface, at most a shallow
+south-facing vertical face, light from the upper left, a darkest-step contour,
+and one compact hard-edged contact row. `atlases/world-props-master.png` is a
+retained three-quarter concept plate and is no longer the pixel source for any
+runtime cell. Each region's palette is derived from its retained overhead
+master under `source/backgrounds/playable/hearthside/`, which is kept as
+colour-derivation and concept material and is not a runtime asset. Echo
+palettes are authored cold ramps with their own cell geometry rather than a
+recolour of the Hearthside cells. Rooms are composed from these cells through
+the authored per-room layers in `content/world.json`; there is no full-room
+background substituting for tile construction. RGBA runtime sheets use binary
 straight alpha with transparent RGB cleared to black.
 
 `manifest.json` records every runtime and retained source image, the renderer
 bundle, roles, dimensions, modes, SHA-256, and the scope-level content totals.
 `cinematics/index.json` records scene order, stable story triggers, and story
 beats. The verifier decodes every PNG, recomputes every hash, checks exact
-dimensions and alpha, validates all atlas and cinematic indices, and proves
-that all 128 player cells are populated.
+dimensions and alpha, validates all atlas and cinematic indices, proves that
+all 128 player cells are populated, and proves that every prop is an exact 2×
+base expansion whose base sits on the renderer's foot row and whose silhouette
+stays inside its declared scale class.
 
 ## Visual identity
 
@@ -125,8 +139,9 @@ materials, and light rather than applying a single palette swap.
 These assets are the reviewed production baseline. The full render corpus
 exercises every Kilix clip and direction, both world layers, interiors, shops,
 bosses, inventory, maps, minigames, title, cinematics, defeat, and victory at
-1280×800. Manual release review also covered animation at 1× and 2×, authored
-tile seams, 640×400 UI contrast, map legibility, and cinematic text-safe areas.
+1280×800. Manual release review also covered animation at 1× and 2×, full-room
+surface art at 640×400, inventory icon gutters, regional map legibility, and
+cinematic text-safe areas.
 The high-resolution masters remain available for future art-direction polish
 without becoming a runtime dependency.
 

@@ -34,6 +34,7 @@ CONTENT_CATALOG := packaging/kilix-content.json
 WORLD_SOURCE := content/world.json
 WORLD_SLICE := content/vertical_slice.json
 CAMPAIGN_BUILDER := tools/build_campaign.py
+ROOM_AUTHOR := tools/author_rooms.py
 GENERATED_WORLD := src/generated_world.c
 
 CPPFLAGS += -D_DEFAULT_SOURCE -D_POSIX_C_SOURCE=200809L \
@@ -105,7 +106,7 @@ $(BUILD_DIR)/assets.o $(BUILD_DIR)/render.o: src/assets.h
 $(GRAPHICS_RUNTIME_INDEX) $(CINEMATIC_INDEX):
 	$(MAKE) graphics
 
-$(WORLD_SOURCE): $(WORLD_SLICE) $(CAMPAIGN_BUILDER)
+$(WORLD_SOURCE): $(WORLD_SLICE) $(CAMPAIGN_BUILDER) $(ROOM_AUTHOR)
 	$(PYTHON) $(CAMPAIGN_BUILDER) $(WORLD_SLICE) $(WORLD_SOURCE)
 
 $(GENERATED_WORLD): $(WORLD_SOURCE) tools/compile_world.py

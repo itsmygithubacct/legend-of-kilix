@@ -10,11 +10,25 @@ import struct
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 from PIL import Image
 
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MANIFEST = ROOT / "assets" / "graphics" / "manifest.json"
+
+# The three construction-kit pages are 32x18 grids of 32x32 logical cells,
+# each cell an exact 2x expansion of a 16x16 authored base cell.
+TILE_PAGE_COLUMNS = 32
+TILE_PAGE_ROWS = 18
+LOGICAL_TILE = 32
+BASE_TILE = 16
+TILE_PAGE_SIZE = (
+    TILE_PAGE_COLUMNS * LOGICAL_TILE,
+    TILE_PAGE_ROWS * LOGICAL_TILE,
+)
+TILE_PAGE_CELLS = TILE_PAGE_COLUMNS * TILE_PAGE_ROWS
+TILE_PAGE_IDS = ("hearthside-overworld", "echo-overworld", "interiors-lairs")
 
 EXPECTED_CINEMATICS = (
     ("opening-crash", "01-opening-crash", "intro.crash.01"),
@@ -73,8 +87,9 @@ EXPECTED_COUNTS = {
     "world_props": 36,
     "circuit_pieces": 16,
     "portraits": 12,
-    "terrain_tiles": 192,
+    "terrain_tiles": 1728,
     "regional_landscapes": 12,
+    "regional_playfields": 0,
     "cinematic_scenes": 11,
     "minigame_playfields": 3,
     "world_maps": 2,
@@ -92,9 +107,9 @@ EXPECTED_DIMENSIONS = {
     "assets/graphics/portraits/dialogue-portraits.png": (384, 288),
     "assets/graphics/ui/ui-kit.png": (768, 512),
     "assets/graphics/ui/legend-of-kilix-wordmark.png": (768, 320),
-    "assets/graphics/tilesets/hearthside-overworld.png": (256, 256),
-    "assets/graphics/tilesets/echo-overworld.png": (256, 256),
-    "assets/graphics/tilesets/interiors-lairs.png": (256, 256),
+    "assets/graphics/tilesets/hearthside-overworld.png": TILE_PAGE_SIZE,
+    "assets/graphics/tilesets/echo-overworld.png": TILE_PAGE_SIZE,
+    "assets/graphics/tilesets/interiors-lairs.png": TILE_PAGE_SIZE,
     "assets/graphics/maps/hearthside-world-map.png": (512, 352),
     "assets/graphics/maps/echo-world-map.png": (512, 352),
     "assets/graphics/backgrounds/minigames/ember-range.png": (512, 352),
@@ -109,7 +124,6 @@ EXPECTED_DIMENSIONS.update(
         for _, file_name, _ in EXPECTED_CINEMATICS
     }
 )
-
 EXPECTED_PLAYER_CLIPS = {
     "idle": 4,
     "walk": 8,
@@ -121,11 +135,93 @@ EXPECTED_PLAYER_CLIPS = {
     "spare": 2,
 }
 
+# The prop atlas is a 6x6 grid of 64x64 cells, each an exact 2x expansion of a
+# 32x32 authored base cell.  src/render.c draws it through
+# lok_draw_foot_sprite, which blits the cell at (foot_x - 32, foot_y - 60), so
+# the lowest opaque base row has to be row 29 or every prop floats.  Base
+# bounds come straight from the parity contract's scale hierarchy.
+PROP_COLUMNS = 6
+PROP_ROWS = 6
+PROP_CELL = 64
+PROP_BASE_CELL = PROP_CELL // 2
+PROP_GROUND_ROW = 29
+PROP_FOOT_ANCHOR = [32, 60]
+PROP_SIZE_CLASSES = {
+    "small": (12, 20, 12, 24),
+    "landmark": (24, 64, 24, 64),
+}
+
+# --- Terrain-energy gate ----------------------------------------------------
+#
+# The parity contract puts a hard ceiling on how much texture ordinary ground
+# may carry: "Terrain texture uses clusters of one to three base pixels and
+# leaves quiet areas around actors and paths", "A common ground tile may not
+# contain a large unique mark that exposes its repetition", "Random speckle,
+# photographic grain, procedural noise, painterly detail, and separately lit
+# tile swatches are forbidden", and "Ordinary ground remains low contrast.
+# Collision edges, doors, actors, hazards, pickups, and interaction highlights
+# own the strongest value boundaries."
+#
+# Two numbers per cell decide that.  Contrast: the mean absolute deviation of
+# luma from the cell's own median, which is how far the texture travels from
+# the material's base value.  Coverage: the fraction of opaque pixels that are
+# not the cell's modal colour, which is how much of the cell the texture
+# touches.  Both have to be small, because either one alone is defeatable — a
+# one-step lattice printed over every pixel is still an allover pattern, and a
+# handful of far-apart pixels is still speckle.
+#
+# The slot-to-family map is restated here rather than read from the compiler's
+# own kit-layout.json, so a change on the authoring side cannot quietly move
+# the gate; the recorded layout is then checked against this table.
+SURFACE_SLOTS = 96
+INTERIOR_SLOTS = 64
+SURFACE_FAMILY_BANDS = (
+    (0, 7, "ground"),
+    (8, 19, "road"),
+    (20, 35, "blocking-terrain"),
+    (36, 43, "structure"),
+    (44, 47, "structure-threshold"),
+    (48, 71, "transition"),
+    (72, 75, "water"),
+    (76, 79, "hazard"),
+    (80, 87, "decoration"),
+    (88, 95, "animated"),
+)
+INTERIOR_FAMILY_BANDS = (
+    (0, 7, "floor"),
+    (8, 23, "wall"),
+    (24, 29, "door"),
+    (30, 37, "hazard"),
+    (38, 45, "mechanism"),
+    (46, 53, "decoration"),
+    (54, 59, "overhead"),
+    (60, 63, "signature"),
+)
+
+# Ceilings for the walkable ground and floor families.  Both come from the
+# measured kit: the worst ground cell is 5.90 MAD / 0.387 coverage and the
+# worst floor cell is 5.69 MAD / 0.453 coverage, against family means of 2.03
+# and 2.18 MAD, so these leave room for authored variation without leaving
+# room for an allover pattern.
+CALM_FAMILIES = ("ground", "floor")
+CALM_MAD_LIMIT = 8.0
+CALM_COVERAGE_LIMIT = 0.55
+
+# The other half of the rule.  Blocking terrain, built structures, and
+# interior walls are collision, so they are expected to break the calm ceiling
+# — and they must, or the noise has been "fixed" by flattening the whole kit to
+# one mid value and the walkable/blocking value separation is gone.  Measured:
+# median MAD 15.0 / 21.4 / 36.4 and 79% / 97% / 100% of cells above the calm
+# ceiling.
+STRONG_FAMILIES = ("blocking-terrain", "structure", "wall")
+STRONG_MEDIAN_MAD = 12.0
+STRONG_SHARE_OVER_CALM = 0.60
+
 EXPECTED_RENDERER_PACKAGES = {
     "player": ("assets/graphics/atlases/player.png", (1024, 512)),
     "hearthside-overworld": (
         "assets/graphics/tilesets/hearthside-overworld.png",
-        (256, 256),
+        TILE_PAGE_SIZE,
     ),
     "world-props": (
         "assets/graphics/atlases/world-props.png",
@@ -260,6 +356,282 @@ def verify_player() -> None:
                     raise VerificationError(f"empty player frame: {coordinate}")
     if len(occupied) != 128:
         raise VerificationError(f"player atlas covers {len(occupied)} cells, not 128")
+
+
+def cell_structure(cell: np.ndarray) -> np.ndarray:
+    """Value-only signature of one base cell, independent of its palette."""
+    grey = cell[..., :3].astype(np.float64) @ np.array([0.299, 0.587, 0.114])
+    grey *= cell[..., 3] / 255.0
+    grey -= grey.mean()
+    spread = grey.std()
+    return grey / spread if spread > 1e-6 else grey
+
+
+def base_cell(page: np.ndarray, index: int) -> np.ndarray:
+    """One 16x16 authored cell out of a de-doubled construction-kit page."""
+    column, row = index % TILE_PAGE_COLUMNS, index // TILE_PAGE_COLUMNS
+    return page[
+        row * BASE_TILE:(row + 1) * BASE_TILE,
+        column * BASE_TILE:(column + 1) * BASE_TILE,
+    ]
+
+
+def verify_tile_pages() -> dict[str, np.ndarray]:
+    """Check the three construction-kit pages against the parity contract."""
+    bases: dict[str, np.ndarray] = {}
+    for page_id in TILE_PAGE_IDS:
+        path = ROOT / "assets" / "graphics" / "tilesets" / f"{page_id}.png"
+        with Image.open(path) as handle:
+            page = handle.convert("RGBA")
+        if page.size != TILE_PAGE_SIZE:
+            raise VerificationError(
+                f"{page_id}: expected {TILE_PAGE_SIZE}, found {page.size}"
+            )
+        pixels = np.asarray(page)
+        alpha = np.unique(pixels[..., 3])
+        if not set(alpha.tolist()) <= {0, 255}:
+            raise VerificationError(f"{page_id}: tile alpha is not hard-edged")
+        # Every logical pixel must belong to a 2x2 block, which is what makes
+        # the page an exact nearest-neighbour expansion of 16x16 base cells.
+        block = pixels[0::2, 0::2]
+        for offset_y, offset_x in ((0, 1), (1, 0), (1, 1)):
+            if not np.array_equal(pixels[offset_y::2, offset_x::2], block):
+                raise VerificationError(
+                    f"{page_id}: art is not an exact 2x base-pixel expansion"
+                )
+        seen: dict[bytes, int] = {}
+        for index in range(TILE_PAGE_CELLS):
+            column, row = index % TILE_PAGE_COLUMNS, index // TILE_PAGE_COLUMNS
+            cell = block[
+                row * BASE_TILE:(row + 1) * BASE_TILE,
+                column * BASE_TILE:(column + 1) * BASE_TILE,
+            ]
+            if len(np.unique(cell.reshape(-1, 4), axis=0)) < 2:
+                raise VerificationError(
+                    f"{page_id}: cell {index} is one flat colour"
+                )
+            key = cell.tobytes()
+            if key in seen:
+                raise VerificationError(
+                    f"{page_id}: cell {index} duplicates cell {seen[key]}"
+                )
+            seen[key] = index
+        bases[page_id] = block
+
+    # Echo is a second authored state.  A palette-only conversion leaves the
+    # value structure untouched, so at least the contracted 48 cells per
+    # region must differ once colour is discarded.
+    hearthside = bases["hearthside-overworld"]
+    echo = bases["echo-overworld"]
+
+    for region in range(6):
+        distinct = sum(
+            1
+            for slot in range(96)
+            if float(
+                np.abs(
+                    cell_structure(base_cell(hearthside, region * 96 + slot))
+                    - cell_structure(base_cell(echo, region * 96 + slot))
+                ).mean()
+            )
+            >= 0.30
+        )
+        if distinct < 48:
+            raise VerificationError(
+                f"region {region}: only {distinct} Echo cells differ in "
+                "shape; palette-only Echo conversion is forbidden"
+            )
+    return bases
+
+
+def cell_energy(cell: np.ndarray) -> tuple[float, float]:
+    """Texture energy of one base cell, as (contrast, coverage).
+
+    Contrast is the mean absolute deviation of luma from the cell's own
+    median: how far the texture travels from the material's base value.
+    Coverage is the fraction of opaque pixels that are not the cell's modal
+    colour: how much of the cell the texture touches.  Both are measured on
+    opaque pixels only, so a transparent autotile margin does not dilute the
+    reading of the mass inside it.
+    """
+    opaque = cell[..., 3] > 0
+    if not opaque.any():
+        return 0.0, 0.0
+    grey = cell[..., :3].astype(np.float64) @ np.array([0.299, 0.587, 0.114])
+    values = grey[opaque]
+    contrast = float(np.abs(values - np.median(values)).mean())
+    _, counts = np.unique(cell[..., :3][opaque], axis=0, return_counts=True)
+    coverage = 1.0 - float(counts.max()) / float(counts.sum())
+    return contrast, coverage
+
+
+def slot_families(
+    bands: tuple[tuple[int, int, str], ...], slots: int
+) -> tuple[str, ...]:
+    families: list[str] = []
+    for slot in range(slots):
+        family = next(
+            (name for low, high, name in bands if low <= slot <= high), None
+        )
+        if family is None:
+            raise VerificationError(f"slot {slot} has no declared family")
+        families.append(family)
+    return tuple(families)
+
+
+def verify_terrain_energy(bases: dict[str, np.ndarray]) -> tuple[float, float]:
+    """Hold ordinary ground and floor to a calm texture-energy budget.
+
+    Ground and floor are what the player walks on and what every actor,
+    pickup, hazard, and door is read against.  They are held under a ceiling
+    on both contrast and coverage.  Blocking terrain, structures, and interior
+    walls are collision: they are required to break that ceiling, which is
+    what stops a future change from satisfying this gate by flattening the
+    whole kit to one mid value.
+    """
+    layout = load_json(
+        ROOT / "assets" / "graphics" / "tilesets" / "kit-layout.json"
+    )
+    pages = (
+        ("hearthside-overworld", SURFACE_SLOTS, SURFACE_FAMILY_BANDS,
+         "surface_slots"),
+        ("echo-overworld", SURFACE_SLOTS, SURFACE_FAMILY_BANDS,
+         "surface_slots"),
+        ("interiors-lairs", INTERIOR_SLOTS, INTERIOR_FAMILY_BANDS,
+         "interior_slots"),
+    )
+    strong: dict[str, list[float]] = {name: [] for name in STRONG_FAMILIES}
+    worst_contrast = 0.0
+    worst_coverage = 0.0
+    for page_id, slots, bands, layout_key in pages:
+        families = slot_families(bands, slots)
+        records = layout.get(layout_key)
+        if not isinstance(records, list) or len(records) != slots:
+            raise VerificationError(f"kit layout is missing {layout_key}")
+        recorded = tuple(str(record.get("family")) for record in records)
+        if recorded != families:
+            raise VerificationError(
+                f"{page_id}: recorded slot families disagree with the "
+                "terrain-energy gate's own table"
+            )
+        names = tuple(str(record.get("name")) for record in records)
+        page = bases[page_id]
+        for index in range(TILE_PAGE_CELLS):
+            band, slot = divmod(index, slots)
+            family = families[slot]
+            if family not in CALM_FAMILIES and family not in STRONG_FAMILIES:
+                continue
+            contrast, coverage = cell_energy(base_cell(page, index))
+            if family in STRONG_FAMILIES:
+                strong[family].append(contrast)
+                continue
+            worst_contrast = max(worst_contrast, contrast)
+            worst_coverage = max(worst_coverage, coverage)
+            if contrast > CALM_MAD_LIMIT or coverage > CALM_COVERAGE_LIMIT:
+                raise VerificationError(
+                    f"{page_id} band {band} {names[slot]}: {family} texture "
+                    f"energy {contrast:.2f} MAD / {coverage:.3f} coverage "
+                    f"exceeds the calm budget "
+                    f"{CALM_MAD_LIMIT:.2f} / {CALM_COVERAGE_LIMIT:.2f}; "
+                    "ordinary ground must stay low contrast and mostly base "
+                    "tone"
+                )
+    for family, values in strong.items():
+        if not values:
+            raise VerificationError(f"no {family} cells were measured")
+        median = float(np.median(values))
+        share = sum(1 for value in values if value >= CALM_MAD_LIMIT) / len(
+            values
+        )
+        if median < STRONG_MEDIAN_MAD or share < STRONG_SHARE_OVER_CALM:
+            raise VerificationError(
+                f"{family}: median texture energy {median:.2f} MAD with "
+                f"{share:.0%} of cells above the calm ceiling; collision "
+                "families must keep the strongest value boundaries, so the "
+                "walkable/blocking separation has been flattened"
+            )
+    return worst_contrast, worst_coverage
+
+
+def verify_prop_atlas() -> None:
+    """Check the world-prop atlas against the parity contract.
+
+    The props are authored procedurally at base resolution, so this pass can
+    assert what the old generated master could never satisfy: a strict 2x
+    base-pixel expansion, hard alpha, a base that lands on the renderer's foot
+    offset, and a silhouette inside the scale hierarchy's bounds.
+    """
+    path = ROOT / "assets" / "graphics" / "atlases" / "world-props.png"
+    with Image.open(path) as handle:
+        atlas = handle.convert("RGBA")
+    if atlas.size != (PROP_COLUMNS * PROP_CELL, PROP_ROWS * PROP_CELL):
+        raise VerificationError(f"world-props: wrong size {atlas.size}")
+    pixels = np.asarray(atlas)
+    if not set(np.unique(pixels[..., 3]).tolist()) <= {0, 255}:
+        raise VerificationError("world-props: prop alpha is not hard-edged")
+    if np.any(pixels[pixels[..., 3] == 0, :3]):
+        raise VerificationError("world-props: transparent RGB is not cleared")
+    block = pixels[0::2, 0::2]
+    for offset_y, offset_x in ((0, 1), (1, 0), (1, 1)):
+        if not np.array_equal(pixels[offset_y::2, offset_x::2], block):
+            raise VerificationError(
+                "world-props: art is not an exact 2x base-pixel expansion"
+            )
+
+    index = load_json(ROOT / "assets" / "graphics" / "atlases" / "index.json")
+    props = (index.get("atlases") or {}).get("world_props")
+    if not isinstance(props, dict):
+        raise VerificationError("atlas index is missing the world_props atlas")
+    if (props.get("cell_width"), props.get("cell_height")) != (
+        PROP_CELL, PROP_CELL
+    ):
+        raise VerificationError("world-props: recorded cell size is wrong")
+    if props.get("base_cell") != PROP_BASE_CELL:
+        raise VerificationError("world-props: recorded base cell is wrong")
+    if props.get("foot_anchor") != PROP_FOOT_ANCHOR:
+        raise VerificationError(
+            "world-props: recorded foot anchor disagrees with "
+            "lok_draw_foot_sprite"
+        )
+    entries = props.get("entries")
+    if not isinstance(entries, list) or len(entries) != 36:
+        raise VerificationError("world-props: expected 36 prop entries")
+
+    seen: dict[bytes, str] = {}
+    for entry in entries:
+        name = entry.get("name")
+        column, row = entry.get("column"), entry.get("row")
+        size_class = entry.get("size_class")
+        bounds = PROP_SIZE_CLASSES.get(str(size_class))
+        if bounds is None:
+            raise VerificationError(f"{name}: unknown prop size class")
+        cell = block[
+            row * PROP_BASE_CELL:(row + 1) * PROP_BASE_CELL,
+            column * PROP_BASE_CELL:(column + 1) * PROP_BASE_CELL,
+        ]
+        rows, columns = np.nonzero(cell[..., 3])
+        if not len(rows):
+            raise VerificationError(f"{name}: prop cell is empty")
+        width = int(columns.max() - columns.min()) + 1
+        height = int(rows.max() - rows.min()) + 1
+        if int(rows.max()) != PROP_GROUND_ROW:
+            raise VerificationError(
+                f"{name}: base sits on base row {int(rows.max())}, not "
+                f"{PROP_GROUND_ROW}; the 60px foot offset would float it"
+            )
+        if (width, height) != (entry.get("base_width"),
+                               entry.get("base_height")):
+            raise VerificationError(f"{name}: recorded base bounds are wrong")
+        low_w, high_w, low_h, high_h = bounds
+        if not low_w <= width <= high_w or not low_h <= height <= high_h:
+            raise VerificationError(
+                f"{name}: {width}x{height} base breaks the {size_class} "
+                f"bounds ({low_w}-{high_w})x({low_h}-{high_h})"
+            )
+        key = cell.tobytes()
+        if key in seen:
+            raise VerificationError(f"{name}: duplicates {seen[key]}")
+        seen[key] = str(name)
 
 
 def verify_cinematic_index() -> None:
@@ -449,6 +821,12 @@ def verify_manifest(path: Path) -> tuple[int, int, int]:
         raise VerificationError("expected twelve paired regional landscapes")
     if any((entry["width"], entry["height"]) != (1280, 800) for entry in regional):
         raise VerificationError("regional landscape is not 1280x800")
+    retired = ROOT / "assets" / "graphics" / "backgrounds" / "playable"
+    if retired.exists():
+        raise VerificationError(
+            "retired regional playfields are still on disk: "
+            "authored room layers replaced them"
+        )
     cinematics = [
         record for record in runtime
         if str(record.get("role", "")).startswith("cinematic scene:")
@@ -470,6 +848,8 @@ def main() -> int:
             args.manifest
         )
         verify_player()
+        contrast, coverage = verify_terrain_energy(verify_tile_pages())
+        verify_prop_atlas()
         verify_atlas_index()
         verify_cinematic_index()
     except VerificationError as error:
@@ -479,7 +859,12 @@ def main() -> int:
         "graphics verification passed: "
         f"{runtime_count} runtime assets, {source_count} source masters, "
         f"{bundle_count} renderer packages, 128 player frames, "
-        "192 terrain tiles, 12 paired landscapes, 11 cinematic scenes"
+        f"{EXPECTED_COUNTS['terrain_tiles']} construction-kit cells, "
+        f"{EXPECTED_COUNTS['world_props']} top-down props, "
+        "12 paired landscapes, 11 cinematic scenes, "
+        f"busiest {'/'.join(CALM_FAMILIES)} cell at "
+        f"{contrast:.2f}/{CALM_MAD_LIMIT:.2f} MAD and "
+        f"{coverage:.3f}/{CALM_COVERAGE_LIMIT:.2f} coverage"
     )
     return 0
 

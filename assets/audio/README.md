@@ -1,7 +1,7 @@
 # Legend of Kilix audio library
 
 This is the mastered production bank for Legend of Kilix. It contains 153
-logical cues, 381 WAV variations, 29 measured seamless loops, and 514.9 seconds
+logical cues, 381 WAV variations, 29 measured seamless loops, and 688.5 seconds
 of audio. All files are mono, 44,100 Hz, signed 16-bit PCM RIFF/WAVE—the strict
 transport format accepted by game-kit's `pcm-mixer`.
 
@@ -26,9 +26,12 @@ The bank covers:
 - title, overworld, settlement, lair, boss, Echo, and minigame score loops,
   plus defeat and victory stings.
 
-The score uses an original rising Kilix spark motif that is reharmonized and
-re-orchestrated by scene. It contains no quoted commercial melody. Only the
-inputs enumerated in the production provenance ledger are generation inputs.
+The adaptive score is cut from an original four-minute MiniMax Music
+`music-2.5+` instrumental suite generated from the project-authored Common
+Roads prompt. It contains no supplied reference audio, vocals, lyrics, or
+quoted commercial melody. Phrase-aligned sections become distinct title,
+settlement, Echo, lair, overworld, boss, and minigame loops with measured
+sample-continuous joins.
 
 ## Runtime contract
 
@@ -37,7 +40,7 @@ relative WAV paths plus mixer-ready bus, gain, priority, concurrency, cooldown,
 and looping metadata. Each artifact also records its source providers,
 generator cue names, stable-v2 seeds, render options, checksum, duration, peak,
 RMS, exact recording sources, and—where applicable—measured seam metrics.
-The game maps 47 semantic runtime cues to 108 of these mastered variations;
+The game maps 48 semantic runtime cues to 112 of these mastered variations;
 the larger bank remains available for future event-specific mappings.
 
 The intended runtime flow is:
@@ -59,17 +62,20 @@ make audio
 make verify-audio
 ```
 
-`make audio` expects the workspace checkout at `../../kilix-apps/python-sound-generator`.
-Set `SOUND_GENERATOR_DIR=/path/to/python-sound-generator` to override it. The
-project-owned cue map and original score patterns live in
+`make audio` expects `ffmpeg`, the retained
+`source/minimax/common-roads.mp3`, and the workspace checkout at
+`../../kilix-apps/python-sound-generator`. Set
+`SOUND_GENERATOR_DIR=/path/to/python-sound-generator` to override the latter.
+The project-owned cue map and score-window mastering live in
 `tools/generate_audio.py`; the generator repository is not modified.
 
 Generation is deterministic by cue, layer, and variation. The base seed is
 stored in the manifest, while the exact generator Git revision pins the source
-definitions and source banks. The verifier uses only Python's standard library
-to reopen every shipped WAV, enforce the mixer format, recompute hashes and
-levels, measure loop seams from PCM, reconcile every cue/file/source count, and
-audit the embedded source licenses.
+definitions and source banks. The retained score suite is separately
+checksum-pinned with its model and exact prompt. The verifier uses only
+Python's standard library to reopen every shipped WAV, enforce the mixer
+format, recompute hashes and levels, measure loop seams from PCM, reconcile
+every cue/file/source count, and audit the embedded source licenses.
 
 ## Licensing and provenance
 
@@ -80,6 +86,7 @@ license, and source page.
 
 The generator code is MIT licensed. Its provider-defined procedural output
 follows the generator author's CC0 dedication to the extent applicable. The
-project-authored Kilix score patterns and renders are original game production
-assets. Hybrid files use only the listed CC0/public-domain recordings. No
-additional Freesound acquisition was needed for this game.
+Common Roads suite was generated under the production account's applicable
+MiniMax terms from the exact original prompt recorded in the provenance
+ledger. Hybrid procedural files use only the listed CC0/public-domain
+recordings. No additional Freesound acquisition was needed for this game.

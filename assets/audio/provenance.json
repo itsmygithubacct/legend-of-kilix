@@ -461,6 +461,40 @@
           "source_page": "https://freesound.org/s/627647/"
         },
         {
+          "author": "1j01",
+          "files": [
+            {
+              "file": "mouse_press_cc0.wav",
+              "original_file": "middle-click-press.wav",
+              "sha256": "880000eab71e35a1c35f8d97547f8e1e5a5d4c0ddc1cedb89c356c27d2c0366e",
+              "source_duration_seconds": 0.074739,
+              "source_start_seconds": 0.0
+            },
+            {
+              "file": "mouse_release_cc0.wav",
+              "original_file": "middle-click-release.wav",
+              "sha256": "38e2e206329fea5a7fcde4bc9c89452e3ae205174e3ed26ae446f4cd0dc7ef88",
+              "source_duration_seconds": 0.072472,
+              "source_start_seconds": 0.0
+            }
+          ],
+          "license": "CC0 1.0",
+          "name": "Middle Mouse Click",
+          "original_files": [
+            {
+              "file": "middle-click-press.wav",
+              "sha256": "8a0ec2e7341f70b33f0802aadeb6a0689aed893048a600bfd46b1a6716fbe8fe"
+            },
+            {
+              "file": "middle-click-release.wav",
+              "sha256": "189005834fc3fef2fd4f024d503fbf98d313111b86bbf9904808aa276383a0f3"
+            }
+          ],
+          "retrieved_utc": "2026-07-25",
+          "selection": "Selected for mouse_click because the uploader recorded a physical mouse and supplied separate lossless press and release transients with zero-ended edits.",
+          "source_page": "https://opengameart.org/content/middle-mouse-click"
+        },
+        {
           "author": "wtermini",
           "files": [
             {
@@ -2175,14 +2209,45 @@
           "owner_provenance": "generators/door_sound_generator/sources/provenance.json",
           "rpg_use": "door-unlock mechanism",
           "source_page": "https://opengameart.org/content/various-sound-effects"
+        },
+        {
+          "author": "Independent.nu",
+          "license": "CC0 1.0",
+          "logical_files": [
+            "unarmed_foley_generator/sources/independent_nu_hit_02.wav",
+            "unarmed_foley_generator/sources/independent_nu_hit_07.wav",
+            "unarmed_foley_generator/sources/independent_nu_hit_08.wav",
+            "unarmed_foley_generator/sources/independent_nu_hit_20.wav",
+            "unarmed_foley_generator/sources/independent_nu_hit_29.wav",
+            "unarmed_foley_generator/sources/independent_nu_hit_34.wav"
+          ],
+          "name": "37 hits/punches",
+          "owner_provenance": "generators/unarmed_foley_generator/sources/provenance.json",
+          "rpg_use": "ordinary, critical, and player-damage body impacts",
+          "source_page": "https://opengameart.org/content/37-hitspunches"
+        },
+        {
+          "author": "rubberduck",
+          "license": "CC0 1.0",
+          "logical_files": [
+            "creature_foley_generator/sources/rubberduck_creature_attack_01.wav",
+            "creature_foley_generator/sources/rubberduck_creature_attack_02.wav",
+            "creature_foley_generator/sources/rubberduck_creature_attack_03.wav",
+            "creature_foley_generator/sources/rubberduck_creature_attack_05.wav",
+            "creature_foley_generator/sources/rubberduck_creature_die_01.wav through rubberduck_creature_die_04.wav"
+          ],
+          "name": "CC0 creature attack and defeat cues",
+          "owner_provenance": "generators/creature_foley_generator/sources/provenance.json",
+          "rpg_use": "distinct enemy attack and enemy defeat voices",
+          "source_page": "See generators/creature_foley_generator/sources/provenance.json"
         }
       ],
       "conversion": "Original Freesound masters are preserved outside the runtime package. Approved regions were decoded with FFmpeg, downmixed to mono, resampled to 44100 Hz, edge-faded, and written as signed 16-bit PCM WAV with metadata removed. No synthetic replacement transients were added.",
       "retrieved_utc": "2026-07-22",
       "schema_version": 1,
-      "selection_policy": "Recordings reinforce only physical edges: dropped objects, carried gear, coins, a cork and swallow, a wooden chest, and a lock. Musical, progression, dialogue, encounter, save, and rest identities remain procedural.",
+      "selection_policy": "Recordings reinforce physical edges: weapon movement, body impacts, creature attacks and defeats, dropped objects, carried gear, coins, a cork and swallow, a wooden chest, and a lock. Sword-air movement remains physically modelled. Musical, progression, dialogue, encounter, save, and rest identities remain procedural.",
       "source_audio_policy": "CC0 1.0 or public domain only",
-      "storage_policy": "Unique approved excerpts remain in this provider; reused recordings resolve through their provenance-owning provider or the shared content-addressed asset catalog."
+      "storage_policy": "Unique approved excerpts remain in this provider; reused equipment, combat, and creature recordings resolve through their provenance-owning provider or the shared content-addressed asset catalog."
     },
     "generators/stone_noise_generator/sources/provenance.json": {
       "collections": [
@@ -2820,13 +2885,24 @@
     }
   },
   "game": "Legend of Kilix",
+  "generated_music_source": {
+    "bytes": 8126842,
+    "generated_on": "2026-07-26",
+    "model": "music-2.5+",
+    "prompt": "Original instrumental video-game exploration theme for an offbeat post-industrial cat wanderer called Kilix. Warm adventurous psychedelic folk-electronica with a memorable four-note rising spark motif, plucked dulcimer and guitar, hand percussion, woody bass, luminous analog synthesizers, and occasional restrained brass. Cinematic but playful, rich organic studio production, moderate 104 BPM in D minor with hopeful modal shifts. Designed as seamless background music: immediate musical opening, steady energy, no long intro, no finale or fade, no vocals, no lyrics, and no sound effects. A cohesive soundtrack suite with distinct exploration, town, mystery, and action passages.",
+    "provider": "MiniMax Music",
+    "reference_audio_used": false,
+    "sha256": "8f32620c94d0cfceab9022b1b282de70f4782c9a2fd742494a88d59772aa6edf",
+    "source": "assets/audio/source/minimax/common-roads.mp3",
+    "vocals_requested": false
+  },
   "generator": {
     "code_license": "MIT",
     "name": "python-sound-generator",
     "repository": "https://github.com/itsmygithubacct/python-sound-generator",
-    "revision": "0814dc1ee401e7fae7e5a08ae0189660950619df"
+    "revision": "a714952b42e7de29a62b04b29ed3e85ce0031091"
   },
-  "policy": "Production audio uses original procedural synthesis and only the generator's catalogued CC0/public-domain recording inputs. No commercial reference-game audio is an input.",
+  "policy": "Production audio uses an original MiniMax-generated instrumental suite, original procedural synthesis, and only the generator's catalogued CC0/public-domain recording inputs. No commercial reference-game audio is an input.",
   "recording_sources": {
     "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_000.wav": {
       "bytes": 32974,
@@ -2886,6 +2962,36 @@
       "bytes": 36088,
       "provenance_ledger": "generators/creature_foley_generator/sources/provenance.json",
       "sha256": "e17b21a01726e473ca67f9a7abe33f527d9db10a3359ea1e5fbdf9ad62142bc4",
+      "storage": "provider-owned source file"
+    },
+    "creature_foley_generator/sources/rubberduck_creature_attack_02.wav": {
+      "bytes": 60898,
+      "provenance_ledger": "generators/creature_foley_generator/sources/provenance.json",
+      "sha256": "74c79f29edd9e12cb3472adde9ec8415a5fd1471975e825f14d8b4d834466067",
+      "storage": "provider-owned source file"
+    },
+    "creature_foley_generator/sources/rubberduck_creature_attack_03.wav": {
+      "bytes": 45062,
+      "provenance_ledger": "generators/creature_foley_generator/sources/provenance.json",
+      "sha256": "609b8f5956dffc9496a793b7e152940ccff034475d70758f3d6d9679cfda1274",
+      "storage": "provider-owned source file"
+    },
+    "creature_foley_generator/sources/rubberduck_creature_die_02.wav": {
+      "bytes": 57956,
+      "provenance_ledger": "generators/creature_foley_generator/sources/provenance.json",
+      "sha256": "23e67b11055c3fc64a3c911f563cc95c436e41a2a8071c4b624b9e304c07bded",
+      "storage": "provider-owned source file"
+    },
+    "creature_foley_generator/sources/rubberduck_creature_die_03.wav": {
+      "bytes": 57956,
+      "provenance_ledger": "generators/creature_foley_generator/sources/provenance.json",
+      "sha256": "d9d4631d8abdf56fcc0a7b0422474ee1cf04ea0cb4c5fcb8a025b9d8aad96921",
+      "storage": "provider-owned source file"
+    },
+    "creature_foley_generator/sources/rubberduck_creature_die_04.wav": {
+      "bytes": 68992,
+      "provenance_ledger": "generators/creature_foley_generator/sources/provenance.json",
+      "sha256": "106e83d8e43e0f7460ea11e5b2d17b29d46eff11f1a10dea8383100e757538f4",
       "storage": "provider-owned source file"
     },
     "door_sound_generator/sources/laleksic_lock.wav": {
@@ -3195,6 +3301,6 @@
       "storage": "provider-owned source file"
     }
   },
-  "rendered_output_licensing": "Provider-defined procedural output follows the generator author's CC0 dedication to the extent applicable. The project-authored Kilix score patterns and renders are original game production assets. Hybrid renders contain only the CC0/public-domain recordings enumerated below.",
+  "rendered_output_licensing": "Provider-defined procedural output follows the generator author's CC0 dedication to the extent applicable. The Kilix instrumental suite was generated from the original project prompt recorded here, with no reference audio, under the production account's applicable MiniMax terms. Hybrid procedural renders contain only the CC0/public-domain recordings enumerated below.",
   "schema_version": 1
 }

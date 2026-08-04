@@ -12,6 +12,7 @@
             "intensity": 0.65,
             "style": "lofi"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 1805085947221935311,
@@ -37,6 +38,7 @@
             "intensity": 0.65,
             "style": "lofi"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 7666413285325830387,
@@ -62,6 +64,7 @@
             "intensity": 0.65,
             "style": "lofi"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 7839166150429970136,
@@ -87,6 +90,7 @@
             "intensity": 0.75,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 7658185935843784777,
@@ -112,6 +116,7 @@
             "intensity": 0.75,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 7502139639142685727,
@@ -137,6 +142,7 @@
             "intensity": 0.7,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 4769212259671998727,
@@ -162,6 +168,7 @@
             "intensity": 0.6,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 5670472657475705616,
@@ -187,6 +194,7 @@
             "intensity": 0.7,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 1775290420986734333,
@@ -212,6 +220,7 @@
             "intensity": 0.7,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 8213857067823321474,
@@ -237,6 +246,7 @@
             "intensity": 0.8,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 5942744955080874847,
@@ -262,6 +272,7 @@
             "intensity": 0.8,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 4917811925606301693,
@@ -287,6 +298,7 @@
             "intensity": 0.65,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 7236909630745624109,
@@ -312,6 +324,7 @@
             "intensity": 0.65,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 7125047781211415067,
@@ -337,6 +350,7 @@
             "intensity": 0.62,
             "style": "suburban"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 1595145018564919832,
@@ -362,6 +376,7 @@
             "intensity": 0.58,
             "style": "psychedelic"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 5166010842093744299,
@@ -387,6 +402,7 @@
             "intensity": 0.58,
             "style": "psychedelic"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 4395084990973301371,
@@ -412,6 +428,7 @@
             "intensity": 0.58,
             "style": "psychedelic"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 3361969790418668905,
@@ -437,6 +454,7 @@
             "intensity": 0.58,
             "style": "psychedelic"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 5203990981169166188,
@@ -462,6 +480,7 @@
             "intensity": 0.58,
             "style": "psychedelic"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 3072668853814992870,
@@ -487,6 +506,7 @@
             "intensity": 0.52,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 92504052063521766,
@@ -512,6 +532,7 @@
             "intensity": 0.52,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 5069685202284339144,
@@ -537,6 +558,7 @@
             "intensity": 0.52,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 1700631203940638889,
@@ -562,6 +584,7 @@
             "intensity": 0.52,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 6349678656229573441,
@@ -587,6 +610,7 @@
             "intensity": 0.5,
             "style": "lofi"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 8340066449609056256,
@@ -612,6 +636,7 @@
             "intensity": 0.5,
             "style": "lofi"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 1730490416837433713,
@@ -637,6 +662,7 @@
             "intensity": 0.5,
             "style": "lofi"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 6587869085910074310,
@@ -662,6 +688,7 @@
             "intensity": 0.5,
             "style": "lofi"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 3326618858638857485,
@@ -687,6 +714,7 @@
             "intensity": 0.48,
             "style": "corporate"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 8925774455297179028,
@@ -712,6 +740,7 @@
             "intensity": 0.48,
             "style": "corporate"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 2687610939202448712,
@@ -737,6 +766,7 @@
             "intensity": 0.48,
             "style": "corporate"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 2815876294687831283,
@@ -762,6 +792,7 @@
             "intensity": 0.48,
             "style": "corporate"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 1592411513000097988,
@@ -787,6 +818,7 @@
             "intensity": 0.68,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 5009369681903211761,
@@ -812,6 +844,7 @@
             "intensity": 0.7,
             "style": "suburban"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 4203628848328093849,
@@ -837,6 +870,7 @@
             "intensity": 0.78,
             "style": "psychedelic"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 7726328384918974439,
@@ -862,6 +896,7 @@
             "intensity": 0.78,
             "style": "psychedelic"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 2719352617203019619,
@@ -888,6 +923,7 @@
             "intensity": 0.68,
             "variation": 0.82
           },
+          "procedural_sources": [],
           "provider": "footsteps",
           "recording_sources": [],
           "seed": 7449383682894559451,
@@ -914,6 +950,7 @@
             "intensity": 0.68,
             "variation": 0.82
           },
+          "procedural_sources": [],
           "provider": "footsteps",
           "recording_sources": [],
           "seed": 2390822546002929563,
@@ -940,6 +977,7 @@
             "intensity": 0.68,
             "variation": 0.82
           },
+          "procedural_sources": [],
           "provider": "footsteps",
           "recording_sources": [],
           "seed": 2943233628089581582,
@@ -966,6 +1004,7 @@
             "intensity": 0.68,
             "variation": 0.82
           },
+          "procedural_sources": [],
           "provider": "footsteps",
           "recording_sources": [],
           "seed": 929697277725690757,
@@ -992,6 +1031,7 @@
             "intensity": 0.68,
             "variation": 0.82
           },
+          "procedural_sources": [],
           "provider": "footsteps",
           "recording_sources": [],
           "seed": 2862234664976831207,
@@ -1018,6 +1058,7 @@
             "intensity": 0.68,
             "variation": 0.82
           },
+          "procedural_sources": [],
           "provider": "footsteps",
           "recording_sources": [],
           "seed": 1962641687662414237,
@@ -1044,6 +1085,7 @@
             "intensity": 0.68,
             "variation": 0.82
           },
+          "procedural_sources": [],
           "provider": "footsteps",
           "recording_sources": [],
           "seed": 1540265053559906918,
@@ -1070,6 +1112,7 @@
             "intensity": 0.68,
             "variation": 0.82
           },
+          "procedural_sources": [],
           "provider": "footsteps",
           "recording_sources": [],
           "seed": 3047905756265909835,
@@ -1096,6 +1139,7 @@
             "intensity": 0.68,
             "variation": 0.82
           },
+          "procedural_sources": [],
           "provider": "footsteps",
           "recording_sources": [],
           "seed": 1615373283274533506,
@@ -1122,6 +1166,7 @@
             "intensity": 0.68,
             "variation": 0.82
           },
+          "procedural_sources": [],
           "provider": "footsteps",
           "recording_sources": [],
           "seed": 993798313647001611,
@@ -1148,6 +1193,7 @@
             "intensity": 0.68,
             "variation": 0.82
           },
+          "procedural_sources": [],
           "provider": "footsteps",
           "recording_sources": [],
           "seed": 2622777588912921715,
@@ -1174,6 +1220,7 @@
             "intensity": 0.68,
             "variation": 0.82
           },
+          "procedural_sources": [],
           "provider": "footsteps",
           "recording_sources": [],
           "seed": 2385320264679185204,
@@ -1200,6 +1247,7 @@
             "intensity": 0.68,
             "variation": 0.82
           },
+          "procedural_sources": [],
           "provider": "footsteps",
           "recording_sources": [],
           "seed": 4287750177080601989,
@@ -1226,6 +1274,7 @@
             "intensity": 0.68,
             "variation": 0.82
           },
+          "procedural_sources": [],
           "provider": "footsteps",
           "recording_sources": [],
           "seed": 1612402274664526633,
@@ -1252,6 +1301,7 @@
             "intensity": 0.68,
             "variation": 0.82
           },
+          "procedural_sources": [],
           "provider": "footsteps",
           "recording_sources": [],
           "seed": 7473987234274434545,
@@ -1278,6 +1328,7 @@
             "intensity": 0.68,
             "variation": 0.82
           },
+          "procedural_sources": [],
           "provider": "footsteps",
           "recording_sources": [],
           "seed": 6250705135372804091,
@@ -1304,6 +1355,7 @@
             "intensity": 0.68,
             "variation": 0.82
           },
+          "procedural_sources": [],
           "provider": "footsteps",
           "recording_sources": [],
           "seed": 336795969266433447,
@@ -1330,6 +1382,7 @@
             "intensity": 0.68,
             "variation": 0.82
           },
+          "procedural_sources": [],
           "provider": "footsteps",
           "recording_sources": [],
           "seed": 6852537529260904570,
@@ -1356,6 +1409,7 @@
             "intensity": 0.68,
             "variation": 0.82
           },
+          "procedural_sources": [],
           "provider": "footsteps",
           "recording_sources": [],
           "seed": 7272528776157056348,
@@ -1382,6 +1436,7 @@
             "intensity": 0.68,
             "variation": 0.82
           },
+          "procedural_sources": [],
           "provider": "footsteps",
           "recording_sources": [],
           "seed": 490746307399004757,
@@ -1408,6 +1463,7 @@
             "intensity": 0.68,
             "variation": 0.82
           },
+          "procedural_sources": [],
           "provider": "footsteps",
           "recording_sources": [],
           "seed": 3040004383416961482,
@@ -1434,6 +1490,7 @@
             "intensity": 0.68,
             "variation": 0.82
           },
+          "procedural_sources": [],
           "provider": "footsteps",
           "recording_sources": [],
           "seed": 5697370808482012274,
@@ -1460,6 +1517,7 @@
             "intensity": 0.68,
             "variation": 0.82
           },
+          "procedural_sources": [],
           "provider": "footsteps",
           "recording_sources": [],
           "seed": 5374378720921000638,
@@ -1486,6 +1544,7 @@
             "intensity": 0.68,
             "variation": 0.82
           },
+          "procedural_sources": [],
           "provider": "footsteps",
           "recording_sources": [],
           "seed": 3920326119229960574,
@@ -1512,6 +1571,7 @@
             "intensity": 0.68,
             "variation": 0.82
           },
+          "procedural_sources": [],
           "provider": "footsteps",
           "recording_sources": [],
           "seed": 7523087496808880036,
@@ -1538,6 +1598,7 @@
             "intensity": 0.68,
             "variation": 0.82
           },
+          "procedural_sources": [],
           "provider": "footsteps",
           "recording_sources": [],
           "seed": 1706766573741699520,
@@ -1564,6 +1625,7 @@
             "intensity": 0.68,
             "variation": 0.82
           },
+          "procedural_sources": [],
           "provider": "footsteps",
           "recording_sources": [],
           "seed": 5619599498113933666,
@@ -1590,6 +1652,7 @@
             "intensity": 0.68,
             "variation": 0.82
           },
+          "procedural_sources": [],
           "provider": "footsteps",
           "recording_sources": [],
           "seed": 5083375521101417661,
@@ -1616,6 +1679,7 @@
             "intensity": 0.58,
             "style": "shadow"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "creature_foley_generator/sources/artisticdude_cloth_heavy.wav"
@@ -1646,6 +1710,7 @@
             "intensity": 0.58,
             "style": "shadow"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "creature_foley_generator/sources/artisticdude_cloth_heavy.wav"
@@ -1676,6 +1741,7 @@
             "intensity": 0.58,
             "style": "shadow"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "creature_foley_generator/sources/artisticdude_cloth.wav"
@@ -1706,6 +1772,7 @@
             "intensity": 0.62,
             "style": "shadow"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "unarmed_foley_generator/sources/independent_nu_hit_20.wav",
@@ -1738,6 +1805,7 @@
             "intensity": 0.62,
             "style": "shadow"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "unarmed_foley_generator/sources/independent_nu_hit_08.wav",
@@ -1770,6 +1838,7 @@
             "intensity": 0.62,
             "style": "shadow"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "unarmed_foley_generator/sources/independent_nu_hit_34.wav",
@@ -1802,6 +1871,7 @@
             "intensity": 0.88,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "unarmed_foley_generator/sources/independent_nu_hit_20.wav",
@@ -1834,6 +1904,7 @@
             "intensity": 0.88,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "unarmed_foley_generator/sources/independent_nu_hit_08.wav",
@@ -1866,6 +1937,7 @@
             "intensity": 0.88,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "unarmed_foley_generator/sources/independent_nu_hit_29.wav",
@@ -1897,6 +1969,7 @@
             "intensity": 0.58,
             "mass": "body"
           },
+          "procedural_sources": [],
           "provider": "water",
           "recording_sources": [
             "water_sounds_generator/sources/rubberduck_splash_05.wav",
@@ -1940,6 +2013,7 @@
             "intensity": 0.58,
             "mass": "body"
           },
+          "procedural_sources": [],
           "provider": "water",
           "recording_sources": [
             "water_sounds_generator/sources/rubberduck_splash_05.wav",
@@ -1981,6 +2055,7 @@
             "intensity": 0.58,
             "mass": "body"
           },
+          "procedural_sources": [],
           "provider": "water",
           "recording_sources": [
             "water_sounds_generator/sources/rubberduck_splash_12.wav",
@@ -2020,6 +2095,7 @@
             "intensity": 0.58,
             "mass": "body"
           },
+          "procedural_sources": [],
           "provider": "water",
           "recording_sources": [
             "water_sounds_generator/sources/rubberduck_splash_02.wav",
@@ -2059,6 +2135,7 @@
             "intensity": 0.72,
             "mass": "body"
           },
+          "procedural_sources": [],
           "provider": "water",
           "recording_sources": [
             "water_sounds_generator/sources/rubberduck_splash_10.wav",
@@ -2102,6 +2179,7 @@
             "intensity": 0.72,
             "mass": "body"
           },
+          "procedural_sources": [],
           "provider": "water",
           "recording_sources": [
             "water_sounds_generator/sources/rubberduck_splash_11.wav",
@@ -2145,6 +2223,7 @@
             "intensity": 0.72,
             "mass": "body"
           },
+          "procedural_sources": [],
           "provider": "water",
           "recording_sources": [
             "water_sounds_generator/sources/rubberduck_splash_11.wav",
@@ -2187,6 +2266,7 @@
             "intensity": 0.78,
             "style": "arcade"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "wood_noise_generator/sources/rubberduck_wood_hit_05.wav"
@@ -2201,6 +2281,7 @@
             "intensity": 0.72,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 2346003446251298423,
@@ -2229,6 +2310,7 @@
             "intensity": 0.78,
             "style": "arcade"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "wood_noise_generator/sources/rubberduck_wood_hit_04.wav"
@@ -2243,6 +2325,7 @@
             "intensity": 0.72,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 7358775948317388332,
@@ -2271,6 +2354,7 @@
             "intensity": 0.78,
             "style": "arcade"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "wood_noise_generator/sources/rubberduck_wood_hit_03.wav"
@@ -2285,6 +2369,7 @@
             "intensity": 0.72,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 7114988067319097503,
@@ -2313,6 +2398,7 @@
             "intensity": 0.78,
             "style": "arcade"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "wood_noise_generator/sources/rubberduck_wood_hit_09.wav"
@@ -2327,6 +2413,7 @@
             "intensity": 0.72,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 6856333181691826428,
@@ -2355,6 +2442,7 @@
             "intensity": 0.82,
             "style": "arcade"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "unarmed_foley_generator/sources/independent_nu_hit_20.wav",
@@ -2370,6 +2458,7 @@
             "intensity": 0.8,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 9162476287728202549,
@@ -2399,6 +2488,7 @@
             "intensity": 0.82,
             "style": "arcade"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "unarmed_foley_generator/sources/independent_nu_hit_34.wav",
@@ -2414,6 +2504,7 @@
             "intensity": 0.8,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 4263289414831257771,
@@ -2443,6 +2534,7 @@
             "intensity": 0.82,
             "style": "arcade"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "unarmed_foley_generator/sources/independent_nu_hit_20.wav",
@@ -2458,6 +2550,7 @@
             "intensity": 0.8,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 7798412312065258592,
@@ -2476,432 +2569,302 @@
     },
     {
       "cue_id": "combat.rifle_butt_swing",
-      "duration_seconds": 0.45,
+      "duration_seconds": 0.38,
       "file": "sfx/combat/rifle_butt_swing_01.wav",
       "layers": [
         {
-          "gain": 0.78,
+          "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
-            "foley_mix": 0.52,
-            "intensity": 0.75,
-            "style": "shadow"
-          },
-          "provider": "ninja",
-          "recording_sources": [
-            "creature_foley_generator/sources/artisticdude_cloth_heavy.wav"
-          ],
-          "seed": 6988553144608557846,
-          "source_cue": "katana_swing"
-        },
-        {
-          "gain": 0.52,
-          "offset_seconds": 0.012,
-          "options": {
-            "intensity": 0.72,
+            "foley_mix": 0.96,
+            "intensity": 0.78,
             "style": "noir"
           },
+          "procedural_sources": [
+            "generator:combat_generators/swing"
+          ],
           "provider": "cyber",
           "recording_sources": [],
-          "seed": 5776878541244828054,
+          "seed": 4603210963579902932,
           "source_cue": "melee_swing"
         }
       ],
       "loop": false,
       "peak": 0.74989421,
-      "recording_sources": [
-        "creature_foley_generator/sources/artisticdude_cloth_heavy.wav"
-      ],
-      "rms": 0.20967309,
-      "sha256": "738a205768b5d430e55172402b41359a4d09660484d2530d9e6294c31afd889f",
+      "recording_sources": [],
+      "rms": 0.19506306,
+      "sha256": "e31cada53673ba1105fe4421eca1e86476ca631f21664b779f6aaee9a4ec1ab6",
       "variation": 1
     },
     {
       "cue_id": "combat.rifle_butt_swing",
-      "duration_seconds": 0.45,
+      "duration_seconds": 0.38,
       "file": "sfx/combat/rifle_butt_swing_02.wav",
       "layers": [
         {
-          "gain": 0.78,
+          "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
-            "foley_mix": 0.52,
-            "intensity": 0.75,
-            "style": "shadow"
-          },
-          "provider": "ninja",
-          "recording_sources": [
-            "creature_foley_generator/sources/artisticdude_cloth_heavy.wav"
-          ],
-          "seed": 5709742807095270796,
-          "source_cue": "katana_swing"
-        },
-        {
-          "gain": 0.52,
-          "offset_seconds": 0.012,
-          "options": {
-            "intensity": 0.72,
+            "foley_mix": 0.96,
+            "intensity": 0.78,
             "style": "noir"
           },
+          "procedural_sources": [
+            "generator:combat_generators/swing"
+          ],
           "provider": "cyber",
           "recording_sources": [],
-          "seed": 447311034921332965,
+          "seed": 6742368081039759357,
           "source_cue": "melee_swing"
         }
       ],
       "loop": false,
       "peak": 0.74989421,
-      "recording_sources": [
-        "creature_foley_generator/sources/artisticdude_cloth_heavy.wav"
-      ],
-      "rms": 0.20123229,
-      "sha256": "e896a0283df6276f4302b356c480091d9093c8dd606d94514d632780bd427793",
+      "recording_sources": [],
+      "rms": 0.19380172,
+      "sha256": "b1ceb22e04e616cb7ec86333cefdec9cdeaf0f9820dfec7d74f0ac800f59c367",
       "variation": 2
     },
     {
       "cue_id": "combat.rifle_butt_swing",
-      "duration_seconds": 0.45,
+      "duration_seconds": 0.38,
       "file": "sfx/combat/rifle_butt_swing_03.wav",
       "layers": [
         {
-          "gain": 0.78,
+          "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
-            "foley_mix": 0.52,
-            "intensity": 0.75,
-            "style": "shadow"
-          },
-          "provider": "ninja",
-          "recording_sources": [
-            "creature_foley_generator/sources/artisticdude_cloth_heavy.wav"
-          ],
-          "seed": 8355348009951788143,
-          "source_cue": "katana_swing"
-        },
-        {
-          "gain": 0.52,
-          "offset_seconds": 0.012,
-          "options": {
-            "intensity": 0.72,
+            "foley_mix": 0.96,
+            "intensity": 0.78,
             "style": "noir"
           },
+          "procedural_sources": [
+            "generator:combat_generators/swing"
+          ],
           "provider": "cyber",
           "recording_sources": [],
-          "seed": 1871924344814126092,
+          "seed": 2339393995104179044,
           "source_cue": "melee_swing"
         }
       ],
       "loop": false,
       "peak": 0.74989421,
-      "recording_sources": [
-        "creature_foley_generator/sources/artisticdude_cloth_heavy.wav"
-      ],
-      "rms": 0.19845,
-      "sha256": "2ff2cdd8548dffb531a226c04cf18be1883fb790bc5a023dd17a752c609b1763",
+      "recording_sources": [],
+      "rms": 0.19857088,
+      "sha256": "693cce997ef3a15bd753a790accb76047515b6fcbe696f38b9e6c3c0461dc679",
       "variation": 3
     },
     {
       "cue_id": "combat.rifle_butt_swing",
-      "duration_seconds": 0.45,
+      "duration_seconds": 0.38,
       "file": "sfx/combat/rifle_butt_swing_04.wav",
       "layers": [
         {
-          "gain": 0.78,
+          "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
-            "foley_mix": 0.52,
-            "intensity": 0.75,
-            "style": "shadow"
-          },
-          "provider": "ninja",
-          "recording_sources": [
-            "creature_foley_generator/sources/artisticdude_cloth_heavy.wav"
-          ],
-          "seed": 2213494347010453835,
-          "source_cue": "katana_swing"
-        },
-        {
-          "gain": 0.52,
-          "offset_seconds": 0.012,
-          "options": {
-            "intensity": 0.72,
+            "foley_mix": 0.96,
+            "intensity": 0.78,
             "style": "noir"
           },
+          "procedural_sources": [
+            "generator:combat_generators/swing"
+          ],
           "provider": "cyber",
           "recording_sources": [],
-          "seed": 4989325306572672833,
+          "seed": 8151370215198900439,
           "source_cue": "melee_swing"
         }
       ],
       "loop": false,
       "peak": 0.74989421,
-      "recording_sources": [
-        "creature_foley_generator/sources/artisticdude_cloth_heavy.wav"
-      ],
-      "rms": 0.2057644,
-      "sha256": "64987c7eda4b05dfe3f9c126b0a428b06652a99b5014253a9e58d29cfbf926bc",
+      "recording_sources": [],
+      "rms": 0.19118239,
+      "sha256": "14340e056d0d691e6d4c773e73e0920d116e4902f4b5e0473a0a8ea76d3418fb",
       "variation": 4
     },
     {
       "cue_id": "combat.rifle_butt_swing",
-      "duration_seconds": 0.45,
+      "duration_seconds": 0.38,
       "file": "sfx/combat/rifle_butt_swing_05.wav",
       "layers": [
         {
-          "gain": 0.78,
+          "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
-            "foley_mix": 0.52,
-            "intensity": 0.75,
-            "style": "shadow"
-          },
-          "provider": "ninja",
-          "recording_sources": [
-            "creature_foley_generator/sources/artisticdude_cloth_heavy.wav"
-          ],
-          "seed": 7841899940388346359,
-          "source_cue": "katana_swing"
-        },
-        {
-          "gain": 0.52,
-          "offset_seconds": 0.012,
-          "options": {
-            "intensity": 0.72,
+            "foley_mix": 0.96,
+            "intensity": 0.78,
             "style": "noir"
           },
+          "procedural_sources": [
+            "generator:combat_generators/swing"
+          ],
           "provider": "cyber",
           "recording_sources": [],
-          "seed": 3269634503582598001,
+          "seed": 5749202726228440330,
           "source_cue": "melee_swing"
         }
       ],
       "loop": false,
       "peak": 0.74989421,
-      "recording_sources": [
-        "creature_foley_generator/sources/artisticdude_cloth_heavy.wav"
-      ],
-      "rms": 0.20859379,
-      "sha256": "06b935416731c1bc2470d0489cb9743075131016a775e271f881c96b8a348750",
+      "recording_sources": [],
+      "rms": 0.18752904,
+      "sha256": "a961665f651fe329b4db8304f28b55426719871b4c22f3306bbbc63b40ee9ddf",
       "variation": 5
     },
     {
       "cue_id": "combat.rifle_butt_hit_enemy",
-      "duration_seconds": 0.58,
+      "duration_seconds": 0.46,
       "file": "sfx/combat/rifle_butt_hit_enemy_01.wav",
       "layers": [
         {
-          "gain": 0.8,
+          "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
-            "foley_mix": 0.88,
-            "intensity": 0.76,
-            "style": "cinematic"
-          },
-          "provider": "ninja",
-          "recording_sources": [
-            "unarmed_foley_generator/sources/independent_nu_hit_20.wav",
-            "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_004.wav"
-          ],
-          "seed": 6226357839854290162,
-          "source_cue": "blade_hit"
-        },
-        {
-          "gain": 0.46,
-          "offset_seconds": 0.008,
-          "options": {
-            "intensity": 0.72,
+            "foley_mix": 0.96,
+            "intensity": 0.82,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
-          "recording_sources": [],
-          "seed": 4827727442748731022,
+          "recording_sources": [
+            "unarmed_foley_generator/sources/independent_nu_hit_34.wav"
+          ],
+          "seed": 2133284909962638895,
           "source_cue": "melee_hit"
         }
       ],
       "loop": false,
       "peak": 0.79432823,
       "recording_sources": [
-        "unarmed_foley_generator/sources/independent_nu_hit_20.wav",
-        "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_004.wav"
+        "unarmed_foley_generator/sources/independent_nu_hit_34.wav"
       ],
-      "rms": 0.14987758,
-      "sha256": "db7f09db83cb1ea01826dc3be6564749ea6d3db6c1bcc5b98fa47fe783dba19a",
+      "rms": 0.14475584,
+      "sha256": "c8c965bdbf04f2593f7252e32d7c20305185239bba7c9e48d98bb5f1412b3a29",
       "variation": 1
     },
     {
       "cue_id": "combat.rifle_butt_hit_enemy",
-      "duration_seconds": 0.58,
+      "duration_seconds": 0.46,
       "file": "sfx/combat/rifle_butt_hit_enemy_02.wav",
       "layers": [
         {
-          "gain": 0.8,
+          "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
-            "foley_mix": 0.88,
-            "intensity": 0.76,
-            "style": "cinematic"
-          },
-          "provider": "ninja",
-          "recording_sources": [
-            "unarmed_foley_generator/sources/independent_nu_hit_34.wav",
-            "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_002.wav"
-          ],
-          "seed": 1984432548201628696,
-          "source_cue": "blade_hit"
-        },
-        {
-          "gain": 0.46,
-          "offset_seconds": 0.008,
-          "options": {
-            "intensity": 0.72,
+            "foley_mix": 0.96,
+            "intensity": 0.82,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
-          "recording_sources": [],
-          "seed": 7595469195929135946,
+          "recording_sources": [
+            "unarmed_foley_generator/sources/independent_nu_hit_02.wav"
+          ],
+          "seed": 6991747465243271088,
           "source_cue": "melee_hit"
         }
       ],
       "loop": false,
       "peak": 0.79432823,
       "recording_sources": [
-        "unarmed_foley_generator/sources/independent_nu_hit_34.wav",
-        "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_002.wav"
+        "unarmed_foley_generator/sources/independent_nu_hit_02.wav"
       ],
-      "rms": 0.13400397,
-      "sha256": "947ddd31654bbbdd3dfb4a0ee5003febd9ff269db6a86435c6cba7aaf716bf63",
+      "rms": 0.15108074,
+      "sha256": "77a952c89d22db44d142ef99c0cda25f0c1e3ec1aacfe40d3b3708aadab38191",
       "variation": 2
     },
     {
       "cue_id": "combat.rifle_butt_hit_enemy",
-      "duration_seconds": 0.58,
+      "duration_seconds": 0.46,
       "file": "sfx/combat/rifle_butt_hit_enemy_03.wav",
       "layers": [
         {
-          "gain": 0.8,
+          "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
-            "foley_mix": 0.88,
-            "intensity": 0.76,
-            "style": "cinematic"
-          },
-          "provider": "ninja",
-          "recording_sources": [
-            "unarmed_foley_generator/sources/independent_nu_hit_20.wav",
-            "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_000.wav"
-          ],
-          "seed": 2954755318268466572,
-          "source_cue": "blade_hit"
-        },
-        {
-          "gain": 0.46,
-          "offset_seconds": 0.008,
-          "options": {
-            "intensity": 0.72,
+            "foley_mix": 0.96,
+            "intensity": 0.82,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
-          "recording_sources": [],
-          "seed": 6471452611409506516,
+          "recording_sources": [
+            "unarmed_foley_generator/sources/independent_nu_hit_02.wav"
+          ],
+          "seed": 7949235073121324942,
           "source_cue": "melee_hit"
         }
       ],
       "loop": false,
       "peak": 0.79432823,
       "recording_sources": [
-        "unarmed_foley_generator/sources/independent_nu_hit_20.wav",
-        "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_000.wav"
+        "unarmed_foley_generator/sources/independent_nu_hit_02.wav"
       ],
-      "rms": 0.16491285,
-      "sha256": "0d57c3acb133854585740169a18b11f1e7c1bcb58a29323f94a6564820e13e3f",
+      "rms": 0.15003751,
+      "sha256": "c087b09cde7bf52aa76866aece1c6712aae011f1caab09bf2350e0ec6ecfbe5a",
       "variation": 3
     },
     {
       "cue_id": "combat.rifle_butt_hit_enemy",
-      "duration_seconds": 0.58,
+      "duration_seconds": 0.46,
       "file": "sfx/combat/rifle_butt_hit_enemy_04.wav",
       "layers": [
         {
-          "gain": 0.8,
+          "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
-            "foley_mix": 0.88,
-            "intensity": 0.76,
-            "style": "cinematic"
-          },
-          "provider": "ninja",
-          "recording_sources": [
-            "unarmed_foley_generator/sources/independent_nu_hit_02.wav",
-            "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_001.wav"
-          ],
-          "seed": 7974154254160088799,
-          "source_cue": "blade_hit"
-        },
-        {
-          "gain": 0.46,
-          "offset_seconds": 0.008,
-          "options": {
-            "intensity": 0.72,
+            "foley_mix": 0.96,
+            "intensity": 0.82,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
-          "recording_sources": [],
-          "seed": 6711475830684615621,
+          "recording_sources": [
+            "unarmed_foley_generator/sources/independent_nu_hit_08.wav"
+          ],
+          "seed": 5320019142387073276,
           "source_cue": "melee_hit"
         }
       ],
       "loop": false,
       "peak": 0.79432823,
       "recording_sources": [
-        "unarmed_foley_generator/sources/independent_nu_hit_02.wav",
-        "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_001.wav"
+        "unarmed_foley_generator/sources/independent_nu_hit_08.wav"
       ],
-      "rms": 0.13528743,
-      "sha256": "1e144ac342e84bec5710d71e264dad255dff134b6282efb8d183cfcea82ca8a6",
+      "rms": 0.167329,
+      "sha256": "baf4a3dfb93d82c6903f7bcfad30310cb9913d2dad455671d918812faec16a19",
       "variation": 4
     },
     {
       "cue_id": "combat.rifle_butt_hit_enemy",
-      "duration_seconds": 0.58,
+      "duration_seconds": 0.46,
       "file": "sfx/combat/rifle_butt_hit_enemy_05.wav",
       "layers": [
         {
-          "gain": 0.8,
+          "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
-            "foley_mix": 0.88,
-            "intensity": 0.76,
-            "style": "cinematic"
-          },
-          "provider": "ninja",
-          "recording_sources": [
-            "unarmed_foley_generator/sources/independent_nu_hit_07.wav",
-            "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_004.wav"
-          ],
-          "seed": 6601413432304164066,
-          "source_cue": "blade_hit"
-        },
-        {
-          "gain": 0.46,
-          "offset_seconds": 0.008,
-          "options": {
-            "intensity": 0.72,
+            "foley_mix": 0.96,
+            "intensity": 0.82,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
-          "recording_sources": [],
-          "seed": 1454191664896563320,
+          "recording_sources": [
+            "unarmed_foley_generator/sources/independent_nu_hit_02.wav"
+          ],
+          "seed": 408296120607004438,
           "source_cue": "melee_hit"
         }
       ],
       "loop": false,
       "peak": 0.79432823,
       "recording_sources": [
-        "unarmed_foley_generator/sources/independent_nu_hit_07.wav",
-        "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_004.wav"
+        "unarmed_foley_generator/sources/independent_nu_hit_02.wav"
       ],
-      "rms": 0.19419226,
-      "sha256": "df8de72e504c7a08c27217f20c55bf2fff2c7b01708fb9ba51902f8dea766bde",
+      "rms": 0.15413062,
+      "sha256": "2b93aabc6e4bea6b9b2d8795bc8457ce6998c4e57a8273ffa6e133c8442d87a4",
       "variation": 5
     },
     {
@@ -2917,6 +2880,7 @@
             "intensity": 0.75,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_004.wav",
@@ -2949,6 +2913,7 @@
             "intensity": 0.75,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_002.wav",
@@ -2981,6 +2946,7 @@
             "intensity": 0.75,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_003.wav",
@@ -3013,6 +2979,7 @@
             "intensity": 0.75,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_002.wav"
@@ -3043,6 +3010,7 @@
             "intensity": 0.78,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "stone_noise_generator/sources/rubberduck_sfx2_stones_02.wav",
@@ -3075,6 +3043,7 @@
             "intensity": 0.78,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "stone_noise_generator/sources/rubberduck_sfx2_stones_01.wav",
@@ -3107,6 +3076,7 @@
             "intensity": 0.78,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "stone_noise_generator/sources/rubberduck_sfx2_stones_02.wav",
@@ -3139,6 +3109,7 @@
             "intensity": 0.78,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "stone_noise_generator/sources/rubberduck_sfx2_stones_01.wav",
@@ -3160,187 +3131,127 @@
     },
     {
       "cue_id": "combat.laser_launch",
-      "duration_seconds": 0.626009,
+      "duration_seconds": 0.48,
       "file": "sfx/combat/laser_launch_01.wav",
       "layers": [
         {
-          "gain": 0.92,
+          "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
-            "intensity": 0.9,
-            "style": "holy"
+            "intensity": 0.92
           },
-          "provider": "magic",
+          "procedural_sources": [],
+          "provider": "weapons",
           "recording_sources": [],
-          "seed": 862524233367696983,
-          "source_cue": "beam"
-        },
-        {
-          "gain": 0.52,
-          "offset_seconds": 0.006,
-          "options": {
-            "intensity": 0.86,
-            "style": "electric"
-          },
-          "provider": "cyber",
-          "recording_sources": [],
-          "seed": 6676036272433180636,
-          "source_cue": "program_attack"
+          "seed": 3187164272279722564,
+          "source_cue": "laser"
         }
       ],
       "loop": false,
       "peak": 0.84139514,
       "recording_sources": [],
-      "rms": 0.34068034,
-      "sha256": "05a0ddf484f5a602bc08126d26e43a3582236d844974b9996309081df7efef9d",
+      "rms": 0.31149142,
+      "sha256": "366565369174d536fde42def11913f4214365d738dab08de7dcd1a3199594e99",
       "variation": 1
     },
     {
       "cue_id": "combat.laser_launch",
-      "duration_seconds": 0.626009,
+      "duration_seconds": 0.48,
       "file": "sfx/combat/laser_launch_02.wav",
       "layers": [
         {
-          "gain": 0.92,
+          "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
-            "intensity": 0.9,
-            "style": "holy"
+            "intensity": 0.92
           },
-          "provider": "magic",
+          "procedural_sources": [],
+          "provider": "weapons",
           "recording_sources": [],
-          "seed": 7473451987857957856,
-          "source_cue": "beam"
-        },
-        {
-          "gain": 0.52,
-          "offset_seconds": 0.006,
-          "options": {
-            "intensity": 0.86,
-            "style": "electric"
-          },
-          "provider": "cyber",
-          "recording_sources": [],
-          "seed": 4538633230864453427,
-          "source_cue": "program_attack"
+          "seed": 6734863660675177862,
+          "source_cue": "laser"
         }
       ],
       "loop": false,
       "peak": 0.84139514,
       "recording_sources": [],
-      "rms": 0.3415668,
-      "sha256": "cc921305f5e60cf6d38b69f3f853b27b49d2adc8573ff85389dc9355f1683a72",
+      "rms": 0.31166279,
+      "sha256": "80675c7ad40a554444c299caef7e4519e7af0260c6c7dcaf1f8ce12b6d1c17c2",
       "variation": 2
     },
     {
       "cue_id": "combat.laser_launch",
-      "duration_seconds": 0.626009,
+      "duration_seconds": 0.48,
       "file": "sfx/combat/laser_launch_03.wav",
       "layers": [
         {
-          "gain": 0.92,
+          "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
-            "intensity": 0.9,
-            "style": "holy"
+            "intensity": 0.92
           },
-          "provider": "magic",
+          "procedural_sources": [],
+          "provider": "weapons",
           "recording_sources": [],
-          "seed": 6088981649407031098,
-          "source_cue": "beam"
-        },
-        {
-          "gain": 0.52,
-          "offset_seconds": 0.006,
-          "options": {
-            "intensity": 0.86,
-            "style": "electric"
-          },
-          "provider": "cyber",
-          "recording_sources": [],
-          "seed": 5907456839228594529,
-          "source_cue": "program_attack"
+          "seed": 7023690308267794944,
+          "source_cue": "laser"
         }
       ],
       "loop": false,
       "peak": 0.84139514,
       "recording_sources": [],
-      "rms": 0.3382822,
-      "sha256": "a5d8d504f40edcbd24354ba1cd1c0bb9aff5a52c6dbfb96c1411368493c10fcf",
+      "rms": 0.3118477,
+      "sha256": "b7272b7102ece53f118dee1de01460adaacf40ced45ac0daf1608cd4fa14ac36",
       "variation": 3
     },
     {
       "cue_id": "combat.laser_launch",
-      "duration_seconds": 0.626009,
+      "duration_seconds": 0.48,
       "file": "sfx/combat/laser_launch_04.wav",
       "layers": [
         {
-          "gain": 0.92,
+          "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
-            "intensity": 0.9,
-            "style": "holy"
+            "intensity": 0.92
           },
-          "provider": "magic",
+          "procedural_sources": [],
+          "provider": "weapons",
           "recording_sources": [],
-          "seed": 7774648069230952124,
-          "source_cue": "beam"
-        },
-        {
-          "gain": 0.52,
-          "offset_seconds": 0.006,
-          "options": {
-            "intensity": 0.86,
-            "style": "electric"
-          },
-          "provider": "cyber",
-          "recording_sources": [],
-          "seed": 6314137604453513229,
-          "source_cue": "program_attack"
+          "seed": 4362157345096797702,
+          "source_cue": "laser"
         }
       ],
       "loop": false,
       "peak": 0.84139514,
       "recording_sources": [],
-      "rms": 0.33987926,
-      "sha256": "bd07a540ab53eb4b0c6b2e5e4efd461c26d74bc720ef0f6c131908e870f6b355",
+      "rms": 0.31173264,
+      "sha256": "18a12e5888d6c430a39d907c0b65a4652f596e0c4eda22540424bbbd7bba4986",
       "variation": 4
     },
     {
       "cue_id": "combat.laser_launch",
-      "duration_seconds": 0.626009,
+      "duration_seconds": 0.48,
       "file": "sfx/combat/laser_launch_05.wav",
       "layers": [
         {
-          "gain": 0.92,
+          "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
-            "intensity": 0.9,
-            "style": "holy"
+            "intensity": 0.92
           },
-          "provider": "magic",
+          "procedural_sources": [],
+          "provider": "weapons",
           "recording_sources": [],
-          "seed": 6384299469702289351,
-          "source_cue": "beam"
-        },
-        {
-          "gain": 0.52,
-          "offset_seconds": 0.006,
-          "options": {
-            "intensity": 0.86,
-            "style": "electric"
-          },
-          "provider": "cyber",
-          "recording_sources": [],
-          "seed": 5139108585115130176,
-          "source_cue": "program_attack"
+          "seed": 1442157086377133429,
+          "source_cue": "laser"
         }
       ],
       "loop": false,
       "peak": 0.84139514,
       "recording_sources": [],
-      "rms": 0.34241194,
-      "sha256": "258b9756ceb15b9b9a95f100a56e25d0836456c794b870dab5a97141881cebff",
+      "rms": 0.31117115,
+      "sha256": "2993672dd0e6dd6cb671c90921697f012794972954a16f76cbb15534d781c3b0",
       "variation": 5
     },
     {
@@ -3355,6 +3266,7 @@
             "intensity": 0.84,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 3360664919621623274,
@@ -3368,6 +3280,7 @@
             "intensity": 0.6,
             "style": "arcade"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "unarmed_foley_generator/sources/independent_nu_hit_20.wav",
@@ -3399,6 +3312,7 @@
             "intensity": 0.84,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 5455293794185853613,
@@ -3412,6 +3326,7 @@
             "intensity": 0.6,
             "style": "arcade"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "unarmed_foley_generator/sources/independent_nu_hit_34.wav",
@@ -3443,6 +3358,7 @@
             "intensity": 0.84,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 7199954756247168964,
@@ -3456,6 +3372,7 @@
             "intensity": 0.6,
             "style": "arcade"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "unarmed_foley_generator/sources/independent_nu_hit_07.wav",
@@ -3487,6 +3404,7 @@
             "intensity": 0.84,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 7821420009027542757,
@@ -3500,6 +3418,7 @@
             "intensity": 0.6,
             "style": "arcade"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "unarmed_foley_generator/sources/independent_nu_hit_20.wav",
@@ -3531,6 +3450,7 @@
             "intensity": 0.84,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 6678241416214265379,
@@ -3544,6 +3464,7 @@
             "intensity": 0.6,
             "style": "arcade"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "unarmed_foley_generator/sources/independent_nu_hit_29.wav",
@@ -3576,6 +3497,7 @@
             "intensity": 0.72,
             "style": "arcade"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_000.wav"
@@ -3590,6 +3512,7 @@
             "intensity": 0.7,
             "style": "holy"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 2453726001938449576,
@@ -3618,6 +3541,7 @@
             "intensity": 0.72,
             "style": "arcade"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_000.wav",
@@ -3633,6 +3557,7 @@
             "intensity": 0.7,
             "style": "holy"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 877530742925563350,
@@ -3662,6 +3587,7 @@
             "intensity": 0.72,
             "style": "arcade"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_002.wav",
@@ -3677,6 +3603,7 @@
             "intensity": 0.7,
             "style": "holy"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 7668894908642405598,
@@ -3706,6 +3633,7 @@
             "intensity": 0.72,
             "style": "arcade"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_004.wav",
@@ -3721,6 +3649,7 @@
             "intensity": 0.7,
             "style": "holy"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 5007581823298083372,
@@ -3750,6 +3679,7 @@
             "intensity": 0.75,
             "style": "arcade"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "stone_noise_generator/sources/rubberduck_sfx2_stones_01.wav",
@@ -3765,6 +3695,7 @@
             "intensity": 0.68,
             "style": "arcane"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 4235895088815517801,
@@ -3794,6 +3725,7 @@
             "intensity": 0.75,
             "style": "arcade"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "stone_noise_generator/sources/rubberduck_sfx2_stones_03.wav",
@@ -3809,6 +3741,7 @@
             "intensity": 0.68,
             "style": "arcane"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 8296985796260906078,
@@ -3838,6 +3771,7 @@
             "intensity": 0.75,
             "style": "arcade"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "stone_noise_generator/sources/rubberduck_sfx2_stones_02.wav",
@@ -3853,6 +3787,7 @@
             "intensity": 0.68,
             "style": "arcane"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 479567473796504808,
@@ -3882,6 +3817,7 @@
             "intensity": 0.75,
             "style": "arcade"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "stone_noise_generator/sources/rubberduck_sfx2_stones_03.wav",
@@ -3897,6 +3833,7 @@
             "intensity": 0.68,
             "style": "arcane"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 3869566740646298653,
@@ -3925,6 +3862,7 @@
             "intensity": 0.78,
             "style": "arcane"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 2325025103163325282,
@@ -3937,6 +3875,7 @@
             "intensity": 0.66,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 4196221404919018973,
@@ -3962,6 +3901,7 @@
             "intensity": 0.78,
             "style": "arcane"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 2558919856133032411,
@@ -3974,6 +3914,7 @@
             "intensity": 0.66,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 795736416997918096,
@@ -3999,6 +3940,7 @@
             "intensity": 0.78,
             "style": "arcane"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 2470621031057862378,
@@ -4011,6 +3953,7 @@
             "intensity": 0.66,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 630212549655581246,
@@ -4036,6 +3979,7 @@
             "intensity": 0.72,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 7131381403609930000,
@@ -4061,6 +4005,7 @@
             "intensity": 0.72,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 7739783149066441708,
@@ -4086,6 +4031,7 @@
             "intensity": 0.72,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 8478746218379026340,
@@ -4111,6 +4057,7 @@
             "intensity": 0.78,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 2349993521500602364,
@@ -4136,6 +4083,7 @@
             "intensity": 0.78,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 6852320887090144681,
@@ -4161,6 +4109,7 @@
             "intensity": 0.78,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 4770674781523461401,
@@ -4186,6 +4135,7 @@
             "intensity": 0.78,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 4175877115379412487,
@@ -4208,20 +4158,26 @@
           "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
+            "foley_mix": 0.96,
             "intensity": 0.82,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
-          "recording_sources": [],
+          "recording_sources": [
+            "unarmed_foley_generator/sources/independent_nu_hit_07.wav"
+          ],
           "seed": 6559705547470848693,
           "source_cue": "player_hurt"
         }
       ],
       "loop": false,
       "peak": 0.74989421,
-      "recording_sources": [],
-      "rms": 0.15461395,
-      "sha256": "d5960a2069dd36a15d2ddc77faf608aa579a294df4c3abd54b5efff0785cabb5",
+      "recording_sources": [
+        "unarmed_foley_generator/sources/independent_nu_hit_07.wav"
+      ],
+      "rms": 0.19499563,
+      "sha256": "5fc1f00392d1b7565010dbe16b6f32bfdcfe5fd39cbd72ff304de78b9c44b6a0",
       "variation": 1
     },
     {
@@ -4233,20 +4189,26 @@
           "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
+            "foley_mix": 0.96,
             "intensity": 0.82,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
-          "recording_sources": [],
+          "recording_sources": [
+            "unarmed_foley_generator/sources/independent_nu_hit_34.wav"
+          ],
           "seed": 9048212947679206994,
           "source_cue": "player_hurt"
         }
       ],
       "loop": false,
       "peak": 0.74989421,
-      "recording_sources": [],
-      "rms": 0.15572855,
-      "sha256": "9ad0ddf7616d490d5723ebb82ea3a9916a243c02b084d2f669faabfecdbd2dfa",
+      "recording_sources": [
+        "unarmed_foley_generator/sources/independent_nu_hit_34.wav"
+      ],
+      "rms": 0.1201204,
+      "sha256": "497cd4c292ba041435cc88f025c62446966fd1709859680f6c32a2f1315a32cb",
       "variation": 2
     },
     {
@@ -4258,20 +4220,26 @@
           "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
+            "foley_mix": 0.96,
             "intensity": 0.82,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
-          "recording_sources": [],
+          "recording_sources": [
+            "unarmed_foley_generator/sources/independent_nu_hit_08.wav"
+          ],
           "seed": 8725910387035079407,
           "source_cue": "player_hurt"
         }
       ],
       "loop": false,
       "peak": 0.74989421,
-      "recording_sources": [],
-      "rms": 0.16952195,
-      "sha256": "4a321473de920a0e72a9c4cd80ac62029abbb2b0780472d4e92f3d0bfe6632a2",
+      "recording_sources": [
+        "unarmed_foley_generator/sources/independent_nu_hit_08.wav"
+      ],
+      "rms": 0.13146687,
+      "sha256": "1b61b099bc1d18d9ea69ed7f00cf99951f6e4f0ee1cffff8bc9ff40ccbefc3c6",
       "variation": 3
     },
     {
@@ -4283,20 +4251,26 @@
           "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
+            "foley_mix": 0.96,
             "intensity": 0.82,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
-          "recording_sources": [],
+          "recording_sources": [
+            "unarmed_foley_generator/sources/independent_nu_hit_29.wav"
+          ],
           "seed": 7495363279624907526,
           "source_cue": "player_hurt"
         }
       ],
       "loop": false,
       "peak": 0.74989421,
-      "recording_sources": [],
-      "rms": 0.16582237,
-      "sha256": "03297b9a46566dc36eb7a9577a83734de85faee47e20ce9fb68b970cc5382dba",
+      "recording_sources": [
+        "unarmed_foley_generator/sources/independent_nu_hit_29.wav"
+      ],
+      "rms": 0.10925245,
+      "sha256": "4d9d5b8bcd4504b54257fb7a868b599295f3e0ecee26c67297b3306101352266",
       "variation": 4
     },
     {
@@ -4308,20 +4282,26 @@
           "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
+            "foley_mix": 0.96,
             "intensity": 0.82,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
-          "recording_sources": [],
+          "recording_sources": [
+            "unarmed_foley_generator/sources/independent_nu_hit_29.wav"
+          ],
           "seed": 8876281758242496458,
           "source_cue": "player_hurt"
         }
       ],
       "loop": false,
       "peak": 0.74989421,
-      "recording_sources": [],
-      "rms": 0.16402812,
-      "sha256": "97d5d3623610ea850dda2ab8e4f62151cf03f3a14b663faec2c7d2053bd6dc8f",
+      "recording_sources": [
+        "unarmed_foley_generator/sources/independent_nu_hit_29.wav"
+      ],
+      "rms": 0.10336934,
+      "sha256": "dcc2106a301e25dcecb68e83e467e07615b288d14a68182200a71a4354652e9f",
       "variation": 5
     },
     {
@@ -4333,11 +4313,17 @@
           "gain": 0.66,
           "offset_seconds": 0.0,
           "options": {
+            "foley_mix": 0.94,
             "intensity": 0.75,
             "style": "lofi"
           },
+          "procedural_sources": [
+            "generator:combat_generators/body_fall"
+          ],
           "provider": "quirky",
-          "recording_sources": [],
+          "recording_sources": [
+            "unarmed_foley_generator/sources/independent_nu_hit_29.wav"
+          ],
           "seed": 7389613427412681920,
           "source_cue": "party_down"
         },
@@ -4348,6 +4334,7 @@
             "intensity": 0.62,
             "style": "nature"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 3706299481262141078,
@@ -4356,9 +4343,11 @@
       ],
       "loop": false,
       "peak": 0.66834392,
-      "recording_sources": [],
-      "rms": 0.17618903,
-      "sha256": "793e70438107367e0ea5cd9dd977445e25efda59bc3b9460460f5d7d89e3f395",
+      "recording_sources": [
+        "unarmed_foley_generator/sources/independent_nu_hit_29.wav"
+      ],
+      "rms": 0.14141648,
+      "sha256": "8a9c2d540e81c94a538788beaf369e240cd86c8b673ab65347149e9a76a61f28",
       "variation": 1
     },
     {
@@ -4374,6 +4363,7 @@
             "intensity": 0.72,
             "style": "arcade"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_003.wav"
@@ -4404,6 +4394,7 @@
             "intensity": 0.72,
             "style": "arcade"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_000.wav"
@@ -4434,6 +4425,7 @@
             "intensity": 0.72,
             "style": "arcade"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_004.wav"
@@ -4453,247 +4445,281 @@
     },
     {
       "cue_id": "combat.enemy_attack",
-      "duration_seconds": 0.42,
+      "duration_seconds": 0.6,
       "file": "sfx/combat/enemy_attack_01.wav",
       "layers": [
         {
           "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
-            "foley_mix": 0.35,
-            "intensity": 0.72,
-            "style": "arcade"
+            "foley_mix": 0.96,
+            "intensity": 0.78,
+            "theme": "dark"
           },
-          "provider": "ninja",
+          "procedural_sources": [],
+          "provider": "rpg",
           "recording_sources": [
-            "creature_foley_generator/sources/artisticdude_chainmail.wav"
+            "creature_foley_generator/sources/rubberduck_creature_attack_02.wav"
           ],
-          "seed": 3074585811412725868,
-          "source_cue": "kunai_throw"
+          "seed": 7686166713192896999,
+          "source_cue": "enemy_attack"
         }
       ],
       "loop": false,
       "peak": 0.56234133,
       "recording_sources": [
-        "creature_foley_generator/sources/artisticdude_chainmail.wav"
+        "creature_foley_generator/sources/rubberduck_creature_attack_02.wav"
       ],
-      "rms": 0.15585286,
-      "sha256": "883ffc4f7578ef02d81aa0dd0fc2643d09740c36b460fc81ed84a6e87451d192",
+      "rms": 0.07879747,
+      "sha256": "150556b3c6dbbc776bc7852e121df57260a0feecddf9ae54a3685fad088a089d",
       "variation": 1
     },
     {
       "cue_id": "combat.enemy_attack",
-      "duration_seconds": 0.42,
+      "duration_seconds": 0.6,
       "file": "sfx/combat/enemy_attack_02.wav",
       "layers": [
         {
           "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
-            "foley_mix": 0.35,
-            "intensity": 0.72,
-            "style": "arcade"
+            "foley_mix": 0.96,
+            "intensity": 0.78,
+            "theme": "dark"
           },
-          "provider": "ninja",
+          "procedural_sources": [],
+          "provider": "rpg",
           "recording_sources": [
-            "creature_foley_generator/sources/artisticdude_armor_light.wav"
+            "creature_foley_generator/sources/rubberduck_creature_attack_02.wav"
           ],
-          "seed": 222115325486140139,
-          "source_cue": "kunai_throw"
+          "seed": 7847228798765335652,
+          "source_cue": "enemy_attack"
         }
       ],
       "loop": false,
       "peak": 0.56234133,
       "recording_sources": [
-        "creature_foley_generator/sources/artisticdude_armor_light.wav"
+        "creature_foley_generator/sources/rubberduck_creature_attack_02.wav"
       ],
-      "rms": 0.15474639,
-      "sha256": "b6e39c91edbfbeea39ae01e3a1764473ca459f87c08b95dc067c89d76ba259ca",
+      "rms": 0.08014435,
+      "sha256": "6bdd385c373ca660df1465d370283dcce53e327f4e17f8334f56be7759a2c313",
       "variation": 2
     },
     {
       "cue_id": "combat.enemy_attack",
-      "duration_seconds": 0.42,
+      "duration_seconds": 0.6,
       "file": "sfx/combat/enemy_attack_03.wav",
       "layers": [
         {
           "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
-            "foley_mix": 0.35,
-            "intensity": 0.72,
-            "style": "arcade"
+            "foley_mix": 0.96,
+            "intensity": 0.78,
+            "theme": "dark"
           },
-          "provider": "ninja",
+          "procedural_sources": [],
+          "provider": "rpg",
           "recording_sources": [
-            "creature_foley_generator/sources/artisticdude_chainmail.wav"
+            "creature_foley_generator/sources/rubberduck_creature_attack_03.wav"
           ],
-          "seed": 3383677067076164696,
-          "source_cue": "kunai_throw"
+          "seed": 8182181343729344391,
+          "source_cue": "enemy_attack"
         }
       ],
       "loop": false,
       "peak": 0.56234133,
       "recording_sources": [
-        "creature_foley_generator/sources/artisticdude_chainmail.wav"
+        "creature_foley_generator/sources/rubberduck_creature_attack_03.wav"
       ],
-      "rms": 0.15889434,
-      "sha256": "e7a19d9081e408459eeb50e565c7a32e3f1c352cb121dbbd751300788610f7c7",
+      "rms": 0.05421991,
+      "sha256": "cd49f1d7894f1ad4a3ffca9ea8a0c19908e5ac512836856a4db0f9d9a8e549da",
       "variation": 3
     },
     {
       "cue_id": "combat.enemy_attack",
-      "duration_seconds": 0.42,
+      "duration_seconds": 0.6,
       "file": "sfx/combat/enemy_attack_04.wav",
       "layers": [
         {
           "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
-            "foley_mix": 0.35,
-            "intensity": 0.72,
-            "style": "arcade"
+            "foley_mix": 0.96,
+            "intensity": 0.78,
+            "theme": "dark"
           },
-          "provider": "ninja",
+          "procedural_sources": [],
+          "provider": "rpg",
           "recording_sources": [
-            "creature_foley_generator/sources/artisticdude_chainmail.wav"
+            "creature_foley_generator/sources/rubberduck_creature_attack_03.wav"
           ],
-          "seed": 7927139931744407235,
-          "source_cue": "kunai_throw"
+          "seed": 317752022993069900,
+          "source_cue": "enemy_attack"
         }
       ],
       "loop": false,
       "peak": 0.56234133,
       "recording_sources": [
-        "creature_foley_generator/sources/artisticdude_chainmail.wav"
+        "creature_foley_generator/sources/rubberduck_creature_attack_03.wav"
       ],
-      "rms": 0.15361591,
-      "sha256": "5b74bbf66164c8f397c97277a754110b51082d38d72a882049690ee1e1f79c7e",
+      "rms": 0.05582956,
+      "sha256": "bf05cc30c1c0a45fb3de8d8ec3d15eb6da3adb36b4d636daa2dabb1fe826b806",
       "variation": 4
     },
     {
       "cue_id": "combat.enemy_hit",
-      "duration_seconds": 0.38,
+      "duration_seconds": 0.4,
       "file": "sfx/combat/enemy_hit_01.wav",
       "layers": [
         {
           "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
-            "intensity": 0.75,
-            "style": "lofi"
+            "foley_mix": 0.96,
+            "intensity": 0.78,
+            "theme": "dark"
           },
-          "provider": "quirky",
-          "recording_sources": [],
-          "seed": 991444974744367777,
-          "source_cue": "enemy_hit"
+          "procedural_sources": [],
+          "provider": "rpg",
+          "recording_sources": [
+            "unarmed_foley_generator/sources/independent_nu_hit_02.wav"
+          ],
+          "seed": 8019001477214909546,
+          "source_cue": "attack_hit"
         }
       ],
       "loop": false,
       "peak": 0.63095734,
-      "recording_sources": [],
-      "rms": 0.15425462,
-      "sha256": "bd85676cace6d4dddd889dd5dca91a5466bdcf391debfe616c5f6394bce0f16d",
+      "recording_sources": [
+        "unarmed_foley_generator/sources/independent_nu_hit_02.wav"
+      ],
+      "rms": 0.10331937,
+      "sha256": "109e9d7679c239c86e5c691593bd7a7c2a9484a06e86162879c1dfd6b09599ee",
       "variation": 1
     },
     {
       "cue_id": "combat.enemy_hit",
-      "duration_seconds": 0.38,
+      "duration_seconds": 0.4,
       "file": "sfx/combat/enemy_hit_02.wav",
       "layers": [
         {
           "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
-            "intensity": 0.75,
-            "style": "lofi"
+            "foley_mix": 0.96,
+            "intensity": 0.78,
+            "theme": "dark"
           },
-          "provider": "quirky",
-          "recording_sources": [],
-          "seed": 1887415686659687009,
-          "source_cue": "enemy_hit"
+          "procedural_sources": [],
+          "provider": "rpg",
+          "recording_sources": [
+            "unarmed_foley_generator/sources/independent_nu_hit_29.wav"
+          ],
+          "seed": 6074191064593766741,
+          "source_cue": "attack_hit"
         }
       ],
       "loop": false,
       "peak": 0.63095734,
-      "recording_sources": [],
-      "rms": 0.15847038,
-      "sha256": "5ed8a65d152fd361c54e0294f499aa5cd5fc8b13fcece6e9c4425afacc870d4a",
+      "recording_sources": [
+        "unarmed_foley_generator/sources/independent_nu_hit_29.wav"
+      ],
+      "rms": 0.08827398,
+      "sha256": "9ffd0c70abb873ab159e8d638bb43c9b8de79c1fd436fc6aea81b5137fd2b226",
       "variation": 2
     },
     {
       "cue_id": "combat.enemy_hit",
-      "duration_seconds": 0.38,
+      "duration_seconds": 0.4,
       "file": "sfx/combat/enemy_hit_03.wav",
       "layers": [
         {
           "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
-            "intensity": 0.75,
-            "style": "lofi"
+            "foley_mix": 0.96,
+            "intensity": 0.78,
+            "theme": "dark"
           },
-          "provider": "quirky",
-          "recording_sources": [],
-          "seed": 4912600883478725911,
-          "source_cue": "enemy_hit"
+          "procedural_sources": [],
+          "provider": "rpg",
+          "recording_sources": [
+            "unarmed_foley_generator/sources/independent_nu_hit_02.wav"
+          ],
+          "seed": 3131373316548803062,
+          "source_cue": "attack_hit"
         }
       ],
       "loop": false,
       "peak": 0.63095734,
-      "recording_sources": [],
-      "rms": 0.15068848,
-      "sha256": "11693bc6a552f70f6d03c44e26c8359d4a2005401e180ad108d3c3a340f5cba5",
+      "recording_sources": [
+        "unarmed_foley_generator/sources/independent_nu_hit_02.wav"
+      ],
+      "rms": 0.10433104,
+      "sha256": "7e45bc5a52e22dd55d476b2bdc7fef3cb72332cd4acfb45f82cc5f1a0eb82376",
       "variation": 3
     },
     {
       "cue_id": "combat.enemy_hit",
-      "duration_seconds": 0.38,
+      "duration_seconds": 0.4,
       "file": "sfx/combat/enemy_hit_04.wav",
       "layers": [
         {
           "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
-            "intensity": 0.75,
-            "style": "lofi"
+            "foley_mix": 0.96,
+            "intensity": 0.78,
+            "theme": "dark"
           },
-          "provider": "quirky",
-          "recording_sources": [],
-          "seed": 1749831824161398157,
-          "source_cue": "enemy_hit"
+          "procedural_sources": [],
+          "provider": "rpg",
+          "recording_sources": [
+            "unarmed_foley_generator/sources/independent_nu_hit_02.wav"
+          ],
+          "seed": 8095649488480373665,
+          "source_cue": "attack_hit"
         }
       ],
       "loop": false,
       "peak": 0.63095734,
-      "recording_sources": [],
-      "rms": 0.15455937,
-      "sha256": "2835ec1af04607d05a407c882a67b9fee3b2083cb546ff38952d045a9cd3c784",
+      "recording_sources": [
+        "unarmed_foley_generator/sources/independent_nu_hit_02.wav"
+      ],
+      "rms": 0.10501747,
+      "sha256": "1efc5d7481a2fdbf1c941df7645488559d4d95099c7a727f493c40ceca12d089",
       "variation": 4
     },
     {
       "cue_id": "combat.enemy_hit",
-      "duration_seconds": 0.38,
+      "duration_seconds": 0.4,
       "file": "sfx/combat/enemy_hit_05.wav",
       "layers": [
         {
           "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
-            "intensity": 0.75,
-            "style": "lofi"
+            "foley_mix": 0.96,
+            "intensity": 0.78,
+            "theme": "dark"
           },
-          "provider": "quirky",
-          "recording_sources": [],
-          "seed": 1922660482272293847,
-          "source_cue": "enemy_hit"
+          "procedural_sources": [],
+          "provider": "rpg",
+          "recording_sources": [
+            "unarmed_foley_generator/sources/independent_nu_hit_34.wav"
+          ],
+          "seed": 8828177987173495944,
+          "source_cue": "attack_hit"
         }
       ],
       "loop": false,
       "peak": 0.63095734,
-      "recording_sources": [],
-      "rms": 0.1644768,
-      "sha256": "1afc94d6c7422ce59a45e81bae50048e2ba28fb9c5193674c79194cb2969e80d",
+      "recording_sources": [
+        "unarmed_foley_generator/sources/independent_nu_hit_34.wav"
+      ],
+      "rms": 0.10207821,
+      "sha256": "fd6dc7fc71cb4551d07fd28bab267054b5dd457e60c68beaf56761abb520fd1e",
       "variation": 5
     },
     {
@@ -4705,11 +4731,15 @@
           "gain": 0.76,
           "offset_seconds": 0.0,
           "options": {
+            "foley_mix": 0.96,
             "intensity": 0.76,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
-          "recording_sources": [],
+          "recording_sources": [
+            "creature_foley_generator/sources/rubberduck_creature_die_03.wav"
+          ],
           "seed": 2638040679264850471,
           "source_cue": "enemy_defeat"
         },
@@ -4720,6 +4750,7 @@
             "intensity": 0.58,
             "style": "shadow"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 7827590928417707420,
@@ -4728,9 +4759,11 @@
       ],
       "loop": false,
       "peak": 0.70794578,
-      "recording_sources": [],
-      "rms": 0.24381545,
-      "sha256": "f6ef4e01b74db5bc8473b1e3ff1d536f41714ac5e27aa3dd92d17f309b1aaf7c",
+      "recording_sources": [
+        "creature_foley_generator/sources/rubberduck_creature_die_03.wav"
+      ],
+      "rms": 0.1476421,
+      "sha256": "501d37faf30064163c32ab1a8052ebc00cf1b8761c58a4bea788ddd771d31435",
       "variation": 1
     },
     {
@@ -4742,11 +4775,15 @@
           "gain": 0.76,
           "offset_seconds": 0.0,
           "options": {
+            "foley_mix": 0.96,
             "intensity": 0.76,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
-          "recording_sources": [],
+          "recording_sources": [
+            "creature_foley_generator/sources/rubberduck_creature_die_02.wav"
+          ],
           "seed": 331059376879016267,
           "source_cue": "enemy_defeat"
         },
@@ -4757,6 +4794,7 @@
             "intensity": 0.58,
             "style": "shadow"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 7246113461735814036,
@@ -4765,9 +4803,11 @@
       ],
       "loop": false,
       "peak": 0.70794578,
-      "recording_sources": [],
-      "rms": 0.25019144,
-      "sha256": "701a841f1ee97ae8f719f9c23557f99808220b4f7627408db251d8abad4ae3a3",
+      "recording_sources": [
+        "creature_foley_generator/sources/rubberduck_creature_die_02.wav"
+      ],
+      "rms": 0.14696922,
+      "sha256": "95356f7a338ea6a20ca69081d13c0c6d128254b2df3f95017dbaa0ef2b56a49e",
       "variation": 2
     },
     {
@@ -4779,11 +4819,15 @@
           "gain": 0.76,
           "offset_seconds": 0.0,
           "options": {
+            "foley_mix": 0.96,
             "intensity": 0.76,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
-          "recording_sources": [],
+          "recording_sources": [
+            "creature_foley_generator/sources/rubberduck_creature_die_02.wav"
+          ],
           "seed": 4702686223035510309,
           "source_cue": "enemy_defeat"
         },
@@ -4794,6 +4838,7 @@
             "intensity": 0.58,
             "style": "shadow"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 4251482035196827213,
@@ -4802,9 +4847,11 @@
       ],
       "loop": false,
       "peak": 0.70794578,
-      "recording_sources": [],
-      "rms": 0.2507732,
-      "sha256": "9144c649bb7264591a9d0a9aa030ad38a44984566f868f4057e388b77f78f5cd",
+      "recording_sources": [
+        "creature_foley_generator/sources/rubberduck_creature_die_02.wav"
+      ],
+      "rms": 0.13784507,
+      "sha256": "346c4af1ee94e7c35bd4a21b6918546d965dc8ceea72b9a33dc2447c9307101c",
       "variation": 3
     },
     {
@@ -4816,11 +4863,15 @@
           "gain": 0.76,
           "offset_seconds": 0.0,
           "options": {
+            "foley_mix": 0.96,
             "intensity": 0.76,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
-          "recording_sources": [],
+          "recording_sources": [
+            "creature_foley_generator/sources/rubberduck_creature_die_02.wav"
+          ],
           "seed": 6722100565475336017,
           "source_cue": "enemy_defeat"
         },
@@ -4831,6 +4882,7 @@
             "intensity": 0.58,
             "style": "shadow"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 5117058516108350403,
@@ -4839,9 +4891,11 @@
       ],
       "loop": false,
       "peak": 0.70794578,
-      "recording_sources": [],
-      "rms": 0.25287522,
-      "sha256": "b4757bbd6d628e092560e0f98e0cb943dc32f82e582ce877d159e0d4cde61a54",
+      "recording_sources": [
+        "creature_foley_generator/sources/rubberduck_creature_die_02.wav"
+      ],
+      "rms": 0.14101459,
+      "sha256": "719adc7ace3426e442d0abbdf36a276975405fc605825813950e2d4c22e77df7",
       "variation": 4
     },
     {
@@ -4853,11 +4907,15 @@
           "gain": 0.76,
           "offset_seconds": 0.0,
           "options": {
+            "foley_mix": 0.96,
             "intensity": 0.76,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
-          "recording_sources": [],
+          "recording_sources": [
+            "creature_foley_generator/sources/rubberduck_creature_die_04.wav"
+          ],
           "seed": 7606569514047936850,
           "source_cue": "enemy_defeat"
         },
@@ -4868,6 +4926,7 @@
             "intensity": 0.58,
             "style": "shadow"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 5535546189917519991,
@@ -4876,9 +4935,11 @@
       ],
       "loop": false,
       "peak": 0.70794578,
-      "recording_sources": [],
-      "rms": 0.25573844,
-      "sha256": "a20506f2cf51ab76465566969b241dcbdcaf7a0466c20e70c92bcdddf3975fe8",
+      "recording_sources": [
+        "creature_foley_generator/sources/rubberduck_creature_die_04.wav"
+      ],
+      "rms": 0.14858036,
+      "sha256": "7bf13017b5d1495c833b21d66ee13b61ba005b7816f42aadbbe9ff0f8e081ddb",
       "variation": 5
     },
     {
@@ -4893,6 +4954,7 @@
             "intensity": 0.82,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 6124429502873783206,
@@ -4905,6 +4967,7 @@
             "intensity": 0.78,
             "style": "arcane"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 5560635653331371569,
@@ -4930,6 +4993,7 @@
             "intensity": 0.82,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 6435657045554781906,
@@ -4942,6 +5006,7 @@
             "intensity": 0.78,
             "style": "arcane"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 2981091766877050238,
@@ -4967,6 +5032,7 @@
             "intensity": 0.82,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 4218093650390236094,
@@ -4979,6 +5045,7 @@
             "intensity": 0.78,
             "style": "arcane"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 8831412520194720008,
@@ -5004,6 +5071,7 @@
             "intensity": 0.82,
             "theme": "dark"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 5844639875628717653,
@@ -5029,6 +5097,7 @@
             "intensity": 0.82,
             "theme": "dark"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 1448263291653108289,
@@ -5054,6 +5123,7 @@
             "intensity": 0.68,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 2384643321537590285,
@@ -5079,6 +5149,7 @@
             "intensity": 0.68,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 8168984034437166350,
@@ -5104,6 +5175,7 @@
             "intensity": 0.86,
             "style": "psychedelic"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 3839298274602185929,
@@ -5117,6 +5189,7 @@
             "intensity": 0.9,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_001.wav"
@@ -5146,6 +5219,7 @@
             "intensity": 0.92,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 21191769895068843,
@@ -5158,6 +5232,7 @@
             "intensity": 0.72,
             "theme": "dark"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 2411864105228022564,
@@ -5183,6 +5258,7 @@
             "intensity": 0.92,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 8505235576403128495,
@@ -5195,6 +5271,7 @@
             "intensity": 0.72,
             "theme": "dark"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 6068069686325624592,
@@ -5220,6 +5297,7 @@
             "intensity": 0.92,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 4289438727626918240,
@@ -5232,6 +5310,7 @@
             "intensity": 0.72,
             "theme": "dark"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 2657243053352934606,
@@ -5257,6 +5336,7 @@
             "intensity": 0.92,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 8085911188295318528,
@@ -5269,6 +5349,7 @@
             "intensity": 0.72,
             "theme": "dark"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 3472611931873938194,
@@ -5294,6 +5375,7 @@
             "intensity": 0.94,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 1112214891464252177,
@@ -5306,6 +5388,7 @@
             "intensity": 0.88,
             "style": "shadow"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 6041474519704280555,
@@ -5331,6 +5414,7 @@
             "intensity": 0.94,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 6038600817081682583,
@@ -5343,6 +5427,7 @@
             "intensity": 0.88,
             "style": "shadow"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 5010971468956811035,
@@ -5368,6 +5453,7 @@
             "intensity": 0.94,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 2180545262720926932,
@@ -5380,6 +5466,7 @@
             "intensity": 0.92,
             "style": "holy"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 153274077444707137,
@@ -5392,6 +5479,7 @@
             "intensity": 0.86,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 6828258529477169911,
@@ -5417,6 +5505,7 @@
             "intensity": 0.94,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 8399099065688053017,
@@ -5429,6 +5518,7 @@
             "intensity": 0.92,
             "style": "holy"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 8631698160760251328,
@@ -5441,6 +5531,7 @@
             "intensity": 0.86,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 4558263054823998478,
@@ -5467,6 +5558,7 @@
             "intensity": 0.68,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [
             "rpg_sound_generator/sources/dvdfu_coin_bag_02.wav"
@@ -5497,6 +5589,7 @@
             "intensity": 0.68,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [
             "rpg_sound_generator/sources/dvdfu_coin_bag_02.wav"
@@ -5527,6 +5620,7 @@
             "intensity": 0.68,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [
             "rpg_sound_generator/sources/dvdfu_coin_bag_04.wav"
@@ -5557,6 +5651,7 @@
             "intensity": 0.68,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [
             "rpg_sound_generator/sources/dvdfu_coin_bag_01.wav"
@@ -5586,6 +5681,7 @@
             "intensity": 0.62,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 1750072025247999267,
@@ -5598,6 +5694,7 @@
             "intensity": 0.58,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 7577341214432537063,
@@ -5623,6 +5720,7 @@
             "intensity": 0.62,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 4477732469310322461,
@@ -5635,6 +5733,7 @@
             "intensity": 0.58,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 4903354626858168555,
@@ -5660,6 +5759,7 @@
             "intensity": 0.62,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 5585694467505642707,
@@ -5672,6 +5772,7 @@
             "intensity": 0.58,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 1787528524119798278,
@@ -5697,6 +5798,7 @@
             "intensity": 0.62,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 5280673121181227522,
@@ -5709,6 +5811,7 @@
             "intensity": 0.58,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 4963514955406114248,
@@ -5734,6 +5837,7 @@
             "intensity": 0.58,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 3046823714645018189,
@@ -5759,6 +5863,7 @@
             "intensity": 0.58,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 8909841831678698626,
@@ -5784,6 +5889,7 @@
             "intensity": 0.58,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 7268581141398747429,
@@ -5809,6 +5915,7 @@
             "intensity": 0.78,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 738170270257091298,
@@ -5834,6 +5941,7 @@
             "intensity": 0.78,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 3845265349686391092,
@@ -5859,6 +5967,7 @@
             "intensity": 0.92,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 8014809717907667849,
@@ -5884,6 +5993,7 @@
             "intensity": 0.7,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 733742415603539015,
@@ -5896,6 +6006,7 @@
             "intensity": 0.7,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 5230104419371120579,
@@ -5921,6 +6032,7 @@
             "intensity": 0.7,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 1242672168444812982,
@@ -5933,6 +6045,7 @@
             "intensity": 0.7,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 7978561330893283434,
@@ -5959,6 +6072,7 @@
             "intensity": 0.74,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [
             "door_sound_generator/sources/laleksic_lock.wav"
@@ -5989,6 +6103,7 @@
             "intensity": 0.74,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [
             "door_sound_generator/sources/laleksic_lock.wav"
@@ -6018,6 +6133,7 @@
             "intensity": 0.84,
             "theme": "dark"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 4625946049894493642,
@@ -6043,6 +6159,7 @@
             "intensity": 0.72,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 6669434268547870743,
@@ -6055,6 +6172,7 @@
             "intensity": 0.64,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 2497067231172991926,
@@ -6080,6 +6198,7 @@
             "intensity": 0.72,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 5103589313125267558,
@@ -6092,6 +6211,7 @@
             "intensity": 0.62,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 2935907957725272596,
@@ -6117,6 +6237,7 @@
             "intensity": 0.92,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 7184520720289997718,
@@ -6142,6 +6263,7 @@
             "intensity": 0.94,
             "theme": "dark"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 4308509749513353163,
@@ -6154,6 +6276,7 @@
             "intensity": 0.84,
             "style": "holy"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 3303625413256895227,
@@ -6179,6 +6302,7 @@
             "intensity": 0.9,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 3484054837884750741,
@@ -6191,6 +6315,7 @@
             "intensity": 0.9,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 577452770295531927,
@@ -6216,6 +6341,7 @@
             "intensity": 0.92,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 8172310164917671938,
@@ -6228,6 +6354,7 @@
             "intensity": 0.76,
             "style": "psychedelic"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 8820132927844592452,
@@ -6253,6 +6380,7 @@
             "intensity": 0.78,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 568395575739518611,
@@ -6278,6 +6406,7 @@
             "intensity": 0.78,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 306828831540622902,
@@ -6304,6 +6433,7 @@
             "intensity": 0.82,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [
             "rpg_sound_generator/sources/frisbee_wooden_chest_open.wav"
@@ -6334,6 +6464,7 @@
             "intensity": 0.82,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [
             "rpg_sound_generator/sources/frisbee_wooden_chest_open.wav"
@@ -6364,6 +6495,7 @@
             "intensity": 0.72,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [
             "rpg_sound_generator/sources/mfearnley_cork_pop_03.wav",
@@ -6396,6 +6528,7 @@
             "intensity": 0.72,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [
             "rpg_sound_generator/sources/mfearnley_cork_pop_02.wav",
@@ -6427,6 +6560,7 @@
             "intensity": 0.8,
             "style": "holy"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 8050240506118943346,
@@ -6452,6 +6586,7 @@
             "intensity": 0.8,
             "style": "holy"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 5883198062925402928,
@@ -6477,6 +6612,7 @@
             "intensity": 0.7,
             "style": "arcane"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 6308662589655303228,
@@ -6489,6 +6625,7 @@
             "intensity": 0.62,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 259463362024920096,
@@ -6514,6 +6651,7 @@
             "intensity": 0.7,
             "style": "arcane"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 8687988141327017956,
@@ -6526,6 +6664,7 @@
             "intensity": 0.62,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 8634475054086675652,
@@ -6551,6 +6690,7 @@
             "intensity": 0.72,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 7310185061791163070,
@@ -6576,6 +6716,7 @@
             "intensity": 0.72,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 7185787796666639517,
@@ -6601,6 +6742,7 @@
             "intensity": 0.72,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 1835699955190982984,
@@ -6626,6 +6768,7 @@
             "intensity": 0.78,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 5476720376391601864,
@@ -6638,6 +6781,7 @@
             "intensity": 0.62,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 2929274783469403362,
@@ -6663,6 +6807,7 @@
             "intensity": 0.78,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 3610456099185126845,
@@ -6675,6 +6820,7 @@
             "intensity": 0.62,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 1428311702973969233,
@@ -6700,6 +6846,7 @@
             "intensity": 0.58,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 5990821605036639440,
@@ -6725,6 +6872,7 @@
             "intensity": 0.58,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 8974652818755585922,
@@ -6751,6 +6899,7 @@
             "intensity": 0.56,
             "style": "shadow"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_002.wav"
@@ -6781,6 +6930,7 @@
             "intensity": 0.56,
             "style": "shadow"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_002.wav"
@@ -6811,6 +6961,7 @@
             "intensity": 0.56,
             "style": "shadow"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_002.wav"
@@ -6840,6 +6991,7 @@
             "intensity": 0.58,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 8892144237447092273,
@@ -6865,6 +7017,7 @@
             "intensity": 0.58,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 2560075260594128432,
@@ -6890,6 +7043,7 @@
             "intensity": 0.58,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 8834003393256614784,
@@ -6915,6 +7069,7 @@
             "intensity": 0.86,
             "scale": "bonfire"
           },
+          "procedural_sources": [],
           "provider": "fire",
           "recording_sources": [
             "fire_sound_generator/sources/rubberduck_cannon_03.wav",
@@ -6948,6 +7103,7 @@
             "intensity": 0.86,
             "scale": "bonfire"
           },
+          "procedural_sources": [],
           "provider": "fire",
           "recording_sources": [
             "fire_sound_generator/sources/rubberduck_cannon_03.wav",
@@ -6981,6 +7137,7 @@
             "intensity": 0.86,
             "scale": "bonfire"
           },
+          "procedural_sources": [],
           "provider": "fire",
           "recording_sources": [
             "fire_sound_generator/sources/rubberduck_cannon_01.wav",
@@ -7014,6 +7171,7 @@
             "intensity": 0.86,
             "scale": "bonfire"
           },
+          "procedural_sources": [],
           "provider": "fire",
           "recording_sources": [
             "fire_sound_generator/sources/rubberduck_bang_08.wav",
@@ -7048,6 +7206,7 @@
             "intensity": 0.72,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "creature_foley_generator/sources/artisticdude_cloth.wav",
@@ -7063,6 +7222,7 @@
             "intensity": 0.7,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 244179194539351440,
@@ -7092,6 +7252,7 @@
             "intensity": 0.72,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "creature_foley_generator/sources/artisticdude_cloth_heavy.wav",
@@ -7107,6 +7268,7 @@
             "intensity": 0.7,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 889208642564882905,
@@ -7136,6 +7298,7 @@
             "intensity": 0.72,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "creature_foley_generator/sources/artisticdude_cloth.wav",
@@ -7151,6 +7314,7 @@
             "intensity": 0.7,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 2279430929590509673,
@@ -7180,6 +7344,7 @@
             "intensity": 0.82,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "creature_foley_generator/sources/artisticdude_cloth.wav",
@@ -7212,6 +7377,7 @@
             "intensity": 0.82,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "creature_foley_generator/sources/artisticdude_cloth.wav",
@@ -7244,6 +7410,7 @@
             "intensity": 0.82,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "creature_foley_generator/sources/artisticdude_cloth_heavy.wav",
@@ -7276,6 +7443,7 @@
             "intensity": 0.96,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "unarmed_foley_generator/sources/independent_nu_hit_20.wav",
@@ -7291,6 +7459,7 @@
             "intensity": 0.92,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 8099151943805907259,
@@ -7320,6 +7489,7 @@
             "intensity": 0.96,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "unarmed_foley_generator/sources/independent_nu_hit_29.wav",
@@ -7335,6 +7505,7 @@
             "intensity": 0.92,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 6681848316551628923,
@@ -7364,6 +7535,7 @@
             "intensity": 0.96,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "unarmed_foley_generator/sources/independent_nu_hit_07.wav",
@@ -7379,6 +7551,7 @@
             "intensity": 0.92,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 5775205662259155543,
@@ -7408,6 +7581,7 @@
             "intensity": 0.96,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "unarmed_foley_generator/sources/independent_nu_hit_08.wav",
@@ -7423,6 +7597,7 @@
             "intensity": 0.92,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 1425836847447513357,
@@ -7452,6 +7627,7 @@
             "intensity": 0.78,
             "style": "arcade"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "creature_foley_generator/sources/artisticdude_armor_light.wav"
@@ -7482,6 +7658,7 @@
             "intensity": 0.78,
             "style": "arcade"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "creature_foley_generator/sources/artisticdude_chainmail.wav"
@@ -7512,6 +7689,7 @@
             "intensity": 0.78,
             "style": "arcade"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "creature_foley_generator/sources/artisticdude_armor_light.wav"
@@ -7542,6 +7720,7 @@
             "intensity": 0.78,
             "style": "arcade"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "creature_foley_generator/sources/artisticdude_armor_light.wav"
@@ -7572,6 +7751,7 @@
             "intensity": 0.82,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_000.wav",
@@ -7604,6 +7784,7 @@
             "intensity": 0.82,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_000.wav",
@@ -7636,6 +7817,7 @@
             "intensity": 0.82,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_002.wav",
@@ -7668,6 +7850,7 @@
             "intensity": 0.82,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "aircraft_spacecraft_generator/sources/kenney_impact_metal_light_002.wav",
@@ -7700,6 +7883,7 @@
             "intensity": 0.72,
             "style": "shadow"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "creature_foley_generator/sources/artisticdude_cloth.wav",
@@ -7732,6 +7916,7 @@
             "intensity": 0.72,
             "style": "shadow"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "creature_foley_generator/sources/artisticdude_cloth.wav",
@@ -7764,6 +7949,7 @@
             "intensity": 0.72,
             "style": "shadow"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "creature_foley_generator/sources/artisticdude_cloth_heavy.wav",
@@ -7795,6 +7981,7 @@
             "intensity": 0.82,
             "style": "holy"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 4249715215371188535,
@@ -7807,6 +7994,7 @@
             "intensity": 0.58,
             "scale": "torch"
           },
+          "procedural_sources": [],
           "provider": "fire",
           "recording_sources": [
             "fire_sound_generator/sources/julien_matthey_fireball.wav",
@@ -7838,6 +8026,7 @@
             "intensity": 0.82,
             "style": "holy"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 6629264039247685336,
@@ -7850,6 +8039,7 @@
             "intensity": 0.58,
             "scale": "torch"
           },
+          "procedural_sources": [],
           "provider": "fire",
           "recording_sources": [
             "fire_sound_generator/sources/julien_matthey_fireball.wav",
@@ -7881,6 +8071,7 @@
             "intensity": 0.82,
             "style": "holy"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 6749220251250392547,
@@ -7893,6 +8084,7 @@
             "intensity": 0.58,
             "scale": "torch"
           },
+          "procedural_sources": [],
           "provider": "fire",
           "recording_sources": [
             "fire_sound_generator/sources/julien_matthey_fireball.wav",
@@ -7924,6 +8116,7 @@
             "intensity": 0.82,
             "style": "holy"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 3395901954816189222,
@@ -7936,6 +8129,7 @@
             "intensity": 0.58,
             "scale": "torch"
           },
+          "procedural_sources": [],
           "provider": "fire",
           "recording_sources": [
             "fire_sound_generator/sources/julien_matthey_fireball.wav",
@@ -7967,6 +8161,7 @@
             "intensity": 0.72,
             "scale": "campfire"
           },
+          "procedural_sources": [],
           "provider": "fire",
           "recording_sources": [
             "fire_sound_generator/sources/julien_matthey_fireball.wav",
@@ -7998,6 +8193,7 @@
             "intensity": 0.72,
             "scale": "campfire"
           },
+          "procedural_sources": [],
           "provider": "fire",
           "recording_sources": [
             "fire_sound_generator/sources/julien_matthey_fireball.wav",
@@ -8029,6 +8225,7 @@
             "intensity": 0.72,
             "scale": "campfire"
           },
+          "procedural_sources": [],
           "provider": "fire",
           "recording_sources": [
             "fire_sound_generator/sources/julien_matthey_fireball.wav",
@@ -8060,6 +8257,7 @@
             "intensity": 0.62,
             "scale": "torch"
           },
+          "procedural_sources": [],
           "provider": "fire",
           "recording_sources": [
             "fire_sound_generator/sources/pagdev_fireplace.wav"
@@ -8074,6 +8272,7 @@
             "intensity": 0.62,
             "style": "nature"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 1192415830455525835,
@@ -8101,6 +8300,7 @@
             "intensity": 0.62,
             "scale": "torch"
           },
+          "procedural_sources": [],
           "provider": "fire",
           "recording_sources": [
             "fire_sound_generator/sources/pagdev_fireplace.wav"
@@ -8115,6 +8315,7 @@
             "intensity": 0.62,
             "style": "nature"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 8942935714877007419,
@@ -8142,6 +8343,7 @@
             "intensity": 0.62,
             "scale": "torch"
           },
+          "procedural_sources": [],
           "provider": "fire",
           "recording_sources": [
             "fire_sound_generator/sources/pagdev_fireplace.wav"
@@ -8156,6 +8358,7 @@
             "intensity": 0.62,
             "style": "nature"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 3978797653716925532,
@@ -8183,6 +8386,7 @@
             "intensity": 0.88,
             "style": "shadow"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 2837166847716751070,
@@ -8195,6 +8399,7 @@
             "intensity": 0.72,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 9012526998136867276,
@@ -8220,6 +8425,7 @@
             "intensity": 0.88,
             "style": "shadow"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 750990894672746588,
@@ -8232,6 +8438,7 @@
             "intensity": 0.72,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 3441544500807949768,
@@ -8257,6 +8464,7 @@
             "intensity": 0.88,
             "style": "shadow"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 2150127782611613478,
@@ -8269,6 +8477,7 @@
             "intensity": 0.72,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 7663337828166094671,
@@ -8294,6 +8503,7 @@
             "intensity": 0.82,
             "style": "holy"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 9194154421982300530,
@@ -8306,6 +8516,7 @@
             "intensity": 0.62,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 7369925903915246135,
@@ -8331,6 +8542,7 @@
             "intensity": 0.82,
             "style": "holy"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 1377277246656750910,
@@ -8343,6 +8555,7 @@
             "intensity": 0.62,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 5067095582848677575,
@@ -8368,6 +8581,7 @@
             "intensity": 0.82,
             "style": "holy"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 3256529888492652643,
@@ -8380,6 +8594,7 @@
             "intensity": 0.62,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 2624668377191148299,
@@ -8405,6 +8620,7 @@
             "intensity": 0.68,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 7445755820416722994,
@@ -8430,6 +8646,7 @@
             "intensity": 0.68,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 5213050754163430674,
@@ -8455,6 +8672,7 @@
             "intensity": 0.78,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 8445314176920052064,
@@ -8467,6 +8685,7 @@
             "intensity": 0.68,
             "style": "nature"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 2438723254874979286,
@@ -8492,6 +8711,7 @@
             "intensity": 0.78,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 772817541307185418,
@@ -8504,6 +8724,7 @@
             "intensity": 0.68,
             "style": "nature"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 4053761197576618162,
@@ -8529,6 +8750,7 @@
             "intensity": 0.78,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 6707432690472098174,
@@ -8541,6 +8763,7 @@
             "intensity": 0.7,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 6312429549401223060,
@@ -8566,6 +8789,7 @@
             "intensity": 0.78,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 2807281834204064695,
@@ -8578,6 +8802,7 @@
             "intensity": 0.7,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 7591869699789783130,
@@ -8603,6 +8828,7 @@
             "intensity": 0.74,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 6252961563307216799,
@@ -8628,6 +8854,7 @@
             "intensity": 0.74,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 2560052729749857669,
@@ -8653,6 +8880,7 @@
             "intensity": 0.74,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 8045862884720816359,
@@ -8679,6 +8907,7 @@
             "intensity": 0.72,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "wood_noise_generator/sources/rutgermuller_wood_plank_scraping.wav",
@@ -8711,6 +8940,7 @@
             "intensity": 0.72,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "wood_noise_generator/sources/lampeight_wood_panel_scrape.wav",
@@ -8743,6 +8973,7 @@
             "intensity": 0.72,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "wood_noise_generator/sources/rutgermuller_wood_plank_scraping.wav",
@@ -8774,6 +9005,7 @@
             "intensity": 0.64,
             "theme": "dark"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 4032370368754456540,
@@ -8787,6 +9019,7 @@
             "intensity": 0.52,
             "style": "shadow"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "door_sound_generator/sources/laleksic_lock.wav",
@@ -8820,6 +9053,7 @@
             "intensity": 0.64,
             "theme": "dark"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 9063688394551522448,
@@ -8833,6 +9067,7 @@
             "intensity": 0.52,
             "style": "shadow"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "door_sound_generator/sources/laleksic_lock.wav",
@@ -8866,6 +9101,7 @@
             "intensity": 0.72,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 1889082094867923991,
@@ -8891,6 +9127,7 @@
             "intensity": 0.72,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 5907107245147887643,
@@ -8916,6 +9153,7 @@
             "intensity": 0.72,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 1469267251867259815,
@@ -8942,6 +9180,7 @@
             "intensity": 0.62,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "door_sound_generator/sources/laleksic_lock.wav",
@@ -8976,6 +9215,7 @@
             "intensity": 0.62,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "door_sound_generator/sources/laleksic_lock.wav",
@@ -9010,6 +9250,7 @@
             "intensity": 0.62,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "door_sound_generator/sources/laleksic_lock.wav",
@@ -9043,6 +9284,7 @@
             "intensity": 0.86,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 669258007846765947,
@@ -9068,6 +9310,7 @@
             "intensity": 0.86,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 5389932828967292761,
@@ -9094,6 +9337,7 @@
             "intensity": 0.76,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "creature_foley_generator/sources/artisticdude_cloth_heavy.wav",
@@ -9110,6 +9354,7 @@
             "intensity": 0.58,
             "style": "shadow"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "stone_noise_generator/sources/rubberduck_sfx2_stones_03.wav",
@@ -9144,6 +9389,7 @@
             "intensity": 0.76,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "creature_foley_generator/sources/artisticdude_cloth_heavy.wav",
@@ -9160,6 +9406,7 @@
             "intensity": 0.58,
             "style": "shadow"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "stone_noise_generator/sources/rubberduck_sfx2_stones_01.wav",
@@ -9194,6 +9441,7 @@
             "intensity": 0.76,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "creature_foley_generator/sources/artisticdude_cloth_heavy.wav",
@@ -9210,6 +9458,7 @@
             "intensity": 0.58,
             "style": "shadow"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "stone_noise_generator/sources/rubberduck_sfx2_stones_03.wav",
@@ -9244,6 +9493,7 @@
             "intensity": 0.88,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "wood_noise_generator/sources/rubberduck_break_wood_breaking_01.wav",
@@ -9276,6 +9526,7 @@
             "intensity": 0.88,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "wood_noise_generator/sources/rubberduck_break_wood_breaking_03.wav",
@@ -9308,6 +9559,7 @@
             "intensity": 0.88,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "wood_noise_generator/sources/rubberduck_break_wood_breaking_02.wav",
@@ -9340,6 +9592,7 @@
             "intensity": 0.88,
             "style": "cinematic"
           },
+          "procedural_sources": [],
           "provider": "ninja",
           "recording_sources": [
             "wood_noise_generator/sources/rubberduck_break_wood_breaking_03.wav",
@@ -9371,6 +9624,7 @@
             "intensity": 0.65,
             "style": "corporate"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 6726597203291330032,
@@ -9396,6 +9650,7 @@
             "intensity": 0.65,
             "style": "corporate"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 5387850563289524059,
@@ -9421,6 +9676,7 @@
             "intensity": 0.9,
             "scale": "bonfire"
           },
+          "procedural_sources": [],
           "provider": "fire",
           "recording_sources": [
             "fire_sound_generator/sources/julien_matthey_fireball.wav",
@@ -9436,6 +9692,7 @@
             "intensity": 0.84,
             "style": "holy"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 8833470424379045285,
@@ -9464,6 +9721,7 @@
             "intensity": 0.94,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 7408579021542016663,
@@ -9476,6 +9734,7 @@
             "intensity": 0.88,
             "style": "holy"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 3092367254651611629,
@@ -9501,6 +9760,7 @@
             "intensity": 0.7,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 8011622018319925956,
@@ -9513,6 +9773,7 @@
             "intensity": 0.62,
             "theme": "dark"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 1664704313317933767,
@@ -9538,6 +9799,7 @@
             "intensity": 0.7,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 5754332046245689901,
@@ -9550,6 +9812,7 @@
             "intensity": 0.62,
             "theme": "dark"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 9176664048317137866,
@@ -9575,6 +9838,7 @@
             "intensity": 0.7,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 4159766706191302169,
@@ -9587,6 +9851,7 @@
             "intensity": 0.62,
             "theme": "dark"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 8094977719193643266,
@@ -9612,6 +9877,7 @@
             "intensity": 0.7,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 90531371769857149,
@@ -9624,6 +9890,7 @@
             "intensity": 0.62,
             "theme": "dark"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 2335796892250493201,
@@ -9649,6 +9916,7 @@
             "intensity": 0.52,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 77082926960117040,
@@ -9674,6 +9942,7 @@
             "intensity": 0.52,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 7438400232285103996,
@@ -9700,6 +9969,7 @@
             "intensity": 0.72,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [
             "rpg_sound_generator/sources/dvdfu_coin_bag_03.wav"
@@ -9730,6 +10000,7 @@
             "intensity": 0.72,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [
             "rpg_sound_generator/sources/dvdfu_coin_bag_03.wav"
@@ -9759,6 +10030,7 @@
             "intensity": 0.58,
             "style": "lofi"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 1443298071620541196,
@@ -9784,6 +10056,7 @@
             "intensity": 0.58,
             "style": "lofi"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 3965082781433355682,
@@ -9809,6 +10082,7 @@
             "intensity": 0.66,
             "style": "suburban"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 4629202630563292479,
@@ -9834,6 +10108,7 @@
             "intensity": 0.7,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 3327677381281640871,
@@ -9859,6 +10134,7 @@
             "intensity": 0.66,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 5905889559064260730,
@@ -9884,6 +10160,7 @@
             "intensity": 0.78,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 2000001992518119681,
@@ -9910,6 +10187,7 @@
             "intensity": 0.64,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [
             "computer_sounds_generator/sources/key_cc0.wav"
@@ -9940,6 +10218,7 @@
             "intensity": 0.64,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [
             "computer_sounds_generator/sources/key_cc0.wav"
@@ -9970,6 +10249,7 @@
             "intensity": 0.64,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [
             "computer_sounds_generator/sources/key_cc0.wav"
@@ -9999,6 +10279,7 @@
             "intensity": 0.78,
             "style": "psychedelic"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 2845964913215860553,
@@ -10024,6 +10305,7 @@
             "intensity": 0.55,
             "style": "lofi"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 5418689077752293031,
@@ -10049,6 +10331,7 @@
             "intensity": 0.55,
             "style": "lofi"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 3516037216356379365,
@@ -10074,6 +10357,7 @@
             "intensity": 0.55,
             "style": "lofi"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 4889953440223574694,
@@ -10099,6 +10383,7 @@
             "intensity": 0.55,
             "style": "lofi"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 1556563774110658284,
@@ -10124,6 +10409,7 @@
             "intensity": 0.58,
             "style": "lofi"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 3908192233781748781,
@@ -10149,6 +10435,7 @@
             "intensity": 0.58,
             "style": "lofi"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 9181681102691355772,
@@ -10174,6 +10461,7 @@
             "intensity": 0.58,
             "style": "lofi"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 1007259750919262437,
@@ -10199,6 +10487,7 @@
             "intensity": 0.62,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 2198787625766136190,
@@ -10224,6 +10513,7 @@
             "intensity": 0.7,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 2378866390671468611,
@@ -10249,6 +10539,7 @@
             "intensity": 0.86,
             "style": "psychedelic"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 1998769747766572155,
@@ -10261,6 +10552,7 @@
             "intensity": 0.82,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 7812047371066176403,
@@ -10286,6 +10578,7 @@
             "intensity": 0.62,
             "style": "lofi"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 2255123098667352168,
@@ -10311,6 +10604,7 @@
             "intensity": 0.82,
             "style": "psychedelic"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 648465408323799618,
@@ -10323,6 +10617,7 @@
             "intensity": 0.72,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 910857284544788810,
@@ -10348,6 +10643,7 @@
             "intensity": 0.7,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 7072292817044598757,
@@ -10360,6 +10656,7 @@
             "intensity": 0.62,
             "style": "lofi"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 8021122170871745439,
@@ -10385,6 +10682,7 @@
             "intensity": 0.7,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 6150245812635686624,
@@ -10397,6 +10695,7 @@
             "intensity": 0.62,
             "style": "lofi"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 429670579374377080,
@@ -10422,6 +10721,7 @@
             "intensity": 0.7,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 298313678698764623,
@@ -10434,6 +10734,7 @@
             "intensity": 0.62,
             "style": "lofi"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 6140115898342896040,
@@ -10459,6 +10760,7 @@
             "intensity": 0.7,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 4604505971068863745,
@@ -10471,6 +10773,7 @@
             "intensity": 0.62,
             "style": "lofi"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 3118017981779127166,
@@ -10496,6 +10799,7 @@
             "intensity": 0.82,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 4233881938504977877,
@@ -10521,6 +10825,7 @@
             "intensity": 0.82,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 7258759757062760657,
@@ -10546,6 +10851,7 @@
             "intensity": 0.82,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 2462869540220082590,
@@ -10571,6 +10877,7 @@
             "intensity": 0.82,
             "style": "psychedelic"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 1688034096081790348,
@@ -10596,6 +10903,7 @@
             "intensity": 0.68,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 1553152707109975301,
@@ -10621,6 +10929,7 @@
             "intensity": 0.68,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 2486145857399057805,
@@ -10646,6 +10955,7 @@
             "intensity": 0.68,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 2356159290365857154,
@@ -10671,6 +10981,7 @@
             "intensity": 0.7,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 2891094736971366808,
@@ -10696,6 +11007,7 @@
             "intensity": 0.7,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 5704016514987139589,
@@ -10721,6 +11033,7 @@
             "intensity": 0.7,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 7899611379920406046,
@@ -10746,6 +11059,7 @@
             "intensity": 0.72,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 1419311606676244948,
@@ -10758,6 +11072,7 @@
             "intensity": 0.76,
             "style": "suburban"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 3573061905029780441,
@@ -10784,6 +11099,7 @@
             "intensity": 0.56,
             "style": "corporate"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [
             "computer_sounds_generator/sources/key_cc0.wav"
@@ -10814,6 +11130,7 @@
             "intensity": 0.56,
             "style": "corporate"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [
             "computer_sounds_generator/sources/key_cc0.wav"
@@ -10844,6 +11161,7 @@
             "intensity": 0.56,
             "style": "corporate"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [
             "computer_sounds_generator/sources/key_cc0.wav"
@@ -10874,6 +11192,7 @@
             "intensity": 0.56,
             "style": "corporate"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [
             "computer_sounds_generator/sources/key_cc0.wav"
@@ -10903,6 +11222,7 @@
             "intensity": 0.62,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 1584917708721209088,
@@ -10928,6 +11248,7 @@
             "intensity": 0.62,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 4673068790309921909,
@@ -10953,6 +11274,7 @@
             "intensity": 0.62,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 6487139410306188953,
@@ -10978,6 +11300,7 @@
             "intensity": 0.62,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 8879956684342889929,
@@ -11003,6 +11326,7 @@
             "intensity": 0.74,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 7503757183388110370,
@@ -11028,6 +11352,7 @@
             "intensity": 0.74,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 5723349820504980024,
@@ -11053,6 +11378,7 @@
             "intensity": 0.74,
             "style": "noir"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 8333067612886700081,
@@ -11078,6 +11404,7 @@
             "intensity": 0.82,
             "style": "electric"
           },
+          "procedural_sources": [],
           "provider": "cyber",
           "recording_sources": [],
           "seed": 2895700455915833494,
@@ -11090,6 +11417,7 @@
             "intensity": 0.78,
             "theme": "retro"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 1141367342108420986,
@@ -11116,6 +11444,7 @@
             "intensity": 0.45,
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "ambience",
           "recording_sources": [],
           "seed": 4564553511591323411,
@@ -11128,6 +11457,7 @@
             "scale": "campfire",
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "fire",
           "recording_sources": [
             "fire_sound_generator/sources/pagdev_fireplace.wav"
@@ -11163,6 +11493,7 @@
             "intensity": 0.45,
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "ambience",
           "recording_sources": [],
           "seed": 6182161735481939658,
@@ -11175,6 +11506,7 @@
             "scale": "campfire",
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "fire",
           "recording_sources": [
             "fire_sound_generator/sources/pagdev_fireplace.wav"
@@ -11210,6 +11542,7 @@
             "intensity": 0.68,
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "ambience",
           "recording_sources": [],
           "seed": 1297953331449894281,
@@ -11222,6 +11555,7 @@
             "intensity": 0.34,
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "ambience",
           "recording_sources": [],
           "seed": 2625127614168007394,
@@ -11253,6 +11587,7 @@
             "intensity": 0.68,
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "ambience",
           "recording_sources": [],
           "seed": 5961974766461506993,
@@ -11265,6 +11600,7 @@
             "intensity": 0.34,
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "ambience",
           "recording_sources": [],
           "seed": 7693684521824105220,
@@ -11296,6 +11632,7 @@
             "mass": "body",
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "water",
           "recording_sources": [
             "water_sounds_generator/sources/rubberduck_loop_water_03.wav",
@@ -11312,6 +11649,7 @@
             "intensity": 0.46,
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "ambience",
           "recording_sources": [],
           "seed": 3157776117956545215,
@@ -11347,6 +11685,7 @@
             "mass": "body",
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "water",
           "recording_sources": [
             "water_sounds_generator/sources/rubberduck_loop_water_02.wav",
@@ -11363,6 +11702,7 @@
             "intensity": 0.46,
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "ambience",
           "recording_sources": [],
           "seed": 1518500077150231890,
@@ -11398,6 +11738,7 @@
             "intensity": 0.78,
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "ambience",
           "recording_sources": [],
           "seed": 6697669918614337898,
@@ -11410,6 +11751,7 @@
             "intensity": 0.3,
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "ambience",
           "recording_sources": [],
           "seed": 8216131020372058849,
@@ -11441,6 +11783,7 @@
             "intensity": 0.78,
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "ambience",
           "recording_sources": [],
           "seed": 5456374303020039602,
@@ -11453,6 +11796,7 @@
             "intensity": 0.3,
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "ambience",
           "recording_sources": [],
           "seed": 25679688885945289,
@@ -11483,6 +11827,7 @@
             "intensity": 0.72,
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "ambience",
           "recording_sources": [],
           "seed": 8185390598197809740,
@@ -11495,6 +11840,7 @@
             "scale": "bonfire",
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "fire",
           "recording_sources": [
             "fire_sound_generator/sources/pagdev_fireplace.wav"
@@ -11529,6 +11875,7 @@
             "intensity": 0.72,
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "ambience",
           "recording_sources": [],
           "seed": 1893404363479988510,
@@ -11541,6 +11888,7 @@
             "scale": "bonfire",
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "fire",
           "recording_sources": [
             "fire_sound_generator/sources/pagdev_fireplace.wav"
@@ -11576,6 +11924,7 @@
             "intensity": 0.88,
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "ambience",
           "recording_sources": [],
           "seed": 872694027930908112,
@@ -11588,6 +11937,7 @@
             "intensity": 0.28,
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "ambience",
           "recording_sources": [],
           "seed": 941042746391220442,
@@ -11619,6 +11969,7 @@
             "intensity": 0.88,
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "ambience",
           "recording_sources": [],
           "seed": 4992579685322610695,
@@ -11631,6 +11982,7 @@
             "intensity": 0.28,
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "ambience",
           "recording_sources": [],
           "seed": 5853931126491183380,
@@ -11661,6 +12013,7 @@
             "intensity": 0.62,
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "ambience",
           "recording_sources": [],
           "seed": 8997134892828670975,
@@ -11674,6 +12027,7 @@
             "seconds": 8.0,
             "style": "shadow"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 4655907415525750539,
@@ -11704,6 +12058,7 @@
             "intensity": 0.62,
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "ambience",
           "recording_sources": [],
           "seed": 2704557440310073484,
@@ -11717,6 +12072,7 @@
             "seconds": 8.0,
             "style": "shadow"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 1471748081724051809,
@@ -11747,6 +12103,7 @@
             "intensity": 0.46,
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "ambience",
           "recording_sources": [],
           "seed": 4832892937297095558,
@@ -11759,6 +12116,7 @@
             "scale": "campfire",
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "fire",
           "recording_sources": [
             "fire_sound_generator/sources/pagdev_fireplace.wav"
@@ -11793,6 +12151,7 @@
             "intensity": 0.46,
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "ambience",
           "recording_sources": [],
           "seed": 1982513965328802880,
@@ -11805,6 +12164,7 @@
             "scale": "campfire",
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "fire",
           "recording_sources": [
             "fire_sound_generator/sources/pagdev_fireplace.wav"
@@ -11839,6 +12199,7 @@
             "intensity": 0.56,
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "ambience",
           "recording_sources": [],
           "seed": 7125512092193789360,
@@ -11851,6 +12212,7 @@
             "intensity": 0.42,
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "ambience",
           "recording_sources": [],
           "seed": 273080150222452765,
@@ -11881,6 +12243,7 @@
             "intensity": 0.56,
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "ambience",
           "recording_sources": [],
           "seed": 1725457108598745597,
@@ -11893,6 +12256,7 @@
             "intensity": 0.42,
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "ambience",
           "recording_sources": [],
           "seed": 7882434467363724553,
@@ -11923,6 +12287,7 @@
             "intensity": 0.92,
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "ambience",
           "recording_sources": [],
           "seed": 1180315018832864706,
@@ -11935,6 +12300,7 @@
             "intensity": 0.72,
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "ambience",
           "recording_sources": [],
           "seed": 7156682159098270419,
@@ -11965,6 +12331,7 @@
             "intensity": 0.92,
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "ambience",
           "recording_sources": [],
           "seed": 6923639714422677469,
@@ -11977,6 +12344,7 @@
             "intensity": 0.72,
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "ambience",
           "recording_sources": [],
           "seed": 715666820073715403,
@@ -12007,6 +12375,7 @@
             "scale": "bonfire",
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "fire",
           "recording_sources": [
             "fire_sound_generator/sources/pagdev_fireplace.wav"
@@ -12022,6 +12391,7 @@
             "seconds": 8.0,
             "style": "holy"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 4015564293392754604,
@@ -12054,6 +12424,7 @@
             "scale": "bonfire",
             "seconds": 8.0
           },
+          "procedural_sources": [],
           "provider": "fire",
           "recording_sources": [
             "fire_sound_generator/sources/pagdev_fireplace.wav"
@@ -12069,6 +12440,7 @@
             "seconds": 8.0,
             "style": "holy"
           },
+          "procedural_sources": [],
           "provider": "magic",
           "recording_sources": [],
           "seed": 3903746989638868110,
@@ -12091,205 +12463,226 @@
     },
     {
       "cue_id": "music.title",
-      "duration_seconds": 12.0,
+      "duration_seconds": 36.923084,
       "file": "music/title.wav",
       "layers": [
         {
           "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
-            "seconds": 12.0
+            "crossfade_seconds": 2.307692,
+            "seconds": 36.923077,
+            "start_seconds": 0.0
           },
-          "provider": "kilix_music",
+          "procedural_sources": [],
+          "provider": "minimax_music",
           "recording_sources": [],
-          "seed": 6889888169646954064,
-          "source_cue": "title"
+          "seed": 249399481112873664,
+          "source_cue": "common-roads"
         }
       ],
       "loop": true,
-      "peak": 0.14125375,
+      "peak": 0.19952623,
       "recording_sources": [],
-      "rms": 0.05200066,
+      "rms": 0.03163639,
       "seam": {
-        "level_ratio": 0.371017,
+        "level_ratio": 0.982922,
         "seamless": true,
-        "step_ratio": 1e-06
+        "step_ratio": 0.009727
       },
-      "sha256": "1a78db0c66dd73465b3d9a703a4ff6e3459dff0bfa32956d6a7cc08ffbe02b2b",
-      "variation": 1
-    },
-    {
-      "cue_id": "music.overworld",
-      "duration_seconds": 12.0,
-      "file": "music/overworld.wav",
-      "layers": [
-        {
-          "gain": 1.0,
-          "offset_seconds": 0.0,
-          "options": {
-            "seconds": 12.0
-          },
-          "provider": "kilix_music",
-          "recording_sources": [],
-          "seed": 3595071187194529576,
-          "source_cue": "overworld"
-        }
-      ],
-      "loop": true,
-      "peak": 0.14125375,
-      "recording_sources": [],
-      "rms": 0.07177521,
-      "seam": {
-        "level_ratio": 0.42799,
-        "seamless": true,
-        "step_ratio": 2e-06
-      },
-      "sha256": "9d45682008ff45e136931486ac10fe323103c1fac7e9d8110ab25146aa50d9af",
+      "sha256": "57d5dcccfc48ca35955d432ba34a39a8c950eb54aebaa0cf34a23709fe19fc67",
       "variation": 1
     },
     {
       "cue_id": "music.settlement",
-      "duration_seconds": 12.0,
+      "duration_seconds": 36.923084,
       "file": "music/settlement.wav",
       "layers": [
         {
           "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
-            "seconds": 12.0
+            "crossfade_seconds": 2.307692,
+            "seconds": 36.923077,
+            "start_seconds": 36.923077
           },
-          "provider": "kilix_music",
+          "procedural_sources": [],
+          "provider": "minimax_music",
           "recording_sources": [],
-          "seed": 8115345684974758836,
-          "source_cue": "settlement"
+          "seed": 284736472155618476,
+          "source_cue": "common-roads"
         }
       ],
       "loop": true,
-      "peak": 0.14125375,
+      "peak": 0.19952623,
       "recording_sources": [],
-      "rms": 0.05383949,
+      "rms": 0.03018584,
       "seam": {
-        "level_ratio": 0.408814,
+        "level_ratio": 1.151586,
         "seamless": true,
-        "step_ratio": 1e-06
+        "step_ratio": 0.055718
       },
-      "sha256": "90ceb2e1b50584924d2ce1578db8274712a022c6df167563f067df88ef7a6ae9",
-      "variation": 1
-    },
-    {
-      "cue_id": "music.lair",
-      "duration_seconds": 12.0,
-      "file": "music/lair.wav",
-      "layers": [
-        {
-          "gain": 1.0,
-          "offset_seconds": 0.0,
-          "options": {
-            "seconds": 12.0
-          },
-          "provider": "kilix_music",
-          "recording_sources": [],
-          "seed": 6541141406776898273,
-          "source_cue": "lair"
-        }
-      ],
-      "loop": true,
-      "peak": 0.14125375,
-      "recording_sources": [],
-      "rms": 0.04701082,
-      "seam": {
-        "level_ratio": 0.250629,
-        "seamless": true,
-        "step_ratio": 1e-06
-      },
-      "sha256": "01d774ff2101fd8a907ece5627ac33a94e5b76a3070a8844ee9a63ee1ddbccda",
-      "variation": 1
-    },
-    {
-      "cue_id": "music.boss",
-      "duration_seconds": 12.0,
-      "file": "music/boss.wav",
-      "layers": [
-        {
-          "gain": 1.0,
-          "offset_seconds": 0.0,
-          "options": {
-            "seconds": 12.0
-          },
-          "provider": "kilix_music",
-          "recording_sources": [],
-          "seed": 2568787914516126799,
-          "source_cue": "boss"
-        }
-      ],
-      "loop": true,
-      "peak": 0.14125375,
-      "recording_sources": [],
-      "rms": 0.05110584,
-      "seam": {
-        "level_ratio": 0.455078,
-        "seamless": true,
-        "step_ratio": 0.0
-      },
-      "sha256": "a69ab8e0ccf7b467d68c4e67fdbf5cf737c783038d219391b3835b8a078e2d60",
+      "sha256": "aea2ca0b3357b9412a2c78e1e559d57bf1315c69220e64175795fe6584dabe0f",
       "variation": 1
     },
     {
       "cue_id": "music.echo",
-      "duration_seconds": 12.0,
+      "duration_seconds": 36.923084,
       "file": "music/echo.wav",
       "layers": [
         {
           "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
-            "seconds": 12.0
+            "crossfade_seconds": 2.307692,
+            "seconds": 36.923077,
+            "start_seconds": 71.538462
           },
-          "provider": "kilix_music",
+          "procedural_sources": [],
+          "provider": "minimax_music",
           "recording_sources": [],
-          "seed": 2367701519422424599,
-          "source_cue": "echo"
+          "seed": 6361415174624161930,
+          "source_cue": "common-roads"
         }
       ],
       "loop": true,
-      "peak": 0.14125375,
+      "peak": 0.19952623,
       "recording_sources": [],
-      "rms": 0.05221937,
+      "rms": 0.03420918,
       "seam": {
-        "level_ratio": 0.35061,
+        "level_ratio": 0.405547,
         "seamless": true,
-        "step_ratio": 1e-06
+        "step_ratio": 0.002716
       },
-      "sha256": "40a0bd3fc555f00e88265a9d62be6d6f58e8b6c4e1a092657d87a9fb32d2f206",
+      "sha256": "4b72e5c1d443e3979eabda5ca171c13aa468d5758d1aabb9f65bef6007ee9c48",
+      "variation": 1
+    },
+    {
+      "cue_id": "music.lair",
+      "duration_seconds": 36.923084,
+      "file": "music/lair.wav",
+      "layers": [
+        {
+          "gain": 1.0,
+          "offset_seconds": 0.0,
+          "options": {
+            "crossfade_seconds": 2.307692,
+            "seconds": 36.923077,
+            "start_seconds": 110.769231
+          },
+          "procedural_sources": [],
+          "provider": "minimax_music",
+          "recording_sources": [],
+          "seed": 5591918913750647162,
+          "source_cue": "common-roads"
+        }
+      ],
+      "loop": true,
+      "peak": 0.19952623,
+      "recording_sources": [],
+      "rms": 0.03763661,
+      "seam": {
+        "level_ratio": 1.23724,
+        "seamless": true,
+        "step_ratio": 0.01584
+      },
+      "sha256": "c48dda01c0b89bf813dad3753c09c419f2738c9a2936fcee63f97b46f7116d9c",
+      "variation": 1
+    },
+    {
+      "cue_id": "music.overworld",
+      "duration_seconds": 36.923084,
+      "file": "music/overworld.wav",
+      "layers": [
+        {
+          "gain": 1.0,
+          "offset_seconds": 0.0,
+          "options": {
+            "crossfade_seconds": 2.307692,
+            "seconds": 36.923077,
+            "start_seconds": 147.692308
+          },
+          "procedural_sources": [],
+          "provider": "minimax_music",
+          "recording_sources": [],
+          "seed": 2972086018010091128,
+          "source_cue": "common-roads"
+        }
+      ],
+      "loop": true,
+      "peak": 0.19952623,
+      "recording_sources": [],
+      "rms": 0.04104504,
+      "seam": {
+        "level_ratio": 1.405249,
+        "seamless": true,
+        "step_ratio": 0.011555
+      },
+      "sha256": "0a209937f00848415b0c8aa6463d381c87d51e591ebcd3eabdd9d8353d348596",
+      "variation": 1
+    },
+    {
+      "cue_id": "music.boss",
+      "duration_seconds": 36.923084,
+      "file": "music/boss.wav",
+      "layers": [
+        {
+          "gain": 1.0,
+          "offset_seconds": 0.0,
+          "options": {
+            "crossfade_seconds": 2.307692,
+            "seconds": 36.923077,
+            "start_seconds": 184.615385
+          },
+          "procedural_sources": [],
+          "provider": "minimax_music",
+          "recording_sources": [],
+          "seed": 2399867440277500951,
+          "source_cue": "common-roads"
+        }
+      ],
+      "loop": true,
+      "peak": 0.19952623,
+      "recording_sources": [],
+      "rms": 0.04145499,
+      "seam": {
+        "level_ratio": 0.933375,
+        "seamless": true,
+        "step_ratio": 0.010815
+      },
+      "sha256": "af57243ae2c535bae36f16bde56542ed09cc036993838efa74c643a81bad3db3",
       "variation": 1
     },
     {
       "cue_id": "music.minigame",
-      "duration_seconds": 12.0,
+      "duration_seconds": 36.923084,
       "file": "music/minigame.wav",
       "layers": [
         {
           "gain": 1.0,
           "offset_seconds": 0.0,
           "options": {
-            "seconds": 12.0
+            "crossfade_seconds": 2.307692,
+            "seconds": 36.923077,
+            "start_seconds": 212.307692
           },
-          "provider": "kilix_music",
+          "procedural_sources": [],
+          "provider": "minimax_music",
           "recording_sources": [],
-          "seed": 5442040408398857069,
-          "source_cue": "minigame"
+          "seed": 1737102146045385000,
+          "source_cue": "common-roads"
         }
       ],
       "loop": true,
-      "peak": 0.14125375,
+      "peak": 0.19952623,
       "recording_sources": [],
-      "rms": 0.07187122,
+      "rms": 0.03993907,
       "seam": {
-        "level_ratio": 0.473042,
+        "level_ratio": 0.513886,
         "seamless": true,
-        "step_ratio": 1e-06
+        "step_ratio": 0.002192
       },
-      "sha256": "f6364a03f3e0f18bcfd7e9f6bc040d171e23b42e8a66c3b0d58b9c7dc6cd1669",
+      "sha256": "d25c9c6c8017e9d9d036babc7ee9450d5b29068313bebd69d229cbb098edfd05",
       "variation": 1
     },
     {
@@ -12304,6 +12697,7 @@
             "intensity": 0.84,
             "theme": "dark"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 4042297961201022690,
@@ -12329,6 +12723,7 @@
             "intensity": 0.92,
             "theme": "fantasy"
           },
+          "procedural_sources": [],
           "provider": "rpg",
           "recording_sources": [],
           "seed": 2795649582959270488,
@@ -12341,6 +12736,7 @@
             "intensity": 0.78,
             "style": "psychedelic"
           },
+          "procedural_sources": [],
           "provider": "quirky",
           "recording_sources": [],
           "seed": 1923143885624410601,
@@ -12369,7 +12765,7 @@
   "commercial_reference_audio_used": false,
   "counts": {
     "logical_cues": 153,
-    "recording_inputs": 61,
+    "recording_inputs": 66,
     "seamless_loops": 29,
     "wav_files": 381
   },
@@ -14517,12 +14913,14 @@
   "game": "Legend of Kilix",
   "generator": {
     "base_seed": 323352283480,
+    "music_model": "music-2.5+",
+    "music_provider": "MiniMax Music",
     "name": "python-sound-generator",
     "rebuild": "make audio",
-    "revision": "0814dc1ee401e7fae7e5a08ae0189660950619df",
+    "revision": "a714952b42e7de29a62b04b29ed3e85ce0031091",
     "seed_scheme": "stable-v2"
   },
   "provenance": "provenance.json",
   "schema_version": 1,
-  "source_policy": "original procedural synthesis plus catalogued CC0/public-domain Foley only"
+  "source_policy": "original MiniMax-generated score and procedural synthesis, plus catalogued CC0/public-domain Foley only"
 }

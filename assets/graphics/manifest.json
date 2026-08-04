@@ -18,12 +18,12 @@
     {
       "id": "hearthside-overworld",
       "path": "assets/graphics/tilesets/hearthside-overworld.png",
-      "alpha_required": false,
+      "alpha_required": true,
       "grid": {
-        "columns": 8,
-        "rows": 8,
-        "width": 256,
-        "height": 256,
+        "columns": 32,
+        "rows": 18,
+        "width": 1024,
+        "height": 576,
         "cell_width": 32,
         "cell_height": 32
       }
@@ -31,12 +31,12 @@
     {
       "id": "echo-overworld",
       "path": "assets/graphics/tilesets/echo-overworld.png",
-      "alpha_required": false,
+      "alpha_required": true,
       "grid": {
-        "columns": 8,
-        "rows": 8,
-        "width": 256,
-        "height": 256,
+        "columns": 32,
+        "rows": 18,
+        "width": 1024,
+        "height": 576,
         "cell_width": 32,
         "cell_height": 32
       }
@@ -44,12 +44,12 @@
     {
       "id": "interiors-lairs",
       "path": "assets/graphics/tilesets/interiors-lairs.png",
-      "alpha_required": false,
+      "alpha_required": true,
       "grid": {
-        "columns": 8,
-        "rows": 8,
-        "width": 256,
-        "height": 256,
+        "columns": 32,
+        "rows": 18,
+        "width": 1024,
+        "height": 576,
         "cell_width": 32,
         "cell_height": 32
       }
@@ -169,8 +169,9 @@
     "world_props": 36,
     "circuit_pieces": 16,
     "portraits": 12,
-    "terrain_tiles": 192,
+    "terrain_tiles": 1728,
     "regional_landscapes": 12,
+    "regional_playfields": 0,
     "cinematic_scenes": 11,
     "minigame_playfields": 3,
     "world_maps": 2
@@ -219,7 +220,7 @@
       "height": 192,
       "mode": "RGBA",
       "alpha_required": true,
-      "sha256": "b12faca0450556f3900c2f3a88bebf4092ac8245f8e030f81984cb4ecdf3788a"
+      "sha256": "2fc272b132875c092789fc82fdc3df53965bb71021e5e238a6c0d06ca064aeeb"
     },
     {
       "path": "assets/graphics/atlases/world-props.png",
@@ -228,7 +229,7 @@
       "height": 384,
       "mode": "RGBA",
       "alpha_required": true,
-      "sha256": "a5293b3adbc905f3402ee3a632790fd7e72b2718466d59b371276bfcaba24705"
+      "sha256": "6707237e9fad72d41b4ea0eb9edbdb8c04773574914aeb2cfcc2539bf3cfd9b4"
     },
     {
       "path": "assets/graphics/atlases/minigames/circuit-pieces.png",
@@ -286,30 +287,30 @@
     },
     {
       "path": "assets/graphics/tilesets/hearthside-overworld.png",
-      "role": "hearthside-overworld tiles",
-      "width": 256,
-      "height": 256,
-      "mode": "RGB",
-      "alpha_required": false,
-      "sha256": "c3d71983794e87c10fcfff0b2685ef36792676bb507fb1d8e55514699cdf8f8c"
+      "role": "hearthside-overworld construction kit",
+      "width": 1024,
+      "height": 576,
+      "mode": "RGBA",
+      "alpha_required": true,
+      "sha256": "f4398a6addd2e0c053d36c510ab326a0d4ba475e80bac5eb354f68e3f8b7ba66"
     },
     {
       "path": "assets/graphics/tilesets/echo-overworld.png",
-      "role": "echo-overworld tiles",
-      "width": 256,
-      "height": 256,
-      "mode": "RGB",
-      "alpha_required": false,
-      "sha256": "b5c8a9b72f7c88a9850ea503e50e20d13406ed9eb882facca2215ba2703b0119"
+      "role": "echo-overworld construction kit",
+      "width": 1024,
+      "height": 576,
+      "mode": "RGBA",
+      "alpha_required": true,
+      "sha256": "a3a95d8c92a2f5fd594a4bd4633ff903027c1b7d7fbc39ec87a0f06d3c9ad565"
     },
     {
       "path": "assets/graphics/tilesets/interiors-lairs.png",
-      "role": "interiors-lairs tiles",
-      "width": 256,
-      "height": 256,
-      "mode": "RGB",
-      "alpha_required": false,
-      "sha256": "8f76448f20e8e20863028216182609112842024c517264426da2cec86c1ade97"
+      "role": "interiors-lairs construction kit",
+      "width": 1024,
+      "height": 576,
+      "mode": "RGBA",
+      "alpha_required": true,
+      "sha256": "5f45b4b8ff4938f870eb516881e8c356ede413cbf9b8db8c9c4a5c1b088050be"
     },
     {
       "path": "assets/graphics/maps/hearthside-world-map.png",
@@ -608,13 +609,13 @@
         "source": "assets/graphics/tilesets/hearthside-overworld.png",
         "format": "LOKRGBA1",
         "pixel_format": "straight-alpha RGBA8",
-        "width": 256,
-        "height": 256,
-        "stride": 1024,
+        "width": 1024,
+        "height": 576,
+        "stride": 4096,
         "header_bytes": 16,
-        "payload_bytes": 262144,
-        "sha256": "136f0cab6fc5e4634220acc1424a71e324f3be64002fb1ce272ab60045101770",
-        "source_sha256": "c3d71983794e87c10fcfff0b2685ef36792676bb507fb1d8e55514699cdf8f8c"
+        "payload_bytes": 2359296,
+        "sha256": "765e3b1793307e21b3997f28a563007aeb2fa1b7af4972aad4d6566644487a65",
+        "source_sha256": "f4398a6addd2e0c053d36c510ab326a0d4ba475e80bac5eb354f68e3f8b7ba66"
       },
       {
         "name": "world-props",
@@ -627,8 +628,8 @@
         "stride": 1536,
         "header_bytes": 16,
         "payload_bytes": 589824,
-        "sha256": "2fddc73d333350cdab0af8b5cd581030af3c55675e110c4da7db0b32d07daa1a",
-        "source_sha256": "a5293b3adbc905f3402ee3a632790fd7e72b2718466d59b371276bfcaba24705"
+        "sha256": "63f4555e51d071a108dd3bc1b56fc0e3c3924719d928520b90899186e2353c8b",
+        "source_sha256": "6707237e9fad72d41b4ea0eb9edbdb8c04773574914aeb2cfcc2539bf3cfd9b4"
       },
       {
         "name": "npcs",
@@ -669,8 +670,8 @@
         "stride": 1024,
         "header_bytes": 16,
         "payload_bytes": 196608,
-        "sha256": "d02efba4c77e3113f109d4fb3ba468e77522fbe4b45652b521db92a9e476f946",
-        "source_sha256": "b12faca0450556f3900c2f3a88bebf4092ac8245f8e030f81984cb4ecdf3788a"
+        "sha256": "3bcae2543b613bb529e892c78841be58ec3b58e6b35e7809909cbc679511938e",
+        "source_sha256": "2fc272b132875c092789fc82fdc3df53965bb71021e5e238a6c0d06ca064aeeb"
       },
       {
         "name": "vfx",
@@ -886,6 +887,60 @@
       "mode": "RGB",
       "alpha_required": false,
       "sha256": "db3a160b195a5b1003508c27a682ba778e09e7161cf312ecab7a9414fb736385"
+    },
+    {
+      "path": "assets/graphics/source/backgrounds/playable/hearthside/cinderrail-barrens-master.png",
+      "role": "retained authoring master",
+      "width": 1517,
+      "height": 1037,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "9ce64c7943b142d4309d85915d4c77735c13c1ab6ecceb15c015e0cc13789d60"
+    },
+    {
+      "path": "assets/graphics/source/backgrounds/playable/hearthside/copperwash-delta-master.png",
+      "role": "retained authoring master",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "49a35c8da1264d1f779b030bcc7e76cdb3d8bfba3c97eb6f0134fedfb84c223b"
+    },
+    {
+      "path": "assets/graphics/source/backgrounds/playable/hearthside/embercross-basin-master.png",
+      "role": "retained authoring master",
+      "width": 1478,
+      "height": 1064,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "ea712cdec745c6ce90f0b72f0736ee927a075aaff3d37112acb393136409579d"
+    },
+    {
+      "path": "assets/graphics/source/backgrounds/playable/hearthside/frostline-crown-master.png",
+      "role": "retained authoring master",
+      "width": 1517,
+      "height": 1037,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "b502c1fb44c82f4d435c9a8deed499476e9f81d6643142226f9773cb5d57780f"
+    },
+    {
+      "path": "assets/graphics/source/backgrounds/playable/hearthside/glasswind-mesa-master.png",
+      "role": "retained authoring master",
+      "width": 1498,
+      "height": 1050,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "25a5bde05977932d447580da3a0cf0e4541a5d653b401fff5567f84a9dbfb648"
+    },
+    {
+      "path": "assets/graphics/source/backgrounds/playable/hearthside/sootbloom-canopy-master.png",
+      "role": "retained authoring master",
+      "width": 1517,
+      "height": 1037,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "99f45c96c308a1b70170e42558980283dd77f1fba508a6bcae85b1730a7fa83f"
     },
     {
       "path": "assets/graphics/source/bosses/bosses-chroma.png",
@@ -1138,6 +1193,15 @@
       "mode": "RGB",
       "alpha_required": false,
       "sha256": "eb20c12e698d1e73454a105341482f661bafb82218b3e31fc590417dd7b04a21"
+    },
+    {
+      "path": "assets/graphics/source/tilesets/ground-surfaces-clean.png",
+      "role": "retained authoring master",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "alpha_required": false,
+      "sha256": "4c5ccd77f692ddaaf8cf09ce6a194c40898ba71d79e479dde3ef1c37639626ba"
     },
     {
       "path": "assets/graphics/source/tilesets/hearthside-overworld-master.png",

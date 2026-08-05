@@ -163,6 +163,30 @@ const lok_world_layers *lok_world_room_layers(const lok_world_room *room)
  * open floor: the catalog validator rejects that state, but the movement
  * system must not trap Kilix while a partial world table is loaded.
  */
+lok_world_surface lok_world_cell_surface(
+    const lok_world_room *room, int column, int row)
+{
+    const lok_world_layers *layers;
+    int slot;
+
+    if (column < 0 || column >= LOK_WORLD_ROOM_COLUMNS ||
+        row < 0 || row >= LOK_WORLD_ROOM_ROWS)
+        return LOK_SURFACE_GROUND;
+    layers = lok_world_room_layers(room);
+    if (layers == NULL || layers->ground == NULL)
+        return LOK_SURFACE_GROUND;
+    slot = (int)layers->ground[
+        (size_t)row * (size_t)LOK_WORLD_ROOM_COLUMNS + (size_t)column];
+    if (slot < 0) return LOK_SURFACE_GROUND;
+    slot %= LOK_WORLD_BAND_SLOTS;
+    if (slot >= 16 && slot <= 17) return LOK_SURFACE_WOOD;
+    if (slot == 18) return LOK_SURFACE_STONE;
+    if (slot == 19) return LOK_SURFACE_WOOD;
+    if (slot >= 12) return LOK_SURFACE_PAVED;
+    if (slot >= 8) return LOK_SURFACE_ROAD;
+    return LOK_SURFACE_GROUND;
+}
+
 lok_world_collision_class lok_world_cell_collision(
     const lok_world_room *room, int column, int row)
 {

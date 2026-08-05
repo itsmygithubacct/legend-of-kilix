@@ -134,6 +134,8 @@ typedef struct lok_world_prop {
  * indices, already band-resolved by tools/compile_world.py, so no consumer
  * repeats the region/theme arithmetic.
  */
+/* Slots per band in the construction kit; see kit-layout.json. */
+#define LOK_WORLD_BAND_SLOTS 96
 #define LOK_WORLD_ROOM_COLUMNS 16
 #define LOK_WORLD_ROOM_ROWS 11
 #define LOK_ROOM_CELL_COUNT \
@@ -230,6 +232,24 @@ const lok_world_prop *lok_world_room_props(
 void lok_world_room_display_name(const lok_world_room *room,
                                  char *output, size_t output_size);
 const lok_world_layers *lok_world_room_layers(const lok_world_room *room);
+/*
+ * What the ground under a cell is made of, for footsteps. The construction
+ * kit already carries the material: slots 0-7 are natural ground, 8-11 road
+ * fill, 12-15 paved plaza, 16-17 bridge decking, 18 stair and 19 threshold.
+ * The compiled ground layer stores band * 96 + slot, so the slot - and with
+ * it the material - survives into the runtime data.
+ */
+typedef enum lok_world_surface {
+    LOK_SURFACE_GROUND = 0,
+    LOK_SURFACE_ROAD,
+    LOK_SURFACE_PAVED,
+    LOK_SURFACE_WOOD,
+    LOK_SURFACE_STONE
+} lok_world_surface;
+
+lok_world_surface lok_world_cell_surface(
+    const lok_world_room *room, int column, int row);
+
 lok_world_collision_class lok_world_cell_collision(
     const lok_world_room *room, int column, int row);
 bool lok_world_cell_walkable(const lok_world_room *room, int column, int row,

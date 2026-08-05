@@ -149,6 +149,12 @@ def _verify_provenance(
 # back the other way.
 WIRED_BASELINE = 139
 
+# The engine mixes from one pcmmix bank and PCMMIX_BANK_CUES_MAX is 64. The
+# game now defines exactly 64 cues, so nothing further can be wired without
+# a second bank: this is the reason most of the audio is unreachable, not an
+# oversight in connecting it.
+CUE_CEILING = 64
+
 
 def wired_artifacts(game_root: Path) -> set[str]:
     """WAV paths named in the engine's cue spec table."""
@@ -175,6 +181,22 @@ def report_wiring(game_root: Path, artifacts: list) -> None:
         f"ok: {len(reachable)} of {len(shipped)} WAVs reachable from the cue "
         f"table, {len(silent)} authored but unwired"
     )
+    try:
+        header = (game_root / "src/legend_of_kilix.h").read_text(
+            encoding="utf-8")
+        cue_block = re.search(
+            r"typedef enum lok_audio_cue \{(.*?)\} lok_audio_cue;",
+            header, re.S)
+        if cue_block is not None:
+            defined = len(re.findall(r"LOK_AUDIO_[A-Z0-9_]+,",
+                                     cue_block.group(1)))
+            print(f"ok: {defined} of {CUE_CEILING} mixer cue slots used")
+            if defined > CUE_CEILING:
+                raise AuditError(
+                    f"{defined} cues defined but the mixer bank holds "
+                    f"{CUE_CEILING}; the bank will fail to load")
+    except OSError:
+        pass
     if len(reachable) < WIRED_BASELINE:
         raise AuditError(
             f"cue table reaches {len(reachable)} WAVs, fewer than the "

@@ -3121,19 +3121,18 @@ static void lok_draw_interaction_overlay(
             "ENTER / ESC  CLOSE",
             UINT32_C(0xa8c9d2), 1.0f, scale);
     } else {
-        int panel_width = renderer->width * 3 / 5;
+        static const char shop_controls[] =
+            "UP / DOWN  SELECT   ENTER  BUY   ESC  LEAVE";
+        int panel_width;
         int panel_height = 230 * scale;
-        int panel_x = (renderer->width - panel_width) / 2;
-        int panel_y = (renderer->height - panel_height) / 2;
+        int panel_x;
+        int panel_y;
+        int widest;
         bool empty_canister = false;
         size_t canister_index;
         char canister[96];
         char charge[96];
         char wallet[48];
-        if (panel_height > renderer->height - margin * 2) {
-            panel_height = renderer->height - margin * 2;
-            panel_y = margin;
-        }
         for (canister_index = 0u;
              canister_index < game->canister_slots;
              ++canister_index)
@@ -3159,6 +3158,32 @@ static void lok_draw_interaction_overlay(
             game->shop_selection == 1 ? '>' : ' ');
         (void)snprintf(
             wallet, sizeof wallet, "WALLET: %d SPARKS", game->sparks);
+        /*
+         * Three fifths of the screen is not a width, it is a ratio, and the
+         * text inside does not shrink with it: the controls line needs 688
+         * pixels at text scale 2, which three fifths only affords from about
+         * 1267 pixels across.  Every window narrower than that - and the
+         * scale-2 threshold starts at 1000 - ran the line out of the panel.
+         * Take whichever is wider, the ratio or the content.
+         */
+        widest = sr_text_width(shop_controls, scale);
+        if (sr_text_width(canister, scale) > widest)
+            widest = sr_text_width(canister, scale);
+        if (sr_text_width(charge, scale) > widest)
+            widest = sr_text_width(charge, scale);
+        if (sr_text_width(game->shop_message, scale) > widest)
+            widest = sr_text_width(game->shop_message, scale);
+        panel_width = renderer->width * 3 / 5;
+        if (widest + 36 * scale > panel_width)
+            panel_width = widest + 36 * scale;
+        if (panel_width > renderer->width - 2 * margin)
+            panel_width = renderer->width - 2 * margin;
+        panel_x = (renderer->width - panel_width) / 2;
+        panel_y = (renderer->height - panel_height) / 2;
+        if (panel_height > renderer->height - margin * 2) {
+            panel_height = renderer->height - margin * 2;
+            panel_y = margin;
+        }
         sr_fill_rect(
             canvas, (float)panel_x, (float)panel_y,
             (float)panel_width, (float)panel_height,
@@ -3190,8 +3215,7 @@ static void lok_draw_interaction_overlay(
         sr_text(
             canvas, (float)(panel_x + 18 * scale),
             (float)(panel_y + 199 * scale),
-            "UP / DOWN  SELECT   ENTER  BUY   ESC  LEAVE",
-            UINT32_C(0xa8c9d2), 1.0f, scale);
+            shop_controls, UINT32_C(0xa8c9d2), 1.0f, scale);
     }
 }
 

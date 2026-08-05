@@ -63,6 +63,12 @@ static void lok_draw_cinematic_plate(
 static void lok_draw_minigame(
     lok_renderer *renderer, const lok_game *game);
 
+static void lok_panel_guard_begin(int left, int right);
+static void lok_panel_guard_end(void);
+static void lok_panel_text(sr_canvas *canvas, float x, float y,
+                           const char *text, uint32_t colour, float alpha,
+                           int scale);
+
 static int lok_hud_height_for_frame(int width, int height)
 {
     float width_scale = (float)width / (float)LOK_ROOM_WIDTH;
@@ -1993,7 +1999,13 @@ static void lok_draw_minigame(lok_renderer *renderer,
             else
                 line = "CARRY THE EMBER; MOVE AND BOOST AT CHECKPOINTS";
             controls =
-                "ENTER BEGIN   I DURING PLAY: UNTIMED PRACTICE   ESC EXIT";
+                /*
+                 * Was "ENTER BEGIN   I DURING PLAY: UNTIMED PRACTICE   ESC
+                 * EXIT" - 56 characters, 896 pixels, wider than a 1000-pixel
+                 * window can give a centred panel however it is sized. The
+                 * shorter form says the same thing: I toggles practice.
+                 */
+                "ENTER BEGIN   I UNTIMED PRACTICE   ESC EXIT";
         }
         /*
          * The briefing controls line is the longest string in the interface:
@@ -2013,6 +2025,8 @@ static void lok_draw_minigame(lok_renderer *renderer,
             panel_width = renderer->width - 24 * scale;
         panel_x = (renderer->width - panel_width) / 2;
         panel_y = (renderer->height - panel_height) / 2;
+        lok_panel_guard_begin(panel_x + 18 * scale,
+                              panel_x + panel_width - 18 * scale);
         sr_fill_rect(
             canvas, (float)panel_x, (float)panel_y,
             (float)panel_width, (float)panel_height,
@@ -2021,18 +2035,19 @@ static void lok_draw_minigame(lok_renderer *renderer,
             canvas, (float)panel_x, (float)panel_y,
             (float)panel_width, (float)(3 * scale),
             UINT32_C(0xe77c29), 1.0f);
-        sr_text_shadow(
+        lok_panel_text(
             canvas, (float)(panel_x + 18 * scale),
             (float)(panel_y + 22 * scale), heading,
             UINT32_C(0xffd37a), 1.0f, scale);
-        sr_text_shadow(
+        lok_panel_text(
             canvas, (float)(panel_x + 18 * scale),
             (float)(panel_y + 57 * scale), line,
             UINT32_C(0xf4ead5), 1.0f, scale);
-        sr_text_shadow(
+        lok_panel_text(
             canvas, (float)(panel_x + 18 * scale),
             (float)(panel_y + 105 * scale), controls,
             UINT32_C(0xa8c9d2), 1.0f, scale);
+        lok_panel_guard_end();
         return;
     }
     if (game->minigame_kind == LOK_MINIGAME_EMBER_RANGE) {
@@ -2824,6 +2839,75 @@ static void lok_cinematic_display_name(const char *identifier,
  * characters, which needs both lines of a 1280-wide panel and overflows a
  * narrower one, so the tail of a sentence simply vanished.
  */
+
+/*
+ * Panel text guard.
+ *
+ * The pixel check in --layout-test only sees text that leaves the screen. The
+ * worse bug was text crossing a panel's own edge while staying on screen -
+ * the minigame briefing did that at 1280x800, the size everything was laid
+ * out for. A panel declares the span its text may occupy, and every draw
+ * through lok_panel_text is measured against it, so the invariant is checked
+ * where it is stated rather than guessed at from the framebuffer.
+ */
+static int lok_panel_guard_left;
+static int lok_panel_guard_right;
+static int lok_panel_guard_violations;
+static char lok_panel_guard_worst[96];
+static int lok_panel_guard_worst_overrun;
+
+void lok_layout_guard_reset(void)
+{
+    lok_panel_guard_left = 0;
+    lok_panel_guard_right = 0;
+    lok_panel_guard_violations = 0;
+    lok_panel_guard_worst[0] = '\0';
+    lok_panel_guard_worst_overrun = 0;
+}
+
+int lok_layout_guard_violations(const char **worst, int *overrun)
+{
+    if (worst != NULL) {
+        *worst = lok_panel_guard_worst[0] != '\0' ?
+                 lok_panel_guard_worst : "";
+    }
+    if (overrun != NULL) {
+        *overrun = lok_panel_guard_worst_overrun;
+    }
+    return lok_panel_guard_violations;
+}
+
+static void lok_panel_guard_begin(int left, int right)
+{
+    lok_panel_guard_left = left;
+    lok_panel_guard_right = right;
+}
+
+static void lok_panel_guard_end(void)
+{
+    lok_panel_guard_left = 0;
+    lok_panel_guard_right = 0;
+}
+
+static void lok_panel_text(sr_canvas *canvas, float x, float y,
+                           const char *text, uint32_t colour, float alpha,
+                           int scale)
+{
+    if (lok_panel_guard_right > lok_panel_guard_left && text != NULL) {
+        int end = (int)x + sr_text_width(text, scale);
+        int overrun = end - lok_panel_guard_right;
+        if (overrun > 0) {
+            lok_panel_guard_violations += 1;
+            if (overrun > lok_panel_guard_worst_overrun) {
+                lok_panel_guard_worst_overrun = overrun;
+                (void)snprintf(lok_panel_guard_worst,
+                               sizeof lok_panel_guard_worst, "%s", text);
+            }
+        }
+    }
+    sr_text_shadow(canvas, x, y, text, colour, alpha, scale);
+}
+
 static void lok_cinematic_story_lines(const char *story, int maximum_chars,
                                       char *first, size_t first_size,
                                       char *second, size_t second_size,

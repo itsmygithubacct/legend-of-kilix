@@ -460,6 +460,13 @@ void lok_render_cinematic(lok_renderer *renderer,
 const uint8_t *lok_renderer_pixels(lok_renderer *renderer);
 size_t lok_renderer_pixel_count(const lok_renderer *renderer);
 uint64_t lok_renderer_hash(lok_renderer *renderer);
+
+/*
+ * Panel layout guard, used by --layout-test: reset before a frame, then ask
+ * how many text draws overran the panel that declared their span.
+ */
+void lok_layout_guard_reset(void);
+int lok_layout_guard_violations(const char **worst, int *overrun);
 bool lok_renderer_write_ppm(lok_renderer *renderer, const char *path);
 
 bool lok_terminal_start(int *width, int *height);

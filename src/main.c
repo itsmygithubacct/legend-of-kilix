@@ -158,7 +158,7 @@ static int lok_layout_test(void)
         {1366, 768}, {1600, 900}, {1920, 1080},
     };
     static const char *const surface_names[] = {
-        "inventory", "map", "transit",
+        "inventory", "map", "transit", "briefing",
     };
     size_t size_index;
     size_t surface;
@@ -194,7 +194,11 @@ static int lok_layout_test(void)
                 game.inventory_active = true;
             } else if (surface == 2u) {
                 game.transit_active = true;
+            } else if (surface == 3u) {
+                game.minigame_kind = LOK_MINIGAME_EMBER_RANGE;
+                game.minigame_phase = LOK_MINIGAME_PHASE_BRIEFING;
             }
+            lok_layout_guard_reset();
             if (!lok_renderer_init(&renderer, sizes[size_index].width,
                                    sizes[size_index].height)) {
                 (void)fprintf(stderr,
@@ -219,7 +223,27 @@ static int lok_layout_test(void)
             }
             pixels = lok_renderer_pixels(&renderer);
             checked += 1;
-            if (pixels != NULL &&
+            {
+                const char *worst = "";
+                int overrun = 0;
+                int overruns = lok_layout_guard_violations(&worst, &overrun);
+                if (overruns > 0) {
+                    (void)printf(
+                        "FAIL: layout %s at %dx%d overruns its panel by %d "
+                        "pixels on \"%s\"\n", surface_names[surface],
+                        sizes[size_index].width, sizes[size_index].height,
+                        overrun, worst);
+                    failures += 1;
+                }
+            }
+            /*
+             * The edge scan only makes sense where the whole frame is
+             * interface. Over a panel the game is still drawn behind it, and
+             * its embers and lanterns are bright enough to read as glyphs;
+             * panels are covered by the guard above, which measures the text
+             * itself rather than guessing from pixels.
+             */
+            if (surface == 1u && pixels != NULL &&
                 lok_layout_text_at_edge(&renderer, pixels, 3,
                                         &at_x, &at_y)) {
                 (void)printf(

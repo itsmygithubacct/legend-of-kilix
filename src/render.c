@@ -2875,11 +2875,38 @@ static void lok_draw_interaction_overlay(
         renderer->width, renderer->height, 1.0f, 0, 0, 0, 0
     };
     if (game->transit_active) {
+        static const char transit_controls[] =
+            "UP/DOWN CHOOSE   ENTER TRAVEL   ESC CLOSE";
         int panel_width = renderer->width * 3 / 5;
         int panel_height = 270 * scale;
-        int panel_x = (renderer->width - panel_width) / 2;
-        int panel_y = (renderer->height - panel_height) / 2;
+        int panel_x;
+        int panel_y;
         int index;
+        /*
+         * Same trap as the shop: three fifths is a ratio and the text is a
+         * fixed size, so the longest stop - HEARTHMARKET PARALLAX, with its
+         * marker and [UNVISITED] - needs 576 pixels while three fifths of a
+         * 1000-pixel window affords 528.  Size to the content instead.
+         */
+        {
+            int widest = sr_text_width(transit_controls, scale);
+            int stop;
+            for (stop = 0; stop < LOK_TRANSIT_STOP_COUNT; ++stop) {
+                char probe[96];
+                int measured;
+                (void)snprintf(
+                    probe, sizeof probe, "> %s  [UNVISITED]",
+                    lok_game_transit_stop_name((size_t)stop));
+                measured = sr_text_width(probe, scale);
+                if (measured > widest) widest = measured;
+            }
+            if (widest + 36 * scale > panel_width)
+                panel_width = widest + 36 * scale;
+            if (panel_width > renderer->width - 2 * margin)
+                panel_width = renderer->width - 2 * margin;
+        }
+        panel_x = (renderer->width - panel_width) / 2;
+        panel_y = (renderer->height - panel_height) / 2;
         sr_fill_rect(
             canvas, (float)panel_x, (float)panel_y,
             (float)panel_width, (float)panel_height,
@@ -2932,8 +2959,7 @@ static void lok_draw_interaction_overlay(
         sr_text_shadow(
             canvas, (float)(panel_x + 18 * scale),
             (float)(panel_y + panel_height - 25 * scale),
-            "UP/DOWN CHOOSE   ENTER TRAVEL   ESC CLOSE",
-            UINT32_C(0x9bcbd1), 1.0f, scale);
+            transit_controls, UINT32_C(0x9bcbd1), 1.0f, scale);
         return;
     }
     if (game->inventory_active) {

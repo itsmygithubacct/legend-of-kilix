@@ -159,7 +159,7 @@ static int lok_layout_test(void)
     };
     static const char *const surface_names[] = {
         "inventory", "map", "transit", "briefing", "shop", "dialogue",
-        "hud", "title",
+        "hud", "title", "minigame",
     };
     size_t size_index;
     size_t surface;
@@ -195,6 +195,9 @@ static int lok_layout_test(void)
                 game.inventory_active = true;
             } else if (surface == 2u) {
                 game.transit_active = true;
+            } else if (surface == 8u) {
+                game.minigame_kind = LOK_MINIGAME_CIRCUIT_WEAVE;
+                game.minigame_phase = LOK_MINIGAME_PHASE_PLAY;
             } else if (surface == 3u) {
                 game.minigame_kind = LOK_MINIGAME_EMBER_RANGE;
                 game.minigame_phase = LOK_MINIGAME_PHASE_BRIEFING;

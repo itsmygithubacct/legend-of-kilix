@@ -1937,6 +1937,7 @@ static void lok_draw_minigame(lok_renderer *renderer,
     ki_td_view view;
     char title[64];
     char status[96];
+    float board_unit;
     int index;
     int scale =
         renderer->width >= 1000 && renderer->height >= 650 ? 2 : 1;
@@ -2068,6 +2069,16 @@ static void lok_draw_minigame(lok_renderer *renderer,
         lok_panel_guard_end();
         return;
     }
+    /*
+     * Positions are fractions of the window but the pieces drawn at them were
+     * fixed pixel sizes, so a board laid out for 1280 had targets half again
+     * too large at 1000 and two thirds too small at 1920. Scale the pieces by
+     * the same window the positions use.
+     */
+    board_unit = (float)renderer->width / 1280.0f;
+    if (board_unit < 0.6f) {
+        board_unit = 0.6f;
+    }
     if (game->minigame_kind == LOK_MINIGAME_EMBER_RANGE) {
         for (index = 0; index < 5; ++index) {
             float x = (float)renderer->width *
@@ -2075,15 +2086,15 @@ static void lok_draw_minigame(lok_renderer *renderer,
             float y = (float)renderer->height * 0.58f;
             ki_td_soft_fill_circle(
                 &renderer->backend, &view, x, y,
-                index == game->minigame_cursor ?
-                25.0f : 19.0f,
+                (index == game->minigame_cursor ? 25.0f : 19.0f) *
+                    board_unit,
                 index == game->minigame_target ?
                 UINT32_C(0xff5964) : UINT32_C(0x24394c),
                 0.86f);
             if (index == game->minigame_cursor)
                 ki_td_soft_fill_circle(
                     &renderer->backend, &view, x, y,
-                    7.0f, UINT32_C(0xffd37a), 1.0f);
+                    7.0f * board_unit, UINT32_C(0xffd37a), 1.0f);
         }
     } else if (game->minigame_kind ==
                LOK_MINIGAME_CIRCUIT_WEAVE) {
@@ -2096,13 +2107,13 @@ static void lok_draw_minigame(lok_renderer *renderer,
             float y = (float)renderer->height * positions[index][1];
             ki_td_soft_fill_circle(
                 &renderer->backend, &view, x, y,
-                index == game->minigame_cursor ?
-                34.0f : 27.0f,
+                (index == game->minigame_cursor ? 34.0f : 27.0f) *
+                    board_unit,
                 index == game->minigame_target ?
                 UINT32_C(0x66eaff) : UINT32_C(0x263245),
                 0.90f);
             ki_td_soft_fill_circle(
-                &renderer->backend, &view, x, y, 8.0f,
+                &renderer->backend, &view, x, y, 8.0f * board_unit,
                 index == game->minigame_cursor ?
                 UINT32_C(0xffd37a) : UINT32_C(0x6a7c8c), 1.0f);
         }
@@ -2114,22 +2125,24 @@ static void lok_draw_minigame(lok_renderer *renderer,
             &renderer->backend,
             (float)renderer->width * 0.16f,
             (float)renderer->height * 0.72f,
-            (float)renderer->width * 0.68f, 28.0f,
+            (float)renderer->width * 0.68f, 28.0f * board_unit,
             UINT32_C(0x08111c), 0.92f);
         ki_td_soft_fill_rect_px(
             &renderer->backend,
-            (float)renderer->width * 0.16f + 4.0f,
-            (float)renderer->height * 0.72f + 4.0f,
-            ((float)renderer->width * 0.68f - 8.0f) * progress,
-            20.0f, UINT32_C(0xff8b2f), 1.0f);
+            (float)renderer->width * 0.16f + 4.0f * board_unit,
+            (float)renderer->height * 0.72f + 4.0f * board_unit,
+            ((float)renderer->width * 0.68f - 8.0f * board_unit) * progress,
+            20.0f * board_unit, UINT32_C(0xff8b2f), 1.0f);
     }
-    sr_text_shadow(
+    lok_panel_guard_begin(16 * scale, renderer->width - 16 * scale);
+    lok_panel_text(
         canvas, (float)(16 * scale),
         (float)renderer->height - (float)(22 * scale),
         game->minigame_kind == LOK_MINIGAME_RELAY_RUN ?
         "MOVE TO RUN   Z BOOST   I PRACTICE   ESC END" :
         "UP/DOWN SELECT   Z/ENTER ACT   I PRACTICE   ESC END",
         UINT32_C(0xf4ead5), 1.0f, scale);
+    lok_panel_guard_end();
 }
 
 static int lok_screen_text_scale(const lok_renderer *renderer)

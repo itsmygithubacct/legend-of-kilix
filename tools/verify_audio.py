@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import math
 import struct
 import sys
@@ -137,6 +138,48 @@ def _verify_provenance(
                 )
 
 
+
+# Files the engine can actually reach. Half the audio the game ships was
+# authored, verified and packaged, but had no entry in the cue table, so it
+# could never play: 269 of 381 WAVs, 29.3 of 57.9 MiB. That is a content gap
+# rather than a defect, and it stayed invisible because nothing compared what
+# ships against what is wired. This reports the gap on every run and fails if
+# it widens, so cues can be connected over time without the number drifting
+# back the other way.
+WIRED_BASELINE = 112
+
+
+def wired_artifacts(game_root: Path) -> set[str]:
+    """WAV paths named in the engine's cue spec table."""
+    source = (game_root / "src/audio.c").read_text(encoding="utf-8")
+    return {
+        match.replace("assets/audio/", "")
+        for match in re.findall(r'"(assets/audio/[^"]+\.wav)"', source)
+    }
+
+
+def report_wiring(game_root: Path, artifacts: list) -> None:
+    try:
+        wired = wired_artifacts(game_root)
+    except OSError:
+        return
+    shipped = {
+        entry["file"].replace("assets/audio/", "")
+        for entry in artifacts
+        if isinstance(entry, dict) and isinstance(entry.get("file"), str)
+    }
+    reachable = shipped & wired
+    silent = shipped - wired
+    print(
+        f"ok: {len(reachable)} of {len(shipped)} WAVs reachable from the cue "
+        f"table, {len(silent)} authored but unwired"
+    )
+    if len(reachable) < WIRED_BASELINE:
+        raise AuditError(
+            f"cue table reaches {len(reachable)} WAVs, fewer than the "
+            f"{WIRED_BASELINE} it did before; wiring must not go backwards")
+
+
 def audit(manifest_path: Path) -> None:
     manifest_path = manifest_path.resolve()
     root = manifest_path.parent
@@ -253,6 +296,7 @@ def audit(manifest_path: Path) -> None:
         f"loops, {len(used_sources)} CC0/public-domain inputs, "
         f"{total_seconds:.1f}s PCM, {total_bytes / (1024 * 1024):.1f} MiB"
     )
+    report_wiring(manifest_path.parents[2], artifacts)
 
 
 def parse_args() -> argparse.Namespace:

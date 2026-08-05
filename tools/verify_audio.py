@@ -147,7 +147,7 @@ def _verify_provenance(
 # ships against what is wired. This reports the gap on every run and fails if
 # it widens, so cues can be connected over time without the number drifting
 # back the other way.
-WIRED_BASELINE = 167
+WIRED_BASELINE = 188
 
 # The engine mixes from two pcmmix banks of PCMMIX_BANK_CUES_MAX cues each,
 # so the ceiling is 128 rather than the 64 that had stopped the audio being

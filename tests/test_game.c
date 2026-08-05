@@ -3888,8 +3888,8 @@ static void test_semantic_audio(void)
           "semantic audio bank did not mix");
     CHECK(cues == LOK_AUDIO_CUE_COUNT,
           "semantic audio cue count is incomplete");
-    /* 139 before footsteps; seven surfaces at four takes each. */
-    CHECK(variants == 167u,
+    /* 167 before the material impacts and the dry-shot cue. */
+    CHECK(variants == 188u,
           "semantic audio variation count is incomplete");
     {
         lok_audio audio;

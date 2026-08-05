@@ -1536,6 +1536,11 @@ static int lok_interactive_run(const char *requested_scene,
                  * pressing a button in it. Its own cues shipped unwired.
                  */
                 {
+                    lok_audio_cue queued;
+                    while (lok_game_take_cue(&game, &queued))
+                        lok_audio_play(&audio, queued);
+                }
+                {
                     lok_audio_cue footstep;
                     if (lok_game_take_footstep(&game, &footstep))
                         lok_audio_play(&audio, footstep);

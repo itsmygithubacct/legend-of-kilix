@@ -794,6 +794,29 @@ bool lok_game_room_visited(const lok_game *game, size_t room_index)
  * threshold as distinct slots, so crossing a bridge sounds like wood without
  * anyone authoring a second map of materials.
  */
+static void lok_game_queue_cue(lok_game *game, lok_audio_cue cue)
+{
+    if (game == NULL ||
+        game->pending_cue_count >=
+            sizeof game->pending_cues / sizeof game->pending_cues[0])
+        return;
+    game->pending_cues[game->pending_cue_count] = cue;
+    game->pending_cue_count = (uint8_t)(game->pending_cue_count + 1u);
+}
+
+/* Oldest first, so a burst plays in the order it happened. */
+bool lok_game_take_cue(lok_game *game, lok_audio_cue *cue)
+{
+    uint8_t index;
+    if (game == NULL || cue == NULL || game->pending_cue_count == 0u)
+        return false;
+    *cue = game->pending_cues[0];
+    game->pending_cue_count = (uint8_t)(game->pending_cue_count - 1u);
+    for (index = 0u; index < game->pending_cue_count; ++index)
+        game->pending_cues[index] = game->pending_cues[index + 1u];
+    return true;
+}
+
 bool lok_game_take_footstep(lok_game *game, lok_audio_cue *cue)
 {
     const lok_world_room *room;
@@ -1038,6 +1061,7 @@ static void lok_apply_rifle_butt_hits(lok_game *game,
                                       float direction_y)
 {
     size_t index;
+    bool connected = false;
     for (index = 0u; index < game->enemy_count; ++index) {
         const lok_enemy *enemy = &game->enemies[index];
         float dx;
@@ -1050,10 +1074,25 @@ static void lok_apply_rifle_butt_hits(lok_game *game,
         forward = dx * direction_x + dy * direction_y;
         lateral = -dx * direction_y + dy * direction_x;
         if (forward >= 0.0f && forward <= LOK_RIFLE_BUTT_REACH &&
-            fabsf(lateral) <= LOK_RIFLE_BUTT_HALF_WIDTH)
+            fabsf(lateral) <= LOK_RIFLE_BUTT_HALF_WIDTH) {
             lok_enemy_take_hit(
                 game, index, direction_x, direction_y,
                 lok_rifle_damage(game));
+            connected = true;
+        }
+    }
+    /*
+     * A swing that lands on a body and one that meets the wall behind it are
+     * different events; only the swing itself had a sound before, so both
+     * read the same.
+     */
+    if (connected) {
+        lok_game_queue_cue(game, LOK_AUDIO_RIFLE_BUTT_HIT_ENEMY);
+    } else if (!lok_room_point_open(
+                   game,
+                   game->player_x + direction_x * LOK_RIFLE_BUTT_REACH,
+                   game->player_y + direction_y * LOK_RIFLE_BUTT_REACH)) {
+        lok_game_queue_cue(game, LOK_AUDIO_RIFLE_BUTT_HIT_STONE);
     }
 }
 
@@ -1247,6 +1286,12 @@ lok_attack_kind lok_game_try_attack(lok_game *game)
         game->attack_animation_timer =
             LOK_RIFLE_FIRE_ANIMATION_SECONDS;
     } else if (attack == LOK_ATTACK_RIFLE_BUTT) {
+        /*
+         * Falling back to the butt because the charge is empty is not the
+         * same as choosing it, and the player had no way to hear which.
+         */
+        if (game->beam_emitter_unlocked && game->rifle_charge <= 0)
+            lok_game_queue_cue(game, LOK_AUDIO_DRY_SHOT);
         game->rifle_butt_timer = LOK_RIFLE_BUTT_DURATION;
         game->attack_animation_timer = LOK_RIFLE_BUTT_ANIMATION_SECONDS;
         lok_apply_rifle_butt_hits(game, direction_x, direction_y);
@@ -1521,6 +1566,7 @@ static void lok_update_laser(lok_game *game, float seconds)
     game->laser.y += game->laser.velocity_y * seconds;
     if (!lok_room_point_open(game, game->laser.x, game->laser.y)) {
         game->laser.active = false;
+        lok_game_queue_cue(game, LOK_AUDIO_LASER_IMPACT_STONE);
         return;
     }
     for (index = 0u; index < game->enemy_count; ++index) {
@@ -1543,6 +1589,7 @@ static void lok_update_laser(lok_game *game, float seconds)
             game->laser.velocity_y / speed,
             lok_rifle_damage(game));
         game->laser.active = false;
+        lok_game_queue_cue(game, LOK_AUDIO_LASER_IMPACT_ENEMY);
         return;
     }
 }

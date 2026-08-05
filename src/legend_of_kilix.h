@@ -199,6 +199,11 @@ typedef enum lok_audio_cue {
     LOK_AUDIO_STEP_WOOD,
     LOK_AUDIO_STEP_SNOW,
     LOK_AUDIO_STEP_METAL,
+    LOK_AUDIO_LASER_IMPACT_ENEMY,
+    LOK_AUDIO_LASER_IMPACT_STONE,
+    LOK_AUDIO_RIFLE_BUTT_HIT_ENEMY,
+    LOK_AUDIO_RIFLE_BUTT_HIT_STONE,
+    LOK_AUDIO_DRY_SHOT,
     LOK_AUDIO_CUE_COUNT
 } lok_audio_cue;
 
@@ -318,6 +323,13 @@ typedef struct lok_game {
     /* Ground covered since the last footstep, so steps are paced by distance
        rather than by frames and stay even at any speed. */
     float step_distance;
+    /*
+     * Sounds the simulation earned this tick, drained by the caller. The
+     * game knows what was struck and the audio layer does not, so the two
+     * meet here rather than the caller inferring impacts from state.
+     */
+    lok_audio_cue pending_cues[4];
+    uint8_t pending_cue_count;
     bool beam_emitter_unlocked;
     size_t current_room;
     uint64_t world_flags;
@@ -429,6 +441,7 @@ bool lok_game_enter_room(lok_game *game, size_t room_index,
 bool lok_game_room_visited(const lok_game *game, size_t room_index);
 bool lok_game_room_cleared(const lok_game *game, size_t room_index);
 bool lok_game_take_footstep(lok_game *game, lok_audio_cue *cue);
+bool lok_game_take_cue(lok_game *game, lok_audio_cue *cue);
 bool lok_game_pickup_collected(const lok_game *game,
                                size_t pickup_index);
 void lok_game_update(lok_game *game, const lok_input *input, float seconds);

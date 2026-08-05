@@ -63,6 +63,7 @@ static void lok_draw_cinematic_plate(
 static void lok_draw_minigame(
     lok_renderer *renderer, const lok_game *game);
 
+static void lok_panel_guard_note_dropped(const char *text, size_t dropped);
 static void lok_panel_guard_begin(int left, int right);
 static void lok_panel_guard_end(void);
 static void lok_panel_text(sr_canvas *canvas, float x, float y,
@@ -2877,6 +2878,21 @@ int lok_layout_guard_violations(const char **worst, int *overrun)
     return lok_panel_guard_violations;
 }
 
+static void lok_panel_guard_note_dropped(const char *text, size_t dropped)
+{
+    if (dropped == 0u) {
+        return;
+    }
+    lok_panel_guard_violations += 1;
+    if ((int)dropped > lok_panel_guard_worst_overrun) {
+        lok_panel_guard_worst_overrun = (int)dropped;
+        (void)snprintf(lok_panel_guard_worst,
+                       sizeof lok_panel_guard_worst,
+                       "drops %zu characters from \"%.44s\"",
+                       dropped, text != NULL ? text : "");
+    }
+}
+
 static void lok_panel_guard_begin(int left, int right)
 {
     lok_panel_guard_left = left;
@@ -2901,17 +2917,19 @@ static void lok_panel_text(sr_canvas *canvas, float x, float y,
             if (overrun > lok_panel_guard_worst_overrun) {
                 lok_panel_guard_worst_overrun = overrun;
                 (void)snprintf(lok_panel_guard_worst,
-                               sizeof lok_panel_guard_worst, "%s", text);
+                               sizeof lok_panel_guard_worst,
+                               "overruns by %d pixels on \"%.44s\"",
+                               overrun, text);
             }
         }
     }
     sr_text_shadow(canvas, x, y, text, colour, alpha, scale);
 }
 
-static void lok_cinematic_story_lines(const char *story, int maximum_chars,
-                                      char *first, size_t first_size,
-                                      char *second, size_t second_size,
-                                      char *third, size_t third_size)
+static size_t lok_cinematic_story_lines(const char *story, int maximum_chars,
+                                        char *first, size_t first_size,
+                                        char *second, size_t second_size,
+                                        char *third, size_t third_size)
 {
     const char *remainder = story;
     char *outputs[3];
@@ -2958,6 +2976,12 @@ static void lok_cinematic_story_lines(const char *story, int maximum_chars,
     if (first[0] != '\0') {
         first[0] = (char)toupper((unsigned char)first[0]);
     }
+    /*
+     * Whatever is still unplaced is text the player will never see. Overflow
+     * is visible and the panel guard measures it; dropped text is silent, so
+     * the caller is told rather than left to assume it all fitted.
+     */
+    return strlen(remainder);
 }
 
 static void lok_draw_interaction_overlay(
@@ -3272,13 +3296,16 @@ static void lok_draw_interaction_overlay(
         int maximum_chars =
             (renderer->width - text_x - margin) /
             (SR_FONT_W * scale);
-        lok_cinematic_story_lines(
-            game->dialogue_text, maximum_chars,
-            first, sizeof first, second, sizeof second,
-            third, sizeof third);
+        lok_panel_guard_note_dropped(
+            game->dialogue_text,
+            lok_cinematic_story_lines(
+                game->dialogue_text, maximum_chars,
+                first, sizeof first, second, sizeof second,
+                third, sizeof third));
         /* A narrow window needs the third line; a wide one never fills it. */
         panel_height = (third[0] != '\0' ? 148 : 126) * scale;
         panel_y = renderer->height - panel_height;
+        lok_panel_guard_begin(text_x, renderer->width - margin);
         sr_fill_rect(
             canvas, 0.0f, (float)panel_y,
             (float)renderer->width, (float)panel_height,
@@ -3291,22 +3318,22 @@ static void lok_draw_interaction_overlay(
             renderer, &screen_view, &renderer->assets->portraits,
             96, 96, game->dialogue_portrait, 4,
             (float)margin, (float)(panel_y + 14 * scale), 1.0f);
-        sr_text_shadow(
+        lok_panel_text(
             canvas, (float)text_x,
             (float)(panel_y + 16 * scale),
             game->dialogue_speaker,
             UINT32_C(0xffa64d), 1.0f, scale);
-        sr_text_shadow(
+        lok_panel_text(
             canvas, (float)text_x,
             (float)(panel_y + 42 * scale),
             first, UINT32_C(0xf4ead5), 1.0f, scale);
         if (second[0] != '\0')
-            sr_text_shadow(
+            lok_panel_text(
                 canvas, (float)text_x,
                 (float)(panel_y + 64 * scale),
                 second, UINT32_C(0xf4ead5), 1.0f, scale);
         if (third[0] != '\0')
-            sr_text_shadow(
+            lok_panel_text(
                 canvas, (float)text_x,
                 (float)(panel_y + 86 * scale),
                 third, UINT32_C(0xf4ead5), 1.0f, scale);
@@ -3315,6 +3342,7 @@ static void lok_draw_interaction_overlay(
             (float)(panel_y + (third[0] != '\0' ? 120 : 98) * scale),
             "ENTER / ESC  CLOSE",
             UINT32_C(0xa8c9d2), 1.0f, scale);
+        lok_panel_guard_end();
     } else {
         static const char shop_controls[] =
             "UP / DOWN  SELECT   ENTER  BUY   ESC  LEAVE";
@@ -3379,6 +3407,8 @@ static void lok_draw_interaction_overlay(
             panel_height = renderer->height - margin * 2;
             panel_y = margin;
         }
+        lok_panel_guard_begin(panel_x + 18 * scale,
+                              panel_x + panel_width - 18 * scale);
         sr_fill_rect(
             canvas, (float)panel_x, (float)panel_y,
             (float)panel_width, (float)panel_height,
@@ -3387,23 +3417,23 @@ static void lok_draw_interaction_overlay(
             canvas, (float)panel_x, (float)panel_y,
             (float)panel_width, (float)(3 * scale),
             UINT32_C(0xe77c29), 1.0f);
-        sr_text_shadow(
+        lok_panel_text(
             canvas, (float)(panel_x + 18 * scale),
             (float)(panel_y + 17 * scale), "PURL'S PRACTICALS",
             UINT32_C(0xffd37a), 1.0f, scale);
-        sr_text_shadow(
+        lok_panel_text(
             canvas, (float)(panel_x + 18 * scale),
             (float)(panel_y + 47 * scale), canister,
             UINT32_C(0xf4ead5), 1.0f, scale);
-        sr_text_shadow(
+        lok_panel_text(
             canvas, (float)(panel_x + 18 * scale),
             (float)(panel_y + 75 * scale), charge,
             UINT32_C(0xf4ead5), 1.0f, scale);
-        sr_text_shadow(
+        lok_panel_text(
             canvas, (float)(panel_x + 18 * scale),
             (float)(panel_y + 108 * scale), wallet,
             UINT32_C(0x69f7b2), 1.0f, scale);
-        sr_text_shadow(
+        lok_panel_text(
             canvas, (float)(panel_x + 18 * scale),
             (float)(panel_y + 139 * scale), game->shop_message,
             UINT32_C(0xa8c9d2), 1.0f, scale);
@@ -3411,6 +3441,7 @@ static void lok_draw_interaction_overlay(
             canvas, (float)(panel_x + 18 * scale),
             (float)(panel_y + 199 * scale),
             shop_controls, UINT32_C(0xa8c9d2), 1.0f, scale);
+        lok_panel_guard_end();
     }
 }
 
@@ -3437,9 +3468,10 @@ static void lok_draw_cinematic_ui(lok_renderer *renderer,
     }
     maximum_chars = (renderer->width - margin * 2) /
                     (SR_FONT_W * scale);
-    lok_cinematic_story_lines(scene->story_beat, maximum_chars, first_line,
-                              sizeof first_line, second_line,
-                              sizeof second_line, NULL, 0u);
+    (void)lok_cinematic_story_lines(scene->story_beat, maximum_chars,
+                                    first_line, sizeof first_line,
+                                    second_line, sizeof second_line,
+                                    NULL, 0u);
     panel_height = (second_line[0] != '\0' ? 92 : 74) * scale;
     if (panel_height > renderer->height / 2) {
         panel_height = renderer->height / 2;

@@ -158,7 +158,7 @@ static int lok_layout_test(void)
         {1366, 768}, {1600, 900}, {1920, 1080},
     };
     static const char *const surface_names[] = {
-        "inventory", "map", "transit", "briefing",
+        "inventory", "map", "transit", "briefing", "shop", "dialogue",
     };
     size_t size_index;
     size_t surface;
@@ -197,6 +197,22 @@ static int lok_layout_test(void)
             } else if (surface == 3u) {
                 game.minigame_kind = LOK_MINIGAME_EMBER_RANGE;
                 game.minigame_phase = LOK_MINIGAME_PHASE_BRIEFING;
+            } else if (surface == 4u) {
+                game.shop_active = true;
+                game.sparks = 9999;
+                (void)snprintf(game.shop_message,
+                               sizeof game.shop_message, "%s",
+                               "CANISTER FILLED WITH CHARGE COOLANT");
+            } else if (surface == 5u) {
+                game.dialogue_active = true;
+                (void)snprintf(game.dialogue_speaker,
+                               sizeof game.dialogue_speaker, "%s",
+                               "PROFESSOR ORRIS");
+                (void)snprintf(
+                    game.dialogue_text, sizeof game.dialogue_text, "%s",
+                    "I opened an emergency model. The Sovereign decided "
+                    "the emergency was chartered and the model was the "
+                    "charter.");
             }
             lok_layout_guard_reset();
             if (!lok_renderer_init(&renderer, sizes[size_index].width,
@@ -227,12 +243,13 @@ static int lok_layout_test(void)
                 const char *worst = "";
                 int overrun = 0;
                 int overruns = lok_layout_guard_violations(&worst, &overrun);
+                (void)overrun;
                 if (overruns > 0) {
                     (void)printf(
-                        "FAIL: layout %s at %dx%d overruns its panel by %d "
-                        "pixels on \"%s\"\n", surface_names[surface],
+                        "FAIL: layout %s at %dx%d %s\n",
+                        surface_names[surface],
                         sizes[size_index].width, sizes[size_index].height,
-                        overrun, worst);
+                        worst);
                     failures += 1;
                 }
             }
@@ -257,12 +274,12 @@ static int lok_layout_test(void)
         }
     }
     if (failures != 0) {
-        (void)printf("FAIL: %d of %d interface layouts reach the screen "
-                     "edge\n", failures, checked);
+        (void)printf("FAIL: %d of %d interface layouts do not fit their "
+                     "window\n", failures, checked);
         return 1;
     }
     (void)printf("PASS: layout %d interface renders across %zu window "
-                 "sizes stay inside the frame\n", checked,
+                 "sizes fit, with no text dropped\n", checked,
                  sizeof sizes / sizeof sizes[0]);
     return 0;
 }

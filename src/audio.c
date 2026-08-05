@@ -1,5 +1,7 @@
 #include "legend_of_kilix.h"
 
+#include <stdio.h>
+
 #include <string.h>
 
 static const kilix_game_audio_cue_spec LOK_AUDIO_SPECS[] = {
@@ -302,6 +304,7 @@ bool lok_audio_init(lok_audio *audio, bool live)
 {
     kilix_game_audio_options options;
     char error[160];
+    bool ready;
     if (!audio) return false;
     (void)memset(audio, 0, sizeof *audio);
     kilix_game_audio_options_init(&options);
@@ -317,8 +320,27 @@ bool lok_audio_init(lok_audio *audio, bool live)
         sizeof LOK_MUSIC_SCENES / sizeof LOK_MUSIC_SCENES[0];
     options.mixer.offline = !live;
     options.require_mixer = !live;
-    return kilix_game_audio_init(&audio->runtime, &options,
-                                 error, sizeof error);
+    error[0] = '\0';
+    /*
+     * The SDK fills `error` and this threw it away, so a bank that would not
+     * load failed in silence: --audio-test returned 1 and printed nothing,
+     * which says neither what failed nor why. The commonest cause is running
+     * past PCMMIX_BANK_CUES_MAX, and that is worth saying out loud.
+     */
+    ready = kilix_game_audio_init(&audio->runtime, &options,
+                                  error, sizeof error);
+    if (!ready) {
+        (void)fprintf(stderr, "legend-of-kilix: audio bank did not load: %s\n",
+                      error[0] != '\0' ? error : "no reason given");
+        if (LOK_AUDIO_CUE_COUNT > PCMMIX_BANK_CUES_MAX) {
+            (void)fprintf(
+                stderr,
+                "legend-of-kilix: %d cues defined but the mixer bank holds "
+                "%u\n", (int)LOK_AUDIO_CUE_COUNT,
+                (unsigned)PCMMIX_BANK_CUES_MAX);
+        }
+    }
+    return ready;
 }
 
 void lok_audio_play(lok_audio *audio, lok_audio_cue cue)
@@ -407,6 +429,14 @@ bool lok_audio_selftest(size_t *loaded_cues, size_t *loaded_variants)
     if (audio.runtime.loaded_cues != LOK_AUDIO_CUE_COUNT ||
         audio.runtime.loaded_variants !=
             sizeof LOK_AUDIO_SPECS / sizeof LOK_AUDIO_SPECS[0]) {
+        (void)fprintf(
+            stderr,
+            "legend-of-kilix: bank loaded %u cues and %u variants, "
+            "expected %d and %zu\n",
+            (unsigned)audio.runtime.loaded_cues,
+            (unsigned)audio.runtime.loaded_variants,
+            (int)LOK_AUDIO_CUE_COUNT,
+            sizeof LOK_AUDIO_SPECS / sizeof LOK_AUDIO_SPECS[0]);
         lok_audio_shutdown(&audio);
         return false;
     }

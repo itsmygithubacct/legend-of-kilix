@@ -2992,11 +2992,42 @@ static void lok_draw_interaction_overlay(
         };
         int panel_width = renderer->width * 7 / 10;
         int panel_height = renderer->height * 4 / 5;
-        int panel_x = (renderer->width - panel_width) / 2;
-        int panel_y = (renderer->height - panel_height) / 2;
-        int logical_panel_width = panel_width / scale;
-        int tool_card_width = (logical_panel_width - 44) / 2;
-        int canister_card_width = (logical_panel_width - 40) / 3;
+        int panel_x;
+        int panel_y;
+        int logical_panel_width;
+        int tool_card_width;
+        int canister_card_width;
+        /*
+         * The card widths come from the panel width, and the panel width was
+         * a ratio while the text inside it is a fixed size.  At 1000 across,
+         * a tool card is 153 units with its label starting 43 in, leaving 212
+         * pixels for CINDER CHARGES, which needs 256.  Work back from the
+         * longest label instead: two tool columns plus their gutters.
+         */
+        {
+            int widest = 0;
+            int tool;
+            for (tool = 0; tool < (int)LOK_TOOL_COUNT; ++tool) {
+                char probe[48];
+                int measured;
+                (void)snprintf(probe, sizeof probe, "> %s",
+                               lok_game_tool_name((lok_tool)tool));
+                measured = sr_text_width(probe, scale);
+                if (measured > widest) widest = measured;
+            }
+            if (widest > 0) {
+                int needed_card = widest / scale + 47;
+                int needed_panel = (needed_card * 2 + 44) * scale;
+                if (needed_panel > panel_width) panel_width = needed_panel;
+            }
+            if (panel_width > renderer->width - 24 * scale)
+                panel_width = renderer->width - 24 * scale;
+        }
+        panel_x = (renderer->width - panel_width) / 2;
+        panel_y = (renderer->height - panel_height) / 2;
+        logical_panel_width = panel_width / scale;
+        tool_card_width = (logical_panel_width - 44) / 2;
+        canister_card_width = (logical_panel_width - 40) / 3;
         int index;
         char progress[128];
         sr_fill_rect(

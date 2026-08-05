@@ -147,7 +147,7 @@ def _verify_provenance(
 # ships against what is wired. This reports the gap on every run and fails if
 # it widens, so cues can be connected over time without the number drifting
 # back the other way.
-WIRED_BASELINE = 134
+WIRED_BASELINE = 139
 
 
 def wired_artifacts(game_root: Path) -> set[str]:

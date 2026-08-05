@@ -1202,6 +1202,7 @@ static int lok_interactive_run(const char *requested_scene,
             if (current_input.map_pressed ||
                 current_input.cinematic_cancel_pressed) {
                 map_active = false;
+                lok_audio_play(&audio, LOK_AUDIO_UI_MAP_CLOSE);
                 lok_audio_play(&audio, LOK_AUDIO_UI_CANCEL);
                 first_frame = true;
             } else if (current_input.cinematic_previous_pressed) {
@@ -1264,6 +1265,7 @@ static int lok_interactive_run(const char *requested_scene,
             const lok_world_room *map_room =
                 lok_world_room_at(game.current_room);
             map_active = true;
+            lok_audio_play(&audio, LOK_AUDIO_UI_MAP_OPEN);
             map_echo_layer =
                 map_room != NULL &&
                 strcmp(map_room->layer, "echo") == 0;
@@ -1344,6 +1346,7 @@ static int lok_interactive_run(const char *requested_scene,
                 bool cinematic_sequence = false;
                 bool dialogue_before = game.dialogue_active;
                 bool shop_before = game.shop_active;
+                bool inventory_before = game.inventory_active;
                 bool encounter_cleared_before =
                     game.encounter_cleared;
                 float notice_timer_before = game.notice_timer;
@@ -1527,6 +1530,15 @@ static int lok_interactive_run(const char *requested_scene,
                     lok_audio_play(&audio, LOK_AUDIO_UI_DIALOGUE);
                 if (!shop_before && game.shop_active)
                     lok_audio_play(&audio, LOK_AUDIO_SHOP_OPEN);
+                /*
+                 * The Field Kit had no sound of its own and borrowed the
+                 * generic confirm and cancel, so opening it sounded like
+                 * pressing a button in it. Its own cues shipped unwired.
+                 */
+                if (!inventory_before && game.inventory_active)
+                    lok_audio_play(&audio, LOK_AUDIO_UI_INVENTORY_OPEN);
+                if (inventory_before && !game.inventory_active)
+                    lok_audio_play(&audio, LOK_AUDIO_UI_INVENTORY_CLOSE);
                 if (shop_before && game.shop_active &&
                     strcmp(shop_message_before,
                            game.shop_message) != 0) {

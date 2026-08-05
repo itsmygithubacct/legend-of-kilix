@@ -3888,8 +3888,8 @@ static void test_semantic_audio(void)
           "semantic audio bank did not mix");
     CHECK(cues == LOK_AUDIO_CUE_COUNT,
           "semantic audio cue count is incomplete");
-    /* 112 before the eleven region ambience beds were wired, two takes each. */
-    CHECK(variants == 134u,
+    /* 112 before the ambience beds and the Field Kit and map cues. */
+    CHECK(variants == 139u,
           "semantic audio variation count is incomplete");
     {
         lok_audio audio;

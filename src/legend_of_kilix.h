@@ -191,6 +191,14 @@ typedef enum lok_audio_cue {
     LOK_AUDIO_MUSIC_MINIGAME,
     LOK_AUDIO_MUSIC_DEFEAT,
     LOK_AUDIO_MUSIC_VICTORY,
+    /* Past the split: these live in the second bank. */
+    LOK_AUDIO_STEP_DIRT,
+    LOK_AUDIO_STEP_GRASS,
+    LOK_AUDIO_STEP_GRAVEL,
+    LOK_AUDIO_STEP_STONE,
+    LOK_AUDIO_STEP_WOOD,
+    LOK_AUDIO_STEP_SNOW,
+    LOK_AUDIO_STEP_METAL,
     LOK_AUDIO_CUE_COUNT
 } lok_audio_cue;
 
@@ -215,8 +223,24 @@ typedef enum lok_save_status {
     LOK_SAVE_IO_ERROR
 } lok_save_status;
 
+/*
+ * One pcmmix bank holds PCMMIX_BANK_CUES_MAX cues, and the game had filled
+ * it exactly, which is why most of the audio it ships could never be reached.
+ * A second bank doubles the ceiling without touching the shared SDK: cues
+ * below the split live in the first, the rest in the second, and a cue's
+ * index within its own bank is its global index minus the split.
+ *
+ * Everything through the music scenes stays in the first bank on purpose.
+ * kilix_game_music_scene_spec addresses cues by index and the scene machinery
+ * only knows one runtime, so music must not cross the boundary. New cues are
+ * appended after the music block and land in the second bank.
+ */
+#define LOK_AUDIO_BANK_SPLIT 64
+
 typedef struct lok_audio {
     kilix_game_audio runtime;
+    kilix_game_audio overflow;
+    bool overflow_ready;
     bool muted;
     /* Bed currently looping, so a region change restarts it and a room
        change within the same region does not. */
@@ -291,6 +315,9 @@ typedef struct lok_game {
     float player_knockback_x;
     float player_knockback_y;
     bool player_moving;
+    /* Ground covered since the last footstep, so steps are paced by distance
+       rather than by frames and stay even at any speed. */
+    float step_distance;
     bool beam_emitter_unlocked;
     size_t current_room;
     uint64_t world_flags;
@@ -401,6 +428,7 @@ bool lok_game_enter_room(lok_game *game, size_t room_index,
                          float spawn_x, float spawn_y);
 bool lok_game_room_visited(const lok_game *game, size_t room_index);
 bool lok_game_room_cleared(const lok_game *game, size_t room_index);
+bool lok_game_take_footstep(lok_game *game, lok_audio_cue *cue);
 bool lok_game_pickup_collected(const lok_game *game,
                                size_t pickup_index);
 void lok_game_update(lok_game *game, const lok_input *input, float seconds);

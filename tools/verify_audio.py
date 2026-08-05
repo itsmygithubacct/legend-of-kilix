@@ -147,13 +147,12 @@ def _verify_provenance(
 # ships against what is wired. This reports the gap on every run and fails if
 # it widens, so cues can be connected over time without the number drifting
 # back the other way.
-WIRED_BASELINE = 139
+WIRED_BASELINE = 167
 
-# The engine mixes from one pcmmix bank and PCMMIX_BANK_CUES_MAX is 64. The
-# game now defines exactly 64 cues, so nothing further can be wired without
-# a second bank: this is the reason most of the audio is unreachable, not an
-# oversight in connecting it.
-CUE_CEILING = 64
+# The engine mixes from two pcmmix banks of PCMMIX_BANK_CUES_MAX cues each,
+# so the ceiling is 128 rather than the 64 that had stopped the audio being
+# connected. Cues past LOK_AUDIO_BANK_SPLIT live in the second bank.
+CUE_CEILING = 128
 
 
 def wired_artifacts(game_root: Path) -> set[str]:

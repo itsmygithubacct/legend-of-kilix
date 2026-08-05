@@ -1535,6 +1535,11 @@ static int lok_interactive_run(const char *requested_scene,
                  * generic confirm and cancel, so opening it sounded like
                  * pressing a button in it. Its own cues shipped unwired.
                  */
+                {
+                    lok_audio_cue footstep;
+                    if (lok_game_take_footstep(&game, &footstep))
+                        lok_audio_play(&audio, footstep);
+                }
                 if (!inventory_before && game.inventory_active)
                     lok_audio_play(&audio, LOK_AUDIO_UI_INVENTORY_OPEN);
                 if (inventory_before && !game.inventory_active)

@@ -784,6 +784,54 @@ bool lok_game_room_visited(const lok_game *game, size_t room_index)
             game->visited_rooms, LOK_MAX_WORLD_ROOMS, room_index);
 }
 
+/*
+ * A footstep when enough ground has been covered, chosen from the tile the
+ * player is standing on. Returns false while the stride is still building,
+ * so the caller can drive audio straight from it.
+ *
+ * The surface comes from the construction kit rather than the region: the
+ * compiled ground layer carries road, plaza, bridge decking, stair and
+ * threshold as distinct slots, so crossing a bridge sounds like wood without
+ * anyone authoring a second map of materials.
+ */
+bool lok_game_take_footstep(lok_game *game, lok_audio_cue *cue)
+{
+    const lok_world_room *room;
+    lok_world_surface surface;
+    float stride = 26.0f;
+
+    if (game == NULL || cue == NULL) return false;
+    if (game->vitality <= 0 || game->step_distance < stride) return false;
+    game->step_distance -= stride;
+    room = lok_world_room_at(game->current_room);
+    surface = lok_world_cell_surface(
+        room, lok_room_cell_index(game->player_x, LOK_ROOM_COLUMNS),
+        lok_room_cell_index(game->player_y, LOK_ROOM_ROWS));
+    switch (surface) {
+        case LOK_SURFACE_ROAD:  *cue = LOK_AUDIO_STEP_GRAVEL; break;
+        case LOK_SURFACE_PAVED: *cue = LOK_AUDIO_STEP_STONE;  break;
+        case LOK_SURFACE_WOOD:  *cue = LOK_AUDIO_STEP_WOOD;   break;
+        case LOK_SURFACE_STONE: *cue = LOK_AUDIO_STEP_STONE;  break;
+        case LOK_SURFACE_GROUND:
+        default:
+            /* Natural ground reads from the place it is in. */
+            if (room != NULL &&
+                strcmp(room->region, "frostline-crown") == 0)
+                *cue = LOK_AUDIO_STEP_SNOW;
+            else if (room != NULL &&
+                     strcmp(room->region, "sootbloom-canopy") == 0)
+                *cue = LOK_AUDIO_STEP_GRASS;
+            else if (room != NULL &&
+                     (room->kind == LOK_WORLD_CAVE ||
+                      room->kind == LOK_WORLD_LAIR))
+                *cue = LOK_AUDIO_STEP_METAL;
+            else
+                *cue = LOK_AUDIO_STEP_DIRT;
+            break;
+    }
+    return true;
+}
+
 bool lok_game_room_cleared(const lok_game *game, size_t room_index)
 {
     return game != NULL &&
@@ -2668,6 +2716,8 @@ static void lok_update_player_position(lok_game *game,
     if (can_control) {
         float step_x = movement_step * (float)move_x;
         float step_y = movement_step * (float)move_y;
+        float before_x = game->player_x;
+        float before_y = game->player_y;
         if (move_x != 0 &&
             (lok_try_player_step(game, step_x, 0.0f) ||
              (move_y == 0 && lok_try_player_corner_nudge(
@@ -2679,6 +2729,17 @@ static void lok_update_player_position(lok_game *game,
              (move_x == 0 && lok_try_player_corner_nudge(
                   game, 0.0f, step_y)))) {
             game->player_moving = true;
+        }
+        /*
+         * Footsteps are paced by ground covered, not by frames, so they stay
+         * even whether Kilix is walking a straight line or sliding along a
+         * wall, and stop the moment he does.
+         */
+        {
+            float moved_x = game->player_x - before_x;
+            float moved_y = game->player_y - before_y;
+            game->step_distance +=
+                sqrtf(moved_x * moved_x + moved_y * moved_y);
         }
     }
     if (game->hurt_animation_timer > 0.0f) {

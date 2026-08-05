@@ -282,7 +282,63 @@ static const kilix_game_audio_cue_spec LOK_AUDIO_SPECS[] = {
     {LOK_AUDIO_MUSIC_DEFEAT, 0u,
      "assets/audio/music/defeat.wav", 1.0f, 1.0f, false},
     {LOK_AUDIO_MUSIC_VICTORY, 0u,
-     "assets/audio/music/victory.wav", 1.0f, 1.0f, false}
+     "assets/audio/music/victory.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_STEP_DIRT, 0u,
+     "assets/audio/sfx/movement/step_dirt_01.wav", 0.7f, 1.0f, false},
+    {LOK_AUDIO_STEP_DIRT, 1u,
+     "assets/audio/sfx/movement/step_dirt_02.wav", 0.7f, 1.0f, false},
+    {LOK_AUDIO_STEP_DIRT, 2u,
+     "assets/audio/sfx/movement/step_dirt_03.wav", 0.7f, 1.0f, false},
+    {LOK_AUDIO_STEP_DIRT, 3u,
+     "assets/audio/sfx/movement/step_dirt_04.wav", 0.7f, 1.0f, false},
+    {LOK_AUDIO_STEP_GRASS, 0u,
+     "assets/audio/sfx/movement/step_grass_01.wav", 0.7f, 1.0f, false},
+    {LOK_AUDIO_STEP_GRASS, 1u,
+     "assets/audio/sfx/movement/step_grass_02.wav", 0.7f, 1.0f, false},
+    {LOK_AUDIO_STEP_GRASS, 2u,
+     "assets/audio/sfx/movement/step_grass_03.wav", 0.7f, 1.0f, false},
+    {LOK_AUDIO_STEP_GRASS, 3u,
+     "assets/audio/sfx/movement/step_grass_04.wav", 0.7f, 1.0f, false},
+    {LOK_AUDIO_STEP_GRAVEL, 0u,
+     "assets/audio/sfx/movement/step_gravel_01.wav", 0.7f, 1.0f, false},
+    {LOK_AUDIO_STEP_GRAVEL, 1u,
+     "assets/audio/sfx/movement/step_gravel_02.wav", 0.7f, 1.0f, false},
+    {LOK_AUDIO_STEP_GRAVEL, 2u,
+     "assets/audio/sfx/movement/step_gravel_03.wav", 0.7f, 1.0f, false},
+    {LOK_AUDIO_STEP_GRAVEL, 3u,
+     "assets/audio/sfx/movement/step_gravel_04.wav", 0.7f, 1.0f, false},
+    {LOK_AUDIO_STEP_STONE, 0u,
+     "assets/audio/sfx/movement/step_stone_01.wav", 0.7f, 1.0f, false},
+    {LOK_AUDIO_STEP_STONE, 1u,
+     "assets/audio/sfx/movement/step_stone_02.wav", 0.7f, 1.0f, false},
+    {LOK_AUDIO_STEP_STONE, 2u,
+     "assets/audio/sfx/movement/step_stone_03.wav", 0.7f, 1.0f, false},
+    {LOK_AUDIO_STEP_STONE, 3u,
+     "assets/audio/sfx/movement/step_stone_04.wav", 0.7f, 1.0f, false},
+    {LOK_AUDIO_STEP_WOOD, 0u,
+     "assets/audio/sfx/movement/step_wood_01.wav", 0.7f, 1.0f, false},
+    {LOK_AUDIO_STEP_WOOD, 1u,
+     "assets/audio/sfx/movement/step_wood_02.wav", 0.7f, 1.0f, false},
+    {LOK_AUDIO_STEP_WOOD, 2u,
+     "assets/audio/sfx/movement/step_wood_03.wav", 0.7f, 1.0f, false},
+    {LOK_AUDIO_STEP_WOOD, 3u,
+     "assets/audio/sfx/movement/step_wood_04.wav", 0.7f, 1.0f, false},
+    {LOK_AUDIO_STEP_SNOW, 0u,
+     "assets/audio/sfx/movement/step_snow_01.wav", 0.7f, 1.0f, false},
+    {LOK_AUDIO_STEP_SNOW, 1u,
+     "assets/audio/sfx/movement/step_snow_02.wav", 0.7f, 1.0f, false},
+    {LOK_AUDIO_STEP_SNOW, 2u,
+     "assets/audio/sfx/movement/step_snow_03.wav", 0.7f, 1.0f, false},
+    {LOK_AUDIO_STEP_SNOW, 3u,
+     "assets/audio/sfx/movement/step_snow_04.wav", 0.7f, 1.0f, false},
+    {LOK_AUDIO_STEP_METAL, 0u,
+     "assets/audio/sfx/movement/step_metal_01.wav", 0.7f, 1.0f, false},
+    {LOK_AUDIO_STEP_METAL, 1u,
+     "assets/audio/sfx/movement/step_metal_02.wav", 0.7f, 1.0f, false},
+    {LOK_AUDIO_STEP_METAL, 2u,
+     "assets/audio/sfx/movement/step_metal_03.wav", 0.7f, 1.0f, false},
+    {LOK_AUDIO_STEP_METAL, 3u,
+     "assets/audio/sfx/movement/step_metal_04.wav", 0.7f, 1.0f, false}
 };
 
 static const kilix_game_music_scene_spec LOK_MUSIC_SCENES[] = {
@@ -300,52 +356,132 @@ static const kilix_game_music_scene_spec LOK_MUSIC_SCENES[] = {
      LOK_AUDIO_MUSIC_VICTORY, 0u, 0.66f, false}
 };
 
+/*
+ * Partition the one authored spec table across the two banks. Keeping a
+ * single table means cues are declared once, in one readable place, and the
+ * split stays an implementation detail rather than something an author has
+ * to remember.
+ */
+static size_t lok_audio_partition(kilix_game_audio_cue_spec *out,
+                                  size_t capacity, bool overflow)
+{
+    size_t total = sizeof LOK_AUDIO_SPECS / sizeof LOK_AUDIO_SPECS[0];
+    size_t count = 0u;
+    size_t index;
+
+    for (index = 0u; index < total && count < capacity; ++index) {
+        uint32_t cue = LOK_AUDIO_SPECS[index].cue;
+        bool beyond = cue >= (uint32_t)LOK_AUDIO_BANK_SPLIT;
+        if (beyond != overflow) {
+            continue;
+        }
+        out[count] = LOK_AUDIO_SPECS[index];
+        if (overflow) {
+            out[count].cue = cue - (uint32_t)LOK_AUDIO_BANK_SPLIT;
+        }
+        count += 1u;
+    }
+    return count;
+}
+
 bool lok_audio_init(lok_audio *audio, bool live)
 {
     kilix_game_audio_options options;
+    kilix_game_audio_cue_spec specs[
+        sizeof LOK_AUDIO_SPECS / sizeof LOK_AUDIO_SPECS[0]];
     char error[160];
+    size_t spec_count;
     bool ready;
     if (!audio) return false;
     (void)memset(audio, 0, sizeof *audio);
+
+    spec_count = lok_audio_partition(specs, sizeof specs / sizeof specs[0],
+                                     false);
     kilix_game_audio_options_init(&options);
-    options.cue_count = LOK_AUDIO_CUE_COUNT;
+    options.cue_count =
+        LOK_AUDIO_CUE_COUNT < LOK_AUDIO_BANK_SPLIT ?
+        (uint32_t)LOK_AUDIO_CUE_COUNT : (uint32_t)LOK_AUDIO_BANK_SPLIT;
     options.random_seed = UINT32_C(0x10ca710);
     options.data.environment_variable = "LOK_ASSET_ROOT";
     options.data.local_root = ".";
-    options.cues = LOK_AUDIO_SPECS;
-    options.cue_spec_count =
-        sizeof LOK_AUDIO_SPECS / sizeof LOK_AUDIO_SPECS[0];
+    options.cues = specs;
+    options.cue_spec_count = spec_count;
     options.scenes = LOK_MUSIC_SCENES;
     options.scene_count =
         sizeof LOK_MUSIC_SCENES / sizeof LOK_MUSIC_SCENES[0];
     options.mixer.offline = !live;
     options.require_mixer = !live;
     error[0] = '\0';
-    /*
-     * The SDK fills `error` and this threw it away, so a bank that would not
-     * load failed in silence: --audio-test returned 1 and printed nothing,
-     * which says neither what failed nor why. The commonest cause is running
-     * past PCMMIX_BANK_CUES_MAX, and that is worth saying out loud.
-     */
     ready = kilix_game_audio_init(&audio->runtime, &options,
                                   error, sizeof error);
     if (!ready) {
-        (void)fprintf(stderr, "legend-of-kilix: audio bank did not load: %s\n",
+        (void)fprintf(stderr,
+                      "legend-of-kilix: audio bank did not load: %s\n",
                       error[0] != '\0' ? error : "no reason given");
-        if (LOK_AUDIO_CUE_COUNT > PCMMIX_BANK_CUES_MAX) {
+        return false;
+    }
+    if (LOK_AUDIO_CUE_COUNT <= LOK_AUDIO_BANK_SPLIT) {
+        return true;
+    }
+
+    spec_count = lok_audio_partition(specs, sizeof specs / sizeof specs[0],
+                                     true);
+    kilix_game_audio_options_init(&options);
+    options.cue_count =
+        (uint32_t)(LOK_AUDIO_CUE_COUNT - LOK_AUDIO_BANK_SPLIT);
+    options.random_seed = UINT32_C(0x10ca711);
+    options.data.environment_variable = "LOK_ASSET_ROOT";
+    options.data.local_root = ".";
+    options.cues = specs;
+    options.cue_spec_count = spec_count;
+    /* No scenes: music lives entirely in the first bank. */
+    options.scenes = NULL;
+    options.scene_count = 0u;
+    options.mixer.offline = !live;
+    options.require_mixer = !live;
+    error[0] = '\0';
+    audio->overflow_ready = kilix_game_audio_init(
+        &audio->overflow, &options, error, sizeof error);
+    if (!audio->overflow_ready) {
+        (void)fprintf(
+            stderr,
+            "legend-of-kilix: second audio bank did not load: %s\n",
+            error[0] != '\0' ? error : "no reason given");
+        if (LOK_AUDIO_CUE_COUNT - LOK_AUDIO_BANK_SPLIT >
+            PCMMIX_BANK_CUES_MAX) {
             (void)fprintf(
                 stderr,
-                "legend-of-kilix: %d cues defined but the mixer bank holds "
-                "%u\n", (int)LOK_AUDIO_CUE_COUNT,
+                "legend-of-kilix: %d cues past the split, but a bank holds "
+                "%u\n",
+                (int)(LOK_AUDIO_CUE_COUNT - LOK_AUDIO_BANK_SPLIT),
                 (unsigned)PCMMIX_BANK_CUES_MAX);
         }
     }
-    return ready;
+    return true;
+}
+
+/* The bank a cue lives in, and its index inside that bank. */
+static kilix_game_audio *lok_audio_bank(lok_audio *audio, lok_audio_cue cue,
+                                        uint32_t *local)
+{
+    if (cue < LOK_AUDIO_BANK_SPLIT) {
+        if (local != NULL) *local = (uint32_t)cue;
+        return &audio->runtime;
+    }
+    if (!audio->overflow_ready) {
+        return NULL;
+    }
+    if (local != NULL) {
+        *local = (uint32_t)cue - (uint32_t)LOK_AUDIO_BANK_SPLIT;
+    }
+    return &audio->overflow;
 }
 
 void lok_audio_play(lok_audio *audio, lok_audio_cue cue)
 {
     kilix_game_audio_bus bus = KILIX_GAME_AUDIO_BUS_SFX;
+    kilix_game_audio *bank;
+    uint32_t local = 0u;
     if (!audio || cue < LOK_AUDIO_RIFLE_BUTT ||
         cue >= LOK_AUDIO_CUE_COUNT)
         return;
@@ -354,12 +490,15 @@ void lok_audio_play(lok_audio *audio, lok_audio_cue cue)
         bus = KILIX_GAME_AUDIO_BUS_UI;
     else if (cue == LOK_AUDIO_OBJECTIVE)
         bus = KILIX_GAME_AUDIO_BUS_UI;
-    else if (cue >= LOK_AUDIO_MUSIC_TITLE)
+    else if (cue >= LOK_AUDIO_MUSIC_TITLE &&
+             cue <= LOK_AUDIO_MUSIC_VICTORY)
         bus = KILIX_GAME_AUDIO_BUS_MUSIC;
-    else if (cue >= LOK_AUDIO_AMBIENCE_EMBERCROSS)
+    else if (cue >= LOK_AUDIO_AMBIENCE_EMBERCROSS &&
+             cue < LOK_AUDIO_MUSIC_TITLE)
         bus = KILIX_GAME_AUDIO_BUS_AMBIENCE;
-    (void)kilix_game_audio_play(&audio->runtime, (uint32_t)cue,
-                                bus, 1.0f, 1.0f);
+    bank = lok_audio_bank(audio, cue, &local);
+    if (bank == NULL) return;
+    (void)kilix_game_audio_play(bank, local, bus, 1.0f, 1.0f);
 }
 
 /*
@@ -376,10 +515,15 @@ void lok_audio_set_ambience(lok_audio *audio, lok_audio_cue cue)
     if (audio->ambience == cue) {
         return;
     }
-    audio->ambience = cue;
-    (void)kilix_game_audio_loop(&audio->runtime, (uint32_t)cue,
-                                KILIX_GAME_AUDIO_BUS_AMBIENCE,
-                                1.0f, 1.0f);
+    {
+        uint32_t local = 0u;
+        kilix_game_audio *bank = lok_audio_bank(audio, cue, &local);
+        if (bank == NULL) return;
+        audio->ambience = cue;
+        (void)kilix_game_audio_loop(bank, local,
+                                    KILIX_GAME_AUDIO_BUS_AMBIENCE,
+                                    1.0f, 1.0f);
+    }
 }
 
 bool lok_audio_set_scene(lok_audio *audio, lok_music_scene scene)
@@ -397,6 +541,11 @@ void lok_audio_set_muted(lok_audio *audio, bool muted)
     kilix_game_audio_set_bus(
         &audio->runtime, KILIX_GAME_AUDIO_BUS_MASTER,
         muted ? 0.0f : 1.0f);
+    /* Muting has to reach both banks or half the game stays audible. */
+    if (audio->overflow_ready)
+        kilix_game_audio_set_bus(
+            &audio->overflow, KILIX_GAME_AUDIO_BUS_MASTER,
+            muted ? 0.0f : 1.0f);
 }
 
 bool lok_audio_is_muted(const lok_audio *audio)
@@ -406,13 +555,20 @@ bool lok_audio_is_muted(const lok_audio *audio)
 
 void lok_audio_update(lok_audio *audio, float seconds)
 {
-    if (audio) kilix_game_audio_update(&audio->runtime, seconds);
+    if (!audio) return;
+    kilix_game_audio_update(&audio->runtime, seconds);
+    if (audio->overflow_ready)
+        kilix_game_audio_update(&audio->overflow, seconds);
 }
 
 void lok_audio_shutdown(lok_audio *audio)
 {
     if (!audio) return;
     kilix_game_audio_shutdown(&audio->runtime);
+    if (audio->overflow_ready) {
+        kilix_game_audio_shutdown(&audio->overflow);
+        audio->overflow_ready = false;
+    }
     (void)memset(audio, 0, sizeof *audio);
 }
 
@@ -426,19 +582,29 @@ bool lok_audio_selftest(size_t *loaded_cues, size_t *loaded_variants)
     if (loaded_cues) *loaded_cues = 0u;
     if (loaded_variants) *loaded_variants = 0u;
     if (!lok_audio_init(&audio, false)) return false;
-    if (audio.runtime.loaded_cues != LOK_AUDIO_CUE_COUNT ||
-        audio.runtime.loaded_variants !=
-            sizeof LOK_AUDIO_SPECS / sizeof LOK_AUDIO_SPECS[0]) {
-        (void)fprintf(
-            stderr,
-            "legend-of-kilix: bank loaded %u cues and %u variants, "
-            "expected %d and %zu\n",
-            (unsigned)audio.runtime.loaded_cues,
-            (unsigned)audio.runtime.loaded_variants,
-            (int)LOK_AUDIO_CUE_COUNT,
-            sizeof LOK_AUDIO_SPECS / sizeof LOK_AUDIO_SPECS[0]);
-        lok_audio_shutdown(&audio);
-        return false;
+    {
+        size_t want_cues = LOK_AUDIO_CUE_COUNT;
+        size_t want_variants =
+            sizeof LOK_AUDIO_SPECS / sizeof LOK_AUDIO_SPECS[0];
+        size_t got_cues = audio.runtime.loaded_cues;
+        size_t got_variants = audio.runtime.loaded_variants;
+        if (audio.overflow_ready) {
+            got_cues += audio.overflow.loaded_cues;
+            got_variants += audio.overflow.loaded_variants;
+        }
+        if (got_cues != want_cues || got_variants != want_variants) {
+            (void)fprintf(
+                stderr,
+                "legend-of-kilix: banks loaded %zu cues and %zu variants, "
+                "expected %zu and %zu\n",
+                got_cues, got_variants, want_cues, want_variants);
+            lok_audio_shutdown(&audio);
+            return false;
+        }
+        if (loaded_cues) *loaded_cues = got_cues;
+        if (loaded_variants) *loaded_variants = got_variants;
+    }
+    if (0) {
     }
     for (cue = 0u; cue < LOK_AUDIO_CUE_COUNT; ++cue)
         lok_audio_play(&audio, (lok_audio_cue)cue);
@@ -447,8 +613,13 @@ bool lok_audio_selftest(size_t *loaded_cues, size_t *loaded_variants)
                      sizeof output / sizeof output[0]);
     for (index = 0u; index < sizeof output / sizeof output[0]; ++index)
         if (output[index] != 0) nonzero = true;
-    if (loaded_cues) *loaded_cues = audio.runtime.loaded_cues;
-    if (loaded_variants) *loaded_variants = audio.runtime.loaded_variants;
+    if (audio.overflow_ready) {
+        (void)memset(output, 0, sizeof output);
+        pcmmix_mix_block(&audio.overflow.mixer, output,
+                         sizeof output / sizeof output[0]);
+    }
+    for (index = 0u; index < sizeof output / sizeof output[0]; ++index)
+        if (output[index] != 0) nonzero = true;
     lok_audio_shutdown(&audio);
     return nonzero;
 }

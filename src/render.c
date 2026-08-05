@@ -601,6 +601,7 @@ static void lok_draw_hud(lok_renderer *renderer, const lok_game *game)
     const char *hint;
     uint32_t hint_color;
     int hint_scale;
+    int hint_x;
     char inventory_label[96];
     char status_label[96];
 
@@ -668,11 +669,27 @@ static void lok_draw_hud(lok_renderer *renderer, const lok_game *game)
         hint = "Z  RIFLE BUTT";
         hint_color = UINT32_C(0xffb347);
     }
+    /*
+     * The scale was chosen from the view alone, never from whether the line
+     * fits. The longest notice - ARCHIVE BODY BROKEN - KEEP BOTH ROADS OPEN -
+     * is 672 pixels at scale 2 against the 602 a 1000-wide window leaves
+     * beside it, so the HUD, the one surface on screen for the whole game,
+     * ran its own text off the right edge. Fall back to the smaller face when
+     * the larger one will not fit.
+     */
+    hint_x = ki_td_screen_x(&view, 204.0f);
     hint_scale = view.scale >= 1.85f ? 2 : 1;
-    sr_text_shadow(
-        canvas, (float)ki_td_screen_x(&view, 204.0f),
+    if (hint_scale > 1 &&
+        hint_x + sr_text_width(hint, hint_scale) >
+            renderer->width - 8 * hint_scale) {
+        hint_scale = 1;
+    }
+    lok_panel_guard_begin(hint_x, renderer->width - 8);
+    lok_panel_text(
+        canvas, (float)hint_x,
         (float)ki_td_screen_y(&view, 30.0f), hint,
         hint_color, 1.0f, hint_scale);
+    lok_panel_guard_end();
     (void)snprintf(
         inventory_label, sizeof inventory_label,
         "E %s", lok_game_tool_name(game->selected_tool));

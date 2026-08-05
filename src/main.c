@@ -159,6 +159,7 @@ static int lok_layout_test(void)
     };
     static const char *const surface_names[] = {
         "inventory", "map", "transit", "briefing", "shop", "dialogue",
+        "hud",
     };
     size_t size_index;
     size_t surface;
@@ -203,6 +204,11 @@ static int lok_layout_test(void)
                 (void)snprintf(game.shop_message,
                                sizeof game.shop_message, "%s",
                                "CANISTER FILLED WITH CHARGE COOLANT");
+            } else if (surface == 6u) {
+                /* The HUD is always drawn; give it its longest notice. */
+                (void)snprintf(game.notice, sizeof game.notice, "%s",
+                               "ARCHIVE BODY BROKEN - KEEP BOTH ROADS OPEN");
+                game.notice_timer = 1.0f;
             } else if (surface == 5u) {
                 game.dialogue_active = true;
                 (void)snprintf(game.dialogue_speaker,

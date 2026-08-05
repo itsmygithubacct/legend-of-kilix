@@ -1969,8 +1969,9 @@ static void lok_draw_minigame(lok_renderer *renderer,
         const char *controls;
         int panel_width = renderer->width * 7 / 10;
         int panel_height = 150 * scale;
-        int panel_x = (renderer->width - panel_width) / 2;
-        int panel_y = (renderer->height - panel_height) / 2;
+        int panel_x;
+        int panel_y;
+        int widest;
         if (game->minigame_phase == LOK_MINIGAME_PHASE_RESULT) {
             heading = game->minigame_result_medal ?
                       "MEDAL EARNED" :
@@ -1994,6 +1995,24 @@ static void lok_draw_minigame(lok_renderer *renderer,
             controls =
                 "ENTER BEGIN   I DURING PLAY: UNTIMED PRACTICE   ESC EXIT";
         }
+        /*
+         * The briefing controls line is the longest string in the interface:
+         * ENTER BEGIN / I DURING PLAY: UNTIMED PRACTICE / ESC EXIT needs 896
+         * pixels, while seven tenths of a 1280-wide window affords 824.  This
+         * one overflowed at the size everything else was laid out for, and
+         * only fitted from 1600 across.
+         */
+        widest = sr_text_width(controls, scale);
+        if (sr_text_width(line, scale) > widest)
+            widest = sr_text_width(line, scale);
+        if (sr_text_width(heading, scale) > widest)
+            widest = sr_text_width(heading, scale);
+        if (widest + 36 * scale > panel_width)
+            panel_width = widest + 36 * scale;
+        if (panel_width > renderer->width - 24 * scale)
+            panel_width = renderer->width - 24 * scale;
+        panel_x = (renderer->width - panel_width) / 2;
+        panel_y = (renderer->height - panel_height) / 2;
         sr_fill_rect(
             canvas, (float)panel_x, (float)panel_y,
             (float)panel_width, (float)panel_height,

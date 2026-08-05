@@ -3888,8 +3888,8 @@ static void test_semantic_audio(void)
           "semantic audio bank did not mix");
     CHECK(cues == LOK_AUDIO_CUE_COUNT,
           "semantic audio cue count is incomplete");
-    /* 167 before the material impacts and the dry-shot cue. */
-    CHECK(variants == 188u,
+    /* 188 before each pickup kind got its own sound. */
+    CHECK(variants == 204u,
           "semantic audio variation count is incomplete");
     {
         lok_audio audio;

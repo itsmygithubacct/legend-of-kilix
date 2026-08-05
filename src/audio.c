@@ -380,7 +380,39 @@ static const kilix_game_audio_cue_spec LOK_AUDIO_SPECS[] = {
     {LOK_AUDIO_DRY_SHOT, 1u,
      "assets/audio/sfx/combat/dry_disabled_shot_02.wav", 1.0f, 1.0f, false},
     {LOK_AUDIO_DRY_SHOT, 2u,
-     "assets/audio/sfx/combat/dry_disabled_shot_03.wav", 1.0f, 1.0f, false}
+     "assets/audio/sfx/combat/dry_disabled_shot_03.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_PICKUP_VITALITY, 0u,
+     "assets/audio/sfx/pickup/vitality_01.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_PICKUP_VITALITY, 1u,
+     "assets/audio/sfx/pickup/vitality_02.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_PICKUP_VITALITY, 2u,
+     "assets/audio/sfx/pickup/vitality_03.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_PICKUP_CHARGE, 0u,
+     "assets/audio/sfx/pickup/charge_01.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_PICKUP_CHARGE, 1u,
+     "assets/audio/sfx/pickup/charge_02.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_PICKUP_CHARGE, 2u,
+     "assets/audio/sfx/pickup/charge_03.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_PICKUP_CHARGE, 3u,
+     "assets/audio/sfx/pickup/charge_04.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_PICKUP_RELAY_SIGIL, 0u,
+     "assets/audio/sfx/pickup/relay_sigil.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_PICKUP_BEACON_CORE, 0u,
+     "assets/audio/sfx/pickup/beacon_core.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_PICKUP_HEARTH_CORE, 0u,
+     "assets/audio/sfx/pickup/hearth_core.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_PICKUP_CORE_FRAGMENT, 0u,
+     "assets/audio/sfx/pickup/core_fragment_01.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_PICKUP_CORE_FRAGMENT, 1u,
+     "assets/audio/sfx/pickup/core_fragment_02.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_PICKUP_CAPACITOR_SHARD, 0u,
+     "assets/audio/sfx/pickup/capacitor_shard_01.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_PICKUP_CAPACITOR_SHARD, 1u,
+     "assets/audio/sfx/pickup/capacitor_shard_02.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_PICKUP_SITE_SCHEMATIC, 0u,
+     "assets/audio/sfx/pickup/site_schematic.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_PICKUP_PULSE_LOCATOR, 0u,
+     "assets/audio/sfx/pickup/pulse_locator.wav", 1.0f, 1.0f, false}
 };
 
 static const kilix_game_music_scene_spec LOK_MUSIC_SCENES[] = {
@@ -395,8 +427,7 @@ static const kilix_game_music_scene_spec LOK_MUSIC_SCENES[] = {
     {LOK_MUSIC_SCENE_DEFEAT,
      LOK_AUDIO_MUSIC_DEFEAT, 0u, 0.66f, false},
     {LOK_MUSIC_SCENE_VICTORY,
-     LOK_AUDIO_MUSIC_VICTORY, 0u, 0.66f, false}
-};
+     LOK_AUDIO_MUSIC_VICTORY, 0u, 0.66f, false}};
 
 /*
  * Partition the one authored spec table across the two banks. Keeping a

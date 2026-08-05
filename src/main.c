@@ -1484,14 +1484,11 @@ static int lok_interactive_run(const char *requested_scene,
                 if (game.world_flags != flags_before) {
                     uint64_t gained =
                         game.world_flags & ~flags_before;
-                    if ((gained &
-                         (uint64_t)LOK_WORLD_FLAG_BEAM_EMITTER) != 0u)
-                        lok_audio_play(&audio, LOK_AUDIO_EMITTER);
-                    else if ((gained &
-                              (uint64_t)LOK_WORLD_FLAG_CIRCUIT_KEY) != 0u)
-                        lok_audio_play(&audio, LOK_AUDIO_PICKUP_KEY);
-                    else
-                        lok_audio_play(&audio, LOK_AUDIO_PICKUP_TOOL);
+                    /*
+                     * The pickup itself is announced by the simulation now,
+                     * which knows what was picked up; only the fanfares that
+                     * belong to the flag rather than the object stay here.
+                     */
                     if ((gained &
                          ((uint64_t)LOK_WORLD_FLAG_LEAF_SIGIL |
                           (uint64_t)LOK_WORLD_FLAG_WAVE_SIGIL |

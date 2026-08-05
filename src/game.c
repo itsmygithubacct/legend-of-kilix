@@ -1594,6 +1594,48 @@ static void lok_update_laser(lok_game *game, float seconds)
     }
 }
 
+/*
+ * The sound a pickup makes. This was decided in the main loop from whichever
+ * world flags had changed, so everything that was not the beam emitter or a
+ * circuit key shared one generic tool chime - a sigil, a beacon core and a
+ * capacitor shard were indistinguishable. The kind is known right here.
+ */
+static lok_audio_cue lok_pickup_cue(lok_world_pickup_kind kind)
+{
+    switch (kind) {
+    case LOK_PICKUP_HEALTH:
+        return LOK_AUDIO_PICKUP_VITALITY;
+    case LOK_PICKUP_CHARGE:
+        return LOK_AUDIO_PICKUP_CHARGE;
+    case LOK_PICKUP_SPARKS:
+        return LOK_AUDIO_PICKUP_SPARK;
+    case LOK_PICKUP_CIRCUIT_KEY:
+        return LOK_AUDIO_PICKUP_KEY;
+    case LOK_PICKUP_BEAM_EMITTER:
+        return LOK_AUDIO_EMITTER;
+    case LOK_PICKUP_LEAF_SIGIL:
+    case LOK_PICKUP_WAVE_SIGIL:
+    case LOK_PICKUP_PEAK_SIGIL:
+        return LOK_AUDIO_PICKUP_RELAY_SIGIL;
+    case LOK_PICKUP_RAIL_CORE:
+    case LOK_PICKUP_CROWN_CORE:
+        return LOK_AUDIO_PICKUP_BEACON_CORE;
+    case LOK_PICKUP_HEARTH_CORE:
+        return LOK_AUDIO_PICKUP_HEARTH_CORE;
+    case LOK_PICKUP_CORE_FRAGMENT:
+        return LOK_AUDIO_PICKUP_CORE_FRAGMENT;
+    case LOK_PICKUP_CAPACITOR_SHARD:
+        return LOK_AUDIO_PICKUP_CAPACITOR_SHARD;
+    case LOK_PICKUP_SITE_SCHEMATIC:
+        return LOK_AUDIO_PICKUP_SITE_SCHEMATIC;
+    case LOK_PICKUP_PULSE_LOCATOR:
+        return LOK_AUDIO_PICKUP_PULSE_LOCATOR;
+    default:
+        /* Tools and the remaining upgrades. */
+        return LOK_AUDIO_PICKUP_TOOL;
+    }
+}
+
 static const char *lok_pickup_notice(lok_world_pickup_kind kind)
 {
     switch (kind) {
@@ -1787,6 +1829,7 @@ static void lok_collect_pickup(lok_game *game,
         game->item_raise_kind = pickup->kind;
         game->movement_lock_timer = LOK_ITEM_RAISE_SECONDS;
     }
+    lok_game_queue_cue(game, lok_pickup_cue(pickup->kind));
     lok_game_notice(game, lok_pickup_notice(pickup->kind));
 }
 

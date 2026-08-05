@@ -2796,36 +2796,61 @@ static void lok_cinematic_display_name(const char *identifier,
     output[index] = '\0';
 }
 
+/*
+ * Wrap `story` onto up to three lines of `maximum_chars`.  `third` may be
+ * NULL for callers that only have room for two.
+ *
+ * The two-line form silently dropped whatever did not fit, and how much fits
+ * depends on the window: the widest line of dialogue in the game is 114
+ * characters, which needs both lines of a 1280-wide panel and overflows a
+ * narrower one, so the tail of a sentence simply vanished.
+ */
 static void lok_cinematic_story_lines(const char *story, int maximum_chars,
                                       char *first, size_t first_size,
-                                      char *second, size_t second_size)
+                                      char *second, size_t second_size,
+                                      char *third, size_t third_size)
 {
-    size_t length = strlen(story);
-    size_t split;
+    const char *remainder = story;
+    char *outputs[3];
+    size_t sizes[3];
     size_t maximum;
+    int index;
+    int count = third != NULL ? 3 : 2;
 
+    outputs[0] = first;  sizes[0] = first_size;
+    outputs[1] = second; sizes[1] = second_size;
+    outputs[2] = third;  sizes[2] = third_size;
     first[0] = '\0';
     second[0] = '\0';
+    if (third != NULL) {
+        third[0] = '\0';
+    }
     if (maximum_chars < 8) {
         maximum_chars = 8;
     }
     maximum = (size_t)maximum_chars;
-    if (length <= maximum) {
-        (void)snprintf(first, first_size, "%s", story);
-    } else {
+
+    for (index = 0; index < count && remainder[0] != '\0'; ++index) {
+        size_t length = strlen(remainder);
+        size_t split;
+        if (length <= maximum) {
+            (void)snprintf(outputs[index], sizes[index], "%s", remainder);
+            remainder += length;
+            break;
+        }
         split = maximum;
-        while (split > 0u && story[split] != ' ') {
+        while (split > 0u && remainder[split] != ' ') {
             split -= 1u;
         }
         if (split == 0u) {
             split = maximum;
         }
-        (void)snprintf(first, first_size, "%.*s", (int)split, story);
-        while (story[split] == ' ') {
-            split += 1u;
+        (void)snprintf(outputs[index], sizes[index], "%.*s", (int)split,
+                       remainder);
+        remainder += split;
+        while (remainder[0] == ' ') {
+            remainder += 1;
         }
-        (void)snprintf(second, second_size, "%.*s", maximum_chars,
-                       story + split);
     }
     if (first[0] != '\0') {
         first[0] = (char)toupper((unsigned char)first[0]);
@@ -3080,15 +3105,20 @@ static void lok_draw_interaction_overlay(
     } else if (game->dialogue_active) {
         char first[192];
         char second[192];
-        int panel_height = 126 * scale;
-        int panel_y = renderer->height - panel_height;
+        char third[192];
+        int panel_height;
+        int panel_y;
         int text_x = margin + 108 * scale;
         int maximum_chars =
             (renderer->width - text_x - margin) /
             (SR_FONT_W * scale);
         lok_cinematic_story_lines(
             game->dialogue_text, maximum_chars,
-            first, sizeof first, second, sizeof second);
+            first, sizeof first, second, sizeof second,
+            third, sizeof third);
+        /* A narrow window needs the third line; a wide one never fills it. */
+        panel_height = (third[0] != '\0' ? 148 : 126) * scale;
+        panel_y = renderer->height - panel_height;
         sr_fill_rect(
             canvas, 0.0f, (float)panel_y,
             (float)renderer->width, (float)panel_height,
@@ -3115,9 +3145,14 @@ static void lok_draw_interaction_overlay(
                 canvas, (float)text_x,
                 (float)(panel_y + 64 * scale),
                 second, UINT32_C(0xf4ead5), 1.0f, scale);
+        if (third[0] != '\0')
+            sr_text_shadow(
+                canvas, (float)text_x,
+                (float)(panel_y + 86 * scale),
+                third, UINT32_C(0xf4ead5), 1.0f, scale);
         sr_text(
             canvas, (float)text_x,
-            (float)(panel_y + 98 * scale),
+            (float)(panel_y + (third[0] != '\0' ? 120 : 98) * scale),
             "ENTER / ESC  CLOSE",
             UINT32_C(0xa8c9d2), 1.0f, scale);
     } else {
@@ -3244,7 +3279,7 @@ static void lok_draw_cinematic_ui(lok_renderer *renderer,
                     (SR_FONT_W * scale);
     lok_cinematic_story_lines(scene->story_beat, maximum_chars, first_line,
                               sizeof first_line, second_line,
-                              sizeof second_line);
+                              sizeof second_line, NULL, 0u);
     panel_height = (second_line[0] != '\0' ? 92 : 74) * scale;
     if (panel_height > renderer->height / 2) {
         panel_height = renderer->height / 2;

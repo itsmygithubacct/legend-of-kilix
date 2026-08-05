@@ -67,15 +67,56 @@ static int lok_headless_route_test(void)
     return 0;
 }
 
+/*
+ * Snapshot resolution.
+ *
+ * Every snapshot mode rendered at 1280x800 and nothing else, so the only size
+ * the interface was ever looked at was the one it happened to be laid out
+ * for.  Panels that overflowed in a narrower window - and several did, one of
+ * them at 1280 itself - could not be seen going wrong.  Set LOK_SNAPSHOT_SIZE
+ * to WIDTHxHEIGHT to render at another size.
+ */
+static void lok_snapshot_size(int *width, int *height)
+{
+    const char *spec = getenv("LOK_SNAPSHOT_SIZE");
+    int parsed_width;
+    int parsed_height;
+
+    *width = 1280;
+    *height = 800;
+    if (spec == NULL || spec[0] == '\0') {
+        return;
+    }
+    if (sscanf(spec, "%dx%d", &parsed_width, &parsed_height) != 2) {
+        (void)fprintf(stderr,
+                      "legend-of-kilix: LOK_SNAPSHOT_SIZE wants WIDTHxHEIGHT, "
+                      "got %s; using 1280x800\n", spec);
+        return;
+    }
+    if (parsed_width < 320 || parsed_height < 200 ||
+        parsed_width > 7680 || parsed_height > 4320) {
+        (void)fprintf(stderr,
+                      "legend-of-kilix: LOK_SNAPSHOT_SIZE %dx%d out of range; "
+                      "using 1280x800\n", parsed_width, parsed_height);
+        return;
+    }
+    *width = parsed_width;
+    *height = parsed_height;
+}
+
 static int lok_ui_snapshot(bool title, const char *path)
 {
     lok_game game;
     lok_renderer renderer;
+    int snapshot_width;
+    int snapshot_height;
     const bool title_saves[3] = {true, false, true};
     uint64_t hash;
     size_t index;
     lok_game_init(&game);
-    if (!lok_renderer_init(&renderer, 1280, 800)) {
+    lok_snapshot_size(&snapshot_width, &snapshot_height);
+    if (!lok_renderer_init(&renderer, snapshot_width,
+                           snapshot_height)) {
         (void)fprintf(stderr,
                       "legend-of-kilix: renderer initialization failed\n");
         return 1;
@@ -107,6 +148,8 @@ static int lok_inventory_snapshot(const char *path)
 {
     lok_game game;
     lok_renderer renderer;
+    int snapshot_width;
+    int snapshot_height;
     uint64_t hash;
 
     lok_game_init(&game);
@@ -129,7 +172,9 @@ static int lok_inventory_snapshot(const char *path)
         (uint8_t)LOK_CANISTER_CHARGE_COOLANT;
     game.canister_contents[2] =
         (uint8_t)LOK_CANISTER_UTILITY_MOTE;
-    if (!lok_renderer_init(&renderer, 1280, 800)) {
+    lok_snapshot_size(&snapshot_width, &snapshot_height);
+    if (!lok_renderer_init(&renderer, snapshot_width,
+                           snapshot_height)) {
         (void)fprintf(stderr,
                       "legend-of-kilix: renderer initialization failed\n");
         return 1;
@@ -158,6 +203,8 @@ static int lok_room_snapshot(const char *room_id, const char *path)
 {
     lok_game game;
     lok_renderer renderer;
+    int snapshot_width;
+    int snapshot_height;
     const lok_world_room *room;
     const lok_world_layers *layers;
     size_t room_index;
@@ -205,7 +252,9 @@ static int lok_room_snapshot(const char *room_id, const char *path)
             room->id);
         return 1;
     }
-    if (!lok_renderer_init(&renderer, 1280, 800)) {
+    lok_snapshot_size(&snapshot_width, &snapshot_height);
+    if (!lok_renderer_init(&renderer, snapshot_width,
+                           snapshot_height)) {
         (void)fprintf(
             stderr, "legend-of-kilix: renderer initialization failed%s%s\n",
             lok_renderer_asset_error(&renderer)[0] != '\0' ? ": " : "",
@@ -232,6 +281,8 @@ static int lok_headless_run(const char *snapshot_path)
 {
     lok_game game;
     lok_renderer renderer;
+    int snapshot_width;
+    int snapshot_height;
     lok_input input;
     int tick;
     uint64_t hash;
@@ -301,6 +352,8 @@ static int lok_performance_test(void)
     };
     lok_game game;
     lok_renderer renderer;
+    int snapshot_width;
+    int snapshot_height;
     int64_t samples[LOK_PERFORMANCE_SAMPLES];
     int64_t cpu_samples[LOK_PERFORMANCE_SAMPLES];
     int64_t render_samples[LOK_PERFORMANCE_SAMPLES];
@@ -453,6 +506,8 @@ static int lok_cinematic_headless_test(void)
 {
     lok_cinematic cinematic;
     lok_renderer renderer;
+    int snapshot_width;
+    int snapshot_height;
     uint64_t hashes[LOK_CINEMATIC_MAX_SCENES];
     uint64_t aggregate = UINT64_C(1469598103934665603);
     size_t maximum_decoded = 0u;
@@ -529,6 +584,8 @@ static int lok_cinematic_snapshot(const char *scene_id, const char *path)
 {
     lok_cinematic cinematic;
     lok_renderer renderer;
+    int snapshot_width;
+    int snapshot_height;
     uint64_t hash;
 
     (void)memset(&cinematic, 0, sizeof cinematic);
@@ -544,7 +601,9 @@ static int lok_cinematic_snapshot(const char *scene_id, const char *path)
         lok_cinematic_destroy(&cinematic);
         return 1;
     }
-    if (!lok_renderer_init(&renderer, 1280, 800)) {
+    lok_snapshot_size(&snapshot_width, &snapshot_height);
+    if (!lok_renderer_init(&renderer, snapshot_width,
+                           snapshot_height)) {
         (void)fprintf(stderr,
                       "legend-of-kilix: renderer initialization failed\n");
         lok_cinematic_destroy(&cinematic);
@@ -714,6 +773,8 @@ static int lok_interactive_run(const char *requested_scene,
     lok_audio audio;
     lok_cinematic cinematic;
     lok_renderer renderer;
+    int snapshot_width;
+    int snapshot_height;
     lok_input current_input;
     lok_input pending_input;
     kilix_game_clock clock;

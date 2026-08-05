@@ -115,6 +115,7 @@ $(GENERATED_WORLD): $(WORLD_SOURCE) tools/compile_world.py
 test: $(BIN) $(TEST_BIN)
 	$(TEST_BIN)
 	./$(BIN) --route-test
+	./$(BIN) --layout-test
 	./$(BIN) --smoke-test
 	$(MAKE) verify-world
 	$(MAKE) verify-catalog

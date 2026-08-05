@@ -12,7 +12,7 @@ static void lok_print_usage(FILE *stream, const char *program)
 {
     (void)fprintf(stream,
                   "usage: %s [--help | --smoke-test | --audio-test | "
-                  "--route-test | --performance-test | --snapshot FILE | "
+                  "--route-test | --layout-test | --performance-test | --snapshot FILE | "
                   "--title-snapshot FILE | --map-snapshot FILE | "
                   "--inventory-snapshot FILE | "
                   "--room-snapshot ROOM_ID FILE | "
@@ -102,6 +102,145 @@ static void lok_snapshot_size(int *width, int *height)
     }
     *width = parsed_width;
     *height = parsed_height;
+}
+
+
+/*
+ * Layout regression check.
+ *
+ * The interface was only ever rendered at 1280x800, so panels that outgrew
+ * themselves in another window went unnoticed: the Field Kit and the beacon
+ * transit below 1152, the map's landmark list wherever a long name appeared,
+ * and the minigame briefing at 1280 itself.  Each was found by hand, one at a
+ * time, and nothing would have caught the next one.
+ *
+ * This renders each interface surface across a spread of window sizes and
+ * fails if lit text reaches the outer edge of the screen.  It catches text
+ * escaping the frame, which is what the map bug did; it does not catch text
+ * crossing an internal panel boundary while staying on screen, which is what
+ * the briefing bug did, so it is a floor rather than a proof.
+ */
+static bool lok_layout_text_at_edge(const lok_renderer *renderer,
+                                    const uint8_t *pixels, int margin,
+                                    int *out_x, int *out_y)
+{
+    int x;
+    int y;
+    for (y = 0; y < renderer->height; ++y) {
+        for (x = 0; x < renderer->width; ++x) {
+            size_t offset;
+            int luminance;
+            bool near_edge =
+                x < margin || y < margin ||
+                x >= renderer->width - margin ||
+                y >= renderer->height - margin;
+            if (!near_edge) {
+                continue;
+            }
+            offset = ((size_t)y * (size_t)renderer->width + (size_t)x) * 4u;
+            luminance = (int)pixels[offset] + (int)pixels[offset + 1u] +
+                        (int)pixels[offset + 2u];
+            /* Interface text is near-white or amber; game art never is. */
+            if (luminance > 600 && pixels[offset + 1u] > 190u) {
+                if (out_x != NULL) *out_x = x;
+                if (out_y != NULL) *out_y = y;
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+static int lok_layout_test(void)
+{
+    static const struct { int width; int height; } sizes[] = {
+        {1000, 650}, {1024, 768}, {1152, 720}, {1280, 800},
+        {1366, 768}, {1600, 900}, {1920, 1080},
+    };
+    static const char *const surface_names[] = {
+        "inventory", "map", "transit",
+    };
+    size_t size_index;
+    size_t surface;
+    int failures = 0;
+    int checked = 0;
+
+    for (size_index = 0u;
+         size_index < sizeof sizes / sizeof sizes[0]; ++size_index) {
+        for (surface = 0u;
+             surface < sizeof surface_names / sizeof surface_names[0];
+             ++surface) {
+            lok_game game;
+            lok_renderer renderer;
+            const uint8_t *pixels;
+            int at_x = 0;
+            int at_y = 0;
+            lok_game_init(&game);
+            game.world_flags |=
+                (uint64_t)LOK_WORLD_FLAG_ECHO_SCANNER |
+                (uint64_t)LOK_WORLD_FLAG_CINDER_CHARGES |
+                (uint64_t)LOK_WORLD_FLAG_FORGE_PAWS |
+                (uint64_t)LOK_WORLD_FLAG_MAGLINE |
+                (uint64_t)LOK_WORLD_FLAG_HEARTH_PRISM |
+                (uint64_t)LOK_WORLD_FLAG_ARCSTEP_SOLES;
+            game.canister_slots = (uint8_t)LOK_MAX_CANISTERS;
+            game.canister_contents[0] =
+                (uint8_t)LOK_CANISTER_EMBER_GEL;
+            game.canister_contents[1] =
+                (uint8_t)LOK_CANISTER_CHARGE_COOLANT;
+            game.canister_contents[2] =
+                (uint8_t)LOK_CANISTER_UTILITY_MOTE;
+            if (surface == 0u) {
+                game.inventory_active = true;
+            } else if (surface == 2u) {
+                game.transit_active = true;
+            }
+            if (!lok_renderer_init(&renderer, sizes[size_index].width,
+                                   sizes[size_index].height)) {
+                (void)fprintf(stderr,
+                              "legend-of-kilix: renderer init failed at "
+                              "%dx%d\n", sizes[size_index].width,
+                              sizes[size_index].height);
+                return 1;
+            }
+            if (surface == 1u) {
+                size_t room;
+                /*
+                 * Reveal everything.  Revealing only the opening rooms hides
+                 * the long landmark names - BELLOWS REACH OBSERVATORY and its
+                 * Echo counterpart - which are the ones that overflow, so the
+                 * check would pass by never rendering the failing case.
+                 */
+                for (room = 0u; room < lok_world_room_count; ++room)
+                    (void)lok_game_enter_room(&game, room, 256.0f, 176.0f);
+                lok_render_map(&renderer, &game, false);
+            } else {
+                lok_render_frame(&renderer, &game);
+            }
+            pixels = lok_renderer_pixels(&renderer);
+            checked += 1;
+            if (pixels != NULL &&
+                lok_layout_text_at_edge(&renderer, pixels, 3,
+                                        &at_x, &at_y)) {
+                (void)printf(
+                    "FAIL: layout %s at %dx%d puts text at the screen edge "
+                    "(%d,%d)\n", surface_names[surface],
+                    sizes[size_index].width, sizes[size_index].height,
+                    at_x, at_y);
+                failures += 1;
+            }
+            lok_renderer_destroy(&renderer);
+        }
+    }
+    if (failures != 0) {
+        (void)printf("FAIL: %d of %d interface layouts reach the screen "
+                     "edge\n", failures, checked);
+        return 1;
+    }
+    (void)printf("PASS: layout %d interface renders across %zu window "
+                 "sizes stay inside the frame\n", checked,
+                 sizeof sizes / sizeof sizes[0]);
+    return 0;
 }
 
 static int lok_ui_snapshot(bool title, const char *path)
@@ -281,8 +420,6 @@ static int lok_headless_run(const char *snapshot_path)
 {
     lok_game game;
     lok_renderer renderer;
-    int snapshot_width;
-    int snapshot_height;
     lok_input input;
     int tick;
     uint64_t hash;
@@ -352,8 +489,6 @@ static int lok_performance_test(void)
     };
     lok_game game;
     lok_renderer renderer;
-    int snapshot_width;
-    int snapshot_height;
     int64_t samples[LOK_PERFORMANCE_SAMPLES];
     int64_t cpu_samples[LOK_PERFORMANCE_SAMPLES];
     int64_t render_samples[LOK_PERFORMANCE_SAMPLES];
@@ -506,8 +641,6 @@ static int lok_cinematic_headless_test(void)
 {
     lok_cinematic cinematic;
     lok_renderer renderer;
-    int snapshot_width;
-    int snapshot_height;
     uint64_t hashes[LOK_CINEMATIC_MAX_SCENES];
     uint64_t aggregate = UINT64_C(1469598103934665603);
     size_t maximum_decoded = 0u;
@@ -773,8 +906,6 @@ static int lok_interactive_run(const char *requested_scene,
     lok_audio audio;
     lok_cinematic cinematic;
     lok_renderer renderer;
-    int snapshot_width;
-    int snapshot_height;
     lok_input current_input;
     lok_input pending_input;
     kilix_game_clock clock;
@@ -1432,6 +1563,9 @@ int main(int argc, char **argv)
         (void)printf("PASS: semantic-audio cues=%zu variants=%zu\n",
                      cues, variants);
         return 0;
+    }
+    if (argc == 2 && strcmp(argv[1], "--layout-test") == 0) {
+        return lok_layout_test();
     }
     if (argc == 2 && strcmp(argv[1], "--route-test") == 0) {
         return lok_headless_route_test();

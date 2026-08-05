@@ -2160,6 +2160,24 @@ void lok_render_title(lok_renderer *renderer,
     panel_x = (float)renderer->width * 0.10f;
     panel_y = (float)renderer->height * 0.59f;
     panel_width = (float)renderer->width * 0.40f;
+    /*
+     * Forty percent is a ratio and the text is a fixed size, so the longest
+     * slot line - "> SLOT 1  BEGIN THE COLD SPARK" at 480 pixels - reached
+     * the panel edge at 1280x800 and crossed it below that. The title is the
+     * first thing anyone sees, so widen to hold the line.
+     */
+    {
+        int needed = sr_text_width("> SLOT 1  BEGIN THE COLD SPARK", scale) +
+                     30 * scale;
+        if ((float)needed > panel_width) {
+            panel_width = (float)needed;
+        }
+        if (panel_x + panel_width >
+            (float)renderer->width - 12.0f * (float)scale) {
+            panel_width = (float)renderer->width -
+                          12.0f * (float)scale - panel_x;
+        }
+    }
     panel_height = (float)renderer->height * 0.33f;
     ki_td_soft_fill_rect_px(
         &renderer->backend, panel_x, panel_y,
@@ -2168,7 +2186,9 @@ void lok_render_title(lok_renderer *renderer,
         &renderer->backend, panel_x, panel_y,
         panel_width, 3.0f * (float)scale,
         UINT32_C(0xe77c29), 1.0f);
-    sr_text_shadow(
+    lok_panel_guard_begin((int)(panel_x + 14.0f * (float)scale),
+                          (int)(panel_x + panel_width - 8.0f * (float)scale));
+    lok_panel_text(
         canvas, panel_x + 14.0f * (float)scale,
         panel_y + 15.0f * (float)scale,
         "THREE SAVE SLOTS", UINT32_C(0xffd37a), 1.0f, scale);
@@ -2180,7 +2200,7 @@ void lok_render_title(lok_renderer *renderer,
             selected_slot == slot + 1u ? '>' : ' ',
             slot + 1u, occupied ? "RETURN HEARTHSIDE" :
                                  "BEGIN THE COLD SPARK");
-        sr_text_shadow(
+        lok_panel_text(
             canvas, panel_x + 15.0f * (float)scale,
             panel_y + (42.0f + (float)slot * 23.0f) *
                       (float)scale,
@@ -2188,12 +2208,13 @@ void lok_render_title(lok_renderer *renderer,
                               UINT32_C(0xa8c9d2),
             1.0f, scale);
     }
-    sr_text_shadow(
+    lok_panel_text(
         canvas, panel_x + 15.0f * (float)scale,
         panel_y + 116.0f * (float)scale,
         message != NULL && message[0] != '\0' ?
             message : "ARROWS + ENTER",
         UINT32_C(0x9bcbd1), 1.0f, scale);
+    lok_panel_guard_end();
 }
 
 static bool lok_map_state_bit(const uint64_t *words, size_t index)

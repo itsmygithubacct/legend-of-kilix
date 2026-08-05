@@ -159,7 +159,7 @@ static int lok_layout_test(void)
     };
     static const char *const surface_names[] = {
         "inventory", "map", "transit", "briefing", "shop", "dialogue",
-        "hud",
+        "hud", "title",
     };
     size_t size_index;
     size_t surface;
@@ -229,7 +229,10 @@ static int lok_layout_test(void)
                               sizes[size_index].height);
                 return 1;
             }
-            if (surface == 1u) {
+            if (surface == 7u) {
+                const bool slots[3] = {true, false, true};
+                lok_render_title(&renderer, slots, 1u, "");
+            } else if (surface == 1u) {
                 size_t room;
                 /*
                  * Reveal everything.  Revealing only the opening rooms hides

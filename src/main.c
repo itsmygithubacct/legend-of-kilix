@@ -897,6 +897,39 @@ static lok_music_scene lok_music_for_game(const lok_game *game)
     return LOK_MUSIC_SCENE_OVERWORLD;
 }
 
+/*
+ * Ambience follows the place rather than the situation: the music scene
+ * already reacts to combat and defeat, so the bed stays with the region and
+ * lets the two layers say different things.
+ */
+static lok_audio_cue lok_ambience_for_game(const lok_game *game)
+{
+    const lok_world_room *room =
+        lok_world_room_at(game->current_room);
+    if (room == NULL) return LOK_AUDIO_AMBIENCE_EMBERCROSS;
+    if (room->boss) return LOK_AUDIO_AMBIENCE_BOSS_ARENA;
+    if ((game->world_flags &
+         (uint64_t)LOK_WORLD_FLAG_COMMON_HEARTH_LIT) != 0u)
+        return LOK_AUDIO_AMBIENCE_BEACON_HEARTH;
+    if (strcmp(room->layer, "echo") == 0)
+        return LOK_AUDIO_AMBIENCE_ECHO_LAYER;
+    if (room->kind == LOK_WORLD_SETTLEMENT)
+        return LOK_AUDIO_AMBIENCE_SETTLEMENT;
+    if (room->kind == LOK_WORLD_CAVE || room->kind == LOK_WORLD_LAIR)
+        return LOK_AUDIO_AMBIENCE_LAIR;
+    if (strcmp(room->region, "sootbloom-canopy") == 0)
+        return LOK_AUDIO_AMBIENCE_SOOTBLOOM;
+    if (strcmp(room->region, "copperwash-delta") == 0)
+        return LOK_AUDIO_AMBIENCE_COPPERWASH;
+    if (strcmp(room->region, "glasswind-mesa") == 0)
+        return LOK_AUDIO_AMBIENCE_GLASSWIND;
+    if (strcmp(room->region, "cinderrail-barrens") == 0)
+        return LOK_AUDIO_AMBIENCE_CINDERRAIL;
+    if (strcmp(room->region, "frostline-crown") == 0)
+        return LOK_AUDIO_AMBIENCE_FROSTLINE;
+    return LOK_AUDIO_AMBIENCE_EMBERCROSS;
+}
+
 static int lok_enemy_vitality_total(const lok_game *game)
 {
     int total = 0;
@@ -1151,6 +1184,8 @@ static int lok_interactive_run(const char *requested_scene,
                     title_message[0] = '\0';
                     (void)lok_audio_set_scene(
                         &audio, lok_music_for_game(&game));
+                    lok_audio_set_ambience(
+                        &audio, lok_ambience_for_game(&game));
                 }
                 first_frame = true;
             }
@@ -1388,6 +1423,8 @@ static int lok_interactive_run(const char *requested_scene,
                         LOK_AUDIO_ENCOUNTER_CLEAR);
                     (void)lok_audio_set_scene(
                         &audio, lok_music_for_game(&game));
+                    lok_audio_set_ambience(
+                        &audio, lok_ambience_for_game(&game));
                 }
                 if (lok_enemy_boss_phase_total(&game) >
                     boss_phase_before)
@@ -1504,9 +1541,12 @@ static int lok_interactive_run(const char *requested_scene,
                     (vitality_before <= 0) ||
                     ((game.world_flags ^ flags_before) &
                      (uint64_t)
-                     LOK_WORLD_FLAG_COMMON_HEARTH_LIT) != 0u)
+                     LOK_WORLD_FLAG_COMMON_HEARTH_LIT) != 0u) {
                     (void)lok_audio_set_scene(
                         &audio, lok_music_for_game(&game));
+                    lok_audio_set_ambience(
+                        &audio, lok_ambience_for_game(&game));
+                }
                 if (game_started &&
                     (game.current_room != room_before ||
                      game.world_flags != flags_before ||

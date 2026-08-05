@@ -141,12 +141,13 @@ def _verify_provenance(
 
 # Files the engine can actually reach. Half the audio the game ships was
 # authored, verified and packaged, but had no entry in the cue table, so it
-# could never play: 269 of 381 WAVs, 29.3 of 57.9 MiB. That is a content gap
+# could never play: 269 of 381 WAVs at the time this was written. That is a
+# content gap
 # rather than a defect, and it stayed invisible because nothing compared what
 # ships against what is wired. This reports the gap on every run and fails if
 # it widens, so cues can be connected over time without the number drifting
 # back the other way.
-WIRED_BASELINE = 112
+WIRED_BASELINE = 134
 
 
 def wired_artifacts(game_root: Path) -> set[str]:

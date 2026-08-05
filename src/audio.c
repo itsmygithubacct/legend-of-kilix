@@ -209,6 +209,50 @@ static const kilix_game_audio_cue_spec LOK_AUDIO_SPECS[] = {
      "assets/audio/sfx/world/beacon_restored.wav", 1.0f, 1.0f, false},
     {LOK_AUDIO_OBJECTIVE, 0u,
      "assets/audio/sfx/ui/objective_update.wav", 1.0f, 1.0f, false},
+    {LOK_AUDIO_AMBIENCE_EMBERCROSS, 0u,
+     "assets/audio/ambience/embercross_01.wav", 1.0f, 1.0f, true},
+    {LOK_AUDIO_AMBIENCE_EMBERCROSS, 1u,
+     "assets/audio/ambience/embercross_02.wav", 1.0f, 1.0f, true},
+    {LOK_AUDIO_AMBIENCE_SOOTBLOOM, 0u,
+     "assets/audio/ambience/sootbloom_01.wav", 1.0f, 1.0f, true},
+    {LOK_AUDIO_AMBIENCE_SOOTBLOOM, 1u,
+     "assets/audio/ambience/sootbloom_02.wav", 1.0f, 1.0f, true},
+    {LOK_AUDIO_AMBIENCE_COPPERWASH, 0u,
+     "assets/audio/ambience/copperwash_01.wav", 1.0f, 1.0f, true},
+    {LOK_AUDIO_AMBIENCE_COPPERWASH, 1u,
+     "assets/audio/ambience/copperwash_02.wav", 1.0f, 1.0f, true},
+    {LOK_AUDIO_AMBIENCE_GLASSWIND, 0u,
+     "assets/audio/ambience/glasswind_01.wav", 1.0f, 1.0f, true},
+    {LOK_AUDIO_AMBIENCE_GLASSWIND, 1u,
+     "assets/audio/ambience/glasswind_02.wav", 1.0f, 1.0f, true},
+    {LOK_AUDIO_AMBIENCE_CINDERRAIL, 0u,
+     "assets/audio/ambience/cinderrail_01.wav", 1.0f, 1.0f, true},
+    {LOK_AUDIO_AMBIENCE_CINDERRAIL, 1u,
+     "assets/audio/ambience/cinderrail_02.wav", 1.0f, 1.0f, true},
+    {LOK_AUDIO_AMBIENCE_FROSTLINE, 0u,
+     "assets/audio/ambience/frostline_01.wav", 1.0f, 1.0f, true},
+    {LOK_AUDIO_AMBIENCE_FROSTLINE, 1u,
+     "assets/audio/ambience/frostline_02.wav", 1.0f, 1.0f, true},
+    {LOK_AUDIO_AMBIENCE_ECHO_LAYER, 0u,
+     "assets/audio/ambience/echo_layer_01.wav", 1.0f, 1.0f, true},
+    {LOK_AUDIO_AMBIENCE_ECHO_LAYER, 1u,
+     "assets/audio/ambience/echo_layer_02.wav", 1.0f, 1.0f, true},
+    {LOK_AUDIO_AMBIENCE_SETTLEMENT, 0u,
+     "assets/audio/ambience/settlement_01.wav", 1.0f, 1.0f, true},
+    {LOK_AUDIO_AMBIENCE_SETTLEMENT, 1u,
+     "assets/audio/ambience/settlement_02.wav", 1.0f, 1.0f, true},
+    {LOK_AUDIO_AMBIENCE_LAIR, 0u,
+     "assets/audio/ambience/lair_01.wav", 1.0f, 1.0f, true},
+    {LOK_AUDIO_AMBIENCE_LAIR, 1u,
+     "assets/audio/ambience/lair_02.wav", 1.0f, 1.0f, true},
+    {LOK_AUDIO_AMBIENCE_BOSS_ARENA, 0u,
+     "assets/audio/ambience/boss_arena_01.wav", 1.0f, 1.0f, true},
+    {LOK_AUDIO_AMBIENCE_BOSS_ARENA, 1u,
+     "assets/audio/ambience/boss_arena_02.wav", 1.0f, 1.0f, true},
+    {LOK_AUDIO_AMBIENCE_BEACON_HEARTH, 0u,
+     "assets/audio/ambience/beacon_hearth_01.wav", 1.0f, 1.0f, true},
+    {LOK_AUDIO_AMBIENCE_BEACON_HEARTH, 1u,
+     "assets/audio/ambience/beacon_hearth_02.wav", 1.0f, 1.0f, true},
     {LOK_AUDIO_MUSIC_TITLE, 0u,
      "assets/audio/music/title.wav", 1.0f, 1.0f, true},
     {LOK_AUDIO_MUSIC_OVERWORLD, 0u,
@@ -280,8 +324,30 @@ void lok_audio_play(lok_audio *audio, lok_audio_cue cue)
         bus = KILIX_GAME_AUDIO_BUS_UI;
     else if (cue >= LOK_AUDIO_MUSIC_TITLE)
         bus = KILIX_GAME_AUDIO_BUS_MUSIC;
+    else if (cue >= LOK_AUDIO_AMBIENCE_EMBERCROSS)
+        bus = KILIX_GAME_AUDIO_BUS_AMBIENCE;
     (void)kilix_game_audio_play(&audio->runtime, (uint32_t)cue,
                                 bus, 1.0f, 1.0f);
+}
+
+/*
+ * Region ambience. One bed loops at a time and only restarts when the region
+ * actually changes, so walking between rooms of the same place does not
+ * retrigger the loop under the player.
+ */
+void lok_audio_set_ambience(lok_audio *audio, lok_audio_cue cue)
+{
+    if (audio == NULL || cue < LOK_AUDIO_AMBIENCE_EMBERCROSS ||
+        cue >= LOK_AUDIO_MUSIC_TITLE) {
+        return;
+    }
+    if (audio->ambience == cue) {
+        return;
+    }
+    audio->ambience = cue;
+    (void)kilix_game_audio_loop(&audio->runtime, (uint32_t)cue,
+                                KILIX_GAME_AUDIO_BUS_AMBIENCE,
+                                1.0f, 1.0f);
 }
 
 bool lok_audio_set_scene(lok_audio *audio, lok_music_scene scene)

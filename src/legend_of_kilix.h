@@ -161,6 +161,22 @@ typedef enum lok_audio_cue {
     LOK_AUDIO_BEACON_RESTORED,
     LOK_AUDIO_OBJECTIVE,
     LOK_AUDIO_ENEMY_ATTACK,
+    /*
+     * Region ambience beds. Eleven were authored and shipped with no cue
+     * entry, so none of them could ever play; they loop on the SDK's own
+     * ambience bus, which the manifest already gives a 0.66 default gain.
+     */
+    LOK_AUDIO_AMBIENCE_EMBERCROSS,
+    LOK_AUDIO_AMBIENCE_SOOTBLOOM,
+    LOK_AUDIO_AMBIENCE_COPPERWASH,
+    LOK_AUDIO_AMBIENCE_GLASSWIND,
+    LOK_AUDIO_AMBIENCE_CINDERRAIL,
+    LOK_AUDIO_AMBIENCE_FROSTLINE,
+    LOK_AUDIO_AMBIENCE_ECHO_LAYER,
+    LOK_AUDIO_AMBIENCE_SETTLEMENT,
+    LOK_AUDIO_AMBIENCE_LAIR,
+    LOK_AUDIO_AMBIENCE_BOSS_ARENA,
+    LOK_AUDIO_AMBIENCE_BEACON_HEARTH,
     LOK_AUDIO_MUSIC_TITLE,
     LOK_AUDIO_MUSIC_OVERWORLD,
     LOK_AUDIO_MUSIC_SETTLEMENT,
@@ -197,6 +213,9 @@ typedef enum lok_save_status {
 typedef struct lok_audio {
     kilix_game_audio runtime;
     bool muted;
+    /* Bed currently looping, so a region change restarts it and a room
+       change within the same region does not. */
+    lok_audio_cue ambience;
 } lok_audio;
 
 typedef struct lok_input {
@@ -434,6 +453,7 @@ const char *lok_cinematic_error(const lok_cinematic *cinematic);
 bool lok_audio_init(lok_audio *audio, bool live);
 void lok_audio_play(lok_audio *audio, lok_audio_cue cue);
 bool lok_audio_set_scene(lok_audio *audio, lok_music_scene scene);
+void lok_audio_set_ambience(lok_audio *audio, lok_audio_cue cue);
 void lok_audio_set_muted(lok_audio *audio, bool muted);
 bool lok_audio_is_muted(const lok_audio *audio);
 void lok_audio_update(lok_audio *audio, float seconds);

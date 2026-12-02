@@ -902,12 +902,18 @@ static void lok_ui_demo_badge(lok_renderer *renderer)
                  0x02060au, 0.7f);
     lok_ui_text_center(renderer, renderer->width / 2, y + 5 * scale,
                        "PRESS ANY KEY", LOK_UI_GOLD, pulse, scale);
-    sr_fill_rect(canvas, (float)(12 * scale),
-                 (float)(renderer->hud_height + 10 * scale),
-                 (float)(sr_text_width("DEMO", scale) + 16 * scale),
-                 (float)(22 * scale), LOK_UI_COPPER, 0.9f);
-    lok_ui_text(renderer, 20 * scale, renderer->hud_height + 13 * scale,
-                "DEMO", 0x1a0d05u, 1.0f, scale);
+    {
+        /* Inside the play field's corner, never out in the letterbox. */
+        int badge_x = ki_td_screen_x(&renderer->world_view, 0.0f) +
+                      10 * scale;
+        int badge_y = ki_td_screen_y(&renderer->world_view, 0.0f) +
+                      10 * scale;
+        sr_fill_rect(canvas, (float)badge_x, (float)badge_y,
+                     (float)(sr_text_width("DEMO", scale) + 16 * scale),
+                     (float)(22 * scale), LOK_UI_COPPER, 0.9f);
+        lok_ui_text(renderer, badge_x + 8 * scale, badge_y + 3 * scale,
+                    "DEMO", 0x1a0d05u, 1.0f, scale);
+    }
 }
 
 void lok_ui_draw_screen_fx(lok_renderer *renderer, const lok_game *game)

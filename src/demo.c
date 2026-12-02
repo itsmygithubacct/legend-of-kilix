@@ -1,6 +1,7 @@
 #include "demo.h"
 
 #include <math.h>
+#include <stdlib.h>
 #include <string.h>
 
 typedef struct lok_demo_stage {
@@ -104,6 +105,165 @@ bool lok_demo_start(lok_demo *demo, lok_game *game)
     return lok_demo_start_at(demo, game, 0u);
 }
 
+/* ------------------------------------------------------------------ */
+/* Grid navigation for the pilot                                        */
+/* ------------------------------------------------------------------ */
+
+#define LOK_DEMO_CELLS (LOK_ROOM_COLUMNS * LOK_ROOM_ROWS)
+
+typedef struct lok_demo_grid {
+    bool open[LOK_DEMO_CELLS];
+    int distance[LOK_DEMO_CELLS];
+    int parent[LOK_DEMO_CELLS];
+} lok_demo_grid;
+
+static int lok_demo_cell(int column, int row)
+{
+    return row * LOK_ROOM_COLUMNS + column;
+}
+
+static bool lok_demo_box_hits_cell(float left, float top, float right,
+                                   float bottom, int column, int row)
+{
+    /* The cell's middle, where Kilix's feet stand when he is "on" it. */
+    float cell_left = (float)(column * LOK_TILE_SIZE) + 6.0f;
+    float cell_top = (float)(row * LOK_TILE_SIZE) + 6.0f;
+    float cell_right = cell_left + (float)LOK_TILE_SIZE - 12.0f;
+    float cell_bottom = cell_top + (float)LOK_TILE_SIZE - 12.0f;
+    return left < cell_right && right > cell_left && top < cell_bottom &&
+           bottom > cell_top;
+}
+
+static void lok_demo_build_grid(lok_demo_grid *grid, const lok_game *game)
+{
+    const lok_world_room *room = lok_world_room_at(game->current_room);
+    const lok_world_prop *props = NULL;
+    size_t prop_count = 0u;
+    int column;
+    int row;
+    size_t index;
+    if (room != NULL) props = lok_world_room_props(room, &prop_count);
+    for (row = 0; row < LOK_ROOM_ROWS; ++row) {
+        for (column = 0; column < LOK_ROOM_COLUMNS; ++column) {
+            bool open = room != NULL && column > 0 && row > 0 &&
+                        column < LOK_ROOM_COLUMNS - 1 &&
+                        row < LOK_ROOM_ROWS - 1 &&
+                        lok_world_cell_walkable(room, column, row,
+                                                game->world_flags);
+            for (index = 0u; open && index < prop_count; ++index) {
+                const lok_world_prop *prop = &props[index];
+                if (prop->collision_half_width <= 0.0f ||
+                    prop->collision_height <= 0.0f)
+                    continue;
+                if (lok_demo_box_hits_cell(
+                        prop->x - prop->collision_half_width,
+                        prop->y - prop->collision_height,
+                        prop->x + prop->collision_half_width, prop->y,
+                        column, row))
+                    open = false;
+            }
+            for (index = 0u; open && room != NULL && index < room->npc_count;
+                 ++index) {
+                if (lok_demo_box_hits_cell(room->npcs[index].x - 14.0f,
+                                           room->npcs[index].y - 14.0f,
+                                           room->npcs[index].x + 14.0f,
+                                           room->npcs[index].y, column, row))
+                    open = false;
+            }
+            grid->open[lok_demo_cell(column, row)] = open;
+            grid->distance[lok_demo_cell(column, row)] = -1;
+            grid->parent[lok_demo_cell(column, row)] = -1;
+        }
+    }
+}
+
+static void lok_demo_flood(lok_demo_grid *grid, int start)
+{
+    int queue[LOK_DEMO_CELLS];
+    int head = 0;
+    int tail = 0;
+    static const int steps[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+    if (start < 0 || start >= LOK_DEMO_CELLS) return;
+    grid->distance[start] = 0;
+    queue[tail++] = start;
+    while (head < tail) {
+        int cell = queue[head++];
+        int column = cell % LOK_ROOM_COLUMNS;
+        int row = cell / LOK_ROOM_COLUMNS;
+        int step;
+        for (step = 0; step < 4; ++step) {
+            int next_column = column + steps[step][0];
+            int next_row = row + steps[step][1];
+            int next;
+            if (next_column < 0 || next_row < 0 ||
+                next_column >= LOK_ROOM_COLUMNS ||
+                next_row >= LOK_ROOM_ROWS)
+                continue;
+            next = lok_demo_cell(next_column, next_row);
+            if (!grid->open[next] || grid->distance[next] >= 0) continue;
+            grid->distance[next] = grid->distance[cell] + 1;
+            grid->parent[next] = cell;
+            queue[tail++] = next;
+        }
+    }
+}
+
+/* Lasers stop only on solid tiles; nothing else breaks a firing line. */
+static bool lok_demo_line_clear(const lok_game *game, int column, int row,
+                                int target_column, int target_row)
+{
+    const lok_world_room *room = lok_world_room_at(game->current_room);
+    int step_column = target_column > column ? 1 :
+                      target_column < column ? -1 : 0;
+    int step_row = target_row > row ? 1 : target_row < row ? -1 : 0;
+    if (room == NULL) return false;
+    while (column != target_column || row != target_row) {
+        column += step_column;
+        row += step_row;
+        if (column == target_column && row == target_row) break;
+        if (lok_world_cell_collision(room, column, row) ==
+            LOK_COLLISION_SOLID)
+            return false;
+    }
+    return true;
+}
+
+/* The first step along the flood from Kilix toward goal. */
+static int lok_demo_first_step(const lok_demo_grid *grid, int start, int goal)
+{
+    int cell = goal;
+    int guard = 0;
+    while (cell >= 0 && grid->parent[cell] != start && cell != start &&
+           guard++ < LOK_DEMO_CELLS)
+        cell = grid->parent[cell];
+    return cell;
+}
+
+static void lok_demo_steer(const lok_game *game, float x, float y,
+                           lok_input *input)
+{
+    float dx = x - game->player_x;
+    float dy = y - game->player_y;
+    if (fabsf(dx) < 3.0f && fabsf(dy) < 3.0f) return;
+    if (fabsf(dx) >= fabsf(dy)) input->move_x = dx < 0.0f ? -1 : 1;
+    else input->move_y = dy < 0.0f ? -1 : 1;
+}
+
+static void lok_demo_walk_to(const lok_demo_grid *grid, const lok_game *game,
+                             int start, int goal, lok_input *input)
+{
+    int step = lok_demo_first_step(grid, start, goal);
+    float x;
+    float y;
+    if (step < 0) return;
+    if (step == start) step = goal;
+    x = (float)((step % LOK_ROOM_COLUMNS) * LOK_TILE_SIZE) +
+        (float)LOK_TILE_SIZE * 0.5f;
+    y = (float)((step / LOK_ROOM_COLUMNS) * LOK_TILE_SIZE) +
+        (float)LOK_TILE_SIZE * 0.5f + 8.0f;
+    lok_demo_steer(game, x, y, input);
+}
+
 static int lok_demo_nearest_enemy(const lok_game *game)
 {
     size_t index;
@@ -126,22 +286,122 @@ static int lok_demo_nearest_enemy(const lok_game *game)
     return best;
 }
 
-static bool lok_demo_facing(const lok_game *game, int move_x, int move_y)
+static lok_direction lok_demo_direction(int dx, int dy)
 {
-    switch (game->facing) {
-    case LOK_DIRECTION_LEFT: return move_x < 0;
-    case LOK_DIRECTION_RIGHT: return move_x > 0;
-    case LOK_DIRECTION_UP: return move_y < 0;
-    case LOK_DIRECTION_DOWN:
-    default: return move_y > 0;
+    if (dx < 0) return LOK_DIRECTION_LEFT;
+    if (dx > 0) return LOK_DIRECTION_RIGHT;
+    if (dy < 0) return LOK_DIRECTION_UP;
+    return LOK_DIRECTION_DOWN;
+}
+
+/*
+ * Fight: find the nearest floor cell with a clear straight line to the
+ * target, walk there along the flood, square up on the firing axis, face
+ * the target and fire. Re-planned every tick, so a target that moves is
+ * simply followed.
+ */
+static void lok_demo_fight(lok_demo *demo, const lok_game *game,
+                           const lok_demo_grid *grid, int start,
+                           const lok_enemy *enemy, lok_input *input)
+{
+    /* The game scores laser hits around feet-20 for every body. */
+    float chest_y = enemy->y - 20.0f;
+    int target_column = (int)(enemy->x / (float)LOK_TILE_SIZE);
+    int target_row = (int)((chest_y + 17.0f) / (float)LOK_TILE_SIZE);
+    int best = -1;
+    int best_score = 1 << 30;
+    int column;
+    int row;
+    int reach = enemy->boss ? 2 : 1;
+    if (target_column < 0) target_column = 0;
+    if (target_column >= LOK_ROOM_COLUMNS) target_column = LOK_ROOM_COLUMNS - 1;
+    if (target_row < 0) target_row = 0;
+    if (target_row >= LOK_ROOM_ROWS) target_row = LOK_ROOM_ROWS - 1;
+    for (row = 0; row < LOK_ROOM_ROWS; ++row) {
+        for (column = 0; column < LOK_ROOM_COLUMNS; ++column) {
+            int cell = lok_demo_cell(column, row);
+            int span;
+            int score;
+            bool horizontal = abs(row - target_row) <= reach - 1 &&
+                              column != target_column;
+            bool vertical = abs(column - target_column) <= reach - 1 &&
+                            row != target_row;
+            if (grid->distance[cell] < 0 || (!horizontal && !vertical))
+                continue;
+            span = horizontal ? abs(column - target_column) :
+                                abs(row - target_row);
+            if (span < 2 + reach - 1 || span > 7) continue;
+            if (!lok_demo_line_clear(game, column,
+                                     horizontal ? target_row : row,
+                                     horizontal ? target_column : column,
+                                     target_row))
+                continue;
+            /* Close in, but keep a little standoff. */
+            score = grid->distance[cell] * 4 + abs(span - 3);
+            if (score < best_score) {
+                best_score = score;
+                best = cell;
+            }
+        }
+    }
+    if (best < 0) {
+        /* No line anywhere reachable: walk toward it and swing. */
+        lok_demo_steer(game, enemy->x, enemy->y + 24.0f, input);
+        if (demo->attack_cooldown <= 0.0f) {
+            input->attack_pressed = true;
+            demo->attack_cooldown = 0.3f;
+        }
+        return;
+    }
+    if (best != start) {
+        lok_demo_walk_to(grid, game, start, best, input);
+        return;
+    }
+    {
+        int best_column = best % LOK_ROOM_COLUMNS;
+        int best_row = best / LOK_ROOM_COLUMNS;
+        bool horizontal = best_column != target_column &&
+                          abs(best_row - target_row) <= reach - 1;
+        int face_x = horizontal ? (target_column > best_column ? 1 : -1) : 0;
+        int face_y = horizontal ? 0 : (target_row > best_row ? 1 : -1);
+        /* Square up: laser leaves at y-17 and hits within 25 of chest. */
+        float error = horizontal ? (game->player_y - 17.0f) - chest_y :
+                                   game->player_x - enemy->x;
+        bool moved = fabsf(game->player_x - demo->last_x) +
+                     fabsf(game->player_y - demo->last_y) > 0.05f;
+        demo->last_x = game->player_x;
+        demo->last_y = game->player_y;
+        demo->stuck_time = moved ? 0.0f : demo->stuck_time + 1.0f / 60.0f;
+        if (fabsf(error) > 18.0f && demo->stuck_time < 0.3f) {
+            if (horizontal) input->move_y = error > 0.0f ? -1 : 1;
+            else input->move_x = error > 0.0f ? -1 : 1;
+            return;
+        }
+        if (game->facing != lok_demo_direction(face_x, face_y)) {
+            input->move_x = face_x;
+            input->move_y = face_y;
+            return;
+        }
+        if (demo->attack_cooldown <= 0.0f) {
+            input->attack_pressed = true;
+            demo->attack_cooldown = 0.2f;
+        }
+        if (demo->stage_time > 2.0f && demo->attack_cooldown <= -1.5f &&
+            lok_game_tool_unlocked(game, LOK_TOOL_CINDER_CHARGES)) {
+            input->tool_pressed = true;
+            demo->attack_cooldown = 0.4f;
+        }
     }
 }
 
 void lok_demo_pilot(lok_demo *demo, const lok_game *game, lok_input *input,
                     float seconds)
 {
+    static lok_demo_grid grid;
     int target;
-    float moved;
+    int start;
+    int column;
+    int row;
     if (demo == NULL || game == NULL || input == NULL) return;
     (void)memset(input, 0, sizeof *input);
     if (!demo->active) return;
@@ -150,102 +410,43 @@ void lok_demo_pilot(lok_demo *demo, const lok_game *game, lok_input *input,
         return;
     }
     demo->attack_cooldown -= seconds;
-
-    /* Unstick: if a push has not moved Kilix, try a side step. */
-    moved = fabsf(game->player_x - demo->last_x) +
-            fabsf(game->player_y - demo->last_y);
-    demo->last_x = game->player_x;
-    demo->last_y = game->player_y;
-    if (demo->escape_time > 0.0f) {
-        demo->escape_time -= seconds;
-        input->move_x = demo->escape_x;
-        input->move_y = demo->escape_y;
-        return;
-    }
+    lok_demo_build_grid(&grid, game);
+    column = (int)(game->player_x / (float)LOK_TILE_SIZE);
+    row = (int)((game->player_y - 1.0f) / (float)LOK_TILE_SIZE);
+    if (column < 0) column = 0;
+    if (column >= LOK_ROOM_COLUMNS) column = LOK_ROOM_COLUMNS - 1;
+    if (row < 0) row = 0;
+    if (row >= LOK_ROOM_ROWS) row = LOK_ROOM_ROWS - 1;
+    start = lok_demo_cell(column, row);
+    grid.open[start] = true;
+    lok_demo_flood(&grid, start);
 
     target = lok_demo_nearest_enemy(game);
     if (target >= 0) {
-        const lok_enemy *enemy = &game->enemies[target];
-        float aim_y = enemy->y - (enemy->boss ? 40.0f : 10.0f);
-        float dx = enemy->x - game->player_x;
-        float dy = aim_y - (game->player_y - 18.0f);
-        float adx = fabsf(dx);
-        float ady = fabsf(dy);
-        int face_x = 0;
-        int face_y = 0;
-        bool aligned;
-        float tolerance = enemy->boss ? 40.0f : 14.0f;
-        if (adx <= tolerance) {
-            face_y = dy < 0.0f ? -1 : 1;
-            aligned = true;
-        } else if (ady <= tolerance) {
-            face_x = dx < 0.0f ? -1 : 1;
-            aligned = true;
-        } else {
-            aligned = false;
-        }
-        if (aligned) {
-            float distance = face_x != 0 ? adx : ady;
-            if (!lok_demo_facing(game, face_x, face_y) || distance > 150.0f) {
-                input->move_x = face_x;
-                input->move_y = face_y;
-            } else if (distance < 54.0f) {
-                /* Too close for comfort: back off a step, still facing. */
-                input->move_x = 0;
-                input->move_y = 0;
-            }
-            if (lok_demo_facing(game, face_x, face_y) &&
-                demo->attack_cooldown <= 0.0f) {
-                input->attack_pressed = true;
-                demo->attack_cooldown = 0.22f;
-            }
-        } else {
-            /* Close the smaller gap first so a firing line opens soonest. */
-            if (adx < ady) input->move_x = dx < 0.0f ? -1 : 1;
-            else input->move_y = dy < 0.0f ? -1 : 1;
-        }
-        if (demo->stage_time > 3.0f && demo->attack_cooldown <= -2.5f &&
-            lok_game_tool_unlocked(game, LOK_TOOL_CINDER_CHARGES)) {
-            input->tool_pressed = true;
-            demo->attack_cooldown = 0.4f;
-        }
-    } else {
-        demo->wander_time -= seconds;
-        if (demo->wander_time <= 0.0f) {
-            demo->wander_x = 96.0f + lok_demo_unit(demo) *
-                                     ((float)LOK_ROOM_WIDTH - 192.0f);
-            demo->wander_y = 96.0f + lok_demo_unit(demo) *
-                                     ((float)LOK_ROOM_HEIGHT - 176.0f);
-            demo->wander_time = 1.4f + lok_demo_unit(demo);
-        }
-        {
-            float dx = demo->wander_x - game->player_x;
-            float dy = demo->wander_y - game->player_y;
-            if (fabsf(dx) > 10.0f && fabsf(dx) >= fabsf(dy))
-                input->move_x = dx < 0.0f ? -1 : 1;
-            else if (fabsf(dy) > 10.0f)
-                input->move_y = dy < 0.0f ? -1 : 1;
-        }
+        lok_demo_fight(demo, game, &grid, start, &game->enemies[target],
+                       input);
+        return;
     }
-
-    if ((input->move_x != 0 || input->move_y != 0) && moved < 0.05f &&
-        game->movement_lock_timer <= 0.0f) {
-        demo->stuck_time += seconds;
-        if (demo->stuck_time > 0.35f) {
-            bool flip = (lok_demo_next(demo) & 1u) != 0u;
-            demo->stuck_time = 0.0f;
-            demo->escape_time = 0.45f;
-            if (input->move_x != 0) {
-                demo->escape_x = 0;
-                demo->escape_y = flip ? 1 : -1;
-            } else {
-                demo->escape_x = flip ? 1 : -1;
-                demo->escape_y = 0;
+    /* Nothing to fight: stroll between open cells across the room. */
+    demo->wander_time -= seconds;
+    if (demo->wander_time <= 0.0f ||
+        grid.distance[lok_demo_cell((int)demo->wander_x,
+                                    (int)demo->wander_y)] < 0) {
+        int attempt;
+        for (attempt = 0; attempt < 32; ++attempt) {
+            int pick = (int)(lok_demo_next(demo) % (uint32_t)LOK_DEMO_CELLS);
+            if (grid.distance[pick] >= 3) {
+                demo->wander_x = (float)(pick % LOK_ROOM_COLUMNS);
+                demo->wander_y = (float)(pick / LOK_ROOM_COLUMNS);
+                break;
             }
-            demo->wander_time = 0.0f;
         }
-    } else {
-        demo->stuck_time = 0.0f;
+        demo->wander_time = 2.4f + lok_demo_unit(demo) * 1.5f;
+    }
+    {
+        int goal = lok_demo_cell((int)demo->wander_x, (int)demo->wander_y);
+        if (grid.distance[goal] > 0)
+            lok_demo_walk_to(&grid, game, start, goal, input);
     }
 }
 

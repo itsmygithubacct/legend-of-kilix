@@ -91,8 +91,17 @@ static bool lok_showcase_run_demo(lok_renderer *renderer, lok_fx *fx,
                                   float seconds, bool overlay)
 {
     lok_demo demo;
-    int ticks = (int)(seconds * (float)LOK_SIMULATION_HZ);
+    int ticks;
     int tick;
+    {
+        /* LOK_SHOWCASE_SECONDS picks another moment, for framing shots. */
+        const char *override = getenv("LOK_SHOWCASE_SECONDS");
+        if (override != NULL && override[0] != '\0') {
+            float parsed = strtof(override, NULL);
+            if (parsed > 0.0f && parsed < 120.0f) seconds = parsed;
+        }
+    }
+    ticks = (int)(seconds * (float)LOK_SIMULATION_HZ);
     if (!lok_demo_start_at(&demo, game, stage)) return false;
     lok_fx_init(fx, UINT32_C(0x51ed270b));
     fx->reduced_motion = false;
@@ -151,7 +160,7 @@ bool lok_showcase_render(lok_renderer *renderer, const char *name)
     if (strcmp(name, "echo") == 0)
         return lok_showcase_run_demo(renderer, &fx, &game, 5u, 3.0f, false);
     if (strcmp(name, "demo") == 0)
-        return lok_showcase_run_demo(renderer, &fx, &game, 0u, 4.0f, true);
+        return lok_showcase_run_demo(renderer, &fx, &game, 0u, 2.4f, true);
 
     lok_showcase_progress(&game, 2);
     if (strcmp(name, "title") == 0) {

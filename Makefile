@@ -187,7 +187,8 @@ sanitize:
 		BIN=build-sanitize/legend-of-kilix \
 		CFLAGS="-O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer" \
 		LDFLAGS="-fsanitize=address,undefined" \
-		build-sanitize/test-game build-sanitize/legend-of-kilix
+		build-sanitize/test-game build-sanitize/test-overhaul \
+		build-sanitize/legend-of-kilix
 	ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 \
 		UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 \
 		build-sanitize/test-game
@@ -200,6 +201,12 @@ sanitize:
 	ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 \
 		UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 \
 		build-sanitize/legend-of-kilix --cinematic-test
+	ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 \
+		UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 \
+		build-sanitize/test-overhaul
+	ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 \
+		UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 \
+		build-sanitize/legend-of-kilix --selftest
 
 compiler-check:
 	$(MAKE) BUILD_DIR=build-clang \

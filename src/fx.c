@@ -213,7 +213,7 @@ static void lok_fx_area_banner(lok_fx *fx, const lok_world_room *room)
         lok_fx_pretty(room->site, fx->banner_title,
                       sizeof fx->banner_title);
         (void)snprintf(fx->banner_subtitle, sizeof fx->banner_subtitle,
-                       "%s%s", echo ? "ECHO  " : "", region);
+                       "%s%.40s", echo ? "ECHO  " : "", region);
     } else if (room->kind == LOK_WORLD_SETTLEMENT ||
                room->kind == LOK_WORLD_CAVE) {
         lok_world_room_display_name(room, fx->banner_title,
@@ -402,10 +402,9 @@ void lok_fx_observe(lok_fx *fx, const lok_game *before,
             lok_fx_popup(fx, (float)LOK_ROOM_WIDTH * 0.5f,
                          (float)LOK_ROOM_HEIGHT * 0.38f,
                          "GUARDIAN DOWN", UINT32_C(0xffd37a), true);
-        } else {
-            lok_fx_popup(fx, after->player_x, after->player_y - 80.0f,
-                         "CLEAR", UINT32_C(0x69f7b2), true);
         }
+        /* An ordinary clear is announced by the game's own toast; the
+           ring below is its flourish. */
         lok_fx_burst(fx, LOK_PARTICLE_RING, after->player_x,
                      after->player_y - 24.0f, 1, 140.0f, 0.6f,
                      UINT32_C(0x69f7b2));

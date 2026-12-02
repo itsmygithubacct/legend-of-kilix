@@ -621,6 +621,27 @@ void lok_audio_set_muted(lok_audio *audio, bool muted)
             muted ? 0.0f : 1.0f);
 }
 
+void lok_audio_set_volumes(lok_audio *audio, float music, float effects,
+                           float ambience)
+{
+    kilix_game_audio *banks[2];
+    size_t bank;
+    if (audio == NULL) return;
+    banks[0] = &audio->runtime;
+    banks[1] = audio->overflow_ready ? &audio->overflow : NULL;
+    for (bank = 0u; bank < 2u; ++bank) {
+        if (banks[bank] == NULL) continue;
+        kilix_game_audio_set_bus(banks[bank], KILIX_GAME_AUDIO_BUS_MUSIC,
+                                 music);
+        kilix_game_audio_set_bus(banks[bank], KILIX_GAME_AUDIO_BUS_SFX,
+                                 effects);
+        kilix_game_audio_set_bus(banks[bank], KILIX_GAME_AUDIO_BUS_UI,
+                                 effects);
+        kilix_game_audio_set_bus(banks[bank], KILIX_GAME_AUDIO_BUS_AMBIENCE,
+                                 ambience);
+    }
+}
+
 bool lok_audio_is_muted(const lok_audio *audio)
 {
     return audio != NULL && audio->muted;

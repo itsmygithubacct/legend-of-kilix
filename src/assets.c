@@ -16,7 +16,7 @@
 #define LOK_ASSET_CACHE_LIMIT (32u * 1024u * 1024u)
 #define LOK_PLAYER_CELL 64
 #define LOK_DIRECTION_COUNT 4
-#define LOK_BITMAP_COUNT 6u
+#define LOK_BITMAP_COUNT 7u
 
 typedef struct lok_sprite_metrics {
     int left;
@@ -359,6 +359,11 @@ bool lok_runtime_assets_load(lok_runtime_assets *assets, char *error,
             assets, &locator, &limits,
             "assets/graphics/backgrounds/minigames/relay-run.png",
             512u, 352u, &assets->minigame_backgrounds[2],
+            error, error_size) ||
+        !lok_bitmap_load(
+            assets, &locator, &limits,
+            "assets/graphics/ui/menu-icons.png",
+            384u, 32u, &assets->menu_icons,
             error, error_size)) {
         lok_runtime_assets_destroy(assets);
         return false;

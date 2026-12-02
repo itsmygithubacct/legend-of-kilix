@@ -749,7 +749,7 @@ static void lok_enemy_init(lok_enemy *enemy, float x, float y,
     enemy->alive = true;
 }
 
-static const char *lok_boss_title(int boss_atlas_index)
+const char *lok_game_boss_title(int boss_atlas_index)
 {
     switch (boss_atlas_index) {
     case 0: return "ROOTGLASS HART - REPEATED PATH";
@@ -935,7 +935,7 @@ bool lok_game_enter_room(lok_game *game, size_t room_index,
     if (room->boss && !game->encounter_cleared &&
         room->enemy_count > 0u) {
         lok_game_notice(
-            game, lok_boss_title(
+            game, lok_game_boss_title(
                 room->enemies[0].boss_atlas_index));
     } else {
         /*
@@ -947,6 +947,45 @@ bool lok_game_enter_room(lok_game *game, size_t room_index,
         lok_game_notice(game, arrival);
     }
     return true;
+}
+
+int lok_difficulty_scale_damage(lok_difficulty difficulty, int damage,
+                                bool boss)
+{
+    if (damage < 1) damage = 1;
+    switch (difficulty) {
+    case LOK_DIFFICULTY_STORY:
+        /* Bosses still hurt, but a late phase never takes half the bar. */
+        return boss && damage > 1 ? damage - 1 : damage;
+    case LOK_DIFFICULTY_HARD:
+        return boss ? damage + 1 : damage;
+    case LOK_DIFFICULTY_NORMAL:
+    case LOK_DIFFICULTY_COUNT:
+    default:
+        return damage;
+    }
+}
+
+float lok_difficulty_scale_cooldown(lok_difficulty difficulty,
+                                    float seconds)
+{
+    switch (difficulty) {
+    case LOK_DIFFICULTY_STORY:
+        return seconds * 1.45f;
+    case LOK_DIFFICULTY_HARD:
+        return seconds * 0.72f;
+    case LOK_DIFFICULTY_NORMAL:
+    case LOK_DIFFICULTY_COUNT:
+    default:
+        return seconds;
+    }
+}
+
+int lok_difficulty_knockout_spark_loss(lok_difficulty difficulty,
+                                       int sparks)
+{
+    if (difficulty != LOK_DIFFICULTY_HARD || sparks <= 0) return 0;
+    return sparks / 4;
 }
 
 void lok_game_init(lok_game *game)
@@ -1036,6 +1075,10 @@ static void lok_enemy_take_hit(lok_game *game, size_t enemy_index,
             if (room != NULL)
                 game->world_flags |= room->grant_flags;
             lok_clear_enemy_attack(game);
+            if (game->difficulty == LOK_DIFFICULTY_STORY &&
+                game->vitality > 0 &&
+                game->vitality < game->maximum_vitality)
+                game->vitality += 1;
             lok_game_notice(
                 game, room != NULL && room->boss ?
                 "BEACON GUARDIAN CLEARED" : "ROOM CLEAR");
@@ -1299,8 +1342,8 @@ lok_attack_kind lok_game_try_attack(lok_game *game)
     if (!game->enemy_combat_active &&
         lok_game_any_enemy_alive(game)) {
         game->enemy_combat_active = true;
-        game->enemy_attack_cooldown =
-            LOK_ENEMY_INITIAL_COOLDOWN_SECONDS;
+        game->enemy_attack_cooldown = lok_difficulty_scale_cooldown(
+            game->difficulty, LOK_ENEMY_INITIAL_COOLDOWN_SECONDS);
     }
     return attack;
 }
@@ -1424,6 +1467,9 @@ static void lok_apply_enemy_attack(lok_game *game)
         if (damage < 1) damage = 1;
         lok_game_notice(game, "EMBERGUARD ABSORBED THE SIGNAL");
     }
+    damage = lok_difficulty_scale_damage(
+        game->difficulty, damage,
+        game->enemies[game->enemy_attack_actor].boss);
     game->vitality -= damage;
     game->hurt_animation_timer = LOK_HURT_ANIMATION_SECONDS;
     game->player_invulnerability_timer =
@@ -1452,6 +1498,10 @@ static void lok_apply_enemy_attack(lok_game *game)
         game->vitality = 0;
         game->player_moving = false;
         game->knockout_timer = LOK_KNOCKOUT_RECOVERY_SECONDS;
+        game->knockout_spark_loss =
+            lok_difficulty_knockout_spark_loss(game->difficulty,
+                                               game->sparks);
+        game->sparks -= game->knockout_spark_loss;
     }
 }
 
@@ -1474,8 +1524,10 @@ static void lok_update_enemy_attacks(lok_game *game, float seconds)
                     game->enemies[game->enemy_attack_actor].boss_phase;
             lok_clear_enemy_attack(game);
             game->enemy_attack_cooldown =
-                LOK_ENEMY_RECOVERY_SECONDS -
-                (float)(phase - 1) * 0.18f;
+                lok_difficulty_scale_cooldown(
+                    game->difficulty,
+                    LOK_ENEMY_RECOVERY_SECONDS -
+                    (float)(phase - 1) * 0.18f);
         }
         return;
     }

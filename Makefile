@@ -53,13 +53,17 @@ BUILD_DIR := build
 TEST_BIN := $(BUILD_DIR)/test-game
 
 GAME_SOURCES := src/main.c src/game.c src/save.c src/world.c src/generated_world.c \
-	src/cinematic.c src/render.c src/assets.c src/audio.c src/terminal.c
+	src/cinematic.c src/render.c src/assets.c src/audio.c src/terminal.c \
+	src/settings.c src/shell.c src/fx.c src/render_ui.c \
+	src/demo.c src/app.c
 GAME_OBJECTS := $(patsubst src/%.c,$(BUILD_DIR)/%.o,$(GAME_SOURCES))
 TEST_OBJECTS := $(BUILD_DIR)/tests/test_game.o $(BUILD_DIR)/game.o \
 	$(BUILD_DIR)/save.o \
 	$(BUILD_DIR)/world.o $(BUILD_DIR)/generated_world.o \
 	$(BUILD_DIR)/cinematic.o $(BUILD_DIR)/render.o $(BUILD_DIR)/assets.o \
-	$(BUILD_DIR)/audio.o
+	$(BUILD_DIR)/audio.o $(BUILD_DIR)/settings.o \
+	$(BUILD_DIR)/shell.o $(BUILD_DIR)/fx.o $(BUILD_DIR)/render_ui.o \
+	$(BUILD_DIR)/demo.o
 DEPENDENCIES := $(GAME_OBJECTS:.o=.d) $(TEST_OBJECTS:.o=.d)
 
 .PHONY: all audio clean compiler-check graphics performance release \
@@ -86,7 +90,7 @@ $(TEST_BIN): $(TEST_OBJECTS) $(GRAPHICS_MANIFEST) $(CINEMATIC_INDEX) \
 		$(KILIX_GAME_KIT_LIB) \
 		$(LDLIBS)
 
-$(BUILD_DIR)/%.o: src/%.c src/legend_of_kilix.h \
+$(BUILD_DIR)/%.o: src/%.c src/legend_of_kilix.h src/settings.h src/shell.h src/fx.h src/demo.h src/app.h \
 	$(KILIX_ASSETS_ROOT)/include/kilix_assets.h \
 	$(KILIX_UI_ROOT)/include/kilix_ui.h \
 	$(KILIX_WORLD_ROOT)/include/kilix_world.h \
@@ -101,7 +105,8 @@ $(BUILD_DIR)/tests/%.o: tests/%.c src/legend_of_kilix.h
 	@mkdir -p $(dir $@)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 
-$(BUILD_DIR)/assets.o $(BUILD_DIR)/render.o: src/assets.h
+$(BUILD_DIR)/assets.o $(BUILD_DIR)/render.o $(BUILD_DIR)/render_ui.o: \
+	src/assets.h src/render_internal.h
 
 $(GRAPHICS_RUNTIME_INDEX) $(CINEMATIC_INDEX):
 	$(MAKE) graphics

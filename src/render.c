@@ -1,6 +1,8 @@
 #include "legend_of_kilix.h"
 
 #include "assets.h"
+#include "render_internal.h"
+#include "fx.h"
 #include "kilix_ui.h"
 
 #include <ctype.h>
@@ -10,7 +12,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define LOK_HUD_LOGICAL_HEIGHT 48.0f
 #define LOK_PLAYER_CELL 64
 #define LOK_PLAYER_COLUMNS 16
 #define LOK_TILE_PAGE_COLUMNS 32
@@ -58,15 +59,15 @@ static uint64_t lok_scene_text_key(const char *text)
 
 static void lok_draw_interaction_overlay(
     lok_renderer *renderer, const lok_game *game);
-static void lok_draw_cinematic_plate(
+void lok_draw_cinematic_plate(
     lok_renderer *renderer, const kilix_asset_image *plate, float alpha);
 static void lok_draw_minigame(
     lok_renderer *renderer, const lok_game *game);
 
 static void lok_panel_guard_note_dropped(const char *text, size_t dropped);
-static void lok_panel_guard_begin(int left, int right);
-static void lok_panel_guard_end(void);
-static void lok_panel_text(sr_canvas *canvas, float x, float y,
+void lok_panel_guard_begin(int left, int right);
+void lok_panel_guard_end(void);
+void lok_panel_text(sr_canvas *canvas, float x, float y,
                            const char *text, uint32_t colour, float alpha,
                            int scale);
 
@@ -147,6 +148,7 @@ bool lok_renderer_init(lok_renderer *renderer, int width, int height)
     }
     renderer->width = width;
     renderer->height = height;
+    lok_render_options_default(&renderer->options);
     renderer->room_background = malloc(
         background_pixels * sizeof renderer->room_background[0]);
     renderer->room_background_pixels = background_pixels;
@@ -189,6 +191,11 @@ bool lok_renderer_resize(lok_renderer *renderer, int width, int height)
         return false;
     }
     free(renderer->room_background);
+    free(renderer->transition_from);
+    free(renderer->transition_scratch);
+    renderer->transition_from = NULL;
+    renderer->transition_scratch = NULL;
+    renderer->transition_pixels = 0u;
     renderer->width = width;
     renderer->height = height;
     renderer->hud_height = candidate.hud_height;
@@ -209,6 +216,8 @@ void lok_renderer_destroy(lok_renderer *renderer)
     lok_runtime_assets_destroy(renderer->assets);
     free(renderer->assets);
     free(renderer->room_background);
+    free(renderer->transition_from);
+    free(renderer->transition_scratch);
     ki_td_soft_renderer_destroy(&renderer->backend);
     (void)memset(renderer, 0, sizeof *renderer);
 }
@@ -227,7 +236,7 @@ const char *lok_renderer_asset_error(const lok_renderer *renderer)
     return renderer->asset_error;
 }
 
-static ki_td_view lok_hud_view(const lok_renderer *renderer)
+ki_td_view lok_hud_view(const lok_renderer *renderer)
 {
     ki_td_view view = renderer->world_view;
     int logical_height = (int)LOK_HUD_LOGICAL_HEIGHT;
@@ -241,7 +250,7 @@ static ki_td_view lok_hud_view(const lok_renderer *renderer)
     return view;
 }
 
-static ki_td_rgba8 lok_atlas_cell(const lok_rgba_asset *asset,
+ki_td_rgba8 lok_atlas_cell(const lok_rgba_asset *asset,
                                   int cell_width, int cell_height, int index,
                                   int columns)
 {
@@ -513,7 +522,7 @@ static bool lok_blit_pixel_art(lok_renderer *renderer, const ki_td_view *view,
  * frame, which made that per-pixel float path one of the largest remaining
  * costs in a cached frame.
  */
-static void lok_fill_opaque_rect_px(lok_renderer *renderer, int x, int y,
+void lok_fill_opaque_rect_px(lok_renderer *renderer, int x, int y,
                                     int width, int height, uint32_t rgb)
 {
     sr_canvas *canvas;
@@ -543,7 +552,7 @@ static void lok_fill_opaque_rect_px(lok_renderer *renderer, int x, int y,
     }
 }
 
-static void lok_draw_image(lok_renderer *renderer, const ki_td_view *view,
+void lok_draw_image(lok_renderer *renderer, const ki_td_view *view,
                            float x, float y, const ki_td_rgba8 *image,
                            float alpha)
 {
@@ -551,7 +560,7 @@ static void lok_draw_image(lok_renderer *renderer, const ki_td_view *view,
     ki_td_soft_rgba_pixel_art(&renderer->backend, view, x, y, image, alpha);
 }
 
-static void lok_draw_cell(lok_renderer *renderer, const ki_td_view *view,
+void lok_draw_cell(lok_renderer *renderer, const ki_td_view *view,
                           const lok_rgba_asset *asset, int cell_width,
                           int cell_height, int index, int columns, float x,
                           float y, float alpha)
@@ -562,7 +571,7 @@ static void lok_draw_cell(lok_renderer *renderer, const ki_td_view *view,
     lok_draw_image(renderer, view, x, y, &cell, alpha);
 }
 
-static void lok_draw_cell_resized(
+void lok_draw_cell_resized(
     lok_renderer *renderer, const ki_td_view *view,
     const lok_rgba_asset *asset, int cell_width, int cell_height,
     int index, int columns, float x, float y,
@@ -591,121 +600,6 @@ static void lok_draw_foot_sprite(lok_renderer *renderer,
 {
     lok_draw_cell(renderer, &renderer->world_view, asset, 64, 64, index,
                   columns, foot_x - 32.0f, foot_y - 60.0f, alpha);
-}
-
-static void lok_draw_hud(lok_renderer *renderer, const lok_game *game)
-{
-    ki_td_view view = lok_hud_view(renderer);
-    kilix_ui_style style;
-    sr_canvas *canvas;
-    const char *hint;
-    uint32_t hint_color;
-    int hint_scale;
-    int hint_x;
-    char inventory_label[96];
-    char status_label[96];
-
-    lok_fill_opaque_rect_px(renderer, 0, 0, renderer->width,
-                            renderer->hud_height, 0x0d141cu);
-    kilix_ui_style_init(&style);
-    style.panel_color = 0x0d141cu;
-    style.border_color = 0xe77c29u;
-    style.text_color = 0xf4ead5u;
-    style.muted_color = 0x4a4f57u;
-    style.accent_color = 0xe77c29u;
-    style.meter_color = 0xff8b2fu;
-    style.panel_alpha = 1.0f;
-    kilix_ui_draw_panel(&renderer->backend, &view,
-                        (ki_td_rect){0, 0, LOK_ROOM_WIDTH,
-                                     (int)LOK_HUD_LOGICAL_HEIGHT},
-                        &style, NULL);
-
-    lok_draw_cell(renderer, &view, &renderer->assets->items, 32, 32, 40, 8,
-                  8.0f, 8.0f, 1.0f);
-    kilix_ui_draw_meter(&renderer->backend, &view,
-                        (ki_td_rect){48, 19, 150, 11}, &style,
-                        (float)game->vitality,
-                        (float)game->maximum_vitality, NULL);
-
-    lok_draw_cell(renderer, &view, &renderer->assets->items, 32, 32, 1, 8,
-                  288.0f, 8.0f,
-                  game->beam_emitter_unlocked ? 1.0f : 0.35f);
-    ki_td_soft_fill_circle(&renderer->backend, &view, 320.0f, 24.0f, 4.0f,
-                           lok_game_can_fire_laser(game) ? 0x69f7b2u :
-                           (game->beam_emitter_unlocked ? 0xffb347u :
-                                                        0x4a4f57u),
-                           1.0f);
-
-    lok_draw_cell(renderer, &view, &renderer->assets->items, 32, 32, 41, 8,
-                  336.0f, 8.0f, 1.0f);
-    style.border_color = 0x2c798bu;
-    style.meter_color = 0x66eaffu;
-    kilix_ui_draw_meter(&renderer->backend, &view,
-                        (ki_td_rect){376, 19, 112, 11}, &style,
-                        (float)game->rifle_charge,
-                        (float)game->maximum_rifle_charge, NULL);
-
-    canvas = ki_td_soft_canvas(&renderer->backend);
-    if (game->notice_timer > 0.0f && game->notice[0] != '\0') {
-        hint = game->notice;
-        hint_color = UINT32_C(0xffd37a);
-    } else if (game->knockout_timer > 0.0f) {
-        hint = "KNOCKED DOWN  RECOVERING";
-        hint_color = UINT32_C(0xff8b57);
-    } else if (game->enemy_attack_actor >= 0 &&
-               !game->enemy_attack_landed) {
-        hint = lok_game_enemy_is_ranged(
-                   game, game->enemy_attack_actor) ?
-               "DODGE!  HOSTILE SHOT LOCKED" :
-               "DODGE!  HOSTILE STRIKE";
-        hint_color = UINT32_C(0xff726f);
-    } else if (game->encounter_cleared) {
-        hint = "ROOM CLEAR";
-        hint_color = UINT32_C(0x69f7b2);
-    } else if (lok_game_can_fire_laser(game)) {
-        hint = "Z  CARDINAL LASER";
-        hint_color = UINT32_C(0x69f7b2);
-    } else {
-        hint = "Z  RIFLE BUTT";
-        hint_color = UINT32_C(0xffb347);
-    }
-    /*
-     * The scale was chosen from the view alone, never from whether the line
-     * fits. The longest notice - ARCHIVE BODY BROKEN - KEEP BOTH ROADS OPEN -
-     * is 672 pixels at scale 2 against the 602 a 1000-wide window leaves
-     * beside it, so the HUD, the one surface on screen for the whole game,
-     * ran its own text off the right edge. Fall back to the smaller face when
-     * the larger one will not fit.
-     */
-    hint_x = ki_td_screen_x(&view, 204.0f);
-    hint_scale = view.scale >= 1.85f ? 2 : 1;
-    if (hint_scale > 1 &&
-        hint_x + sr_text_width(hint, hint_scale) >
-            renderer->width - 8 * hint_scale) {
-        hint_scale = 1;
-    }
-    lok_panel_guard_begin(hint_x, renderer->width - 8);
-    lok_panel_text(
-        canvas, (float)hint_x,
-        (float)ki_td_screen_y(&view, 30.0f), hint,
-        hint_color, 1.0f, hint_scale);
-    lok_panel_guard_end();
-    (void)snprintf(
-        inventory_label, sizeof inventory_label,
-        "E %s", lok_game_tool_name(game->selected_tool));
-    (void)snprintf(
-        status_label, sizeof status_label,
-        "V %d/%d  SP %d  K %d",
-        game->vitality, game->maximum_vitality,
-        game->sparks, game->circuit_keys);
-    sr_text_shadow(
-        canvas, (float)ki_td_screen_x(&view, 48.0f),
-        (float)ki_td_screen_y(&view, 7.0f), status_label,
-        UINT32_C(0xf4ead5), 1.0f, 1);
-    sr_text_shadow(
-        canvas, (float)ki_td_screen_x(&view, 204.0f),
-        (float)ki_td_screen_y(&view, 12.0f), inventory_label,
-        UINT32_C(0xf4ead5), 1.0f, 1);
 }
 
 static uint64_t lok_region_restored_flag(const lok_world_room *room)
@@ -1456,6 +1350,24 @@ static void lok_draw_room_sprites(lok_renderer *renderer,
                     renderer, &renderer->assets->enemies,
                     sprite->index, 6, sprite->x, sprite->y, alpha);
             }
+            if (renderer->fx != NULL) {
+                ki_td_rgba8 cell;
+                float flash_x;
+                float flash_y;
+                if (enemy->boss_atlas_index >= 0) {
+                    cell = lok_atlas_cell(&renderer->assets->bosses, 192,
+                                          192, enemy->boss_atlas_index, 3);
+                    flash_x = sprite->x - 96.0f;
+                    flash_y = sprite->y - 174.0f;
+                } else {
+                    cell = lok_atlas_cell(&renderer->assets->enemies, 64, 64,
+                                          sprite->index, 6);
+                    flash_x = sprite->x - 32.0f;
+                    flash_y = sprite->y - 60.0f;
+                }
+                lok_ui_enemy_flash(renderer, game, sprite->actor_index,
+                                   &cell, flash_x, flash_y);
+            }
         }
     }
     if (game->item_raise_timer > 0.0f) {
@@ -1783,8 +1695,11 @@ void lok_render_frame(lok_renderer *renderer, const lok_game *game)
     }
     canvas = ki_td_soft_canvas(&renderer->backend);
     if (canvas == NULL || canvas->px == NULL) return;
+    /* A room change just happened: keep the outgoing frame for the slide. */
+    lok_ui_capture_transition(renderer);
     unshaken_view = renderer->world_view;
-    if (game->camera_shake_timer > 0.0f) {
+    if (game->camera_shake_timer > 0.0f &&
+        renderer->options.screen_shake) {
         float magnitude =
             8.0f * game->camera_shake_timer /
             LOK_CAMERA_SHAKE_SECONDS;
@@ -1858,12 +1773,15 @@ void lok_render_frame(lok_renderer *renderer, const lok_game *game)
     lok_draw_tool_effect(renderer, game);
     lok_draw_room_decoration_high(renderer, game);
     lok_draw_room_animated_cells(renderer, game);
+    lok_ui_draw_world_fx(renderer, game);
     renderer->world_view = unshaken_view;
-    lok_draw_hud(renderer, game);
+    lok_ui_apply_transition(renderer);
+    lok_ui_draw_hud(renderer, game);
+    lok_ui_draw_screen_fx(renderer, game);
     lok_draw_interaction_overlay(renderer, game);
 }
 
-static void lok_draw_cinematic_plate(lok_renderer *renderer,
+void lok_draw_cinematic_plate(lok_renderer *renderer,
                                      const kilix_asset_image *plate,
                                      float alpha)
 {
@@ -2145,7 +2063,7 @@ static void lok_draw_minigame(lok_renderer *renderer,
     lok_panel_guard_end();
 }
 
-static int lok_screen_text_scale(const lok_renderer *renderer)
+int lok_screen_text_scale(const lok_renderer *renderer)
 {
     return renderer->width >= 1000 && renderer->height >= 650 ? 2 : 1;
 }
@@ -2944,19 +2862,19 @@ static void lok_panel_guard_note_dropped(const char *text, size_t dropped)
     }
 }
 
-static void lok_panel_guard_begin(int left, int right)
+void lok_panel_guard_begin(int left, int right)
 {
     lok_panel_guard_left = left;
     lok_panel_guard_right = right;
 }
 
-static void lok_panel_guard_end(void)
+void lok_panel_guard_end(void)
 {
     lok_panel_guard_left = 0;
     lok_panel_guard_right = 0;
 }
 
-static void lok_panel_text(sr_canvas *canvas, float x, float y,
+void lok_panel_text(sr_canvas *canvas, float x, float y,
                            const char *text, uint32_t colour, float alpha,
                            int scale)
 {

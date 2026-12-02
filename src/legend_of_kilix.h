@@ -6,6 +6,7 @@
 #include "kilix_top_down.h"
 #include "kilix_world.h"
 #include "kilix_world_top_down.h"
+#include "settings.h"
 #include "world.h"
 
 #include <stdbool.h>
@@ -280,6 +281,21 @@ typedef struct lok_input {
     bool pause_pressed;
     bool inventory_pressed;
     bool mute_pressed;
+    /* Overhaul additions: menus, mouse and gamepad. */
+    bool menu_left_pressed;
+    bool menu_right_pressed;
+    bool back_pressed;       /* gamepad B: back in menus, talk in play */
+    bool any_pressed;        /* any key, button or click this poll */
+    bool tool_next_pressed;
+    bool tool_previous_pressed;
+    bool pointer_valid;
+    bool pointer_moved;
+    int pointer_x;           /* framebuffer pixels */
+    int pointer_y;
+    bool click_left;
+    bool click_right;
+    bool click_middle;
+    int wheel;               /* -1 up, +1 down */
 } lok_input;
 
 typedef struct lok_laser {
@@ -399,6 +415,14 @@ typedef struct lok_game {
     bool enemy_attack_hit;
     bool encounter_cleared;
     uint64_t simulation_tick;
+    /*
+     * Shell-owned, never saved: the player's difficulty preference is a
+     * setting, so the shell stamps it on after every init or load. Zero is
+     * Normal, which is the campaign exactly as it was tuned.
+     */
+    lok_difficulty difficulty;
+    /* Sparks lost to the most recent Hard knockout, for the overlay. */
+    int knockout_spark_loss;
 } lok_game;
 
 typedef struct lok_cinematic_scene {
@@ -429,6 +453,28 @@ typedef struct lok_cinematic {
     char error[256];
 } lok_cinematic;
 
+struct lok_fx;
+struct lok_shell;
+
+typedef struct lok_hit_rect {
+    int x;
+    int y;
+    int width;
+    int height;
+    int id;
+} lok_hit_rect;
+
+#define LOK_MAX_HIT_RECTS 48
+
+/* Presentation preferences mirrored from lok_settings by the shell. */
+typedef struct lok_render_options {
+    bool screen_shake;
+    bool flashes;
+    bool reduced_motion;
+    bool damage_numbers;
+    bool show_hints;
+} lok_render_options;
+
 typedef struct lok_renderer {
     ki_td_soft_renderer backend;
     ki_td_view world_view;
@@ -442,9 +488,34 @@ typedef struct lok_renderer {
     bool room_background_valid;
     struct lok_runtime_assets *assets;
     char asset_error[256];
+    /* Optional, borrowed: live effects. NULL renders the bare simulation. */
+    struct lok_fx *fx;
+    lok_render_options options;
+    /* Clickable regions registered by the last menu frame. */
+    lok_hit_rect hits[LOK_MAX_HIT_RECTS];
+    size_t hit_count;
+    /* Room-slide frame copies, sized with the framebuffer. */
+    uint32_t *transition_from;
+    uint32_t *transition_scratch;
+    size_t transition_pixels;
+    /* Pointer position in framebuffer pixels, for hover highlights. */
+    int pointer_x;
+    int pointer_y;
+    bool pointer_active;
+    /* Attract-mode badge over the campaign frame. */
+    bool demo_overlay;
+    float demo_time;
+    float ui_time;
 } lok_renderer;
 
 void lok_game_init(lok_game *game);
+const char *lok_game_boss_title(int boss_atlas_index);
+int lok_difficulty_scale_damage(lok_difficulty difficulty, int damage,
+                                bool boss);
+float lok_difficulty_scale_cooldown(lok_difficulty difficulty,
+                                    float seconds);
+int lok_difficulty_knockout_spark_loss(lok_difficulty difficulty,
+                                       int sparks);
 bool lok_game_enter_room(lok_game *game, size_t room_index,
                          float spawn_x, float spawn_y);
 bool lok_game_room_visited(const lok_game *game, size_t room_index);
@@ -511,6 +582,8 @@ bool lok_audio_set_scene(lok_audio *audio, lok_music_scene scene);
 void lok_audio_set_ambience(lok_audio *audio, lok_audio_cue cue);
 void lok_audio_set_muted(lok_audio *audio, bool muted);
 bool lok_audio_is_muted(const lok_audio *audio);
+void lok_audio_set_volumes(lok_audio *audio, float music, float effects,
+                           float ambience);
 void lok_audio_update(lok_audio *audio, float seconds);
 void lok_audio_shutdown(lok_audio *audio);
 bool lok_audio_selftest(size_t *loaded_cues, size_t *loaded_variants);
@@ -532,6 +605,15 @@ void lok_render_pause(lok_renderer *renderer, const lok_game *game,
                       bool save_selected, const char *message);
 void lok_render_cinematic(lok_renderer *renderer,
                           const lok_cinematic *cinematic);
+void lok_render_options_default(lok_render_options *options);
+void lok_render_options_from_settings(lok_render_options *options,
+                                      const lok_settings *settings);
+/* Title, slot picker, settings, controls, records, pause and confirm. */
+void lok_render_shell(lok_renderer *renderer, const struct lok_shell *shell,
+                      const lok_settings *settings, const lok_game *game);
+int lok_renderer_hit_test(const lok_renderer *renderer, int x, int y);
+bool lok_renderer_screen_to_room(const lok_renderer *renderer, int x, int y,
+                                 float *room_x, float *room_y);
 const uint8_t *lok_renderer_pixels(lok_renderer *renderer);
 size_t lok_renderer_pixel_count(const lok_renderer *renderer);
 uint64_t lok_renderer_hash(lok_renderer *renderer);
@@ -544,6 +626,8 @@ void lok_layout_guard_reset(void);
 int lok_layout_guard_violations(const char **worst, int *overrun);
 bool lok_renderer_write_ppm(lok_renderer *renderer, const char *path);
 
+void lok_terminal_configure(int max_width, int max_height,
+                            lok_transport_setting transport);
 bool lok_terminal_start(int *width, int *height);
 void lok_terminal_stop(void);
 void lok_terminal_emergency_restore(void);

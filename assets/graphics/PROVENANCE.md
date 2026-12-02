@@ -127,3 +127,14 @@ The full cinematic source-image matrix, shared generation prompt,
 scene-specific prompt lines, continuity restrictions, and text triggers are
 recorded outside the production build tree in the project's private
 `CINEMATIC_SCENES.md` research record.
+
+## Menu and settings icons
+
+`ui/menu-icons.png` is a 384×32 RGBA strip with twelve 32×32 menu and
+settings icons. OpenAI's built-in image generation tool created the original
+art for Legend of Kilix using the project's items atlas and UI kit as style
+references. The full-size source is `ui/menu-icons-master.png` and the prompt
+and processing record are in `ui/prompts.json`.
+
+SHA-256 of `ui/menu-icons.png` is
+`76281a912b169e1f159b3847373eda11643d21d4f226c51b92e88877352571e6`.

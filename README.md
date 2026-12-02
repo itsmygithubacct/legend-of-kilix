@@ -65,7 +65,7 @@ make
 If you cloned without `--recursive`, run
 `git submodule update --init --recursive` first.
 
-From the Kilix launcher, `kilix games play legend-of-kilix` builds and starts
+From the [Kilix](https://github.com/itsmygithubacct/kilix) launcher, `kilix games play legend-of-kilix` builds and starts
 it.
 
 ## Controls

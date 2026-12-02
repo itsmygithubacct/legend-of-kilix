@@ -1,0 +1,85 @@
+# Changelog
+
+## 0.2.4 — the overhaul
+
+### Play
+
+- Encounters wake up. Enemies notice Kilix within a short radius after a
+  brief grace on entering a room. Melee enemies close the distance, ranged
+  enemies hold a firing band and strafe, and nobody moves while winding up an
+  attack, so every blow stays readable. Guardians wake when Kilix enters their
+  arena and keep to it.
+- Fields past the Embercross tutorial basin carry two or three enemies, and
+  regional elites bring an escort.
+- Three difficulty levels. Story slows enemies, softens guardian blows and
+  heals one vitality per cleared room. Hard speeds enemies up, adds weight to
+  guardian blows and costs a quarter of carried sparks on a knockout. Saves
+  are shared across difficulties.
+- Guardians now stand fully inside their arenas instead of half in the back
+  wall, and no roof or canopy art is drawn across any enemy.
+- Settlement residents keep two cells apart, so neighbours no longer merge
+  into one sprite.
+- The Null Hearth Sovereign has an epithet, like the other guardians.
+
+### Feel
+
+- A presentation effects layer: hit sparks, white hit flashes, damage numbers,
+  defeat bursts, footstep dust, pickup glints, tool bursts, a ring on every
+  cleared room, and a "GUARDIAN DOWN" flourish.
+- Room changes slide between neighbouring rooms and fade between everything
+  else. Each new site or region gets a banner.
+- A guardian health bar with a phase readout and lagging damage, a red low
+  vitality pulse, a knockout overlay, and region-specific ambient particles
+  (embers, pollen, mist, grit, ash, snow, echo motes).
+- Screen shake, flashes, motion and damage numbers can each be turned off.
+
+### Front end
+
+- A new title screen with icon menu, Continue, New Journey, Load Journey,
+  Settings, Controls, Records, Cinematics and Quit. Overwriting a save or
+  quitting asks first, and No is the default.
+- Three save slots with summaries: area, play time, completion, beacons and
+  tools.
+- A settings screen for music, effects and ambience volume, difficulty,
+  accessibility toggles, control hints, maximum resolution and frame
+  transport. Settings persist in `settings.cfg` in the user data directory.
+- A pause menu with Resume, Save Now, Field Map, Settings, Controls, Quit to
+  Title and Save and Quit, beside the current area, play time and objective.
+- A controls screen and a records screen with per-slot stats and minigame
+  bests.
+- An attract demo that starts when the title sits idle: an autopilot tours a
+  field fight, a settlement, a lair, a guardian arena and the Echo layer, and
+  any input returns to the title.
+- A redesigned HUD: ember-heart vitality, a segmented charge bar with a
+  laser-ready lamp, the equipped tool with its icon, sparks and keys, and a
+  minimap of nearby rooms.
+
+### Input
+
+- Mouse support. Every menu row, settings arrow and back button is
+  clickable. In play, left click aims and attacks (or talks to the resident
+  under the pointer), right click aims and uses the tool, the wheel cycles
+  tools, and clicking the HUD opens the Field Kit.
+- Linux gamepads: stick or D-pad to move, A attack and confirm, B talk and
+  back, X tool, Y Field Kit, Start pause, Back map, bumpers or triggers to
+  cycle tools.
+- `[` and `]` cycle tools from the keyboard, and held arrows repeat in menus.
+
+### Engineering
+
+- `--selftest` (alias `--render-test`) renders every front-end and gameplay
+  showcase screen twice and compares the frames. `--demo-test` runs the
+  attract tour twice and checks that it is deterministic and eventful.
+  `--screen-snapshot SCREEN FILE` renders any showcase screen.
+- New `test-overhaul` suite with over 2,000 checks, part of `make test` and
+  `make sanitize`.
+- `verify-graphics` checks the new front-end art (dimensions, alpha,
+  retained master, prompt record and provenance hash).
+- GitHub Actions CI runs `make test` on a recursive checkout.
+- README rewritten with screenshots, controls, requirements and build steps.
+
+## 0.2.3 and earlier
+
+The full Hearthside and Echo campaign, authored rooms, six tools, seven
+bosses, three minigames, 11 cinematics, three save slots and the mastered
+audio bank. See the git history for details.

@@ -839,6 +839,51 @@ def verify_manifest(path: Path) -> tuple[int, int, int]:
     return len(runtime), len(sources), bundle_count
 
 
+UI_ASSETS = {
+    # path under assets/graphics/ui: (width, height)
+    "menu-icons.png": (384, 32),
+}
+
+
+def verify_ui_assets() -> int:
+    """Front-end art added in 0.2.4, outside the compiled manifest.
+
+    Each runtime image needs exact dimensions, binary alpha with cleared
+    transparent colour, its retained master, a prompt record in
+    ui/prompts.json, and its hash quoted in PROVENANCE.md.
+    """
+    ui = ROOT / "assets" / "graphics" / "ui"
+    prompts = load_json(ui / "prompts.json")
+    provenance = (ROOT / "assets" / "graphics" / "PROVENANCE.md").read_text(
+        encoding="utf-8")
+    for name, dimensions in UI_ASSETS.items():
+        path = ui / name
+        if not path.is_file():
+            raise VerificationError(f"missing UI asset: ui/{name}")
+        with Image.open(path) as image:
+            if image.mode != "RGBA" or image.size != dimensions:
+                raise VerificationError(
+                    f"ui/{name} must be {dimensions[0]}x{dimensions[1]} RGBA")
+            pixels = np.asarray(image)
+        alpha = pixels[:, :, 3]
+        if not np.isin(alpha, (0, 255)).all():
+            raise VerificationError(f"ui/{name} alpha is not binary")
+        if pixels[alpha == 0][:, :3].any():
+            raise VerificationError(
+                f"ui/{name} keeps colour under transparent pixels")
+        master = ui / name.replace(".png", "-master.png")
+        if not master.is_file():
+            raise VerificationError(f"ui/{name} has no retained master")
+        record = prompts.get(name)
+        if not isinstance(record, dict) or not record.get("prompt") or \
+                not record.get("post_processing"):
+            raise VerificationError(f"ui/{name} has no prompt record")
+        if sha256(path) not in provenance:
+            raise VerificationError(
+                f"ui/{name} hash is not recorded in PROVENANCE.md")
+    return len(UI_ASSETS)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", nargs="?", type=Path, default=DEFAULT_MANIFEST)
@@ -852,6 +897,7 @@ def main() -> int:
         verify_prop_atlas()
         verify_atlas_index()
         verify_cinematic_index()
+        ui_count = verify_ui_assets()
     except VerificationError as error:
         print(f"graphics verification failed: {error}")
         return 1
@@ -862,6 +908,7 @@ def main() -> int:
         f"{EXPECTED_COUNTS['terrain_tiles']} construction-kit cells, "
         f"{EXPECTED_COUNTS['world_props']} top-down props, "
         "12 paired landscapes, 11 cinematic scenes, "
+        f"{ui_count} front-end UI strip, "
         f"busiest {'/'.join(CALM_FAMILIES)} cell at "
         f"{contrast:.2f}/{CALM_MAD_LIMIT:.2f} MAD and "
         f"{coverage:.3f}/{CALM_COVERAGE_LIMIT:.2f} coverage"

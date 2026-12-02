@@ -1,316 +1,245 @@
 # Legend of Kilix
 
-Legend of Kilix is an original C11 top-down action-adventure built for
-terminals that support the Kitty graphics protocol. Kilix is a firekitten
-salvager carrying a laser rifle: a cardinal laser fires only when the Beam
-Emitter is installed, vitality is full, and charge remains. Every other valid
-attack becomes a useful short rifle-butt strike.
+An original top-down action-adventure that runs inside your terminal. Kilix,
+a firekitten salvager with a laser rifle, crash-lands in Hearthside and has to
+relight its five regional beacons: explore an overworld and its mirrored Echo
+layer, clear lairs with the tools you find there, out-think six guardians, and
+reach the Common Hearth.
 
-This is the complete v1 production game tree. Research material and commercial
-reference captures are deliberately kept outside the repository and are never
-build inputs.
+Written in C11 and drawn with the Kitty graphics protocol, so it plays in
+Kitty, Ghostty, WezTerm, Kilix and other terminals that implement it.
 
-## The campaign
+| | |
+| --- | --- |
+| ![Title screen](docs/screenshots/title.png) | ![Field combat](docs/screenshots/combat.png) |
+| ![A guardian arena](docs/screenshots/guardian.png) | ![Mosswire Square](docs/screenshots/settlement.png) |
+| ![The Echo layer](docs/screenshots/echo.png) | ![Settings](docs/screenshots/settings.png) |
 
-The shipped campaign follows Kilix from the Cold Spark crash through five
-regional guardian lairs, the paired Echo Layer, the Null Hearth, and a
-two-scene Common Hearth ending. The deterministic world contains:
+## Features
 
-- 212 authored rooms and 450 directed, validated exits;
-- 88 reachable Hearthside surface coordinates across six visual regions;
-- 48 traversable Echo coordinates, including more than 32 changed routes;
-- four settlements, 20 caves/interiors, five eight-room main lairs, the
-  nine-room final complex, and the eight-room Cold Spark prologue site;
-- 18 standard enemy archetypes, six regional elites, six guardian bosses, and
-  the prologue Signal Knot;
-- 88 pickups and six selectable tools: Echo Scanner, Cinder Charges, Forge
-  Paws, Magline, Hearth Prism, and Arcstep Soles;
-- local Circuit Keys, Site Schematics, Pulse Locators, Relay Sigils, Beacon
-  Cores, the Echo Stabilizer, Phase Dial, Tuner Whistle, Currentproof,
-  Focusing Coils, Emberguard Plates, and three reusable Field Canisters;
-- a six-stop beacon transit network that opens after two Relay Sigils;
-- Ember Range, Circuit Weave, and Relay Run, each with briefing, play, result,
-  retry, exit, deterministic scoring, records, one-time rewards, and untimed
-  practice;
-- 11 illustrated, trigger-driven story cinematics with fades, captions,
-  reduced motion, hold-to-skip, gallery playback, and completion persistence.
+- **A full campaign.** 212 authored rooms across six regions and a paired
+  Echo layer, five eight-room lairs, a nine-room finale, four settlements with
+  shops and changing dialogue, and 11 illustrated story cinematics.
+- **Tools that open the world.** Echo Scanner, Cinder Charges, Forge Paws,
+  Magline, Hearth Prism and Arcstep Soles each solve puzzles, open routes and
+  change fights.
+- **Encounters that come to you.** Enemies notice Kilix when he gets close.
+  Melee enemies close in, ranged ones hold a firing band and strafe, and
+  guardians fight from their arenas in phases. Each enemy shows a readable
+  wind-up before it attacks.
+- **Three difficulties.** *Story* softens guardian blows, slows enemies and
+  heals on every cleared room. *Normal* is the campaign as designed. *Hard*
+  speeds enemies up, hits harder and costs sparks when you go down.
+- **Juice without clutter.** Hit sparks, damage numbers, death bursts, room
+  slide transitions, region banners, a boss bar with lagging damage, low-health
+  pulse, footstep dust, ambient particles per region, screen shake and adaptive
+  music. Shake, flashes, motion and damage numbers can each be switched off.
+- **A real front end.** Title menu, three save slots with summaries, settings,
+  controls, records, a pause menu with the current objective, and an attract
+  demo that plays a tour of the game when the title sits idle.
+- **Keyboard, mouse and gamepad.** Every menu is clickable. In play, clicking
+  aims and attacks, the right button uses the tool and the wheel cycles tools.
+  Linux gamepads work out of the box.
+- **Three minigames** with records and practice modes: Ember Range, Circuit
+  Weave and Relay Run.
 
-Four reactive settlements provide NPC guidance, shops, optional activities,
-and changed dialogue after regional restoration. The map keeps separate
-Hearthside and Echo views, confirmed routes, inspected blockers, named
-landmarks, restored beacons, current objectives, lair schematics, and
-boss/cache locator marks. Three independent CRC-framed save slots preserve the
-full campaign, records, map memory, local doors, canisters, and story state
-through atomic private writes.
+## Requirements
 
-## Build and release gates
+- A terminal that implements the Kitty graphics protocol, at least 640×400
+  pixels. The game scales to the window up to 1600×1000 (configurable).
+- Linux or another POSIX system, a C11 compiler (GCC or Clang), `make` and
+  zlib.
+- Audio plays through `pw-play`, `pacat` or `aplay`, whichever is installed.
+  The game runs silently without them.
+- `make test` also needs Python 3 with Pillow and NumPy.
 
-Initialize the pinned dependencies and build:
+## Build and run
 
 ```sh
-git submodule update --init --recursive
+git clone --recursive https://github.com/itsmygithubacct/legend-of-kilix.git
+cd legend-of-kilix
 make
-```
-
-The executable is `./legend-of-kilix`.
-
-Run the normal deterministic suite:
-
-```sh
-make test
-```
-
-It exercises combat, progression, all tools, local-key lairs, both world
-layers, beacon transit, all three minigames, seven bosses, story triggers,
-three-slot persistence, a full 1280×800 render corpus, semantic audio, all 11
-cinematics, generated content, assets, provenance, dependency pins, and final
-linkage.
-
-The complete local release gate is:
-
-```sh
-make release
-```
-
-That additionally runs the top-down engine suite, fresh ASan/UBSan builds,
-warning-as-error Clang builds, and the 1280×800 render-plus-pack benchmark. The
-performance gate uses 120 measured frames after warmup and requires the 95th
-percentile to remain under 16 ms on the development machine.
-
-Useful individual gates:
-
-```sh
-make verify-world
-make verify-graphics
-make verify-audio
-make verify-catalog
-make release-audit
-make sanitize
-make compiler-check
-make performance
-make test-top-down
-make test-deps
-```
-
-`make release-audit` rejects research-only filenames and known hashes, private
-absolute paths, credential-like text, and missing provenance records.
-`make test-deps` runs every direct shared-library suite, not only the libraries
-needed by the normal game gate.
-
-## Deterministic content pipelines
-
-The hand-maintained Cold Spark source is expanded into the full campaign and
-then compiled to C:
-
-```sh
-make world
-make verify-world
-```
-
-`content/vertical_slice.json` remains the locked prologue source.
-`tools/build_campaign.py` deterministically produces `content/world.json`;
-`tools/compile_world.py` validates topology, reciprocal exits, progression,
-tool teaching/callbacks, paired layers, lair graphs, towns, secrets, growth,
-enemy breadth, and route reachability before producing
-`src/generated_world.c`.
-
-Rebuild or validate graphics:
-
-```sh
-make graphics
-make verify-graphics
-```
-
-Graphics compilation is deterministic and local. It does not call an image
-generation service.
-
-The mastered audio bank is checked in, so ordinary builds do not require its
-generator. To regenerate it from the workspace
-`kilix-apps/python-sound-generator` checkout:
-
-```sh
-make audio
-make verify-audio
-```
-
-Override `SOUND_GENERATOR_DIR` when the generator lives elsewhere.
-
-## Headless tools
-
-```sh
-./legend-of-kilix --smoke-test
-./legend-of-kilix --route-test
-./legend-of-kilix --audio-test
-./legend-of-kilix --performance-test
-./legend-of-kilix --cinematic-test
-./legend-of-kilix --snapshot build/campaign.ppm
-./legend-of-kilix --title-snapshot build/title.ppm
-./legend-of-kilix --map-snapshot build/map.ppm
-./legend-of-kilix --inventory-snapshot build/inventory.ppm
-./legend-of-kilix --room-snapshot mosswire-square build/mosswire.ppm
-./legend-of-kilix --cinematic-snapshot opening-crash build/opening.ppm
-```
-
-`--route-test` proves every campaign room reachable from a fresh legal state.
-`--room-snapshot` enters any campaign room by id from a fresh legal state and
-renders it, so authored rooms can be reviewed without playing to them.
-`--cinematic-test` decodes, renders, hashes, and releases all 11 plates without
-changing completion state. Snapshot commands render production assets without
-opening a terminal.
-
-The interactive cinematic gallery is also available:
-
-```sh
-./legend-of-kilix --cinematic
-./legend-of-kilix --cinematic opening-crash
-```
-
-## Run and controls
-
-Run in Kitty, Kilix, Ghostty, WezTerm, or another terminal implementing the
-Kitty graphics protocol:
-
-```sh
 ./legend-of-kilix
 ```
 
-Default controls:
+If you cloned without `--recursive`, run
+`git submodule update --init --recursive` first.
 
-- Arrow keys or WASD: move and navigate menus.
-- Space or Z: laser at full vitality with an installed emitter and available
-  charge; rifle butt otherwise.
-- Enter or X: talk, shop, use a beacon, start an activity, or confirm.
-- E: use the equipped Field Tool.
-- Tab or I: open the Field Kit, equip tools, or use canisters.
-- M: open the map; Left/Right switches Hearthside and Echo.
-- H or `?`: open the in-game field manual.
-- P: pause; Enter on the pause screen saves to the active slot.
-- V: mute or restore all audio.
-- C: open the ordered cinematic gallery.
-- Q: save and quit.
-- Escape: close the active dialogue, shop, inventory, transit screen, map,
-  help, cinematic, or pause screen.
+From the Kilix launcher, `kilix games play legend-of-kilix` builds and starts
+it.
 
-At an active Hearthside beacon, Enter opens transit after two Relay Sigils.
-The first transit choice shifts layers once the Phase Dial and Echo Stabilizer
-are available; the other six choices travel only to previously visited stops.
+## Controls
 
-During a minigame, I switches the current run to untimed practice, P pauses,
-and Escape ends the run safely. Practice does not replace records or award
-one-time medals.
+| Action | Keyboard | Mouse | Gamepad |
+| --- | --- | --- | --- |
+| Move, menus | Arrows / WASD | hover | Left stick / D-pad |
+| Laser or rifle strike | Space / Z | Left click (aims) | A |
+| Use equipped tool | E | Right click (aims) | X |
+| Cycle tools | `[` / `]` | Wheel | LB / RB |
+| Talk, buy, confirm | Enter / X | Click an NPC, middle click | B |
+| Field Kit (tools, canisters) | Tab / I | Click the HUD | Y |
+| Field map (Left/Right: layer) | M | | Back |
+| Pause menu | P / Esc | | Start |
+| Controls screen | H / `?` | | |
+| Mute | V | | |
+| Cinematic gallery | C | | |
+| Save and quit | Q | | |
 
-Cinematic controls:
+The laser fires once the Beam Emitter is installed, at full vitality, with
+charge left. Otherwise the same button swings the rifle butt.
 
-- Space, Z, Enter, or Right: complete the current scene and advance.
-- Left: return to the previous gallery scene.
-- Hold S for 0.75 seconds: skip while committing normal completion.
-- M: toggle reduced motion.
-- C or Escape: close without completing the current scene.
-
-### Keyboard rebinding
-
-Any default letter binding can be replaced with a single printable ASCII
-character through these environment variables:
-
-```text
-LOK_BIND_UP          LOK_BIND_DOWN       LOK_BIND_LEFT
-LOK_BIND_RIGHT       LOK_BIND_ATTACK     LOK_BIND_INTERACT
-LOK_BIND_TOOL        LOK_BIND_INVENTORY  LOK_BIND_MAP
-LOK_BIND_HELP        LOK_BIND_PAUSE      LOK_BIND_GALLERY
-LOK_BIND_MUTE        LOK_BIND_QUIT       LOK_BIND_SKIP
-```
-
-For example:
+Letter keys can be rebound through environment variables (`LOK_BIND_UP`,
+`LOK_BIND_DOWN`, `LOK_BIND_LEFT`, `LOK_BIND_RIGHT`, `LOK_BIND_ATTACK`,
+`LOK_BIND_INTERACT`, `LOK_BIND_TOOL`, `LOK_BIND_INVENTORY`, `LOK_BIND_MAP`,
+`LOK_BIND_HELP`, `LOK_BIND_PAUSE`, `LOK_BIND_GALLERY`, `LOK_BIND_MUTE`,
+`LOK_BIND_QUIT`, `LOK_BIND_SKIP`), each set to one printable character:
 
 ```sh
 LOK_BIND_ATTACK=f LOK_BIND_TOOL=r ./legend-of-kilix
 ```
 
-Arrow keys, Space, Enter, Tab, and Escape remain safety aliases. Bindings
-should be unique; when two actions share a key, the earlier contextual action
-wins.
+Arrows, Space, Enter, Tab and Escape always keep working.
 
-## Runtime settings and state
+Cinematics: Space/Enter/Right advance, Left goes back, hold S to skip, M
+toggles reduced motion, and C or Escape closes the gallery.
 
-`KILIX_MAX_W` and `KILIX_MAX_H` cap framebuffer dimensions.
-`KILIX_SKIP_PROBE=1` deliberately bypasses the graphics-capability probe.
-`LOK_ASSET_ROOT` selects an alternate project/package root.
+## Settings, saves and records
 
-The three campaign slots live under the platform state directory:
-`$XDG_STATE_HOME/legend-of-kilix` or
-`$HOME/.local/state/legend-of-kilix`. Cinematic completion uses the same
-private state area. `LOK_CINEMATIC_STATE` selects another cinematic state file;
-set it to `off` for a stateless gallery session.
+Everything in **Settings** is saved as soon as it changes:
 
-Normal quit, Ctrl-C, fatal-signal, and startup-error paths restore terminal
-state through the shared terminal-session runtime.
+- music, effects and ambience volume;
+- difficulty;
+- screen shake, hit flashes, reduced motion, damage numbers and control
+  hints;
+- the maximum resolution and the frame transport (automatic, shared memory or
+  inline). These two apply on the next launch.
 
-## Production assets
+Files live in the user data directory, `$XDG_DATA_HOME/legend-of-kilix`
+(normally `~/.local/share/legend-of-kilix`):
 
-The graphics package contains 45 runtime images, 64 retained source masters,
-11 validated PNG atlases, 128 directional player frames, 1728 construction-kit
-cells, 12 paired regional landscapes, three minigame fields, two world maps, and
-11 cinematic plates. The three construction-kit pages carry 96 authored cells
-per region for Hearthside and Echo and 64 per interior or lair theme; every cell
-is authored at 16×16 and enlarged exactly 2× with nearest-neighbour sampling, so
-a gameplay pixel is always a 2×2 logical block. The renderer loads atlases for
-Kilix, the three kit pages, props, NPCs, enemies, bosses, items, effects, and
-portraits.
+- `settings.cfg` is plain `key = value` text and safe to edit by hand.
+- `slot-1.sav` to `slot-3.sav` hold the three campaign saves. Each is
+  CRC-checked and written atomically with private permissions.
 
-Each room's ground, structure and low decoration are composed once into a
-one-frame room background cache, so steady-state rendering costs a single blit
-and the per-frame work is limited to shadows, foot-sorted actors, effects,
-overhead decoration and the HUD. Camera shake reuses that cache at a whole-pixel
-offset rather than recomposing the layers.
+Progress autosaves whenever it changes; **Save now** in the pause menu forces
+a save. **Records** shows each slot's play time, completion, beacons, tools,
+guardians and minigame bests. Cinematic completion is kept in
+`$XDG_STATE_HOME/legend-of-kilix` (set `LOK_CINEMATIC_STATE=off` for a
+stateless session).
 
-See [graphics notes](assets/graphics/README.md),
-[graphics provenance](assets/graphics/PROVENANCE.md), and the
-[graphics manifest](assets/graphics/manifest.json).
+Environment overrides:
 
-The audio library contains 153 logical source-bank cues and 381 mastered WAV
-files. The game maps 48 semantic runtime cues to 112 variants, including all
-six tools, phase and beacon transit, combat, doors, pickups, UI, minigames,
-adaptive area music, Echo, defeat, and victory.
+| Variable | Effect |
+| --- | --- |
+| `KILIX_MAX_W`, `KILIX_MAX_H` | Cap the framebuffer size (beats the setting) |
+| `KITTYFB_TRANSPORT` | `shm` or `inline` frame transport (beats the setting) |
+| `KILIX_SKIP_PROBE=1` | Skip the graphics capability probe |
+| `LOK_NO_MOUSE=1`, `LOK_NO_GAMEPAD=1` | Disable mouse reporting or gamepads |
+| `LOK_ASSET_ROOT` | Load assets from another project or package root |
 
-See [audio notes](assets/audio/README.md), the
-[audio manifest](assets/audio/manifest.json), and the embedded
-[audio provenance ledger](assets/audio/provenance.json).
+Normal quit, Ctrl-C and fatal signals all restore the terminal.
 
-[ASSET-NOTICE.md](ASSET-NOTICE.md) records the production boundary and license
-chain. Every shipped runtime asset has an exact hash and compatible provenance.
+## Testing
+
+```sh
+make test
+```
+
+This builds the game and runs:
+
+- the campaign suite (`build/test-game`): combat, every tool, lairs, layers,
+  transit, minigames, bosses, story triggers, saves and the render corpus;
+- the overhaul suite (`build/test-overhaul`): settings parsing and
+  persistence, difficulty, enemy AI, menu flows, effects, the demo pilot,
+  mouse hit testing and front-end layout at 640×400;
+- the deterministic self-test, a route test over all 212 rooms, a layout test
+  across seven window sizes, and a smoke test;
+- the world, content catalog, audio, graphics, provenance, dependency-pin and
+  link audits.
+
+`make sanitize` repeats the suites under ASan and UBSan. `make release` adds
+warning-as-error Clang builds and a frame-time benchmark.
+
+### Headless modes
+
+These render production frames without opening a terminal:
+
+```sh
+./legend-of-kilix --selftest              # every screen twice, byte for byte
+./legend-of-kilix --demo-test             # the attract tour, twice
+./legend-of-kilix --screen-snapshot title build/title.ppm
+./legend-of-kilix --room-snapshot mosswire-square build/mosswire.ppm
+./legend-of-kilix --cinematic-snapshot opening-crash build/opening.ppm
+./legend-of-kilix --smoke-test | --route-test | --layout-test
+```
+
+`--screen-snapshot` accepts: `title`, `slots`, `new`, `settings`, `controls`,
+`records`, `pause`, `confirm`, `play`, `town`, `lair`, `boss`, `echo` and
+`demo`. `LOK_SNAPSHOT_SIZE=WIDTHxHEIGHT` picks the window size. The
+screenshots above were made this way. `--render-test` is an alias for
+`--selftest`. The older `--snapshot`, `--title-snapshot`, `--map-snapshot`,
+`--inventory-snapshot`, `--audio-test`, `--performance-test`,
+`--cinematic-test` and `--cinematic [SCENE|all]` modes still work.
+
+## Content pipelines
+
+The campaign is generated, then compiled to C:
+
+```sh
+make world          # content/vertical_slice.json -> content/world.json -> src/generated_world.c
+make verify-world
+```
+
+`tools/build_campaign.py` expands the hand-written prologue into the full
+campaign. `tools/author_rooms.py` lays out every room's tiles, props and
+actors. `tools/compile_world.py` validates topology, exits, progression,
+paired layers and reachability before writing `src/generated_world.c`.
+
+`make graphics` and `make audio` rebuild the asset packages deterministically.
+Neither calls an image or sound generation service.
+
+## Assets and originality
+
+Legend of Kilix is an original game. Its characters, world, names, art,
+music, sounds and map layouts were made for it. It borrows genre conventions,
+not material from any existing game or franchise.
+
+- [Graphics provenance](assets/graphics/PROVENANCE.md) records how every image
+  was made, with prompts and hashes. The front-end icon prompts are in
+  [assets/graphics/ui/prompts.json](assets/graphics/ui/prompts.json).
+- [Audio provenance](assets/audio/provenance.json) does the same for the
+  mastered sound bank.
+- [ASSET-NOTICE.md](ASSET-NOTICE.md) describes the production boundary.
 
 ## Dependencies
 
-Seven pinned Git submodules live under `third_party/`:
+There are two pinned submodules under `third_party/`:
 
-| Project | Pinned commit | Provides |
-| --- | --- | --- |
-| `kilix-game-kit` | `1bcd352a73c075ce4b4e667a6cdfd3cbae568608` | Fixed-step clock, terminal session, framebuffer, input, raster, audio, state codecs, and runtime services |
-| `kilix-top-down-engine` | `3340f91eb35688350fd3fb85752f84e3c01f205c` | Views, culling, deterministic shake, primitives, atlases, sprites, and software rendering |
-| `kilix-world` | `eea5854490b5f7eeac02977a612d7caf22660f62` | Room grids, navigation queries, and top-down mapping |
-| `kilix-assets` | `db347356644ac4e403d2df6993a2a2998e7cb51f` | Validated PNG loading, caches, manifests, atlas regions, and clips |
-| `kilix-ui` | `9bb17ff683c6dfe765965b9aeaec2aea6c422dd8` | Menus, panels, dialogue, meters, prompts, and RPG composites |
-| `kilix-content` | `014456a4c5a36dcd1384334b3b4605bf73e8b9b9` | Immutable content-catalog and installation contract |
-| `kilix-game-tools` | `b2457b97e43ea92617ca08c08a85c41d42f1b9b8` | Shared graphics and catalog validation |
+- `kilix-game-sdk` provides the fixed-step clock, terminal session,
+  framebuffer, keyboard, mouse and gamepad input, software raster, PCM mixer,
+  state codecs, top-down engine, world queries, asset loading, UI kit and
+  validation tools.
+- `kilix-content` is the content-catalog contract for the Kilix launcher.
 
-Game-kit recursively pins the terminal, keyboard, framebuffer, raster, mixer,
-and state projects. The final link audit proves the executable contains one
-copy of each runtime and one raster implementation.
+`third_party/kilix-game-kit`, `kilix-top-down-engine`, `kilix-world`,
+`kilix-assets`, `kilix-ui` and `kilix-game-tools` are compatibility symlinks
+into the SDK. `tools/check-dependencies.sh` verifies the pins.
 
-## Repository layout
+## Layout
 
 ```text
-legend-of-kilix/
-  assets/audio/             mastered bank, manifest, provenance
-  assets/graphics/          source masters, atlases, scenes, indexes
-  content/vertical_slice.json
-  content/world.json        generated, validated full campaign
-  packaging/                installable content catalog
-  src/                      simulation, world, save, renderer, audio, terminal
-  tests/                    deterministic campaign and render tests
-  tools/                    builders, validators, release gates
-  third_party/              recursively pinned shared libraries
+src/        simulation (game.c), world, saves, renderer (render.c, render_ui.c),
+            effects (fx.c), front end (shell.c, settings.c, app.c), attract
+            demo (demo.c), headless showcase (showcase.c), audio, terminal
+tests/      campaign suite and overhaul suite
+content/    campaign sources and the generated world
+assets/     graphics and audio packages with manifests and provenance
+tools/      builders, validators and release gates
+docs/       screenshots
+packaging/  Kilix launcher catalog entry
 ```
 
-Production documentation stays beside the code it governs. Research
-documentation intentionally does not live in this tree.
+## License
+
+MIT. See [LICENSE](LICENSE). The bundled assets carry the provenance noted
+above.

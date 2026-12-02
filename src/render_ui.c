@@ -154,7 +154,7 @@ static void lok_ui_panel(lok_renderer *renderer, int x, int y, int width,
     sr_fill_rect(canvas, (float)(x + 3 * scale), (float)(y + 4 * scale),
                  (float)width, (float)height, 0x000000u, 0.35f * alpha);
     sr_fill_rect(canvas, (float)x, (float)y, (float)width, (float)height,
-                 LOK_UI_PANEL, 0.93f * alpha);
+                 LOK_UI_PANEL, 0.975f * alpha);
     sr_stroke_rect(canvas, (float)x + 0.5f, (float)y + 0.5f,
                    (float)width - 1.0f, (float)height - 1.0f,
                    (float)scale, LOK_UI_COPPER_DIM, alpha);
@@ -537,16 +537,22 @@ void lok_ui_draw_hud(lok_renderer *renderer, const lok_game *game)
         lok_ui_text(renderer, left, ki_td_screen_y(&view, 6.0f), label,
                     unlocked ? LOK_UI_GOLD : LOK_UI_MUTED, 1.0f, text_scale);
         if (renderer->options.show_hints) {
+            bool armed = (game->world_flags &
+                          (uint64_t)LOK_WORLD_FLAG_SALVAGED_RIFLE) != 0u;
+            bool laser = lok_game_can_fire_laser(game);
+            /* The long hint, else a short one, else none: never clipped. */
             (void)snprintf(label, sizeof label, "%s",
-                           (game->world_flags &
-                            (uint64_t)LOK_WORLD_FLAG_SALVAGED_RIFLE) == 0u ?
-                           "FIND THE RIFLE" :
-                           lok_game_can_fire_laser(game) ? "Z LASER  E TOOL" :
-                                                           "Z STRIKE  E TOOL");
-            lok_ui_fit(label, right - left, 1);
-            lok_ui_text(renderer, left,
-                        ki_td_screen_y(&view, text_scale == 2 ? 26.0f : 24.0f),
-                        label, LOK_UI_MUTED, 1.0f, 1);
+                           !armed ? "FIND THE RIFLE" :
+                           laser ? "Z LASER  E TOOL" : "Z STRIKE  E TOOL");
+            if (sr_text_width(label, 1) > right - left)
+                (void)snprintf(label, sizeof label, "%s",
+                               !armed ? "NO RIFLE" :
+                               laser ? "Z LASER" : "Z STRIKE");
+            if (sr_text_width(label, 1) <= right - left)
+                lok_ui_text(renderer, left,
+                            ki_td_screen_y(&view,
+                                           text_scale == 2 ? 26.0f : 24.0f),
+                            label, LOK_UI_MUTED, 1.0f, 1);
         }
         lok_panel_guard_end();
     }
@@ -572,11 +578,19 @@ void lok_ui_draw_hud(lok_renderer *renderer, const lok_game *game)
 
     /* Minimap and the room name. */
     lok_ui_minimap(renderer, &view, game, 424.0f, 6.0f);
-    if (room != NULL) {
+    /* Below double scale the name would sit on the minimap; the area
+       banner already names each room on arrival. */
+    if (room != NULL && view.scale >= 1.5f) {
         char name[48];
         int name_right = ki_td_screen_x(&view, 506.0f);
         int name_left = ki_td_screen_x(&view, 360.0f);
         lok_world_room_display_name(room, name, sizeof name);
+        {
+            /* "ROOTGLASS FOUNDRY BOSS" is a slug; the bar names the boss. */
+            size_t length = strlen(name);
+            if (length > 5u && strcmp(name + length - 5u, " BOSS") == 0)
+                name[length - 5u] = '\0';
+        }
         lok_ui_fit(name, name_right - name_left, 1);
         lok_panel_guard_begin(name_left, name_right);
         lok_ui_text_right(renderer, name_right,
@@ -1467,27 +1481,29 @@ static void lok_ui_render_controls(lok_renderer *renderer,
 {
     static const char *const keyboard[][2] = {
         {"ARROWS / WASD", "MOVE, MENUS"},
-        {"SPACE / Z", "LASER (FULL VITALITY) OR STRIKE"},
-        {"E", "USE EQUIPPED TOOL"},
-        {"ENTER / X", "TALK, BUY, BEACON, CONFIRM"},
-        {"TAB / I", "FIELD KIT: TOOLS, CANISTERS"},
-        {"M", "MAP  (LEFT/RIGHT: LAYER)"},
-        {"P / ESC", "PAUSE MENU"},
-        {"H / ?", "THIS SCREEN"},
+        {"SPACE / Z", "LASER OR STRIKE"},
+        {"E", "USE TOOL"},
+        {"[ / ]", "CYCLE TOOLS"},
+        {"ENTER / X", "TALK, BUY, CONFIRM"},
+        {"TAB / I", "FIELD KIT"},
+        {"M", "FIELD MAP"},
+        {"P / ESC", "PAUSE"},
+        {"H / ?", "CONTROLS"},
         {"V", "MUTE"},
-        {"C", "CINEMATIC GALLERY"},
+        {"C", "CINEMATICS"},
         {"Q", "SAVE AND QUIT"},
     };
     static const char *const pointer[][2] = {
-        {"LEFT CLICK", "ATTACK TOWARD POINTER"},
-        {"RIGHT CLICK", "USE TOOL"},
+        {"LEFT CLICK", "AIM AND ATTACK"},
+        {"RIGHT CLICK", "AIM AND USE TOOL"},
         {"WHEEL", "CYCLE TOOLS"},
-        {"MIDDLE CLICK", "TALK / CONFIRM"},
-        {"PAD STICK/DPAD", "MOVE"},
-        {"PAD A / B", "ATTACK / TALK"},
+        {"MIDDLE CLICK", "TALK"},
+        {"STICK / DPAD", "MOVE"},
+        {"PAD A", "ATTACK, CONFIRM"},
+        {"PAD B", "TALK, BACK"},
         {"PAD X / Y", "TOOL / FIELD KIT"},
-        {"PAD START/BACK", "PAUSE / MAP"},
-        {"PAD LB / RB", "CYCLE TOOLS"},
+        {"START / BACK", "PAUSE / MAP"},
+        {"LB / RB", "CYCLE TOOLS"},
     };
     int scale = lok_screen_text_scale(renderer);
     int line = 19 * scale;
@@ -1514,28 +1530,43 @@ static void lok_ui_render_controls(lok_renderer *renderer,
                 LOK_UI_CYAN, 1.0f, scale);
     lok_ui_text(renderer, x + 32 * scale + column_width, y + 38 * scale,
                 "MOUSE AND GAMEPAD", LOK_UI_CYAN, 1.0f, scale);
-    for (index = 0u; index < sizeof keyboard / sizeof keyboard[0]; ++index) {
-        int row_y = y + 62 * scale + (int)index * line;
-        char text[64];
-        (void)snprintf(text, sizeof text, "%s", keyboard[index][0]);
-        lok_ui_text(renderer, x + 16 * scale, row_y, text, LOK_UI_GOLD, 1.0f,
-                    scale >= 2 && column_width < 560 ? 1 : scale);
-        (void)snprintf(text, sizeof text, "%s", keyboard[index][1]);
-        lok_ui_fit(text, column_width - column_width * 2 / 5, 1);
-        lok_ui_text(renderer, x + 16 * scale + column_width * 2 / 5, row_y,
-                    text, LOK_UI_TEXT, 1.0f, 1);
-    }
-    for (index = 0u; index < sizeof pointer / sizeof pointer[0]; ++index) {
-        int row_y = y + 62 * scale + (int)index * line;
-        int column_x = x + 32 * scale + column_width;
-        char text[64];
-        (void)snprintf(text, sizeof text, "%s", pointer[index][0]);
-        lok_ui_text(renderer, column_x, row_y, text, LOK_UI_GOLD, 1.0f,
-                    scale >= 2 && column_width < 560 ? 1 : scale);
-        (void)snprintf(text, sizeof text, "%s", pointer[index][1]);
-        lok_ui_fit(text, column_width - column_width * 2 / 5, 1);
-        lok_ui_text(renderer, column_x + column_width * 2 / 5, row_y, text,
-                    LOK_UI_TEXT, 1.0f, 1);
+    {
+        /* Keys and actions share a scale; the key column is as wide as its
+           widest key, so nothing collides at the smallest window. */
+        int text_scale = scale;
+        int key_width = 0;
+        int column;
+        for (index = 0u; index < sizeof keyboard / sizeof keyboard[0];
+             ++index) {
+            int w = sr_text_width(keyboard[index][0], text_scale) +
+                    sr_text_width(keyboard[index][1], text_scale);
+            if (w + 16 * text_scale * 2 > column_width && text_scale > 1)
+                text_scale = 1;
+        }
+        for (column = 0; column < 2; ++column) {
+            const char *const (*rows)[2] = column == 0 ? keyboard : pointer;
+            size_t count = column == 0 ?
+                           sizeof keyboard / sizeof keyboard[0] :
+                           sizeof pointer / sizeof pointer[0];
+            int column_x = column == 0 ? x + 16 * scale :
+                                         x + 32 * scale + column_width;
+            key_width = 0;
+            for (index = 0u; index < count; ++index) {
+                int w = sr_text_width(rows[index][0], text_scale);
+                if (w > key_width) key_width = w;
+            }
+            key_width += 12 * text_scale;
+            for (index = 0u; index < count; ++index) {
+                int row_y = y + 62 * scale + (int)index * line;
+                char text[64];
+                lok_ui_text(renderer, column_x, row_y, rows[index][0],
+                            LOK_UI_GOLD, 1.0f, text_scale);
+                (void)snprintf(text, sizeof text, "%s", rows[index][1]);
+                lok_ui_fit(text, column_width - key_width, text_scale);
+                lok_ui_text(renderer, column_x + key_width, row_y, text,
+                            LOK_UI_TEXT, 1.0f, text_scale);
+            }
+        }
     }
     if (shell->back_screen != LOK_SHELL_TITLE && game != NULL) {
         char objective[160];
@@ -1577,7 +1608,7 @@ static void lok_ui_render_records(lok_renderer *renderer,
         int cx = x + 16 * scale + (int)slot * column_width;
         int cy = y + 40 * scale;
         int line = 18 * scale;
-        int text_scale = column_width >= 300 * scale ? scale : 1;
+        int text_scale = column_width >= 170 * scale ? scale : 1;
         char text[80];
         char time[16];
         int game_index;
@@ -1625,10 +1656,10 @@ static void lok_ui_render_records(lok_renderer *renderer,
             for (index = 0; index < 7; ++index) {
                 int row_y = cy + 8 * scale + line * (index + 1);
                 lok_ui_text(renderer, cx + 8 * scale, row_y, labels[index],
-                            LOK_UI_MUTED, 1.0f, 1);
+                            LOK_UI_MUTED, 1.0f, text_scale);
                 lok_ui_text_right(renderer, cx + column_width - 20 * scale,
                                   row_y, values[index], LOK_UI_TEXT, 1.0f,
-                                  1);
+                                  text_scale);
             }
             for (game_index = 0; game_index < LOK_MINIGAME_COUNT - 1;
                  ++game_index) {
@@ -1636,15 +1667,23 @@ static void lok_ui_render_records(lok_renderer *renderer,
                 (void)snprintf(text, sizeof text, "%u",
                                (unsigned)summary->records[game_index]);
                 lok_ui_text(renderer, cx + 8 * scale, row_y,
-                            games[game_index], LOK_UI_CYAN, 1.0f, 1);
+                            games[game_index], LOK_UI_CYAN, 1.0f, text_scale);
                 lok_ui_text_right(renderer, cx + column_width - 20 * scale,
                                   row_y,
                                   summary->records[game_index] > 0u ? text :
                                                                       "-",
-                                  LOK_UI_GOLD, 1.0f, 1);
+                                  LOK_UI_GOLD, 1.0f, text_scale);
             }
         }
         lok_panel_guard_end();
+    }
+    if (shell->cinematics_total > 0) {
+        char seen[48];
+        (void)snprintf(seen, sizeof seen, "CINEMATICS SEEN %d/%d",
+                       shell->cinematics_seen, shell->cinematics_total);
+        lok_ui_text_right(renderer, x + width - 16 * scale,
+                          y + height - 26 * scale, seen, LOK_UI_MUTED, 1.0f,
+                          1);
     }
     lok_panel_guard_end();
     lok_ui_back_button(renderer, x + 12 * scale, y + height - 30 * scale);

@@ -911,6 +911,10 @@ def _rng(*parts: str) -> random.Random:
     return random.Random(_seed(*parts))
 
 
+# The shallowest row a guardian's feet should stand on (see _place_actors).
+BOSS_MIN_ROW = 5
+
+
 def _clamp(value: int, low: int, high: int) -> int:
     return low if value < low else high if value > high else value
 
@@ -2390,6 +2394,17 @@ def _clear_overhead_over_objects(deco_high: list[list[Any]], room: dict,
         column = int(x) // TILE
         if 0 <= row < ROWS and 0 <= column < COLUMNS:
             deco_high[row][column] = None
+    # Enemies too, across the whole sprite: a roof edge drawn through a
+    # guardian's chest hides its tells and reads as a rendering fault.
+    for enemy in room.get("enemies") or []:
+        x, y = enemy["position"]
+        row = int(y) // TILE
+        column = int(x) // TILE
+        rows_up, half = (5, 3) if enemy.get("boss") else (1, 1)
+        for r in range(row - rows_up, row + 1):
+            for c in range(column - half, column + half):
+                if 0 <= r < ROWS and 0 <= c < COLUMNS:
+                    deco_high[r][c] = None
     for direction in plan.directions:
         for cell in _opening_cells(direction):
             if _in_bounds(*cell):
@@ -2762,9 +2777,30 @@ def _place_actors(room: dict, canvas: Canvas, plan: RoomPlan,
                         if abs(cell[0] - vault[0]) <= 1
                         and abs(cell[1] - vault[1]) <= 2] + pickup_order
 
+    # Townsfolk are drawn twice a tile wide, so two of them on diagonal
+    # neighbours read as one tangled sprite.  Keep every pair of them at
+    # least two cells apart on some axis and three apart by walking.
+    placed_npcs: list[tuple[int, int]] = []
+
+    def take_npc() -> tuple[int, int] | None:
+        for cell in npc_order:
+            if cell in used:
+                continue
+            if any(abs(cell[0] - u[0]) + abs(cell[1] - u[1]) < 2
+                   for u in used):
+                continue
+            if any(max(abs(cell[0] - n[0]), abs(cell[1] - n[1])) < 2 or
+                   abs(cell[0] - n[0]) + abs(cell[1] - n[1]) < 3
+                   for n in placed_npcs):
+                continue
+            used.add(cell)
+            return cell
+        return take(npc_order)
+
     for npc in room.get("npcs") or []:
-        cell = take(npc_order)
+        cell = take_npc()
         if cell:
+            placed_npcs.append(cell)
             npc["position"] = list(_cell_centre(*cell))
     pickups = room.get("pickups") or []
     if pickups and plan.room_id == ctx.start_room:
@@ -2825,6 +2861,12 @@ def _place_actors(room: dict, canvas: Canvas, plan: RoomPlan,
                 if boss_anchor_fits(preferred):
                     boss_order = [preferred] + [
                         cell for cell in boss_order if cell != preferred]
+            # A guardian is drawn about five and a half cells tall above
+            # its feet.  Anchored any higher, its head leaves the room and
+            # its body sits on the back wall, so prefer a deep anchor.
+            boss_order = (
+                [cell for cell in boss_order if cell[0] >= BOSS_MIN_ROW] +
+                [cell for cell in boss_order if cell[0] < BOSS_MIN_ROW])
             cell = take(boss_order) if boss_order else None
             if cell is None:
                 raise ValueError(

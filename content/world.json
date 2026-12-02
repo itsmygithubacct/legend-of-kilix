@@ -360,7 +360,7 @@
         ],
         "decoration_high": [
           "{......_......{.",
-          "......{....{.{..",
+          "...........{.{..",
           "..._._..........",
           "................",
           "................",
@@ -478,7 +478,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "embercross-basin-day",
-        "signature": "a2eeb449",
+        "signature": "b08b9563",
         "duplicate_of": null
       }
     },
@@ -877,8 +877,8 @@
         ],
         "decoration_high": [
           "{......_......{.",
-          "......{......{_.",
-          "....._._........",
+          ".............{_.",
+          "....._..........",
           "................",
           "..._............",
           "................",
@@ -983,7 +983,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "embercross-basin-day",
-        "signature": "32cb08ff",
+        "signature": "8522e1d8",
         "duplicate_of": null
       }
     },
@@ -1479,15 +1479,15 @@
         {
           "id": "purl-shopkeeper",
           "position": [
-            336.0,
-            208.0
+            304.0,
+            144.0
           ],
           "atlas_index": 3
         },
         {
           "id": "tavi-reed",
           "position": [
-            304.0,
+            336.0,
             240.0
           ],
           "atlas_index": 2
@@ -2035,8 +2035,8 @@
           "..............O."
         ],
         "decoration_high": [
-          "S......T......U.",
-          ".U.W..T.V..ST...",
+          ".......T......U.",
+          "...W..T.V..ST...",
           "............W...",
           "................",
           "...X............",
@@ -2142,7 +2142,7 @@
         ],
         "music_scene": "lair",
         "ambient_scene": "cold-spark-hall",
-        "signature": "a93e5e3a",
+        "signature": "da0c3fe2",
         "duplicate_of": null
       }
     },
@@ -2485,7 +2485,7 @@
         ],
         "decoration_high": [
           "S......T......U.",
-          ".UV...U...X.T.V.",
+          ".UV...U.....T.V.",
           ".....V..W.......",
           "....W...........",
           "................",
@@ -2603,7 +2603,7 @@
         ],
         "music_scene": "lair",
         "ambient_scene": "cold-spark-hall",
-        "signature": "b03e008f",
+        "signature": "b2515021",
         "duplicate_of": null
       }
     },
@@ -3090,8 +3090,8 @@
         {
           "archetype": "signal-knot",
           "position": [
-            400.0,
-            112.0
+            432.0,
+            176.0
           ],
           "vitality": 8,
           "atlas_index": 17,
@@ -3150,8 +3150,8 @@
           "................"
         ],
         "decoration_high": [
-          "S......T......U.",
-          "......UUV....V..",
+          "S......T........",
+          "......UUV.......",
           ".V.X.T...X......",
           "................",
           "................",
@@ -3293,7 +3293,7 @@
         ],
         "music_scene": "boss",
         "ambient_scene": "cold-spark-arena",
-        "signature": "de5cd6a7",
+        "signature": "b4b62824",
         "duplicate_of": null
       }
     },
@@ -3591,7 +3591,7 @@
           "................",
           "{...............",
           "................",
-          "....._......{...",
+          "............{...",
           "....{......_...."
         ],
         "collision": [
@@ -3721,7 +3721,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "embercross-basin-day",
-        "signature": "c25f11b1",
+        "signature": "6a8eef90",
         "duplicate_of": null
       }
     },
@@ -3837,7 +3837,7 @@
         "decoration_high": [
           "{......_......{.",
           ".._...{......_..",
-          "....._......{...",
+          "............{...",
           "....{....{......",
           "..._............",
           "........._......",
@@ -3962,7 +3962,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "embercross-basin-day",
-        "signature": "9f92aeba",
+        "signature": "0e7ea04c",
         "duplicate_of": null
       }
     },
@@ -4078,8 +4078,8 @@
         ],
         "decoration_high": [
           "{......_......{.",
-          ".._...{..._.._..",
-          "......{.....{...",
+          ".._......._.._..",
+          "............{...",
           "..........._....",
           "................",
           "................",
@@ -4204,7 +4204,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "embercross-basin-day",
-        "signature": "8a27144a",
+        "signature": "bb9f9873",
         "duplicate_of": null
       }
     },
@@ -4309,7 +4309,7 @@
           "..)..).........."
         ],
         "decoration_high": [
-          "{......_......{.",
+          "{.............{.",
           "...._{..........",
           "................",
           "................",
@@ -4416,7 +4416,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "embercross-basin-day",
-        "signature": "6f899e8f",
+        "signature": "e6319de5",
         "duplicate_of": null
       }
     },
@@ -5044,7 +5044,7 @@
         "decoration_high": [
           "{......_......{.",
           "......{......_..",
-          "........{...{...",
+          "............{...",
           ".._..........{..",
           "................",
           "................",
@@ -5173,7 +5173,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "embercross-basin-day",
-        "signature": "6604f318",
+        "signature": "3a04ebc9",
         "duplicate_of": null
       }
     },
@@ -5269,7 +5269,7 @@
           "................"
         ],
         "decoration_high": [
-          "{......_......{.",
+          "{.............{.",
           ".........._..{..",
           "....._..........",
           ".._.{......_....",
@@ -5436,7 +5436,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "embercross-basin-day",
-        "signature": "62fb1470",
+        "signature": "02163427",
         "duplicate_of": null
       }
     },
@@ -5785,7 +5785,7 @@
         ],
         "decoration_high": [
           "{.............{.",
-          ".....{_....{....",
+          ".....{_.........",
           "....._..........",
           "................",
           "..._......{.....",
@@ -5931,7 +5931,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "embercross-basin-day",
-        "signature": "a2ce4c17",
+        "signature": "2ae5c056",
         "duplicate_of": null
       }
     },
@@ -6045,8 +6045,8 @@
           "..)............."
         ],
         "decoration_high": [
-          "{......_......{.",
-          "......_._...._..",
+          "{.............{.",
+          "............._..",
           "....._....._{...",
           "................",
           "................",
@@ -6172,7 +6172,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "sootbloom-canopy-day",
-        "signature": "55284f09",
+        "signature": "5f3bc04f",
         "duplicate_of": null
       }
     },
@@ -6461,15 +6461,15 @@
           "id": "toma-mosswire",
           "position": [
             304.0,
-            144.0
+            112.0
           ],
           "atlas_index": 6
         },
         {
           "id": "purl-mosswire",
           "position": [
-            272.0,
-            176.0
+            368.0,
+            240.0
           ],
           "atlas_index": 3
         }
@@ -6815,7 +6815,7 @@
           "{......_......{.",
           "............_{_.",
           "................",
-          "....{._._.._....",
+          "....{..._.._....",
           "..._{.....{.....",
           "................",
           "........{.......",
@@ -6975,7 +6975,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "sootbloom-canopy-day",
-        "signature": "07f2fed2",
+        "signature": "07f59342",
         "duplicate_of": null
       }
     },
@@ -8081,8 +8081,8 @@
         ],
         "decoration_high": [
           "{......_......{.",
-          ".{....{..{..._..",
-          "....._..{.......",
+          ".{....{......_..",
+          "....._..........",
           "....{......_....",
           "....{_{.........",
           "................",
@@ -8187,7 +8187,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "sootbloom-canopy-day",
-        "signature": "fb5c5401",
+        "signature": "bb8a164f",
         "duplicate_of": null
       }
     },
@@ -8293,8 +8293,8 @@
           ".).....)..)....."
         ],
         "decoration_high": [
-          "{......_......{.",
-          "......{{_...._..",
+          "{.............{.",
+          "............._..",
           "....._....{_....",
           "...._...........",
           "..._............",
@@ -8400,7 +8400,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "sootbloom-canopy-day",
-        "signature": "81ea0ef7",
+        "signature": "1d47b252",
         "duplicate_of": null
       }
     },
@@ -8516,7 +8516,7 @@
         ],
         "decoration_high": [
           "{......_......{.",
-          ".........{_.._..",
+          ".........._.._..",
           "..........._{...",
           "....{........{..",
           "..._............",
@@ -8634,7 +8634,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "sootbloom-canopy-day",
-        "signature": "fd7443c0",
+        "signature": "52fce9e3",
         "duplicate_of": null
       }
     },
@@ -9228,7 +9228,7 @@
           "................",
           "................",
           "{.............{.",
-          "....._{......_..",
+          "......{......_..",
           "................",
           "....{......_...."
         ],
@@ -9327,7 +9327,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "sootbloom-canopy-day",
-        "signature": "a6fd5d3a",
+        "signature": "7185233c",
         "duplicate_of": null
       }
     },
@@ -9693,7 +9693,7 @@
         ],
         "decoration_high": [
           "{......_......{.",
-          ".{....{......{_.",
+          ".{...........{_.",
           "....._..........",
           "................",
           "..........{.....",
@@ -9855,7 +9855,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "copperwash-delta-day",
-        "signature": "bf9afb91",
+        "signature": "ede08778",
         "duplicate_of": null
       }
     },
@@ -9909,15 +9909,15 @@
           "id": "saffi-weaver",
           "position": [
             176.0,
-            240.0
+            272.0
           ],
           "atlas_index": 9
         },
         {
           "id": "purl-coilport",
           "position": [
-            208.0,
-            144.0
+            112.0,
+            240.0
           ],
           "atlas_index": 3
         }
@@ -10790,7 +10790,7 @@
         ],
         "decoration_high": [
           "{.............{.",
-          ".._._{......._..",
+          ".._..{......._..",
           "............{...",
           "................",
           "................",
@@ -10916,7 +10916,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "copperwash-delta-day",
-        "signature": "6062643d",
+        "signature": "3df84d50",
         "duplicate_of": null
       }
     },
@@ -11321,8 +11321,8 @@
           "../............."
         ],
         "decoration_high": [
-          "{.............{.",
-          ".{_{........._..",
+          "..............{.",
+          ".._{........._..",
           "............{...",
           "................",
           "................",
@@ -11492,7 +11492,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "copperwash-delta-day",
-        "signature": "f7ea0bec",
+        "signature": "15c48997",
         "duplicate_of": null
       }
     },
@@ -11821,7 +11821,7 @@
           "././............"
         ],
         "decoration_high": [
-          "{......_......{.",
+          "{.............{.",
           ".{.{..{....._...",
           "................",
           "..........._....",
@@ -11976,7 +11976,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "copperwash-delta-day",
-        "signature": "90e5936b",
+        "signature": "1ce84abe",
         "duplicate_of": null
       }
     },
@@ -12092,7 +12092,7 @@
         ],
         "decoration_high": [
           "{......_......{.",
-          ".._..{......._..",
+          ".._.........._..",
           "........{.......",
           "................",
           "................",
@@ -12186,7 +12186,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "copperwash-delta-day",
-        "signature": "a0515946",
+        "signature": "0037c44c",
         "duplicate_of": null
       }
     },
@@ -12312,7 +12312,7 @@
         ],
         "decoration_high": [
           "{......_......{.",
-          "...._._..{......",
+          "......_.........",
           "................",
           "................",
           "................",
@@ -12406,7 +12406,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "copperwash-delta-day",
-        "signature": "c6680710",
+        "signature": "5b42eea7",
         "duplicate_of": null
       }
     },
@@ -12513,7 +12513,7 @@
         ],
         "decoration_high": [
           "{......_......{.",
-          ".._....{_.......",
+          ".._....._.......",
           "............{...",
           "....{......_....",
           "..........{.....",
@@ -12643,7 +12643,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "copperwash-delta-day",
-        "signature": "2e7cdfe0",
+        "signature": "f8580063",
         "duplicate_of": null
       }
     },
@@ -12995,7 +12995,7 @@
           "........{.......",
           "{...............",
           "............._..",
-          "....._......{...",
+          "............{...",
           "....{......_...."
         ],
         "collision": [
@@ -13113,7 +13113,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "glasswind-mesa-day",
-        "signature": "67968936",
+        "signature": "f7928591",
         "duplicate_of": null
       }
     },
@@ -13239,7 +13239,7 @@
         "decoration_high": [
           "{......_......{.",
           "......{......_..",
-          "........{...{...",
+          "............{...",
           "..........._....",
           "................",
           "................",
@@ -13376,7 +13376,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "glasswind-mesa-day",
-        "signature": "7911461f",
+        "signature": "3b5f43a6",
         "duplicate_of": null
       }
     },
@@ -13430,7 +13430,7 @@
         {
           "id": "dovo-bellows",
           "position": [
-            272.0,
+            240.0,
             112.0
           ],
           "atlas_index": 11
@@ -13438,7 +13438,7 @@
         {
           "id": "purl-bellows",
           "position": [
-            240.0,
+            336.0,
             144.0
           ],
           "atlas_index": 3
@@ -14293,8 +14293,8 @@
           "................",
           "................",
           "................",
-          "........{.......",
-          "{......_........",
+          "................",
+          "{...............",
           "................",
           "............{...",
           "....{......_...."
@@ -14414,7 +14414,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "glasswind-mesa-day",
-        "signature": "99b86df6",
+        "signature": "5695ad74",
         "duplicate_of": null
       }
     },
@@ -14531,7 +14531,7 @@
         "decoration_high": [
           "{......_......{.",
           ".._..{{......_..",
-          "..._._......{...",
+          "..._........{...",
           "....{...........",
           "................",
           "................",
@@ -14672,7 +14672,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "glasswind-mesa-day",
-        "signature": "d636cfa0",
+        "signature": "2d4d120c",
         "duplicate_of": null
       }
     },
@@ -15053,8 +15053,8 @@
           "....]......]]..."
         ],
         "decoration_high": [
-          "{......_......{.",
-          ".......{.{_.....",
+          "{.............{.",
+          ".........{_.....",
           "................",
           "....{...........",
           "..._............",
@@ -15184,7 +15184,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "glasswind-mesa-day",
-        "signature": "066b1e45",
+        "signature": "ac19479a",
         "duplicate_of": null
       }
     },
@@ -15300,7 +15300,7 @@
         ],
         "decoration_high": [
           "{......_......{.",
-          "...{_........_..",
+          "............._..",
           "............{...",
           "....{......_.{..",
           "................",
@@ -15462,7 +15462,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "glasswind-mesa-day",
-        "signature": "b97dc0a4",
+        "signature": "cd9bda20",
         "duplicate_of": null
       }
     },
@@ -15835,7 +15835,7 @@
         "decoration_high": [
           "{......_......{.",
           ".._...{......{..",
-          "....._....{.....",
+          "..........{.....",
           "....{...........",
           "................",
           "................",
@@ -15952,7 +15952,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "glasswind-mesa-day",
-        "signature": "f3cac7c6",
+        "signature": "8aca6a6e",
         "duplicate_of": null
       }
     },
@@ -16058,8 +16058,8 @@
           "..........]..].]"
         ],
         "decoration_high": [
-          "{......_......{.",
-          ".{_...{{....._..",
+          "{.............{.",
+          ".{_.........._..",
           "............{...",
           "................",
           "................",
@@ -16201,7 +16201,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "glasswind-mesa-day",
-        "signature": "c9d922a7",
+        "signature": "f4c92c24",
         "duplicate_of": null
       }
     },
@@ -16327,8 +16327,8 @@
           ".............].."
         ],
         "decoration_high": [
-          "{......_......{.",
-          "......{._..{_...",
+          "{.............{.",
+          "......{....{_...",
           "................",
           "....{...........",
           "................",
@@ -16490,7 +16490,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "glasswind-mesa-day",
-        "signature": "fd39d1fd",
+        "signature": "e15873e6",
         "duplicate_of": null
       }
     },
@@ -16604,7 +16604,7 @@
           "...].........].."
         ],
         "decoration_high": [
-          "{.............{.",
+          "{...............",
           ".._._{..........",
           "................",
           "....{......_....",
@@ -16731,7 +16731,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "cinderrail-barrens-day",
-        "signature": "e4b1df58",
+        "signature": "d546e6dc",
         "duplicate_of": null
       }
     },
@@ -16856,8 +16856,8 @@
         "decoration_high": [
           "{......_......{.",
           "......{......._.",
-          "....._....{.{...",
-          "......_.........",
+          "............{...",
+          "................",
           "..._............",
           "................",
           "................",
@@ -17005,7 +17005,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "cinderrail-barrens-day",
-        "signature": "55860641",
+        "signature": "0bc51762",
         "duplicate_of": null
       }
     },
@@ -17060,7 +17060,7 @@
           "id": "conductor-rook",
           "position": [
             304.0,
-            176.0
+            80.0
           ],
           "atlas_index": 8
         }
@@ -17918,8 +17918,8 @@
         ],
         "decoration_high": [
           "{......_......{.",
-          "......{....{....",
-          "....{_._........",
+          "................",
+          "....{_..........",
           "................",
           "................",
           "................",
@@ -18092,7 +18092,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "cinderrail-barrens-day",
-        "signature": "d0730371",
+        "signature": "9080fa83",
         "duplicate_of": null
       }
     },
@@ -18473,7 +18473,7 @@
         ],
         "decoration_high": [
           "{.............{.",
-          ".{_{........._..",
+          ".{_.........._..",
           "............{...",
           "................",
           "................",
@@ -18619,7 +18619,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "cinderrail-barrens-day",
-        "signature": "24b217b5",
+        "signature": "0504ab30",
         "duplicate_of": null
       }
     },
@@ -18745,7 +18745,7 @@
         ],
         "decoration_high": [
           "{......_......{.",
-          ".._...{..{_.....",
+          ".._...{..._.....",
           "....._..........",
           "................",
           "................",
@@ -18895,7 +18895,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "cinderrail-barrens-day",
-        "signature": "b173446d",
+        "signature": "71591f96",
         "duplicate_of": null
       }
     },
@@ -19492,7 +19492,7 @@
         ],
         "decoration_high": [
           "{......_......{.",
-          ".{.{_.{......_..",
+          ".{.{..{......_..",
           "............{...",
           "................",
           "................",
@@ -19634,7 +19634,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "cinderrail-barrens-day",
-        "signature": "a290278c",
+        "signature": "a13a8e1b",
         "duplicate_of": null
       }
     },
@@ -19982,7 +19982,7 @@
         ],
         "decoration_high": [
           "{......_......{.",
-          ".{....{..{_.....",
+          ".{....{.........",
           "............{...",
           "..........._....",
           "................",
@@ -20148,7 +20148,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "cinderrail-barrens-day",
-        "signature": "7048c954",
+        "signature": "f8cf7c4e",
         "duplicate_of": null
       }
     },
@@ -20263,7 +20263,7 @@
         ],
         "decoration_high": [
           "{.............{.",
-          "......{..{.._{..",
+          "......{..{...{..",
           "................",
           "................",
           "................",
@@ -20413,7 +20413,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "frostline-crown-day",
-        "signature": "a7f0d16b",
+        "signature": "e927d6b9",
         "duplicate_of": null
       }
     },
@@ -20537,7 +20537,7 @@
         ],
         "decoration_high": [
           "{......_......{.",
-          "...{..{..._{._..",
+          "......{..._{._..",
           "....._..........",
           "................",
           "..._............",
@@ -20651,7 +20651,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "frostline-crown-day",
-        "signature": "c5545dc8",
+        "signature": "318c79c5",
         "duplicate_of": null
       }
     },
@@ -20706,7 +20706,7 @@
           "id": "purl-refuge",
           "position": [
             208.0,
-            112.0
+            80.0
           ],
           "atlas_index": 3
         }
@@ -21030,8 +21030,8 @@
         "decoration_high": [
           "{......_......{.",
           "......{......_..",
-          "........._..{...",
-          "....{._......._.",
+          "............{...",
+          "....{........._.",
           "................",
           "................",
           "........{.......",
@@ -21155,7 +21155,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "frostline-crown-day",
-        "signature": "3b186108",
+        "signature": "d8f8451d",
         "duplicate_of": null
       }
     },
@@ -21512,7 +21512,7 @@
         ],
         "decoration_high": [
           "{......_......{.",
-          ".{.{_........_..",
+          ".{.{........._..",
           "............{...",
           "................",
           "................",
@@ -21638,7 +21638,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "frostline-crown-day",
-        "signature": "a7e5d8f8",
+        "signature": "ef00a9bb",
         "duplicate_of": null
       }
     },
@@ -21754,7 +21754,7 @@
         ],
         "decoration_high": [
           "{......_......{.",
-          "...{.....{.._...",
+          "...{........_...",
           "................",
           "................",
           "................",
@@ -21872,7 +21872,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "frostline-crown-day",
-        "signature": "070db970",
+        "signature": "f57c7890",
         "duplicate_of": null
       }
     },
@@ -21987,7 +21987,7 @@
         ],
         "decoration_high": [
           "{......_......{.",
-          "...{..{....{_...",
+          "...{..{....._...",
           "....._..........",
           "................",
           "................",
@@ -22113,7 +22113,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "frostline-crown-day",
-        "signature": "42187a13",
+        "signature": "5d0448ea",
         "duplicate_of": null
       }
     },
@@ -22462,7 +22462,7 @@
           "................",
           "................",
           "{.............{.",
-          "......{.........",
+          "................",
           "....._......{...",
           "....{......_...."
         ],
@@ -22585,7 +22585,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "frostline-crown-day",
-        "signature": "f0ab2167",
+        "signature": "5cfdfe74",
         "duplicate_of": null
       }
     },
@@ -22708,8 +22708,8 @@
           "................",
           "................",
           "{.............{.",
-          "......{......_..",
-          "....._......{...",
+          "............._..",
+          "............{...",
           "....{......_...."
         ],
         "collision": [
@@ -22819,7 +22819,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "frostline-crown-day",
-        "signature": "ef7b341a",
+        "signature": "5ab6302f",
         "duplicate_of": null
       }
     },
@@ -23193,7 +23193,7 @@
           "../...././......"
         ],
         "decoration_high": [
-          "{......_......{.",
+          "{.............{.",
           "...._..._..._...",
           "................",
           "................",
@@ -23312,7 +23312,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "frostline-crown-day",
-        "signature": "20148aec",
+        "signature": "f3a975e9",
         "duplicate_of": null
       }
     },
@@ -23648,7 +23648,7 @@
         "decoration_high": [
           "{.............{.",
           ".{.._.{..{......",
-          "....._......{...",
+          "....._..........",
           "................",
           "................",
           "................",
@@ -23777,7 +23777,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "frostline-crown-day",
-        "signature": "9932f078",
+        "signature": "3d31bf91",
         "duplicate_of": null
       }
     },
@@ -23866,7 +23866,7 @@
         ],
         "decoration_high": [
           "{......_......{.",
-          ".._....{.._.._..",
+          ".......{.._.._..",
           "................",
           "................",
           "................",
@@ -23976,7 +23976,7 @@
         ],
         "music_scene": "echo",
         "ambient_scene": "embercross-basin-echo",
-        "signature": "fe48c772",
+        "signature": "b62c8db6",
         "duplicate_of": null
       }
     },
@@ -24582,7 +24582,7 @@
           "................",
           "................",
           "................",
-          "{...............",
+          "................",
           "................",
           "....._......{...",
           "....{......_...."
@@ -24706,7 +24706,7 @@
         ],
         "music_scene": "echo",
         "ambient_scene": "embercross-basin-echo",
-        "signature": "0000237a",
+        "signature": "dc817326",
         "duplicate_of": null
       }
     },
@@ -25457,7 +25457,7 @@
           "................"
         ],
         "decoration_high": [
-          "{......_......{.",
+          "{.............{.",
           "......{......_..",
           "....._{.....{...",
           "................",
@@ -25600,7 +25600,7 @@
         ],
         "music_scene": "echo",
         "ambient_scene": "embercross-basin-echo",
-        "signature": "24c9377a",
+        "signature": "d5535fa0",
         "duplicate_of": null
       }
     },
@@ -26354,7 +26354,7 @@
         "decoration_high": [
           "{......_......{.",
           "......{......_..",
-          "..{.....{.._{.{.",
+          "........{.._{.{.",
           "..........._....",
           "..._......{.....",
           "...{............",
@@ -26483,7 +26483,7 @@
         ],
         "music_scene": "echo",
         "ambient_scene": "sootbloom-canopy-echo",
-        "signature": "09f22ea2",
+        "signature": "02b1792b",
         "duplicate_of": null
       }
     },
@@ -26586,7 +26586,7 @@
           "..._............",
           "................",
           "........{.......",
-          "{......_........",
+          "{...............",
           "................",
           "....._......{...",
           "....{......_...."
@@ -26722,7 +26722,7 @@
         ],
         "music_scene": "echo",
         "ambient_scene": "sootbloom-canopy-echo",
-        "signature": "2e57fc9a",
+        "signature": "6a22976d",
         "duplicate_of": null
       }
     },
@@ -27497,7 +27497,7 @@
           "./...../......//"
         ],
         "decoration_high": [
-          "{......_......{.",
+          "{.............{.",
           "......{..{...._.",
           "....._....{.....",
           "....{...........",
@@ -27616,7 +27616,7 @@
         ],
         "music_scene": "echo",
         "ambient_scene": "copperwash-delta-echo",
-        "signature": "3d94ad3e",
+        "signature": "517fb54a",
         "duplicate_of": null
       }
     },
@@ -28395,7 +28395,7 @@
         ],
         "decoration_high": [
           "{......_......{.",
-          "......{....{_._.",
+          "...........{_._.",
           "................",
           "................",
           "................",
@@ -28561,7 +28561,7 @@
         ],
         "music_scene": "echo",
         "ambient_scene": "copperwash-delta-echo",
-        "signature": "11cb7843",
+        "signature": "6f3e7862",
         "duplicate_of": null
       }
     },
@@ -28907,7 +28907,7 @@
         ],
         "decoration_high": [
           "{......_......{.",
-          ".....{_......_..",
+          "......_......_..",
           "......._........",
           "....{...........",
           "..._............",
@@ -29013,7 +29013,7 @@
         ],
         "music_scene": "echo",
         "ambient_scene": "copperwash-delta-echo",
-        "signature": "5c4da259",
+        "signature": "39f89246",
         "duplicate_of": null
       }
     },
@@ -29312,8 +29312,8 @@
           ".......]..].]..."
         ],
         "decoration_high": [
-          "{......_......{.",
-          ".._..._......._.",
+          "{.............{.",
+          ".._..........._.",
           "................",
           "....{......_....",
           "................",
@@ -29455,7 +29455,7 @@
         ],
         "music_scene": "echo",
         "ambient_scene": "glasswind-mesa-echo",
-        "signature": "b4feb7bf",
+        "signature": "7ad189f7",
         "duplicate_of": null
       }
     },
@@ -29787,7 +29787,7 @@
           "................",
           "................",
           "{...............",
-          "......{.........",
+          "................",
           "....._..........",
           "....{......_...."
         ],
@@ -29886,7 +29886,7 @@
         ],
         "music_scene": "echo",
         "ambient_scene": "glasswind-mesa-echo",
-        "signature": "58e1c27f",
+        "signature": "28bc06bf",
         "duplicate_of": null
       }
     },
@@ -30231,8 +30231,8 @@
           "......]]........"
         ],
         "decoration_high": [
-          "{......_......{.",
-          "......{{........",
+          "{.............{.",
+          "................",
           "._{.............",
           "..........._....",
           "..........{.....",
@@ -30362,7 +30362,7 @@
         ],
         "music_scene": "echo",
         "ambient_scene": "glasswind-mesa-echo",
-        "signature": "50ba264e",
+        "signature": "070a21f6",
         "duplicate_of": null
       }
     },
@@ -30458,8 +30458,8 @@
           "................"
         ],
         "decoration_high": [
-          "{......_......{.",
-          ".{_..._......_..",
+          "......._......{.",
+          ".._..._......_..",
           "................",
           "....{...........",
           "..._............",
@@ -30565,7 +30565,7 @@
         ],
         "music_scene": "echo",
         "ambient_scene": "glasswind-mesa-echo",
-        "signature": "a12d8b10",
+        "signature": "45781971",
         "duplicate_of": null
       }
     },
@@ -30662,8 +30662,8 @@
         ],
         "decoration_high": [
           "{......_......{.",
-          "...._{{......_..",
-          "......._........",
+          "...._{......._..",
+          "................",
           "....{...........",
           "................",
           "................",
@@ -30804,7 +30804,7 @@
         ],
         "music_scene": "echo",
         "ambient_scene": "glasswind-mesa-echo",
-        "signature": "50b37c89",
+        "signature": "aeca0805",
         "duplicate_of": null
       }
     },
@@ -31327,7 +31327,7 @@
           "................",
           "................",
           "{...............",
-          "......{.........",
+          "................",
           "................",
           "....{......_...."
         ],
@@ -31474,7 +31474,7 @@
         ],
         "music_scene": "echo",
         "ambient_scene": "cinderrail-barrens-echo",
-        "signature": "18306a0c",
+        "signature": "0f5a013a",
         "duplicate_of": null
       }
     },
@@ -31832,7 +31832,7 @@
         ],
         "decoration_high": [
           "{......_......{.",
-          ".{.{_.{......_..",
+          ".{.{_........_..",
           "................",
           "................",
           "..._............",
@@ -31974,7 +31974,7 @@
         ],
         "music_scene": "echo",
         "ambient_scene": "cinderrail-barrens-echo",
-        "signature": "905583e0",
+        "signature": "b22a1505",
         "duplicate_of": null
       }
     },
@@ -32751,8 +32751,8 @@
           "...]............"
         ],
         "decoration_high": [
-          "{......_......{.",
-          ".{...{.{....._..",
+          "......._......{.",
+          ".....{.{....._..",
           "............{...",
           "................",
           "................",
@@ -32858,7 +32858,7 @@
         ],
         "music_scene": "echo",
         "ambient_scene": "cinderrail-barrens-echo",
-        "signature": "765d9091",
+        "signature": "491e76b7",
         "duplicate_of": null
       }
     },
@@ -32964,8 +32964,8 @@
           "/..././...../..."
         ],
         "decoration_high": [
-          "{......_......{.",
-          "......{._.......",
+          "{.............{.",
+          "......{.........",
           "..{.._..........",
           "................",
           "................",
@@ -33071,7 +33071,7 @@
         ],
         "music_scene": "echo",
         "ambient_scene": "frostline-crown-echo",
-        "signature": "d6387820",
+        "signature": "446b32e5",
         "duplicate_of": null
       }
     },
@@ -33175,7 +33175,7 @@
           "..._............",
           "................",
           "................",
-          "{......_......{.",
+          "{.............{.",
           "................",
           "....._......{...",
           "....{......_...."
@@ -33323,7 +33323,7 @@
         ],
         "music_scene": "echo",
         "ambient_scene": "frostline-crown-echo",
-        "signature": "95ccf1dd",
+        "signature": "2413c2a3",
         "duplicate_of": null
       }
     },
@@ -33837,8 +33837,8 @@
           "..././....../..."
         ],
         "decoration_high": [
-          "{......_......{.",
-          ".._..._{....._..",
+          "{.............{.",
+          ".._.........._..",
           "................",
           "................",
           "................",
@@ -33944,7 +33944,7 @@
         ],
         "music_scene": "echo",
         "ambient_scene": "frostline-crown-echo",
-        "signature": "f181d51d",
+        "signature": "89eea14a",
         "duplicate_of": null
       }
     },
@@ -34040,8 +34040,8 @@
           "../..../../...//"
         ],
         "decoration_high": [
-          "{......_......{.",
-          "...{...{_...._..",
+          "{.............{.",
+          "...{........._..",
           "................",
           "..........._....",
           "................",
@@ -34195,7 +34195,7 @@
         ],
         "music_scene": "echo",
         "ambient_scene": "frostline-crown-echo",
-        "signature": "f23ca122",
+        "signature": "2cc07301",
         "duplicate_of": null
       }
     },
@@ -36829,7 +36829,7 @@
           "...........W....",
           ".T.............V",
           "U.............W.",
-          "............UX..",
+          ".............X..",
           ".....X......S...",
           "....S......T...."
         ],
@@ -36932,7 +36932,7 @@
         ],
         "music_scene": "lair",
         "ambient_scene": "caves-interior",
-        "signature": "705df1a7",
+        "signature": "b8d95c85",
         "duplicate_of": null
       }
     },
@@ -37399,7 +37399,7 @@
           "S.............U.",
           "......U......V..",
           ".....V......W...",
-          ".W.........X....",
+          "...........X....",
           "......W.........",
           "................",
           "...............V",
@@ -37495,7 +37495,7 @@
         ],
         "music_scene": "lair",
         "ambient_scene": "homes-shops-interior",
-        "signature": "11fd5ee7",
+        "signature": "d54c0bbd",
         "duplicate_of": null
       }
     },
@@ -37977,7 +37977,7 @@
           "................",
           "................",
           "......X.....X...",
-          ".T.............V",
+          "...............V",
           "U.............W.",
           ".............X..",
           ".........S..S...",
@@ -38082,7 +38082,7 @@
         ],
         "music_scene": "lair",
         "ambient_scene": "caves-interior",
-        "signature": "5a8e041a",
+        "signature": "258eb0df",
         "duplicate_of": null
       }
     },
@@ -38364,7 +38364,7 @@
         ],
         "decoration_high": [
           "S......T......U.",
-          "..VW.SU....STU..",
+          ".....SU....STU..",
           "............W...",
           "................",
           "...X............",
@@ -38470,7 +38470,7 @@
         ],
         "music_scene": "lair",
         "ambient_scene": "rootglass-foundry-hall",
-        "signature": "cebed41c",
+        "signature": "c574a198",
         "duplicate_of": null
       }
     },
@@ -39224,7 +39224,7 @@
           "...TU...........",
           "................",
           "................",
-          "U...............",
+          "................",
           "................",
           "............S...",
           "....S......T...."
@@ -39324,7 +39324,7 @@
         ],
         "music_scene": "lair",
         "ambient_scene": "rootglass-foundry-hall",
-        "signature": "ad1a8c52",
+        "signature": "a1429542",
         "duplicate_of": null
       }
     },
@@ -39672,8 +39672,8 @@
           ".R...........N.."
         ],
         "decoration_high": [
-          "S......T......U.",
-          ".UVW..T.VW......",
+          "S.............U.",
+          ".UVW..T..W......",
           ".....V......W...",
           "....W......X....",
           "................",
@@ -39787,7 +39787,7 @@
         ],
         "music_scene": "lair",
         "ambient_scene": "rootglass-foundry-hall",
-        "signature": "5b50413d",
+        "signature": "ee63813e",
         "duplicate_of": null
       }
     },
@@ -39815,8 +39815,8 @@
         {
           "archetype": "rootglass-hart",
           "position": [
-            336.0,
-            112.0
+            400.0,
+            176.0
           ],
           "vitality": 18,
           "atlas_index": 17,
@@ -39881,12 +39881,12 @@
           "....M.O.Q......P"
         ],
         "decoration_high": [
-          "S......T......U.",
-          "......UUV....VV.",
-          ".....T...XS.....",
+          "S......T........",
+          "......UUV.......",
+          ".....T..........",
           "................",
           "................",
-          ".........T......",
+          "................",
           "...............V",
           "U...............",
           ".............X..",
@@ -39968,7 +39968,7 @@
         ],
         "music_scene": "boss",
         "ambient_scene": "rootglass-foundry-arena",
-        "signature": "c66d0e24",
+        "signature": "dcdf1b1d",
         "duplicate_of": null
       }
     },
@@ -40064,7 +40064,7 @@
           "....MNO.....MN.."
         ],
         "decoration_high": [
-          "S......T......U.",
+          ".......T......U.",
           "..VW.STUV.......",
           "............W...",
           "................",
@@ -40195,7 +40195,7 @@
         ],
         "music_scene": "lair",
         "ambient_scene": "tidecoil-pumpworks-hall",
-        "signature": "bef2af61",
+        "signature": "3cbbbef7",
         "duplicate_of": null
       }
     },
@@ -40785,7 +40785,7 @@
         ],
         "decoration_high": [
           "S......T......U.",
-          "...W..TUV.XS....",
+          "...W..TUV.X.....",
           "................",
           "....W...........",
           "................",
@@ -40891,7 +40891,7 @@
         ],
         "music_scene": "lair",
         "ambient_scene": "tidecoil-pumpworks-hall",
-        "signature": "d499208d",
+        "signature": "fb5a2386",
         "duplicate_of": null
       }
     },
@@ -41453,7 +41453,7 @@
           ".........R...N.."
         ],
         "decoration_high": [
-          "S......T......U.",
+          "S.............U.",
           "....X......S.UV.",
           ".....V......W...",
           "....W......X....",
@@ -41568,7 +41568,7 @@
         ],
         "music_scene": "lair",
         "ambient_scene": "tidecoil-pumpworks-hall",
-        "signature": "c6708850",
+        "signature": "e6e319c7",
         "duplicate_of": null
       }
     },
@@ -41597,7 +41597,7 @@
           "archetype": "tidecoil-leviathan",
           "position": [
             400.0,
-            112.0
+            240.0
           ],
           "vitality": 22,
           "atlas_index": 17,
@@ -41669,7 +41669,7 @@
           "................",
           "................",
           "...............V",
-          "U.............W.",
+          "U...............",
           "................",
           "................",
           "....S......T...."
@@ -41749,7 +41749,7 @@
         ],
         "music_scene": "boss",
         "ambient_scene": "tidecoil-pumpworks-arena",
-        "signature": "d152b6ec",
+        "signature": "e902f485",
         "duplicate_of": null
       }
     },
@@ -41846,7 +41846,7 @@
         ],
         "decoration_high": [
           "S......T......U.",
-          "..V...U.V..S....",
+          "......U.V..S....",
           ".......V....W...",
           "................",
           "...X........W...",
@@ -41964,7 +41964,7 @@
         ],
         "music_scene": "lair",
         "ambient_scene": "bellows-engine-hall",
-        "signature": "18226f95",
+        "signature": "3474d4c1",
         "duplicate_of": null
       }
     },
@@ -42754,7 +42754,7 @@
           "...T.V..........",
           "................",
           ".T..............",
-          "UU..............",
+          "U...............",
           "................",
           ".....X....T.....",
           "....S......T...."
@@ -42866,7 +42866,7 @@
         ],
         "music_scene": "lair",
         "ambient_scene": "bellows-engine-hall",
-        "signature": "dcc517e6",
+        "signature": "09501103",
         "duplicate_of": null
       }
     },
@@ -43215,7 +43215,7 @@
         ],
         "decoration_high": [
           "S......T......U.",
-          "..V..S.......V..",
+          "..V..........V..",
           ".....V......W...",
           "..........TUV...",
           "...T............",
@@ -43341,7 +43341,7 @@
         ],
         "music_scene": "lair",
         "ambient_scene": "bellows-engine-hall",
-        "signature": "87e32ba2",
+        "signature": "79f3f63f",
         "duplicate_of": null
       }
     },
@@ -43369,8 +43369,8 @@
         {
           "archetype": "bellows-colossus",
           "position": [
-            400.0,
-            112.0
+            432.0,
+            208.0
           ],
           "vitality": 26,
           "atlas_index": 17,
@@ -43436,12 +43436,12 @@
         ],
         "decoration_high": [
           "S......T......U.",
-          "......U..W...V..",
-          ".VWX..U.....U...",
+          "......U..W......",
+          ".VWX..U.........",
           "................",
           "................",
           "................",
-          "...............V",
+          "................",
           "U...............",
           "................",
           "................",
@@ -43546,7 +43546,7 @@
         ],
         "music_scene": "boss",
         "ambient_scene": "bellows-engine-arena",
-        "signature": "d634bd7e",
+        "signature": "28676f62",
         "duplicate_of": null
       }
     },
@@ -43642,8 +43642,8 @@
           "Q........R.L.NO."
         ],
         "decoration_high": [
-          "S......T......U.",
-          ".UV..S..VWX.....",
+          ".......T......U.",
+          "..V..S..VWX.....",
           "............W...",
           "................",
           "...X............",
@@ -43737,7 +43737,7 @@
         ],
         "music_scene": "lair",
         "ambient_scene": "furnace-cathedral-hall",
-        "signature": "eb28924c",
+        "signature": "979c9541",
         "duplicate_of": null
       }
     },
@@ -44271,7 +44271,7 @@
         ],
         "decoration_high": [
           "S......T......U.",
-          "..V.X.......TU..",
+          "..V.X...........",
           ".........XS.....",
           "....W...........",
           "...X............",
@@ -44377,7 +44377,7 @@
         ],
         "music_scene": "lair",
         "ambient_scene": "furnace-cathedral-hall",
-        "signature": "8750d043",
+        "signature": "2e9fae35",
         "duplicate_of": null
       }
     },
@@ -44951,7 +44951,7 @@
           "................"
         ],
         "decoration_high": [
-          "S......T......U.",
+          "S.............U.",
           ".UVWXS.......U..",
           ".....V......W...",
           "....W......X....",
@@ -45066,7 +45066,7 @@
         ],
         "music_scene": "lair",
         "ambient_scene": "furnace-cathedral-hall",
-        "signature": "78733e1e",
+        "signature": "fd7fa81e",
         "duplicate_of": null
       }
     },
@@ -45158,12 +45158,12 @@
         ],
         "decoration_high": [
           "S......T......U.",
-          "......UU.....VV.",
-          ".....T....S.....",
+          "......UU........",
+          ".....T..........",
           "................",
-          "..........S.....",
+          "................",
           ".....W..........",
-          "...............V",
+          "................",
           "U...............",
           "................",
           "................",
@@ -45280,7 +45280,7 @@
         ],
         "music_scene": "boss",
         "ambient_scene": "furnace-cathedral-arena",
-        "signature": "9fb624df",
+        "signature": "24167ae1",
         "duplicate_of": null
       }
     },
@@ -46092,7 +46092,7 @@
           "................",
           "...............V",
           "U...............",
-          ".............X..",
+          "................",
           "............S...",
           "....S......T...."
         ],
@@ -46179,7 +46179,7 @@
         ],
         "music_scene": "lair",
         "ambient_scene": "aurora-array-hall",
-        "signature": "ada20519",
+        "signature": "f1318c7a",
         "duplicate_of": null
       }
     },
@@ -46777,7 +46777,7 @@
           "...LM..........."
         ],
         "decoration_high": [
-          "S......T......U.",
+          "S.............U.",
           "...WXS..VWX.....",
           ".....V......W...",
           "................",
@@ -46880,7 +46880,7 @@
         ],
         "music_scene": "lair",
         "ambient_scene": "aurora-array-hall",
-        "signature": "be53fae3",
+        "signature": "a78cd79e",
         "duplicate_of": null
       }
     },
@@ -46908,8 +46908,8 @@
         {
           "archetype": "aurora-crown-roc",
           "position": [
-            432.0,
-            112.0
+            368.0,
+            208.0
           ],
           "vitality": 34,
           "atlas_index": 17,
@@ -46973,11 +46973,11 @@
         "decoration_high": [
           "S......T......U.",
           "......U.........",
-          "...X.T.V.XS.U...",
+          "...X.T.V........",
           "................",
           "................",
           "................",
-          "........U......V",
+          "...............V",
           "U...............",
           "................",
           ".....X..........",
@@ -47070,7 +47070,7 @@
         ],
         "music_scene": "boss",
         "ambient_scene": "aurora-array-arena",
-        "signature": "c05c0a69",
+        "signature": "24cb55a1",
         "duplicate_of": null
       }
     },
@@ -47181,7 +47181,7 @@
         ],
         "decoration_high": [
           "S......T......U.",
-          ".U..X.TU..X.T...",
+          "....X..U..X.T...",
           "............W...",
           "................",
           "...X............",
@@ -47335,7 +47335,7 @@
         ],
         "music_scene": "lair",
         "ambient_scene": "null-hearth-hall",
-        "signature": "c915d887",
+        "signature": "edb5515f",
         "duplicate_of": null
       }
     },
@@ -47663,7 +47663,7 @@
         ],
         "decoration_high": [
           "S......T......U.",
-          "...W..T.VWXS....",
+          "......T.VWXS....",
           "................",
           "................",
           "................",
@@ -47817,7 +47817,7 @@
         ],
         "music_scene": "lair",
         "ambient_scene": "null-hearth-hall",
-        "signature": "abbbe08c",
+        "signature": "2012197c",
         "duplicate_of": null
       }
     },
@@ -47927,8 +47927,8 @@
         ],
         "decoration_high": [
           "S......T......U.",
-          ".......UVW..T...",
-          "..W..T..........",
+          ".......UVW......",
+          "..W.............",
           "................",
           "................",
           "................",
@@ -48045,7 +48045,7 @@
         ],
         "music_scene": "lair",
         "ambient_scene": "null-hearth-hall",
-        "signature": "fed6c835",
+        "signature": "c23122b1",
         "duplicate_of": null
       }
     },
@@ -48618,7 +48618,7 @@
         ],
         "decoration_high": [
           "S......T......U.",
-          "..VW..U..WXST...",
+          "...W..U..WXST...",
           "................",
           "....W...........",
           "...X............",
@@ -48736,7 +48736,7 @@
         ],
         "music_scene": "lair",
         "ambient_scene": "null-hearth-hall",
-        "signature": "5b93895d",
+        "signature": "f4c50371",
         "duplicate_of": null
       }
     },
@@ -48837,12 +48837,12 @@
         ],
         "decoration_high": [
           "S......T......U.",
-          "......T....S.V..",
-          "..W.S...W.S.....",
+          "......T.........",
+          "..W.S...W.......",
           "................",
-          "..........S.....",
           "................",
-          "...............V",
+          "................",
+          "................",
           "U...............",
           "................",
           "................",
@@ -48967,7 +48967,7 @@
         ],
         "music_scene": "boss",
         "ambient_scene": "null-hearth-arena",
-        "signature": "f3c4954c",
+        "signature": "24729336",
         "duplicate_of": null
       }
     },
@@ -49004,7 +49004,7 @@
         {
           "id": "venn-common-hearth",
           "position": [
-            272.0,
+            176.0,
             176.0
           ],
           "atlas_index": 6

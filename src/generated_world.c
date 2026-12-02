@@ -162,7 +162,7 @@ static const int16_t lok_room_1_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_1_decoration_high[LOK_ROOM_CELL_COUNT] = {
     83, -1, -1, -1, -1, -1, -1, 87, -1, -1, -1, -1, -1, -1, 83, -1,
-    -1, -1, -1, -1, -1, -1, 83, -1, -1, -1, -1, 83, -1, 83, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 83, -1, 83, -1, -1,
     -1, -1, -1, 87, -1, 87, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -210,7 +210,7 @@ static const lok_world_layers lok_room_1_layers = {
     lok_room_1_props, 6u,
     lok_room_1_entry_safety, 2u,
     "overworld", "embercross-basin-day",
-    UINT32_C(0xa2eeb449)
+    UINT32_C(0xb08b9563)
 };
 
 static const lok_world_exit lok_room_2_exits[] = {
@@ -382,8 +382,8 @@ static const int16_t lok_room_3_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_3_decoration_high[LOK_ROOM_CELL_COUNT] = {
     83, -1, -1, -1, -1, -1, -1, 87, -1, -1, -1, -1, -1, -1, 83, -1,
-    -1, -1, -1, -1, -1, -1, 83, -1, -1, -1, -1, -1, -1, 83, 87, -1,
-    -1, -1, -1, -1, -1, 87, -1, 87, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 83, 87, -1,
+    -1, -1, -1, -1, -1, 87, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, 87, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -429,7 +429,7 @@ static const lok_world_layers lok_room_3_layers = {
     lok_room_3_props, 5u,
     lok_room_3_entry_safety, 2u,
     "overworld", "embercross-basin-day",
-    UINT32_C(0x32cb08ff)
+    UINT32_C(0x8522e1d8)
 };
 
 static const lok_world_exit lok_room_4_exits[] = {
@@ -655,8 +655,8 @@ static const lok_world_exit lok_room_6_exits[] = {
 
 static const lok_world_npc_spawn lok_room_6_npcs[] = {
     {"brann-emberhand", 272.0f, 208.0f, 0},
-    {"purl-shopkeeper", 336.0f, 208.0f, 3},
-    {"tavi-reed", 304.0f, 240.0f, 2},
+    {"purl-shopkeeper", 304.0f, 144.0f, 3},
+    {"tavi-reed", 336.0f, 240.0f, 2},
 };
 
 static const int16_t lok_room_6_ground[LOK_ROOM_CELL_COUNT] = {
@@ -918,8 +918,8 @@ static const int16_t lok_room_8_decoration_low[LOK_ROOM_CELL_COUNT] = {
 };
 
 static const int16_t lok_room_8_decoration_high[LOK_ROOM_CELL_COUNT] = {
-    182, -1, -1, -1, -1, -1, -1, 183, -1, -1, -1, -1, -1, -1, 184, -1,
-    -1, 184, -1, 186, -1, -1, 183, -1, 185, -1, -1, 182, 183, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, 183, -1, -1, -1, -1, -1, -1, 184, -1,
+    -1, -1, -1, 186, -1, -1, 183, -1, 185, -1, -1, 182, 183, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 186, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, 187, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -966,7 +966,7 @@ static const lok_world_layers lok_room_8_layers = {
     lok_room_8_props, 5u,
     lok_room_8_entry_safety, 2u,
     "lair", "cold-spark-hall",
-    UINT32_C(0xa93e5e3a)
+    UINT32_C(0xda0c3fe2)
 };
 
 static const lok_world_exit lok_room_9_exits[] = {
@@ -1132,7 +1132,7 @@ static const int16_t lok_room_10_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_10_decoration_high[LOK_ROOM_CELL_COUNT] = {
     182, -1, -1, -1, -1, -1, -1, 183, -1, -1, -1, -1, -1, -1, 184, -1,
-    -1, 184, 185, -1, -1, -1, 184, -1, -1, -1, 187, -1, 183, -1, 185, -1,
+    -1, 184, 185, -1, -1, -1, 184, -1, -1, -1, -1, -1, 183, -1, 185, -1,
     -1, -1, -1, -1, -1, 185, -1, -1, 186, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, 186, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -1180,7 +1180,7 @@ static const lok_world_layers lok_room_10_layers = {
     lok_room_10_props, 6u,
     lok_room_10_entry_safety, 2u,
     "lair", "cold-spark-hall",
-    UINT32_C(0xb03e008f)
+    UINT32_C(0xb2515021)
 };
 
 static const lok_world_exit lok_room_11_exits[] = {
@@ -1405,7 +1405,7 @@ static const lok_world_exit lok_room_13_exits[] = {
 };
 
 static const lok_world_enemy_spawn lok_room_13_enemies[] = {
-    {"signal-knot", 400.0f, 112.0f, 8, 17, -1, true, true},
+    {"signal-knot", 432.0f, 176.0f, 8, 17, -1, true, true},
 };
 
 static const int16_t lok_room_13_ground[LOK_ROOM_CELL_COUNT] = {
@@ -1451,8 +1451,8 @@ static const int16_t lok_room_13_decoration_low[LOK_ROOM_CELL_COUNT] = {
 };
 
 static const int16_t lok_room_13_decoration_high[LOK_ROOM_CELL_COUNT] = {
-    182, -1, -1, -1, -1, -1, -1, 183, -1, -1, -1, -1, -1, -1, 184, -1,
-    -1, -1, -1, -1, -1, -1, 184, 184, 185, -1, -1, -1, -1, 185, -1, -1,
+    182, -1, -1, -1, -1, -1, -1, 183, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, 184, 184, 185, -1, -1, -1, -1, -1, -1, -1,
     -1, 185, -1, 187, -1, 183, -1, -1, -1, 187, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -1502,7 +1502,7 @@ static const lok_world_layers lok_room_13_layers = {
     lok_room_13_props, 8u,
     lok_room_13_entry_safety, 2u,
     "boss", "cold-spark-arena",
-    UINT32_C(0xde5cd6a7)
+    UINT32_C(0xb4b62824)
 };
 
 static const lok_world_exit lok_room_14_exits[] = {
@@ -1668,7 +1668,7 @@ static const int16_t lok_room_15_decoration_high[LOK_ROOM_CELL_COUNT] = {
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     83, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1, -1, 87, -1, -1, -1, -1, -1, -1, 83, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 83, -1, -1, -1,
     -1, -1, -1, -1, 83, -1, -1, -1, -1, -1, -1, 87, -1, -1, -1, -1,
 };
 
@@ -1710,7 +1710,7 @@ static const lok_world_layers lok_room_15_layers = {
     lok_room_15_props, 7u,
     lok_room_15_entry_safety, 3u,
     "overworld", "embercross-basin-day",
-    UINT32_C(0xc25f11b1)
+    UINT32_C(0x6a8eef90)
 };
 
 static const lok_world_exit lok_room_16_exits[] = {
@@ -1772,7 +1772,7 @@ static const int16_t lok_room_16_decoration_low[LOK_ROOM_CELL_COUNT] = {
 static const int16_t lok_room_16_decoration_high[LOK_ROOM_CELL_COUNT] = {
     83, -1, -1, -1, -1, -1, -1, 87, -1, -1, -1, -1, -1, -1, 83, -1,
     -1, -1, 87, -1, -1, -1, 83, -1, -1, -1, -1, -1, -1, 87, -1, -1,
-    -1, -1, -1, -1, -1, 87, -1, -1, -1, -1, -1, -1, 83, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 83, -1, -1, -1,
     -1, -1, -1, -1, 83, -1, -1, -1, -1, 83, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, 87, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, 87, -1, -1, -1, -1, -1, -1,
@@ -1820,7 +1820,7 @@ static const lok_world_layers lok_room_16_layers = {
     lok_room_16_props, 6u,
     lok_room_16_entry_safety, 3u,
     "overworld", "embercross-basin-day",
-    UINT32_C(0x9f92aeba)
+    UINT32_C(0x0e7ea04c)
 };
 
 static const lok_world_exit lok_room_17_exits[] = {
@@ -1878,8 +1878,8 @@ static const int16_t lok_room_17_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_17_decoration_high[LOK_ROOM_CELL_COUNT] = {
     83, -1, -1, -1, -1, -1, -1, 87, -1, -1, -1, -1, -1, -1, 83, -1,
-    -1, -1, 87, -1, -1, -1, 83, -1, -1, -1, 87, -1, -1, 87, -1, -1,
-    -1, -1, -1, -1, -1, -1, 83, -1, -1, -1, -1, -1, 83, -1, -1, -1,
+    -1, -1, 87, -1, -1, -1, -1, -1, -1, -1, 87, -1, -1, 87, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 83, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 87, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -1927,7 +1927,7 @@ static const lok_world_layers lok_room_17_layers = {
     lok_room_17_props, 6u,
     lok_room_17_entry_safety, 3u,
     "overworld", "embercross-basin-day",
-    UINT32_C(0x8a27144a)
+    UINT32_C(0xbb9f9873)
 };
 
 static const lok_world_exit lok_room_18_exits[] = {
@@ -1986,7 +1986,7 @@ static const int16_t lok_room_18_decoration_low[LOK_ROOM_CELL_COUNT] = {
 };
 
 static const int16_t lok_room_18_decoration_high[LOK_ROOM_CELL_COUNT] = {
-    83, -1, -1, -1, -1, -1, -1, 87, -1, -1, -1, -1, -1, -1, 83, -1,
+    83, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 83, -1,
     -1, -1, -1, -1, 87, 83, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -2034,7 +2034,7 @@ static const lok_world_layers lok_room_18_layers = {
     lok_room_18_props, 5u,
     lok_room_18_entry_safety, 2u,
     "overworld", "embercross-basin-day",
-    UINT32_C(0x6f899e8f)
+    UINT32_C(0xe6319de5)
 };
 
 static const lok_world_exit lok_room_19_exits[] = {
@@ -2312,7 +2312,7 @@ static const int16_t lok_room_21_decoration_low[LOK_ROOM_CELL_COUNT] = {
 static const int16_t lok_room_21_decoration_high[LOK_ROOM_CELL_COUNT] = {
     83, -1, -1, -1, -1, -1, -1, 87, -1, -1, -1, -1, -1, -1, 83, -1,
     -1, -1, -1, -1, -1, -1, 83, -1, -1, -1, -1, -1, -1, 87, -1, -1,
-    -1, -1, -1, -1, -1, -1, -1, -1, 83, -1, -1, -1, 83, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 83, -1, -1, -1,
     -1, -1, 87, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 83, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -2360,7 +2360,7 @@ static const lok_world_layers lok_room_21_layers = {
     lok_room_21_props, 7u,
     lok_room_21_entry_safety, 2u,
     "overworld", "embercross-basin-day",
-    UINT32_C(0x6604f318)
+    UINT32_C(0x3a04ebc9)
 };
 
 static const lok_world_exit lok_room_22_exits[] = {
@@ -2415,7 +2415,7 @@ static const int16_t lok_room_22_decoration_low[LOK_ROOM_CELL_COUNT] = {
 };
 
 static const int16_t lok_room_22_decoration_high[LOK_ROOM_CELL_COUNT] = {
-    83, -1, -1, -1, -1, -1, -1, 87, -1, -1, -1, -1, -1, -1, 83, -1,
+    83, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 83, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 87, -1, -1, 83, -1, -1,
     -1, -1, -1, -1, -1, 87, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, 87, -1, 83, -1, -1, -1, -1, -1, -1, 87, -1, -1, -1, -1,
@@ -2468,7 +2468,7 @@ static const lok_world_layers lok_room_22_layers = {
     lok_room_22_props, 10u,
     lok_room_22_entry_safety, 2u,
     "overworld", "embercross-basin-day",
-    UINT32_C(0x62fb1470)
+    UINT32_C(0x02163427)
 };
 
 static const lok_world_exit lok_room_23_exits[] = {
@@ -2631,7 +2631,7 @@ static const int16_t lok_room_24_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_24_decoration_high[LOK_ROOM_CELL_COUNT] = {
     83, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 83, -1,
-    -1, -1, -1, -1, -1, 83, 87, -1, -1, -1, -1, 83, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, 83, 87, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, 87, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, 87, -1, -1, -1, -1, -1, -1, 83, -1, -1, -1, -1, -1,
@@ -2682,7 +2682,7 @@ static const lok_world_layers lok_room_24_layers = {
     lok_room_24_props, 7u,
     lok_room_24_entry_safety, 4u,
     "overworld", "embercross-basin-day",
-    UINT32_C(0xa2ce4c17)
+    UINT32_C(0x2ae5c056)
 };
 
 static const lok_world_exit lok_room_25_exits[] = {
@@ -2739,8 +2739,8 @@ static const int16_t lok_room_25_decoration_low[LOK_ROOM_CELL_COUNT] = {
 };
 
 static const int16_t lok_room_25_decoration_high[LOK_ROOM_CELL_COUNT] = {
-    179, -1, -1, -1, -1, -1, -1, 183, -1, -1, -1, -1, -1, -1, 179, -1,
-    -1, -1, -1, -1, -1, -1, 183, -1, 183, -1, -1, -1, -1, 183, -1, -1,
+    179, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 179, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 183, -1, -1,
     -1, -1, -1, -1, -1, 183, -1, -1, -1, -1, -1, 183, 179, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -2789,7 +2789,7 @@ static const lok_world_layers lok_room_25_layers = {
     lok_room_25_props, 6u,
     lok_room_25_entry_safety, 3u,
     "overworld", "sootbloom-canopy-day",
-    UINT32_C(0x55284f09)
+    UINT32_C(0x5f3bc04f)
 };
 
 static const lok_world_exit lok_room_26_exits[] = {
@@ -2909,8 +2909,8 @@ static const lok_world_exit lok_room_27_exits[] = {
 
 static const lok_world_npc_spawn lok_room_27_npcs[] = {
     {"mallow-rootkeeper", 304.0f, 208.0f, 5},
-    {"toma-mosswire", 304.0f, 144.0f, 6},
-    {"purl-mosswire", 272.0f, 176.0f, 3},
+    {"toma-mosswire", 304.0f, 112.0f, 6},
+    {"purl-mosswire", 368.0f, 240.0f, 3},
 };
 
 static const int16_t lok_room_27_ground[LOK_ROOM_CELL_COUNT] = {
@@ -3073,7 +3073,7 @@ static const int16_t lok_room_28_decoration_high[LOK_ROOM_CELL_COUNT] = {
     179, -1, -1, -1, -1, -1, -1, 183, -1, -1, -1, -1, -1, -1, 179, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 183, 179, 183, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1, 179, -1, 183, -1, 183, -1, -1, 183, -1, -1, -1, -1,
+    -1, -1, -1, -1, 179, -1, -1, -1, 183, -1, -1, 183, -1, -1, -1, -1,
     -1, -1, -1, 183, 179, -1, -1, -1, -1, -1, 179, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, 179, -1, -1, -1, -1, -1, -1, -1,
@@ -3123,7 +3123,7 @@ static const lok_world_layers lok_room_28_layers = {
     lok_room_28_props, 9u,
     lok_room_28_entry_safety, 3u,
     "overworld", "sootbloom-canopy-day",
-    UINT32_C(0x07f2fed2)
+    UINT32_C(0x07f59342)
 };
 
 static const lok_world_exit lok_room_29_exits[] = {
@@ -3613,8 +3613,8 @@ static const int16_t lok_room_33_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_33_decoration_high[LOK_ROOM_CELL_COUNT] = {
     179, -1, -1, -1, -1, -1, -1, 183, -1, -1, -1, -1, -1, -1, 179, -1,
-    -1, 179, -1, -1, -1, -1, 179, -1, -1, 179, -1, -1, -1, 183, -1, -1,
-    -1, -1, -1, -1, -1, 183, -1, -1, 179, -1, -1, -1, -1, -1, -1, -1,
+    -1, 179, -1, -1, -1, -1, 179, -1, -1, -1, -1, -1, -1, 183, -1, -1,
+    -1, -1, -1, -1, -1, 183, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, 179, -1, -1, -1, -1, -1, -1, 183, -1, -1, -1, -1,
     -1, -1, -1, -1, 179, 183, 179, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -3660,7 +3660,7 @@ static const lok_world_layers lok_room_33_layers = {
     lok_room_33_props, 5u,
     lok_room_33_entry_safety, 2u,
     "overworld", "sootbloom-canopy-day",
-    UINT32_C(0xfb5c5401)
+    UINT32_C(0xbb8a164f)
 };
 
 static const lok_world_exit lok_room_34_exits[] = {
@@ -3716,8 +3716,8 @@ static const int16_t lok_room_34_decoration_low[LOK_ROOM_CELL_COUNT] = {
 };
 
 static const int16_t lok_room_34_decoration_high[LOK_ROOM_CELL_COUNT] = {
-    179, -1, -1, -1, -1, -1, -1, 183, -1, -1, -1, -1, -1, -1, 179, -1,
-    -1, -1, -1, -1, -1, -1, 179, 179, 183, -1, -1, -1, -1, 183, -1, -1,
+    179, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 179, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 183, -1, -1,
     -1, -1, -1, -1, -1, 183, -1, -1, -1, -1, 179, 183, -1, -1, -1, -1,
     -1, -1, -1, -1, 183, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, 183, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -3764,7 +3764,7 @@ static const lok_world_layers lok_room_34_layers = {
     lok_room_34_props, 5u,
     lok_room_34_entry_safety, 2u,
     "overworld", "sootbloom-canopy-day",
-    UINT32_C(0x81ea0ef7)
+    UINT32_C(0x1d47b252)
 };
 
 static const lok_world_exit lok_room_35_exits[] = {
@@ -3825,7 +3825,7 @@ static const int16_t lok_room_35_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_35_decoration_high[LOK_ROOM_CELL_COUNT] = {
     179, -1, -1, -1, -1, -1, -1, 183, -1, -1, -1, -1, -1, -1, 179, -1,
-    -1, -1, -1, -1, -1, -1, -1, -1, -1, 179, 183, -1, -1, 183, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 183, -1, -1, 183, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 183, 179, -1, -1, -1,
     -1, -1, -1, -1, 179, -1, -1, -1, -1, -1, -1, -1, -1, 179, -1, -1,
     -1, -1, -1, 183, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -3873,7 +3873,7 @@ static const lok_world_layers lok_room_35_layers = {
     lok_room_35_props, 6u,
     lok_room_35_entry_safety, 2u,
     "overworld", "sootbloom-canopy-day",
-    UINT32_C(0xfd7443c0)
+    UINT32_C(0x52fce9e3)
 };
 
 static const lok_world_exit lok_room_36_exits[] = {
@@ -4153,7 +4153,7 @@ static const int16_t lok_room_38_decoration_high[LOK_ROOM_CELL_COUNT] = {
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     179, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 179, -1,
-    -1, -1, -1, -1, -1, 183, 179, -1, -1, -1, -1, -1, -1, 183, -1, -1,
+    -1, -1, -1, -1, -1, -1, 179, -1, -1, -1, -1, -1, -1, 183, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, 179, -1, -1, -1, -1, -1, -1, 183, -1, -1, -1, -1,
 };
@@ -4193,7 +4193,7 @@ static const lok_world_layers lok_room_38_layers = {
     lok_room_38_props, 5u,
     lok_room_38_entry_safety, 2u,
     "overworld", "sootbloom-canopy-day",
-    UINT32_C(0xa6fd5d3a)
+    UINT32_C(0x7185233c)
 };
 
 static const lok_world_exit lok_room_39_exits[] = {
@@ -4362,7 +4362,7 @@ static const int16_t lok_room_40_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_40_decoration_high[LOK_ROOM_CELL_COUNT] = {
     275, -1, -1, -1, -1, -1, -1, 279, -1, -1, -1, -1, -1, -1, 275, -1,
-    -1, 275, -1, -1, -1, -1, 275, -1, -1, -1, -1, -1, -1, 275, 279, -1,
+    -1, 275, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 275, 279, -1,
     -1, -1, -1, -1, -1, 279, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 275, -1, -1, -1, -1, -1,
@@ -4414,7 +4414,7 @@ static const lok_world_layers lok_room_40_layers = {
     lok_room_40_props, 9u,
     lok_room_40_entry_safety, 3u,
     "overworld", "copperwash-delta-day",
-    UINT32_C(0xbf9afb91)
+    UINT32_C(0xede08778)
 };
 
 static const lok_world_exit lok_room_41_exits[] = {
@@ -4425,8 +4425,8 @@ static const lok_world_exit lok_room_41_exits[] = {
 
 static const lok_world_npc_spawn lok_room_41_npcs[] = {
     {"nema-coil", 208.0f, 208.0f, 7},
-    {"saffi-weaver", 176.0f, 240.0f, 9},
-    {"purl-coilport", 208.0f, 144.0f, 3},
+    {"saffi-weaver", 176.0f, 272.0f, 9},
+    {"purl-coilport", 112.0f, 240.0f, 3},
 };
 
 static const int16_t lok_room_41_ground[LOK_ROOM_CELL_COUNT] = {
@@ -4804,7 +4804,7 @@ static const int16_t lok_room_44_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_44_decoration_high[LOK_ROOM_CELL_COUNT] = {
     275, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 275, -1,
-    -1, -1, 279, -1, 279, 275, -1, -1, -1, -1, -1, -1, -1, 279, -1, -1,
+    -1, -1, 279, -1, -1, 275, -1, -1, -1, -1, -1, -1, -1, 279, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 275, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -4853,7 +4853,7 @@ static const lok_world_layers lok_room_44_layers = {
     lok_room_44_props, 6u,
     lok_room_44_entry_safety, 3u,
     "overworld", "copperwash-delta-day",
-    UINT32_C(0x6062643d)
+    UINT32_C(0x3df84d50)
 };
 
 static const lok_world_exit lok_room_45_exits[] = {
@@ -5024,8 +5024,8 @@ static const int16_t lok_room_46_decoration_low[LOK_ROOM_CELL_COUNT] = {
 };
 
 static const int16_t lok_room_46_decoration_high[LOK_ROOM_CELL_COUNT] = {
-    275, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 275, -1,
-    -1, 275, 279, 275, -1, -1, -1, -1, -1, -1, -1, -1, -1, 279, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 275, -1,
+    -1, -1, 279, 275, -1, -1, -1, -1, -1, -1, -1, -1, -1, 279, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 275, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -5078,7 +5078,7 @@ static const lok_world_layers lok_room_46_layers = {
     lok_room_46_props, 9u,
     lok_room_46_entry_safety, 4u,
     "overworld", "copperwash-delta-day",
-    UINT32_C(0xf7ea0bec)
+    UINT32_C(0x15c48997)
 };
 
 static const lok_world_exit lok_room_47_exits[] = {
@@ -5239,7 +5239,7 @@ static const int16_t lok_room_48_decoration_low[LOK_ROOM_CELL_COUNT] = {
 };
 
 static const int16_t lok_room_48_decoration_high[LOK_ROOM_CELL_COUNT] = {
-    275, -1, -1, -1, -1, -1, -1, 279, -1, -1, -1, -1, -1, -1, 275, -1,
+    275, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 275, -1,
     -1, 275, -1, 275, -1, -1, 275, -1, -1, -1, -1, -1, 279, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 279, -1, -1, -1, -1,
@@ -5291,7 +5291,7 @@ static const lok_world_layers lok_room_48_layers = {
     lok_room_48_props, 9u,
     lok_room_48_entry_safety, 2u,
     "overworld", "copperwash-delta-day",
-    UINT32_C(0x90e5936b)
+    UINT32_C(0x1ce84abe)
 };
 
 static const lok_world_exit lok_room_49_exits[] = {
@@ -5352,7 +5352,7 @@ static const int16_t lok_room_49_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_49_decoration_high[LOK_ROOM_CELL_COUNT] = {
     275, -1, -1, -1, -1, -1, -1, 279, -1, -1, -1, -1, -1, -1, 275, -1,
-    -1, -1, 279, -1, -1, 275, -1, -1, -1, -1, -1, -1, -1, 279, -1, -1,
+    -1, -1, 279, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 279, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, 275, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -5398,7 +5398,7 @@ static const lok_world_layers lok_room_49_layers = {
     lok_room_49_props, 4u,
     lok_room_49_entry_safety, 2u,
     "overworld", "copperwash-delta-day",
-    UINT32_C(0xa0515946)
+    UINT32_C(0x0037c44c)
 };
 
 static const lok_world_exit lok_room_50_exits[] = {
@@ -5460,7 +5460,7 @@ static const int16_t lok_room_50_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_50_decoration_high[LOK_ROOM_CELL_COUNT] = {
     275, -1, -1, -1, -1, -1, -1, 279, -1, -1, -1, -1, -1, -1, 275, -1,
-    -1, -1, -1, -1, 279, -1, 279, -1, -1, 275, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, 279, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -5506,7 +5506,7 @@ static const lok_world_layers lok_room_50_layers = {
     lok_room_50_props, 4u,
     lok_room_50_entry_safety, 2u,
     "overworld", "copperwash-delta-day",
-    UINT32_C(0xc6680710)
+    UINT32_C(0x5b42eea7)
 };
 
 static const lok_world_exit lok_room_51_exits[] = {
@@ -5563,7 +5563,7 @@ static const int16_t lok_room_51_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_51_decoration_high[LOK_ROOM_CELL_COUNT] = {
     275, -1, -1, -1, -1, -1, -1, 279, -1, -1, -1, -1, -1, -1, 275, -1,
-    -1, -1, 279, -1, -1, -1, -1, 275, 279, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, 279, -1, -1, -1, -1, -1, 279, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 275, -1, -1, -1,
     -1, -1, -1, -1, 275, -1, -1, -1, -1, -1, -1, 279, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 275, -1, -1, -1, -1, -1,
@@ -5612,7 +5612,7 @@ static const lok_world_layers lok_room_51_layers = {
     lok_room_51_props, 7u,
     lok_room_51_entry_safety, 2u,
     "overworld", "copperwash-delta-day",
-    UINT32_C(0x2e7cdfe0)
+    UINT32_C(0xf8580063)
 };
 
 static const lok_world_exit lok_room_52_exits[] = {
@@ -5783,7 +5783,7 @@ static const int16_t lok_room_53_decoration_high[LOK_ROOM_CELL_COUNT] = {
     -1, -1, -1, -1, -1, -1, -1, -1, 371, -1, -1, -1, -1, -1, -1, -1,
     371, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 375, -1, -1,
-    -1, -1, -1, -1, -1, 375, -1, -1, -1, -1, -1, -1, 371, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 371, -1, -1, -1,
     -1, -1, -1, -1, 371, -1, -1, -1, -1, -1, -1, 375, -1, -1, -1, -1,
 };
 
@@ -5824,7 +5824,7 @@ static const lok_world_layers lok_room_53_layers = {
     lok_room_53_props, 6u,
     lok_room_53_entry_safety, 3u,
     "overworld", "glasswind-mesa-day",
-    UINT32_C(0x67968936)
+    UINT32_C(0xf7928591)
 };
 
 static const lok_world_exit lok_room_54_exits[] = {
@@ -5887,7 +5887,7 @@ static const int16_t lok_room_54_decoration_low[LOK_ROOM_CELL_COUNT] = {
 static const int16_t lok_room_54_decoration_high[LOK_ROOM_CELL_COUNT] = {
     371, -1, -1, -1, -1, -1, -1, 375, -1, -1, -1, -1, -1, -1, 371, -1,
     -1, -1, -1, -1, -1, -1, 371, -1, -1, -1, -1, -1, -1, 375, -1, -1,
-    -1, -1, -1, -1, -1, -1, -1, -1, 371, -1, -1, -1, 371, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 371, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 375, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -5936,7 +5936,7 @@ static const lok_world_layers lok_room_54_layers = {
     lok_room_54_props, 7u,
     lok_room_54_entry_safety, 3u,
     "overworld", "glasswind-mesa-day",
-    UINT32_C(0x7911461f)
+    UINT32_C(0x3b5f43a6)
 };
 
 static const lok_world_exit lok_room_55_exits[] = {
@@ -5947,8 +5947,8 @@ static const lok_world_exit lok_room_55_exits[] = {
 
 static const lok_world_npc_spawn lok_room_55_npcs[] = {
     {"professor-orris", 272.0f, 176.0f, 10},
-    {"dovo-bellows", 272.0f, 112.0f, 11},
-    {"purl-bellows", 240.0f, 144.0f, 3},
+    {"dovo-bellows", 240.0f, 112.0f, 11},
+    {"purl-bellows", 336.0f, 144.0f, 3},
 };
 
 static const int16_t lok_room_55_ground[LOK_ROOM_CELL_COUNT] = {
@@ -6329,8 +6329,8 @@ static const int16_t lok_room_58_decoration_high[LOK_ROOM_CELL_COUNT] = {
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1, -1, -1, -1, -1, 371, -1, -1, -1, -1, -1, -1, -1,
-    371, -1, -1, -1, -1, -1, -1, 375, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    371, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 371, -1, -1, -1,
     -1, -1, -1, -1, 371, -1, -1, -1, -1, -1, -1, 375, -1, -1, -1, -1,
@@ -6373,7 +6373,7 @@ static const lok_world_layers lok_room_58_layers = {
     lok_room_58_props, 6u,
     lok_room_58_entry_safety, 3u,
     "overworld", "glasswind-mesa-day",
-    UINT32_C(0x99b86df6)
+    UINT32_C(0x5695ad74)
 };
 
 static const lok_world_exit lok_room_59_exits[] = {
@@ -6435,7 +6435,7 @@ static const int16_t lok_room_59_decoration_low[LOK_ROOM_CELL_COUNT] = {
 static const int16_t lok_room_59_decoration_high[LOK_ROOM_CELL_COUNT] = {
     371, -1, -1, -1, -1, -1, -1, 375, -1, -1, -1, -1, -1, -1, 371, -1,
     -1, -1, 375, -1, -1, 371, 371, -1, -1, -1, -1, -1, -1, 375, -1, -1,
-    -1, -1, -1, 375, -1, 375, -1, -1, -1, -1, -1, -1, 371, -1, -1, -1,
+    -1, -1, -1, 375, -1, -1, -1, -1, -1, -1, -1, -1, 371, -1, -1, -1,
     -1, -1, -1, -1, 371, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -6484,7 +6484,7 @@ static const lok_world_layers lok_room_59_layers = {
     lok_room_59_props, 8u,
     lok_room_59_entry_safety, 2u,
     "overworld", "glasswind-mesa-day",
-    UINT32_C(0xd636cfa0)
+    UINT32_C(0x2d4d120c)
 };
 
 static const lok_world_exit lok_room_60_exits[] = {
@@ -6650,8 +6650,8 @@ static const int16_t lok_room_61_decoration_low[LOK_ROOM_CELL_COUNT] = {
 };
 
 static const int16_t lok_room_61_decoration_high[LOK_ROOM_CELL_COUNT] = {
-    371, -1, -1, -1, -1, -1, -1, 375, -1, -1, -1, -1, -1, -1, 371, -1,
-    -1, -1, -1, -1, -1, -1, -1, 371, -1, 371, 375, -1, -1, -1, -1, -1,
+    371, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 371, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, 371, 375, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, 371, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, 375, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -6700,7 +6700,7 @@ static const lok_world_layers lok_room_61_layers = {
     lok_room_61_props, 7u,
     lok_room_61_entry_safety, 2u,
     "overworld", "glasswind-mesa-day",
-    UINT32_C(0x066b1e45)
+    UINT32_C(0xac19479a)
 };
 
 static const lok_world_exit lok_room_62_exits[] = {
@@ -6758,7 +6758,7 @@ static const int16_t lok_room_62_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_62_decoration_high[LOK_ROOM_CELL_COUNT] = {
     371, -1, -1, -1, -1, -1, -1, 375, -1, -1, -1, -1, -1, -1, 371, -1,
-    -1, -1, -1, 371, 375, -1, -1, -1, -1, -1, -1, -1, -1, 375, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 375, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 371, -1, -1, -1,
     -1, -1, -1, -1, 371, -1, -1, -1, -1, -1, -1, 375, -1, 371, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -6810,7 +6810,7 @@ static const lok_world_layers lok_room_62_layers = {
     lok_room_62_props, 9u,
     lok_room_62_entry_safety, 3u,
     "overworld", "glasswind-mesa-day",
-    UINT32_C(0xb97dc0a4)
+    UINT32_C(0xcd9bda20)
 };
 
 static const lok_world_exit lok_room_63_exits[] = {
@@ -6983,7 +6983,7 @@ static const int16_t lok_room_64_decoration_low[LOK_ROOM_CELL_COUNT] = {
 static const int16_t lok_room_64_decoration_high[LOK_ROOM_CELL_COUNT] = {
     371, -1, -1, -1, -1, -1, -1, 375, -1, -1, -1, -1, -1, -1, 371, -1,
     -1, -1, 375, -1, -1, -1, 371, -1, -1, -1, -1, -1, -1, 371, -1, -1,
-    -1, -1, -1, -1, -1, 375, -1, -1, -1, -1, 371, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 371, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, 371, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -7030,7 +7030,7 @@ static const lok_world_layers lok_room_64_layers = {
     lok_room_64_props, 6u,
     lok_room_64_entry_safety, 2u,
     "overworld", "glasswind-mesa-day",
-    UINT32_C(0xf3cac7c6)
+    UINT32_C(0x8aca6a6e)
 };
 
 static const lok_world_exit lok_room_65_exits[] = {
@@ -7086,8 +7086,8 @@ static const int16_t lok_room_65_decoration_low[LOK_ROOM_CELL_COUNT] = {
 };
 
 static const int16_t lok_room_65_decoration_high[LOK_ROOM_CELL_COUNT] = {
-    371, -1, -1, -1, -1, -1, -1, 375, -1, -1, -1, -1, -1, -1, 371, -1,
-    -1, 371, 375, -1, -1, -1, 371, 371, -1, -1, -1, -1, -1, 375, -1, -1,
+    371, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 371, -1,
+    -1, 371, 375, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 375, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 371, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -7137,7 +7137,7 @@ static const lok_world_layers lok_room_65_layers = {
     lok_room_65_props, 8u,
     lok_room_65_entry_safety, 2u,
     "overworld", "glasswind-mesa-day",
-    UINT32_C(0xc9d922a7)
+    UINT32_C(0xf4c92c24)
 };
 
 static const lok_world_exit lok_room_66_exits[] = {
@@ -7194,8 +7194,8 @@ static const int16_t lok_room_66_decoration_low[LOK_ROOM_CELL_COUNT] = {
 };
 
 static const int16_t lok_room_66_decoration_high[LOK_ROOM_CELL_COUNT] = {
-    371, -1, -1, -1, -1, -1, -1, 375, -1, -1, -1, -1, -1, -1, 371, -1,
-    -1, -1, -1, -1, -1, -1, 371, -1, 375, -1, -1, 371, 375, -1, -1, -1,
+    371, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 371, -1,
+    -1, -1, -1, -1, -1, -1, 371, -1, -1, -1, -1, 371, 375, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, 371, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -7247,7 +7247,7 @@ static const lok_world_layers lok_room_66_layers = {
     lok_room_66_props, 9u,
     lok_room_66_entry_safety, 3u,
     "overworld", "glasswind-mesa-day",
-    UINT32_C(0xfd39d1fd)
+    UINT32_C(0xe15873e6)
 };
 
 static const lok_world_exit lok_room_67_exits[] = {
@@ -7304,7 +7304,7 @@ static const int16_t lok_room_67_decoration_low[LOK_ROOM_CELL_COUNT] = {
 };
 
 static const int16_t lok_room_67_decoration_high[LOK_ROOM_CELL_COUNT] = {
-    467, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 467, -1,
+    467, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, 471, -1, 471, 467, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, 467, -1, -1, -1, -1, -1, -1, 471, -1, -1, -1, -1,
@@ -7354,7 +7354,7 @@ static const lok_world_layers lok_room_67_layers = {
     lok_room_67_props, 6u,
     lok_room_67_entry_safety, 3u,
     "overworld", "cinderrail-barrens-day",
-    UINT32_C(0xe4b1df58)
+    UINT32_C(0xd546e6dc)
 };
 
 static const lok_world_exit lok_room_68_exits[] = {
@@ -7417,8 +7417,8 @@ static const int16_t lok_room_68_decoration_low[LOK_ROOM_CELL_COUNT] = {
 static const int16_t lok_room_68_decoration_high[LOK_ROOM_CELL_COUNT] = {
     467, -1, -1, -1, -1, -1, -1, 471, -1, -1, -1, -1, -1, -1, 467, -1,
     -1, -1, -1, -1, -1, -1, 467, -1, -1, -1, -1, -1, -1, -1, 471, -1,
-    -1, -1, -1, -1, -1, 471, -1, -1, -1, -1, 467, -1, 467, -1, -1, -1,
-    -1, -1, -1, -1, -1, -1, 471, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 467, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, 471, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -7467,7 +7467,7 @@ static const lok_world_layers lok_room_68_layers = {
     lok_room_68_props, 8u,
     lok_room_68_entry_safety, 3u,
     "overworld", "cinderrail-barrens-day",
-    UINT32_C(0x55860641)
+    UINT32_C(0x0bc51762)
 };
 
 static const lok_world_exit lok_room_69_exits[] = {
@@ -7478,7 +7478,7 @@ static const lok_world_exit lok_room_69_exits[] = {
 
 static const lok_world_npc_spawn lok_room_69_npcs[] = {
     {"pepper-outpost", 272.0f, 144.0f, 2},
-    {"conductor-rook", 304.0f, 176.0f, 8},
+    {"conductor-rook", 304.0f, 80.0f, 8},
 };
 
 static const int16_t lok_room_69_ground[LOK_ROOM_CELL_COUNT] = {
@@ -7855,8 +7855,8 @@ static const int16_t lok_room_72_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_72_decoration_high[LOK_ROOM_CELL_COUNT] = {
     467, -1, -1, -1, -1, -1, -1, 471, -1, -1, -1, -1, -1, -1, 467, -1,
-    -1, -1, -1, -1, -1, -1, 467, -1, -1, -1, -1, 467, -1, -1, -1, -1,
-    -1, -1, -1, -1, 467, 471, -1, 471, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, 467, 471, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -7908,7 +7908,7 @@ static const lok_world_layers lok_room_72_layers = {
     lok_room_72_props, 10u,
     lok_room_72_entry_safety, 3u,
     "overworld", "cinderrail-barrens-day",
-    UINT32_C(0xd0730371)
+    UINT32_C(0x9080fa83)
 };
 
 static const lok_world_exit lok_room_73_exits[] = {
@@ -8078,7 +8078,7 @@ static const int16_t lok_room_74_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_74_decoration_high[LOK_ROOM_CELL_COUNT] = {
     467, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 467, -1,
-    -1, 467, 471, 467, -1, -1, -1, -1, -1, -1, -1, -1, -1, 471, -1, -1,
+    -1, 467, 471, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 471, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 467, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -8129,7 +8129,7 @@ static const lok_world_layers lok_room_74_layers = {
     lok_room_74_props, 7u,
     lok_room_74_entry_safety, 4u,
     "overworld", "cinderrail-barrens-day",
-    UINT32_C(0x24b217b5)
+    UINT32_C(0x0504ab30)
 };
 
 static const lok_world_exit lok_room_75_exits[] = {
@@ -8188,7 +8188,7 @@ static const int16_t lok_room_75_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_75_decoration_high[LOK_ROOM_CELL_COUNT] = {
     467, -1, -1, -1, -1, -1, -1, 471, -1, -1, -1, -1, -1, -1, 467, -1,
-    -1, -1, 471, -1, -1, -1, 467, -1, -1, 467, 471, -1, -1, -1, -1, -1,
+    -1, -1, 471, -1, -1, -1, 467, -1, -1, -1, 471, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, 471, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -8239,7 +8239,7 @@ static const lok_world_layers lok_room_75_layers = {
     lok_room_75_props, 8u,
     lok_room_75_entry_safety, 3u,
     "overworld", "cinderrail-barrens-day",
-    UINT32_C(0xb173446d)
+    UINT32_C(0x71591f96)
 };
 
 static const lok_world_exit lok_room_76_exits[] = {
@@ -8516,7 +8516,7 @@ static const int16_t lok_room_78_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_78_decoration_high[LOK_ROOM_CELL_COUNT] = {
     467, -1, -1, -1, -1, -1, -1, 471, -1, -1, -1, -1, -1, -1, 467, -1,
-    -1, 467, -1, 467, 471, -1, 467, -1, -1, -1, -1, -1, -1, 471, -1, -1,
+    -1, 467, -1, 467, -1, -1, 467, -1, -1, -1, -1, -1, -1, 471, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 467, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -8566,7 +8566,7 @@ static const lok_world_layers lok_room_78_layers = {
     lok_room_78_props, 8u,
     lok_room_78_entry_safety, 2u,
     "overworld", "cinderrail-barrens-day",
-    UINT32_C(0xa290278c)
+    UINT32_C(0xa13a8e1b)
 };
 
 static const lok_world_exit lok_room_79_exits[] = {
@@ -8729,7 +8729,7 @@ static const int16_t lok_room_80_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_80_decoration_high[LOK_ROOM_CELL_COUNT] = {
     467, -1, -1, -1, -1, -1, -1, 471, -1, -1, -1, -1, -1, -1, 467, -1,
-    -1, 467, -1, -1, -1, -1, 467, -1, -1, 467, 471, -1, -1, -1, -1, -1,
+    -1, 467, -1, -1, -1, -1, 467, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 467, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 471, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -8781,7 +8781,7 @@ static const lok_world_layers lok_room_80_layers = {
     lok_room_80_props, 10u,
     lok_room_80_entry_safety, 2u,
     "overworld", "cinderrail-barrens-day",
-    UINT32_C(0x7048c954)
+    UINT32_C(0xf8cf7c4e)
 };
 
 static const lok_world_exit lok_room_81_exits[] = {
@@ -8839,7 +8839,7 @@ static const int16_t lok_room_81_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_81_decoration_high[LOK_ROOM_CELL_COUNT] = {
     563, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 563, -1,
-    -1, -1, -1, -1, -1, -1, 563, -1, -1, 563, -1, -1, 567, 563, -1, -1,
+    -1, -1, -1, -1, -1, -1, 563, -1, -1, 563, -1, -1, -1, 563, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -8890,7 +8890,7 @@ static const lok_world_layers lok_room_81_layers = {
     lok_room_81_props, 8u,
     lok_room_81_entry_safety, 3u,
     "overworld", "frostline-crown-day",
-    UINT32_C(0xa7f0d16b)
+    UINT32_C(0xe927d6b9)
 };
 
 static const lok_world_exit lok_room_82_exits[] = {
@@ -8952,7 +8952,7 @@ static const int16_t lok_room_82_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_82_decoration_high[LOK_ROOM_CELL_COUNT] = {
     563, -1, -1, -1, -1, -1, -1, 567, -1, -1, -1, -1, -1, -1, 563, -1,
-    -1, -1, -1, 563, -1, -1, 563, -1, -1, -1, 567, 563, -1, 567, -1, -1,
+    -1, -1, -1, -1, -1, -1, 563, -1, -1, -1, 567, 563, -1, 567, -1, -1,
     -1, -1, -1, -1, -1, 567, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, 567, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -9000,7 +9000,7 @@ static const lok_world_layers lok_room_82_layers = {
     lok_room_82_props, 5u,
     lok_room_82_entry_safety, 3u,
     "overworld", "frostline-crown-day",
-    UINT32_C(0xc5545dc8)
+    UINT32_C(0x318c79c5)
 };
 
 static const lok_world_exit lok_room_83_exits[] = {
@@ -9011,7 +9011,7 @@ static const lok_world_exit lok_room_83_exits[] = {
 
 static const lok_world_npc_spawn lok_room_83_npcs[] = {
     {"warden-sura", 208.0f, 176.0f, 4},
-    {"purl-refuge", 208.0f, 112.0f, 3},
+    {"purl-refuge", 208.0f, 80.0f, 3},
 };
 
 static const int16_t lok_room_83_ground[LOK_ROOM_CELL_COUNT] = {
@@ -9171,8 +9171,8 @@ static const int16_t lok_room_84_decoration_low[LOK_ROOM_CELL_COUNT] = {
 static const int16_t lok_room_84_decoration_high[LOK_ROOM_CELL_COUNT] = {
     563, -1, -1, -1, -1, -1, -1, 567, -1, -1, -1, -1, -1, -1, 563, -1,
     -1, -1, -1, -1, -1, -1, 563, -1, -1, -1, -1, -1, -1, 567, -1, -1,
-    -1, -1, -1, -1, -1, -1, -1, -1, -1, 567, -1, -1, 563, -1, -1, -1,
-    -1, -1, -1, -1, 563, -1, 567, -1, -1, -1, -1, -1, -1, -1, 567, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 563, -1, -1, -1,
+    -1, -1, -1, -1, 563, -1, -1, -1, -1, -1, -1, -1, -1, -1, 567, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, 563, -1, -1, -1, -1, -1, -1, -1,
@@ -9219,7 +9219,7 @@ static const lok_world_layers lok_room_84_layers = {
     lok_room_84_props, 6u,
     lok_room_84_entry_safety, 3u,
     "overworld", "frostline-crown-day",
-    UINT32_C(0x3b186108)
+    UINT32_C(0xd8f8451d)
 };
 
 static const lok_world_exit lok_room_85_exits[] = {
@@ -9384,7 +9384,7 @@ static const int16_t lok_room_86_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_86_decoration_high[LOK_ROOM_CELL_COUNT] = {
     563, -1, -1, -1, -1, -1, -1, 567, -1, -1, -1, -1, -1, -1, 563, -1,
-    -1, 563, -1, 563, 567, -1, -1, -1, -1, -1, -1, -1, -1, 567, -1, -1,
+    -1, 563, -1, 563, -1, -1, -1, -1, -1, -1, -1, -1, -1, 567, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 563, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -9433,7 +9433,7 @@ static const lok_world_layers lok_room_86_layers = {
     lok_room_86_props, 6u,
     lok_room_86_entry_safety, 3u,
     "overworld", "frostline-crown-day",
-    UINT32_C(0xa7e5d8f8)
+    UINT32_C(0xef00a9bb)
 };
 
 static const lok_world_exit lok_room_87_exits[] = {
@@ -9494,7 +9494,7 @@ static const int16_t lok_room_87_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_87_decoration_high[LOK_ROOM_CELL_COUNT] = {
     563, -1, -1, -1, -1, -1, -1, 567, -1, -1, -1, -1, -1, -1, 563, -1,
-    -1, -1, -1, 563, -1, -1, -1, -1, -1, 563, -1, -1, 567, -1, -1, -1,
+    -1, -1, -1, 563, -1, -1, -1, -1, -1, -1, -1, -1, 567, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -9542,7 +9542,7 @@ static const lok_world_layers lok_room_87_layers = {
     lok_room_87_props, 6u,
     lok_room_87_entry_safety, 2u,
     "overworld", "frostline-crown-day",
-    UINT32_C(0x070db970)
+    UINT32_C(0xf57c7890)
 };
 
 static const lok_world_exit lok_room_88_exits[] = {
@@ -9600,7 +9600,7 @@ static const int16_t lok_room_88_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_88_decoration_high[LOK_ROOM_CELL_COUNT] = {
     563, -1, -1, -1, -1, -1, -1, 567, -1, -1, -1, -1, -1, -1, 563, -1,
-    -1, -1, -1, 563, -1, -1, 563, -1, -1, -1, -1, 563, 567, -1, -1, -1,
+    -1, -1, -1, 563, -1, -1, 563, -1, -1, -1, -1, -1, 567, -1, -1, -1,
     -1, -1, -1, -1, -1, 567, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -9649,7 +9649,7 @@ static const lok_world_layers lok_room_88_layers = {
     lok_room_88_props, 6u,
     lok_room_88_entry_safety, 3u,
     "overworld", "frostline-crown-day",
-    UINT32_C(0x42187a13)
+    UINT32_C(0x5d0448ea)
 };
 
 static const lok_world_exit lok_room_89_exits[] = {
@@ -9819,7 +9819,7 @@ static const int16_t lok_room_90_decoration_high[LOK_ROOM_CELL_COUNT] = {
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     563, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 563, -1,
-    -1, -1, -1, -1, -1, -1, 563, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, 567, -1, -1, -1, -1, -1, -1, 563, -1, -1, -1,
     -1, -1, -1, -1, 563, -1, -1, -1, -1, -1, -1, 567, -1, -1, -1, -1,
 };
@@ -9861,7 +9861,7 @@ static const lok_world_layers lok_room_90_layers = {
     lok_room_90_props, 7u,
     lok_room_90_entry_safety, 2u,
     "overworld", "frostline-crown-day",
-    UINT32_C(0xf0ab2167)
+    UINT32_C(0x5cfdfe74)
 };
 
 static const lok_world_exit lok_room_91_exits[] = {
@@ -9929,8 +9929,8 @@ static const int16_t lok_room_91_decoration_high[LOK_ROOM_CELL_COUNT] = {
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     563, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 563, -1,
-    -1, -1, -1, -1, -1, -1, 563, -1, -1, -1, -1, -1, -1, 567, -1, -1,
-    -1, -1, -1, -1, -1, 567, -1, -1, -1, -1, -1, -1, 563, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 567, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 563, -1, -1, -1,
     -1, -1, -1, -1, 563, -1, -1, -1, -1, -1, -1, 567, -1, -1, -1, -1,
 };
 
@@ -9970,7 +9970,7 @@ static const lok_world_layers lok_room_91_layers = {
     lok_room_91_props, 6u,
     lok_room_91_entry_safety, 2u,
     "overworld", "frostline-crown-day",
-    UINT32_C(0xef7b341a)
+    UINT32_C(0x5ab6302f)
 };
 
 static const lok_world_exit lok_room_92_exits[] = {
@@ -10138,7 +10138,7 @@ static const int16_t lok_room_93_decoration_low[LOK_ROOM_CELL_COUNT] = {
 };
 
 static const int16_t lok_room_93_decoration_high[LOK_ROOM_CELL_COUNT] = {
-    563, -1, -1, -1, -1, -1, -1, 567, -1, -1, -1, -1, -1, -1, 563, -1,
+    563, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 563, -1,
     -1, -1, -1, -1, 567, -1, -1, -1, 567, -1, -1, -1, 567, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -10187,7 +10187,7 @@ static const lok_world_layers lok_room_93_layers = {
     lok_room_93_props, 6u,
     lok_room_93_entry_safety, 2u,
     "overworld", "frostline-crown-day",
-    UINT32_C(0x20148aec)
+    UINT32_C(0xf3a975e9)
 };
 
 static const lok_world_exit lok_room_94_exits[] = {
@@ -10350,7 +10350,7 @@ static const int16_t lok_room_95_decoration_low[LOK_ROOM_CELL_COUNT] = {
 static const int16_t lok_room_95_decoration_high[LOK_ROOM_CELL_COUNT] = {
     563, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 563, -1,
     -1, 563, -1, -1, 567, -1, 563, -1, -1, 563, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1, -1, 567, -1, -1, -1, -1, -1, -1, 563, -1, -1, -1,
+    -1, -1, -1, -1, -1, 567, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -10398,7 +10398,7 @@ static const lok_world_layers lok_room_95_layers = {
     lok_room_95_props, 7u,
     lok_room_95_entry_safety, 2u,
     "overworld", "frostline-crown-day",
-    UINT32_C(0x9932f078)
+    UINT32_C(0x3d31bf91)
 };
 
 static const lok_world_exit lok_room_96_exits[] = {
@@ -10453,7 +10453,7 @@ static const int16_t lok_room_96_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_96_decoration_high[LOK_ROOM_CELL_COUNT] = {
     83, -1, -1, -1, -1, -1, -1, 87, -1, -1, -1, -1, -1, -1, 83, -1,
-    -1, -1, 87, -1, -1, -1, -1, 83, -1, -1, 87, -1, -1, 87, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, 83, -1, -1, 87, -1, -1, 87, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -10500,7 +10500,7 @@ static const lok_world_layers lok_room_96_layers = {
     lok_room_96_props, 6u,
     lok_room_96_entry_safety, 1u,
     "echo", "embercross-basin-echo",
-    UINT32_C(0xfe48c772)
+    UINT32_C(0xb62c8db6)
 };
 
 static const lok_world_exit lok_room_97_exits[] = {
@@ -10776,7 +10776,7 @@ static const int16_t lok_room_99_decoration_high[LOK_ROOM_CELL_COUNT] = {
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    83, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, 87, -1, -1, -1, -1, -1, -1, 83, -1, -1, -1,
     -1, -1, -1, -1, 83, -1, -1, -1, -1, -1, -1, 87, -1, -1, -1, -1,
@@ -10819,7 +10819,7 @@ static const lok_world_layers lok_room_99_layers = {
     lok_room_99_props, 7u,
     lok_room_99_entry_safety, 2u,
     "echo", "embercross-basin-echo",
-    UINT32_C(0x0000237a)
+    UINT32_C(0xdc817326)
 };
 
 static const lok_world_exit lok_room_100_exits[] = {
@@ -11187,7 +11187,7 @@ static const int16_t lok_room_103_decoration_low[LOK_ROOM_CELL_COUNT] = {
 };
 
 static const int16_t lok_room_103_decoration_high[LOK_ROOM_CELL_COUNT] = {
-    83, -1, -1, -1, -1, -1, -1, 87, -1, -1, -1, -1, -1, -1, 83, -1,
+    83, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 83, -1,
     -1, -1, -1, -1, -1, -1, 83, -1, -1, -1, -1, -1, -1, 87, -1, -1,
     -1, -1, -1, -1, -1, 87, 83, -1, -1, -1, -1, -1, 83, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -11238,7 +11238,7 @@ static const lok_world_layers lok_room_103_layers = {
     lok_room_103_props, 8u,
     lok_room_103_entry_safety, 2u,
     "echo", "embercross-basin-echo",
-    UINT32_C(0x24c9377a)
+    UINT32_C(0xd5535fa0)
 };
 
 static const lok_world_exit lok_room_104_exits[] = {
@@ -11608,7 +11608,7 @@ static const int16_t lok_room_107_decoration_low[LOK_ROOM_CELL_COUNT] = {
 static const int16_t lok_room_107_decoration_high[LOK_ROOM_CELL_COUNT] = {
     179, -1, -1, -1, -1, -1, -1, 183, -1, -1, -1, -1, -1, -1, 179, -1,
     -1, -1, -1, -1, -1, -1, 179, -1, -1, -1, -1, -1, -1, 183, -1, -1,
-    -1, -1, 179, -1, -1, -1, -1, -1, 179, -1, -1, 183, 179, -1, 179, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, 179, -1, -1, 183, 179, -1, 179, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 183, -1, -1, -1, -1,
     -1, -1, -1, 183, -1, -1, -1, -1, -1, -1, 179, -1, -1, -1, -1, -1,
     -1, -1, -1, 179, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -11656,7 +11656,7 @@ static const lok_world_layers lok_room_107_layers = {
     lok_room_107_props, 7u,
     lok_room_107_entry_safety, 2u,
     "echo", "sootbloom-canopy-echo",
-    UINT32_C(0x09f22ea2)
+    UINT32_C(0x02b1792b)
 };
 
 static const lok_world_exit lok_room_108_exits[] = {
@@ -11718,7 +11718,7 @@ static const int16_t lok_room_108_decoration_high[LOK_ROOM_CELL_COUNT] = {
     -1, -1, -1, 183, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, 179, -1, -1, -1, -1, -1, -1, -1,
-    179, -1, -1, -1, -1, -1, -1, 183, -1, -1, -1, -1, -1, -1, -1, -1,
+    179, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, 183, -1, -1, -1, -1, -1, -1, 179, -1, -1, -1,
     -1, -1, -1, -1, 179, -1, -1, -1, -1, -1, -1, 183, -1, -1, -1, -1,
@@ -11762,7 +11762,7 @@ static const lok_world_layers lok_room_108_layers = {
     lok_room_108_props, 8u,
     lok_room_108_entry_safety, 2u,
     "echo", "sootbloom-canopy-echo",
-    UINT32_C(0x2e57fc9a)
+    UINT32_C(0x6a22976d)
 };
 
 static const lok_world_exit lok_room_109_exits[] = {
@@ -12132,7 +12132,7 @@ static const int16_t lok_room_112_decoration_low[LOK_ROOM_CELL_COUNT] = {
 };
 
 static const int16_t lok_room_112_decoration_high[LOK_ROOM_CELL_COUNT] = {
-    275, -1, -1, -1, -1, -1, -1, 279, -1, -1, -1, -1, -1, -1, 275, -1,
+    275, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 275, -1,
     -1, -1, -1, -1, -1, -1, 275, -1, -1, 275, -1, -1, -1, -1, 279, -1,
     -1, -1, -1, -1, -1, 279, -1, -1, -1, -1, 275, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, 275, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -12181,7 +12181,7 @@ static const lok_world_layers lok_room_112_layers = {
     lok_room_112_props, 6u,
     lok_room_112_entry_safety, 2u,
     "echo", "copperwash-delta-echo",
-    UINT32_C(0x3d94ad3e)
+    UINT32_C(0x517fb54a)
 };
 
 static const lok_world_exit lok_room_113_exits[] = {
@@ -12552,7 +12552,7 @@ static const int16_t lok_room_116_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_116_decoration_high[LOK_ROOM_CELL_COUNT] = {
     275, -1, -1, -1, -1, -1, -1, 279, -1, -1, -1, -1, -1, -1, 275, -1,
-    -1, -1, -1, -1, -1, -1, 275, -1, -1, -1, -1, 275, 279, -1, 279, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 275, 279, -1, 279, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -12604,7 +12604,7 @@ static const lok_world_layers lok_room_116_layers = {
     lok_room_116_props, 10u,
     lok_room_116_entry_safety, 2u,
     "echo", "copperwash-delta-echo",
-    UINT32_C(0x11cb7843)
+    UINT32_C(0x6f3e7862)
 };
 
 static const lok_world_exit lok_room_117_exits[] = {
@@ -12767,7 +12767,7 @@ static const int16_t lok_room_118_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_118_decoration_high[LOK_ROOM_CELL_COUNT] = {
     275, -1, -1, -1, -1, -1, -1, 279, -1, -1, -1, -1, -1, -1, 275, -1,
-    -1, -1, -1, -1, -1, 275, 279, -1, -1, -1, -1, -1, -1, 279, -1, -1,
+    -1, -1, -1, -1, -1, -1, 279, -1, -1, -1, -1, -1, -1, 279, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, 279, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, 275, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, 279, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -12814,7 +12814,7 @@ static const lok_world_layers lok_room_118_layers = {
     lok_room_118_props, 5u,
     lok_room_118_entry_safety, 2u,
     "echo", "copperwash-delta-echo",
-    UINT32_C(0x5c4da259)
+    UINT32_C(0x39f89246)
 };
 
 static const lok_world_exit lok_room_119_exits[] = {
@@ -12972,8 +12972,8 @@ static const int16_t lok_room_120_decoration_low[LOK_ROOM_CELL_COUNT] = {
 };
 
 static const int16_t lok_room_120_decoration_high[LOK_ROOM_CELL_COUNT] = {
-    371, -1, -1, -1, -1, -1, -1, 375, -1, -1, -1, -1, -1, -1, 371, -1,
-    -1, -1, 375, -1, -1, -1, 375, -1, -1, -1, -1, -1, -1, -1, 375, -1,
+    371, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 371, -1,
+    -1, -1, 375, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 375, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, 371, -1, -1, -1, -1, -1, -1, 375, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -13023,7 +13023,7 @@ static const lok_world_layers lok_room_120_layers = {
     lok_room_120_props, 8u,
     lok_room_120_entry_safety, 2u,
     "echo", "glasswind-mesa-echo",
-    UINT32_C(0xb4feb7bf)
+    UINT32_C(0x7ad189f7)
 };
 
 static const lok_world_exit lok_room_121_exits[] = {
@@ -13191,7 +13191,7 @@ static const int16_t lok_room_122_decoration_high[LOK_ROOM_CELL_COUNT] = {
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     371, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1, -1, -1, 371, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, 375, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, 371, -1, -1, -1, -1, -1, -1, 375, -1, -1, -1, -1,
 };
@@ -13231,7 +13231,7 @@ static const lok_world_layers lok_room_122_layers = {
     lok_room_122_props, 5u,
     lok_room_122_entry_safety, 2u,
     "echo", "glasswind-mesa-echo",
-    UINT32_C(0x58e1c27f)
+    UINT32_C(0x28bc06bf)
 };
 
 static const lok_world_exit lok_room_123_exits[] = {
@@ -13393,8 +13393,8 @@ static const int16_t lok_room_124_decoration_low[LOK_ROOM_CELL_COUNT] = {
 };
 
 static const int16_t lok_room_124_decoration_high[LOK_ROOM_CELL_COUNT] = {
-    371, -1, -1, -1, -1, -1, -1, 375, -1, -1, -1, -1, -1, -1, 371, -1,
-    -1, -1, -1, -1, -1, -1, 371, 371, -1, -1, -1, -1, -1, -1, -1, -1,
+    371, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 371, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, 375, 371, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 375, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 371, -1, -1, -1, -1, -1,
@@ -13443,7 +13443,7 @@ static const lok_world_layers lok_room_124_layers = {
     lok_room_124_props, 7u,
     lok_room_124_entry_safety, 2u,
     "echo", "glasswind-mesa-echo",
-    UINT32_C(0x50ba264e)
+    UINT32_C(0x070a21f6)
 };
 
 static const lok_world_exit lok_room_125_exits[] = {
@@ -13498,8 +13498,8 @@ static const int16_t lok_room_125_decoration_low[LOK_ROOM_CELL_COUNT] = {
 };
 
 static const int16_t lok_room_125_decoration_high[LOK_ROOM_CELL_COUNT] = {
-    371, -1, -1, -1, -1, -1, -1, 375, -1, -1, -1, -1, -1, -1, 371, -1,
-    -1, 371, 375, -1, -1, -1, 375, -1, -1, -1, -1, -1, -1, 375, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, 375, -1, -1, -1, -1, -1, -1, 371, -1,
+    -1, -1, 375, -1, -1, -1, 375, -1, -1, -1, -1, -1, -1, 375, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, 371, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, 375, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -13546,7 +13546,7 @@ static const lok_world_layers lok_room_125_layers = {
     lok_room_125_props, 5u,
     lok_room_125_entry_safety, 2u,
     "echo", "glasswind-mesa-echo",
-    UINT32_C(0xa12d8b10)
+    UINT32_C(0x45781971)
 };
 
 static const lok_world_exit lok_room_126_exits[] = {
@@ -13602,8 +13602,8 @@ static const int16_t lok_room_126_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_126_decoration_high[LOK_ROOM_CELL_COUNT] = {
     371, -1, -1, -1, -1, -1, -1, 375, -1, -1, -1, -1, -1, -1, 371, -1,
-    -1, -1, -1, -1, 375, 371, 371, -1, -1, -1, -1, -1, -1, 375, -1, -1,
-    -1, -1, -1, -1, -1, -1, -1, 375, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, 375, 371, -1, -1, -1, -1, -1, -1, -1, 375, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, 371, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -13652,7 +13652,7 @@ static const lok_world_layers lok_room_126_layers = {
     lok_room_126_props, 8u,
     lok_room_126_entry_safety, 2u,
     "echo", "glasswind-mesa-echo",
-    UINT32_C(0x50b37c89)
+    UINT32_C(0xaeca0805)
 };
 
 static const lok_world_exit lok_room_127_exits[] = {
@@ -13922,7 +13922,7 @@ static const int16_t lok_room_129_decoration_high[LOK_ROOM_CELL_COUNT] = {
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     467, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1, -1, -1, 467, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, 467, -1, -1, -1, -1, -1, -1, 471, -1, -1, -1, -1,
 };
@@ -13966,7 +13966,7 @@ static const lok_world_layers lok_room_129_layers = {
     lok_room_129_props, 9u,
     lok_room_129_entry_safety, 2u,
     "echo", "cinderrail-barrens-echo",
-    UINT32_C(0x18306a0c)
+    UINT32_C(0x0f5a013a)
 };
 
 static const lok_world_exit lok_room_130_exits[] = {
@@ -14130,7 +14130,7 @@ static const int16_t lok_room_131_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_131_decoration_high[LOK_ROOM_CELL_COUNT] = {
     467, -1, -1, -1, -1, -1, -1, 471, -1, -1, -1, -1, -1, -1, 467, -1,
-    -1, 467, -1, 467, 471, -1, 467, -1, -1, -1, -1, -1, -1, 471, -1, -1,
+    -1, 467, -1, 467, 471, -1, -1, -1, -1, -1, -1, -1, -1, 471, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, 471, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -14180,7 +14180,7 @@ static const lok_world_layers lok_room_131_layers = {
     lok_room_131_props, 8u,
     lok_room_131_entry_safety, 2u,
     "echo", "cinderrail-barrens-echo",
-    UINT32_C(0x905583e0)
+    UINT32_C(0xb22a1505)
 };
 
 static const lok_world_exit lok_room_132_exits[] = {
@@ -14550,8 +14550,8 @@ static const int16_t lok_room_135_decoration_low[LOK_ROOM_CELL_COUNT] = {
 };
 
 static const int16_t lok_room_135_decoration_high[LOK_ROOM_CELL_COUNT] = {
-    467, -1, -1, -1, -1, -1, -1, 471, -1, -1, -1, -1, -1, -1, 467, -1,
-    -1, 467, -1, -1, -1, 467, -1, 467, -1, -1, -1, -1, -1, 471, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, 471, -1, -1, -1, -1, -1, -1, 467, -1,
+    -1, -1, -1, -1, -1, 467, -1, 467, -1, -1, -1, -1, -1, 471, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 467, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -14598,7 +14598,7 @@ static const lok_world_layers lok_room_135_layers = {
     lok_room_135_props, 5u,
     lok_room_135_entry_safety, 2u,
     "echo", "cinderrail-barrens-echo",
-    UINT32_C(0x765d9091)
+    UINT32_C(0x491e76b7)
 };
 
 static const lok_world_exit lok_room_136_exits[] = {
@@ -14654,8 +14654,8 @@ static const int16_t lok_room_136_decoration_low[LOK_ROOM_CELL_COUNT] = {
 };
 
 static const int16_t lok_room_136_decoration_high[LOK_ROOM_CELL_COUNT] = {
-    563, -1, -1, -1, -1, -1, -1, 567, -1, -1, -1, -1, -1, -1, 563, -1,
-    -1, -1, -1, -1, -1, -1, 563, -1, 567, -1, -1, -1, -1, -1, -1, -1,
+    563, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 563, -1,
+    -1, -1, -1, -1, -1, -1, 563, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, 563, -1, -1, 567, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -14702,7 +14702,7 @@ static const lok_world_layers lok_room_136_layers = {
     lok_room_136_props, 5u,
     lok_room_136_entry_safety, 2u,
     "echo", "frostline-crown-echo",
-    UINT32_C(0xd6387820)
+    UINT32_C(0x446b32e5)
 };
 
 static const lok_world_exit lok_room_137_exits[] = {
@@ -14764,7 +14764,7 @@ static const int16_t lok_room_137_decoration_high[LOK_ROOM_CELL_COUNT] = {
     -1, -1, -1, 567, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    563, -1, -1, -1, -1, -1, -1, 567, -1, -1, -1, -1, -1, -1, 563, -1,
+    563, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 563, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, 567, -1, -1, -1, -1, -1, -1, 563, -1, -1, -1,
     -1, -1, -1, -1, 563, -1, -1, -1, -1, -1, -1, 567, -1, -1, -1, -1,
@@ -14809,7 +14809,7 @@ static const lok_world_layers lok_room_137_layers = {
     lok_room_137_props, 9u,
     lok_room_137_entry_safety, 2u,
     "echo", "frostline-crown-echo",
-    UINT32_C(0x95ccf1dd)
+    UINT32_C(0x2413c2a3)
 };
 
 static const lok_world_exit lok_room_138_exits[] = {
@@ -15071,8 +15071,8 @@ static const int16_t lok_room_140_decoration_low[LOK_ROOM_CELL_COUNT] = {
 };
 
 static const int16_t lok_room_140_decoration_high[LOK_ROOM_CELL_COUNT] = {
-    563, -1, -1, -1, -1, -1, -1, 567, -1, -1, -1, -1, -1, -1, 563, -1,
-    -1, -1, 567, -1, -1, -1, 567, 563, -1, -1, -1, -1, -1, 567, -1, -1,
+    563, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 563, -1,
+    -1, -1, 567, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 567, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -15119,7 +15119,7 @@ static const lok_world_layers lok_room_140_layers = {
     lok_room_140_props, 5u,
     lok_room_140_entry_safety, 2u,
     "echo", "frostline-crown-echo",
-    UINT32_C(0xf181d51d)
+    UINT32_C(0x89eea14a)
 };
 
 static const lok_world_exit lok_room_141_exits[] = {
@@ -15174,8 +15174,8 @@ static const int16_t lok_room_141_decoration_low[LOK_ROOM_CELL_COUNT] = {
 };
 
 static const int16_t lok_room_141_decoration_high[LOK_ROOM_CELL_COUNT] = {
-    563, -1, -1, -1, -1, -1, -1, 567, -1, -1, -1, -1, -1, -1, 563, -1,
-    -1, -1, -1, 563, -1, -1, -1, 563, 567, -1, -1, -1, -1, 567, -1, -1,
+    563, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 563, -1,
+    -1, -1, -1, 563, -1, -1, -1, -1, -1, -1, -1, -1, -1, 567, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 567, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -15226,7 +15226,7 @@ static const lok_world_layers lok_room_141_layers = {
     lok_room_141_props, 9u,
     lok_room_141_entry_safety, 2u,
     "echo", "frostline-crown-echo",
-    UINT32_C(0xf23ca122)
+    UINT32_C(0x2cc07301)
 };
 
 static const lok_world_exit lok_room_142_exits[] = {
@@ -16642,7 +16642,7 @@ static const int16_t lok_room_155_decoration_high[LOK_ROOM_CELL_COUNT] = {
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 122, -1, -1, -1, -1,
     -1, 119, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 121,
     120, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 122, -1,
-    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 120, 123, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 123, -1, -1,
     -1, -1, -1, -1, -1, 123, -1, -1, -1, -1, -1, -1, 118, -1, -1, -1,
     -1, -1, -1, -1, 118, -1, -1, -1, -1, -1, -1, 119, -1, -1, -1, -1,
 };
@@ -16682,7 +16682,7 @@ static const lok_world_layers lok_room_155_layers = {
     lok_room_155_props, 6u,
     lok_room_155_entry_safety, 1u,
     "lair", "caves-interior",
-    UINT32_C(0x705df1a7)
+    UINT32_C(0xb8d95c85)
 };
 
 static const lok_world_exit lok_room_156_exits[] = {
@@ -16948,7 +16948,7 @@ static const int16_t lok_room_158_decoration_high[LOK_ROOM_CELL_COUNT] = {
     54, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 56, -1,
     -1, -1, -1, -1, -1, -1, 56, -1, -1, -1, -1, -1, -1, 57, -1, -1,
     -1, -1, -1, -1, -1, 57, -1, -1, -1, -1, -1, -1, 58, -1, -1, -1,
-    -1, 58, -1, -1, -1, -1, -1, -1, -1, -1, -1, 59, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 59, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, 58, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 57,
@@ -16992,7 +16992,7 @@ static const lok_world_layers lok_room_158_layers = {
     lok_room_158_props, 5u,
     lok_room_158_entry_safety, 1u,
     "lair", "homes-shops-interior",
-    UINT32_C(0x11fd5ee7)
+    UINT32_C(0xd54c0bbd)
 };
 
 static const lok_world_exit lok_room_159_exits[] = {
@@ -17262,7 +17262,7 @@ static const int16_t lok_room_161_decoration_high[LOK_ROOM_CELL_COUNT] = {
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, 123, -1, -1, -1, -1, -1, 123, -1, -1, -1,
-    -1, 119, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 121,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 121,
     120, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 122, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 123, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, 118, -1, -1, 118, -1, -1, -1,
@@ -17304,7 +17304,7 @@ static const lok_world_layers lok_room_161_layers = {
     lok_room_161_props, 6u,
     lok_room_161_entry_safety, 1u,
     "lair", "caves-interior",
-    UINT32_C(0x5a8e041a)
+    UINT32_C(0x258eb0df)
 };
 
 static const lok_world_exit lok_room_162_exits[] = {
@@ -17461,7 +17461,7 @@ static const int16_t lok_room_163_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_163_decoration_high[LOK_ROOM_CELL_COUNT] = {
     246, -1, -1, -1, -1, -1, -1, 247, -1, -1, -1, -1, -1, -1, 248, -1,
-    -1, -1, 249, 250, -1, 246, 248, -1, -1, -1, -1, 246, 247, 248, -1, -1,
+    -1, -1, -1, -1, -1, 246, 248, -1, -1, -1, -1, 246, 247, 248, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 250, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, 251, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -17508,7 +17508,7 @@ static const lok_world_layers lok_room_163_layers = {
     lok_room_163_props, 5u,
     lok_room_163_entry_safety, 2u,
     "lair", "rootglass-foundry-hall",
-    UINT32_C(0xcebed41c)
+    UINT32_C(0xc574a198)
 };
 
 static const lok_world_exit lok_room_164_exits[] = {
@@ -17890,7 +17890,7 @@ static const int16_t lok_room_167_decoration_high[LOK_ROOM_CELL_COUNT] = {
     -1, -1, -1, 247, 248, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    248, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 246, -1, -1, -1,
     -1, -1, -1, -1, 246, -1, -1, -1, -1, -1, -1, 247, -1, -1, -1, -1,
@@ -17931,7 +17931,7 @@ static const lok_world_layers lok_room_167_layers = {
     lok_room_167_props, 5u,
     lok_room_167_entry_safety, 2u,
     "lair", "rootglass-foundry-hall",
-    UINT32_C(0xad1a8c52)
+    UINT32_C(0xa1429542)
 };
 
 static const lok_world_exit lok_room_168_exits[] = {
@@ -18093,8 +18093,8 @@ static const int16_t lok_room_169_decoration_low[LOK_ROOM_CELL_COUNT] = {
 };
 
 static const int16_t lok_room_169_decoration_high[LOK_ROOM_CELL_COUNT] = {
-    246, -1, -1, -1, -1, -1, -1, 247, -1, -1, -1, -1, -1, -1, 248, -1,
-    -1, 248, 249, 250, -1, -1, 247, -1, 249, 250, -1, -1, -1, -1, -1, -1,
+    246, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 248, -1,
+    -1, 248, 249, 250, -1, -1, 247, -1, -1, 250, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, 249, -1, -1, -1, -1, -1, -1, 250, -1, -1, -1,
     -1, -1, -1, -1, 250, -1, -1, -1, -1, -1, -1, 251, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -18142,7 +18142,7 @@ static const lok_world_layers lok_room_169_layers = {
     lok_room_169_props, 5u,
     lok_room_169_entry_safety, 3u,
     "lair", "rootglass-foundry-hall",
-    UINT32_C(0x5b50413d)
+    UINT32_C(0xee63813e)
 };
 
 static const lok_world_exit lok_room_170_exits[] = {
@@ -18150,7 +18150,7 @@ static const lok_world_exit lok_room_170_exits[] = {
 };
 
 static const lok_world_enemy_spawn lok_room_170_enemies[] = {
-    {"rootglass-hart", 336.0f, 112.0f, 18, 17, 0, false, true},
+    {"rootglass-hart", 400.0f, 176.0f, 18, 17, 0, false, true},
 };
 
 static const int16_t lok_room_170_ground[LOK_ROOM_CELL_COUNT] = {
@@ -18196,12 +18196,12 @@ static const int16_t lok_room_170_decoration_low[LOK_ROOM_CELL_COUNT] = {
 };
 
 static const int16_t lok_room_170_decoration_high[LOK_ROOM_CELL_COUNT] = {
-    246, -1, -1, -1, -1, -1, -1, 247, -1, -1, -1, -1, -1, -1, 248, -1,
-    -1, -1, -1, -1, -1, -1, 248, 248, 249, -1, -1, -1, -1, 249, 249, -1,
-    -1, -1, -1, -1, -1, 247, -1, -1, -1, 251, 246, -1, -1, -1, -1, -1,
+    246, -1, -1, -1, -1, -1, -1, 247, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, 248, 248, 249, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, 247, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1, -1, -1, -1, -1, -1, 247, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 249,
     248, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 251, -1, -1,
@@ -18242,7 +18242,7 @@ static const lok_world_layers lok_room_170_layers = {
     lok_room_170_props, 4u,
     lok_room_170_entry_safety, 1u,
     "boss", "rootglass-foundry-arena",
-    UINT32_C(0xc66d0e24)
+    UINT32_C(0xdcdf1b1d)
 };
 
 static const lok_world_exit lok_room_171_exits[] = {
@@ -18297,7 +18297,7 @@ static const int16_t lok_room_171_decoration_low[LOK_ROOM_CELL_COUNT] = {
 };
 
 static const int16_t lok_room_171_decoration_high[LOK_ROOM_CELL_COUNT] = {
-    310, -1, -1, -1, -1, -1, -1, 311, -1, -1, -1, -1, -1, -1, 312, -1,
+    -1, -1, -1, -1, -1, -1, -1, 311, -1, -1, -1, -1, -1, -1, 312, -1,
     -1, -1, 313, 314, -1, 310, 311, 312, 313, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 314, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -18347,7 +18347,7 @@ static const lok_world_layers lok_room_171_layers = {
     lok_room_171_props, 7u,
     lok_room_171_entry_safety, 2u,
     "lair", "tidecoil-pumpworks-hall",
-    UINT32_C(0xbef2af61)
+    UINT32_C(0x3cbbbef7)
 };
 
 static const lok_world_exit lok_room_172_exits[] = {
@@ -18621,7 +18621,7 @@ static const int16_t lok_room_174_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_174_decoration_high[LOK_ROOM_CELL_COUNT] = {
     310, -1, -1, -1, -1, -1, -1, 311, -1, -1, -1, -1, -1, -1, 312, -1,
-    -1, -1, -1, 314, -1, -1, 311, 312, 313, -1, 315, 310, -1, -1, -1, -1,
+    -1, -1, -1, 314, -1, -1, 311, 312, 313, -1, 315, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, 314, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -18668,7 +18668,7 @@ static const lok_world_layers lok_room_174_layers = {
     lok_room_174_props, 5u,
     lok_room_174_entry_safety, 2u,
     "lair", "tidecoil-pumpworks-hall",
-    UINT32_C(0xd499208d)
+    UINT32_C(0xfb5a2386)
 };
 
 static const lok_world_exit lok_room_175_exits[] = {
@@ -18937,7 +18937,7 @@ static const int16_t lok_room_177_decoration_low[LOK_ROOM_CELL_COUNT] = {
 };
 
 static const int16_t lok_room_177_decoration_high[LOK_ROOM_CELL_COUNT] = {
-    310, -1, -1, -1, -1, -1, -1, 311, -1, -1, -1, -1, -1, -1, 312, -1,
+    310, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 312, -1,
     -1, -1, -1, -1, 315, -1, -1, -1, -1, -1, -1, 310, -1, 312, 313, -1,
     -1, -1, -1, -1, -1, 313, -1, -1, -1, -1, -1, -1, 314, -1, -1, -1,
     -1, -1, -1, -1, 314, -1, -1, -1, -1, -1, -1, 315, -1, -1, -1, -1,
@@ -18986,7 +18986,7 @@ static const lok_world_layers lok_room_177_layers = {
     lok_room_177_props, 5u,
     lok_room_177_entry_safety, 3u,
     "lair", "tidecoil-pumpworks-hall",
-    UINT32_C(0xc6708850)
+    UINT32_C(0xe6e319c7)
 };
 
 static const lok_world_exit lok_room_178_exits[] = {
@@ -18994,7 +18994,7 @@ static const lok_world_exit lok_room_178_exits[] = {
 };
 
 static const lok_world_enemy_spawn lok_room_178_enemies[] = {
-    {"tidecoil-leviathan", 400.0f, 112.0f, 22, 17, 1, true, true},
+    {"tidecoil-leviathan", 400.0f, 240.0f, 22, 17, 1, true, true},
 };
 
 static const int16_t lok_room_178_ground[LOK_ROOM_CELL_COUNT] = {
@@ -19047,7 +19047,7 @@ static const int16_t lok_room_178_decoration_high[LOK_ROOM_CELL_COUNT] = {
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 313,
-    312, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 314, -1,
+    312, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, 310, -1, -1, -1, -1, -1, -1, 311, -1, -1, -1, -1,
@@ -19086,7 +19086,7 @@ static const lok_world_layers lok_room_178_layers = {
     lok_room_178_props, 4u,
     lok_room_178_entry_safety, 1u,
     "boss", "tidecoil-pumpworks-arena",
-    UINT32_C(0xd152b6ec)
+    UINT32_C(0xe902f485)
 };
 
 static const lok_world_exit lok_room_179_exits[] = {
@@ -19142,7 +19142,7 @@ static const int16_t lok_room_179_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_179_decoration_high[LOK_ROOM_CELL_COUNT] = {
     374, -1, -1, -1, -1, -1, -1, 375, -1, -1, -1, -1, -1, -1, 376, -1,
-    -1, -1, 377, -1, -1, -1, 376, -1, 377, -1, -1, 374, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, 376, -1, 377, -1, -1, 374, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, 377, -1, -1, -1, -1, 378, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, 379, -1, -1, -1, -1, -1, -1, -1, -1, 378, -1, -1, -1,
@@ -19190,7 +19190,7 @@ static const lok_world_layers lok_room_179_layers = {
     lok_room_179_props, 6u,
     lok_room_179_entry_safety, 2u,
     "lair", "bellows-engine-hall",
-    UINT32_C(0x18226f95)
+    UINT32_C(0x3474d4c1)
 };
 
 static const lok_world_exit lok_room_180_exits[] = {
@@ -19575,7 +19575,7 @@ static const int16_t lok_room_183_decoration_high[LOK_ROOM_CELL_COUNT] = {
     -1, -1, -1, 375, -1, 377, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, 375, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    376, 376, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    376, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, 379, -1, -1, -1, -1, 375, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, 374, -1, -1, -1, -1, -1, -1, 375, -1, -1, -1, -1,
@@ -19617,7 +19617,7 @@ static const lok_world_layers lok_room_183_layers = {
     lok_room_183_props, 6u,
     lok_room_183_entry_safety, 2u,
     "lair", "bellows-engine-hall",
-    UINT32_C(0xdcc517e6)
+    UINT32_C(0x09501103)
 };
 
 static const lok_world_exit lok_room_184_exits[] = {
@@ -19780,7 +19780,7 @@ static const int16_t lok_room_185_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_185_decoration_high[LOK_ROOM_CELL_COUNT] = {
     374, -1, -1, -1, -1, -1, -1, 375, -1, -1, -1, -1, -1, -1, 376, -1,
-    -1, -1, 377, -1, -1, 374, -1, -1, -1, -1, -1, -1, -1, 377, -1, -1,
+    -1, -1, 377, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 377, -1, -1,
     -1, -1, -1, -1, -1, 377, -1, -1, -1, -1, -1, -1, 378, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 375, 376, 377, -1, -1, -1,
     -1, -1, -1, 375, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -19829,7 +19829,7 @@ static const lok_world_layers lok_room_185_layers = {
     lok_room_185_props, 6u,
     lok_room_185_entry_safety, 3u,
     "lair", "bellows-engine-hall",
-    UINT32_C(0x87e32ba2)
+    UINT32_C(0x79f3f63f)
 };
 
 static const lok_world_exit lok_room_186_exits[] = {
@@ -19837,7 +19837,7 @@ static const lok_world_exit lok_room_186_exits[] = {
 };
 
 static const lok_world_enemy_spawn lok_room_186_enemies[] = {
-    {"bellows-colossus", 400.0f, 112.0f, 26, 17, 2, false, true},
+    {"bellows-colossus", 432.0f, 208.0f, 26, 17, 2, false, true},
 };
 
 static const int16_t lok_room_186_ground[LOK_ROOM_CELL_COUNT] = {
@@ -19884,12 +19884,12 @@ static const int16_t lok_room_186_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_186_decoration_high[LOK_ROOM_CELL_COUNT] = {
     374, -1, -1, -1, -1, -1, -1, 375, -1, -1, -1, -1, -1, -1, 376, -1,
-    -1, -1, -1, -1, -1, -1, 376, -1, -1, 378, -1, -1, -1, 377, -1, -1,
-    -1, 377, 378, 379, -1, -1, 376, -1, -1, -1, -1, -1, 376, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, 376, -1, -1, 378, -1, -1, -1, -1, -1, -1,
+    -1, 377, 378, 379, -1, -1, 376, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 377,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     376, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -19931,7 +19931,7 @@ static const lok_world_layers lok_room_186_layers = {
     lok_room_186_props, 6u,
     lok_room_186_entry_safety, 1u,
     "boss", "bellows-engine-arena",
-    UINT32_C(0xd634bd7e)
+    UINT32_C(0x28676f62)
 };
 
 static const lok_world_exit lok_room_187_exits[] = {
@@ -19986,8 +19986,8 @@ static const int16_t lok_room_187_decoration_low[LOK_ROOM_CELL_COUNT] = {
 };
 
 static const int16_t lok_room_187_decoration_high[LOK_ROOM_CELL_COUNT] = {
-    438, -1, -1, -1, -1, -1, -1, 439, -1, -1, -1, -1, -1, -1, 440, -1,
-    -1, 440, 441, -1, -1, 438, -1, -1, 441, 442, 443, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, 439, -1, -1, -1, -1, -1, -1, 440, -1,
+    -1, -1, 441, -1, -1, 438, -1, -1, 441, 442, 443, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 442, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, 443, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -20033,7 +20033,7 @@ static const lok_world_layers lok_room_187_layers = {
     lok_room_187_props, 4u,
     lok_room_187_entry_safety, 2u,
     "lair", "furnace-cathedral-hall",
-    UINT32_C(0xeb28924c)
+    UINT32_C(0x979c9541)
 };
 
 static const lok_world_exit lok_room_188_exits[] = {
@@ -20302,7 +20302,7 @@ static const int16_t lok_room_190_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_190_decoration_high[LOK_ROOM_CELL_COUNT] = {
     438, -1, -1, -1, -1, -1, -1, 439, -1, -1, -1, -1, -1, -1, 440, -1,
-    -1, -1, 441, -1, 443, -1, -1, -1, -1, -1, -1, -1, 439, 440, -1, -1,
+    -1, -1, 441, -1, 443, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, 443, 438, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, 442, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, 443, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -20349,7 +20349,7 @@ static const lok_world_layers lok_room_190_layers = {
     lok_room_190_props, 5u,
     lok_room_190_entry_safety, 2u,
     "lair", "furnace-cathedral-hall",
-    UINT32_C(0x8750d043)
+    UINT32_C(0x2e9fae35)
 };
 
 static const lok_world_exit lok_room_191_exits[] = {
@@ -20619,7 +20619,7 @@ static const int16_t lok_room_193_decoration_low[LOK_ROOM_CELL_COUNT] = {
 };
 
 static const int16_t lok_room_193_decoration_high[LOK_ROOM_CELL_COUNT] = {
-    438, -1, -1, -1, -1, -1, -1, 439, -1, -1, -1, -1, -1, -1, 440, -1,
+    438, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 440, -1,
     -1, 440, 441, 442, 443, 438, -1, -1, -1, -1, -1, -1, -1, 440, -1, -1,
     -1, -1, -1, -1, -1, 441, -1, -1, -1, -1, -1, -1, 442, -1, -1, -1,
     -1, -1, -1, -1, 442, -1, -1, -1, -1, -1, -1, 443, -1, -1, -1, -1,
@@ -20668,7 +20668,7 @@ static const lok_world_layers lok_room_193_layers = {
     lok_room_193_props, 5u,
     lok_room_193_entry_safety, 3u,
     "lair", "furnace-cathedral-hall",
-    UINT32_C(0x78733e1e)
+    UINT32_C(0xfd7fa81e)
 };
 
 static const lok_world_exit lok_room_194_exits[] = {
@@ -20723,12 +20723,12 @@ static const int16_t lok_room_194_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_194_decoration_high[LOK_ROOM_CELL_COUNT] = {
     438, -1, -1, -1, -1, -1, -1, 439, -1, -1, -1, -1, -1, -1, 440, -1,
-    -1, -1, -1, -1, -1, -1, 440, 440, -1, -1, -1, -1, -1, 441, 441, -1,
-    -1, -1, -1, -1, -1, 439, -1, -1, -1, -1, 438, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, 440, 440, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, 439, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 438, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, 442, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 441,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     440, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -20771,7 +20771,7 @@ static const lok_world_layers lok_room_194_layers = {
     lok_room_194_props, 7u,
     lok_room_194_entry_safety, 1u,
     "boss", "furnace-cathedral-arena",
-    UINT32_C(0x9fb624df)
+    UINT32_C(0x24167ae1)
 };
 
 static const lok_world_exit lok_room_195_exits[] = {
@@ -21156,7 +21156,7 @@ static const int16_t lok_room_198_decoration_high[LOK_ROOM_CELL_COUNT] = {
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 505,
     504, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 507, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 502, -1, -1, -1,
     -1, -1, -1, -1, 502, -1, -1, -1, -1, -1, -1, 503, -1, -1, -1, -1,
 };
@@ -21195,7 +21195,7 @@ static const lok_world_layers lok_room_198_layers = {
     lok_room_198_props, 4u,
     lok_room_198_entry_safety, 2u,
     "lair", "aurora-array-hall",
-    UINT32_C(0xada20519)
+    UINT32_C(0xf1318c7a)
 };
 
 static const lok_world_exit lok_room_199_exits[] = {
@@ -21467,7 +21467,7 @@ static const int16_t lok_room_201_decoration_low[LOK_ROOM_CELL_COUNT] = {
 };
 
 static const int16_t lok_room_201_decoration_high[LOK_ROOM_CELL_COUNT] = {
-    502, -1, -1, -1, -1, -1, -1, 503, -1, -1, -1, -1, -1, -1, 504, -1,
+    502, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 504, -1,
     -1, -1, -1, 506, 507, 502, -1, -1, 505, 506, 507, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, 505, -1, -1, -1, -1, -1, -1, 506, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -21515,7 +21515,7 @@ static const lok_world_layers lok_room_201_layers = {
     lok_room_201_props, 4u,
     lok_room_201_entry_safety, 3u,
     "lair", "aurora-array-hall",
-    UINT32_C(0xbe53fae3)
+    UINT32_C(0xa78cd79e)
 };
 
 static const lok_world_exit lok_room_202_exits[] = {
@@ -21523,7 +21523,7 @@ static const lok_world_exit lok_room_202_exits[] = {
 };
 
 static const lok_world_enemy_spawn lok_room_202_enemies[] = {
-    {"aurora-crown-roc", 432.0f, 112.0f, 34, 17, 4, false, true},
+    {"aurora-crown-roc", 368.0f, 208.0f, 34, 17, 4, false, true},
 };
 
 static const int16_t lok_room_202_ground[LOK_ROOM_CELL_COUNT] = {
@@ -21571,11 +21571,11 @@ static const int16_t lok_room_202_decoration_low[LOK_ROOM_CELL_COUNT] = {
 static const int16_t lok_room_202_decoration_high[LOK_ROOM_CELL_COUNT] = {
     502, -1, -1, -1, -1, -1, -1, 503, -1, -1, -1, -1, -1, -1, 504, -1,
     -1, -1, -1, -1, -1, -1, 504, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, 507, -1, 503, -1, 505, -1, 507, 502, -1, 504, -1, -1, -1,
+    -1, -1, -1, 507, -1, 503, -1, 505, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1, -1, -1, -1, -1, 504, -1, -1, -1, -1, -1, -1, 505,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 505,
     504, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, 507, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -21616,7 +21616,7 @@ static const lok_world_layers lok_room_202_layers = {
     lok_room_202_props, 5u,
     lok_room_202_entry_safety, 1u,
     "boss", "aurora-array-arena",
-    UINT32_C(0xc05c0a69)
+    UINT32_C(0x24cb55a1)
 };
 
 static const lok_world_exit lok_room_203_exits[] = {
@@ -21673,7 +21673,7 @@ static const int16_t lok_room_203_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_203_decoration_high[LOK_ROOM_CELL_COUNT] = {
     566, -1, -1, -1, -1, -1, -1, 567, -1, -1, -1, -1, -1, -1, 568, -1,
-    -1, 568, -1, -1, 571, -1, 567, 568, -1, -1, 571, -1, 567, -1, -1, -1,
+    -1, -1, -1, -1, 571, -1, -1, 568, -1, -1, 571, -1, 567, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 570, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, 571, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -21724,7 +21724,7 @@ static const lok_world_layers lok_room_203_layers = {
     lok_room_203_props, 9u,
     lok_room_203_entry_safety, 2u,
     "lair", "null-hearth-hall",
-    UINT32_C(0xc915d887)
+    UINT32_C(0xedb5515f)
 };
 
 static const lok_world_exit lok_room_204_exits[] = {
@@ -21885,7 +21885,7 @@ static const int16_t lok_room_205_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_205_decoration_high[LOK_ROOM_CELL_COUNT] = {
     566, -1, -1, -1, -1, -1, -1, 567, -1, -1, -1, -1, -1, -1, 568, -1,
-    -1, -1, -1, 570, -1, -1, 567, -1, 569, 570, 571, 566, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, 567, -1, 569, 570, 571, 566, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -21936,7 +21936,7 @@ static const lok_world_layers lok_room_205_layers = {
     lok_room_205_props, 9u,
     lok_room_205_entry_safety, 2u,
     "lair", "null-hearth-hall",
-    UINT32_C(0xabbbe08c)
+    UINT32_C(0x2012197c)
 };
 
 static const lok_world_exit lok_room_206_exits[] = {
@@ -21993,8 +21993,8 @@ static const int16_t lok_room_206_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_206_decoration_high[LOK_ROOM_CELL_COUNT] = {
     566, -1, -1, -1, -1, -1, -1, 567, -1, -1, -1, -1, -1, -1, 568, -1,
-    -1, -1, -1, -1, -1, -1, -1, 568, 569, 570, -1, -1, 567, -1, -1, -1,
-    -1, -1, 570, -1, -1, 567, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, 568, 569, 570, -1, -1, -1, -1, -1, -1,
+    -1, -1, 570, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -22041,7 +22041,7 @@ static const lok_world_layers lok_room_206_layers = {
     lok_room_206_props, 6u,
     lok_room_206_entry_safety, 2u,
     "lair", "null-hearth-hall",
-    UINT32_C(0xfed6c835)
+    UINT32_C(0xc23122b1)
 };
 
 static const lok_world_exit lok_room_207_exits[] = {
@@ -22315,7 +22315,7 @@ static const int16_t lok_room_209_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_209_decoration_high[LOK_ROOM_CELL_COUNT] = {
     566, -1, -1, -1, -1, -1, -1, 567, -1, -1, -1, -1, -1, -1, 568, -1,
-    -1, -1, 569, 570, -1, -1, 568, -1, -1, 570, 571, 566, 567, -1, -1, -1,
+    -1, -1, -1, 570, -1, -1, 568, -1, -1, 570, 571, 566, 567, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, 570, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, 571, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -22363,7 +22363,7 @@ static const lok_world_layers lok_room_209_layers = {
     lok_room_209_props, 6u,
     lok_room_209_entry_safety, 2u,
     "lair", "null-hearth-hall",
-    UINT32_C(0x5b93895d)
+    UINT32_C(0xf4c50371)
 };
 
 static const lok_world_exit lok_room_210_exits[] = {
@@ -22419,12 +22419,12 @@ static const int16_t lok_room_210_decoration_low[LOK_ROOM_CELL_COUNT] = {
 
 static const int16_t lok_room_210_decoration_high[LOK_ROOM_CELL_COUNT] = {
     566, -1, -1, -1, -1, -1, -1, 567, -1, -1, -1, -1, -1, -1, 568, -1,
-    -1, -1, -1, -1, -1, -1, 567, -1, -1, -1, -1, 566, -1, 569, -1, -1,
-    -1, -1, 570, -1, 566, -1, -1, -1, 570, -1, 566, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, 567, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, 570, -1, 566, -1, -1, -1, 570, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 566, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 569,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     568, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -22468,7 +22468,7 @@ static const lok_world_layers lok_room_210_layers = {
     lok_room_210_props, 7u,
     lok_room_210_entry_safety, 2u,
     "boss", "null-hearth-arena",
-    UINT32_C(0xf3c4954c)
+    UINT32_C(0x24729336)
 };
 
 static const lok_world_exit lok_room_211_exits[] = {
@@ -22477,7 +22477,7 @@ static const lok_world_exit lok_room_211_exits[] = {
 
 static const lok_world_npc_spawn lok_room_211_npcs[] = {
     {"aster-common-hearth", 240.0f, 144.0f, 1},
-    {"venn-common-hearth", 272.0f, 176.0f, 6},
+    {"venn-common-hearth", 176.0f, 176.0f, 6},
 };
 
 static const lok_world_pickup lok_room_211_pickups[] = {
@@ -25130,4 +25130,4 @@ const size_t lok_world_exit_count = 225u;
 const size_t lok_world_start_room = 0u;
 const float lok_world_start_x = 96.0f;
 const float lok_world_start_y = 176.0f;
-const char lok_world_source_sha256[] = "fb33528740b19698d8500398eddea8dd4a31fa1da79d86de28713a497573d813";
+const char lok_world_source_sha256[] = "ea557d64efd0bfed9beff1ba074d177facefb4c16b57b7158b7f8de7978d58cc";

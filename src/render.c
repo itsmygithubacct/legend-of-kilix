@@ -2823,6 +2823,9 @@ static void lok_cinematic_display_name(const char *identifier,
 static int lok_panel_guard_left;
 static int lok_panel_guard_right;
 static int lok_panel_guard_violations;
+/* Guards nest: a column inside a panel restores the panel on its end. */
+static int lok_panel_guard_stack[8][2];
+static int lok_panel_guard_depth;
 static char lok_panel_guard_worst[96];
 static int lok_panel_guard_worst_overrun;
 
@@ -2830,6 +2833,7 @@ void lok_layout_guard_reset(void)
 {
     lok_panel_guard_left = 0;
     lok_panel_guard_right = 0;
+    lok_panel_guard_depth = 0;
     lok_panel_guard_violations = 0;
     lok_panel_guard_worst[0] = '\0';
     lok_panel_guard_worst_overrun = 0;
@@ -2864,14 +2868,29 @@ static void lok_panel_guard_note_dropped(const char *text, size_t dropped)
 
 void lok_panel_guard_begin(int left, int right)
 {
+    if (lok_panel_guard_depth < 8) {
+        lok_panel_guard_stack[lok_panel_guard_depth][0] =
+            lok_panel_guard_left;
+        lok_panel_guard_stack[lok_panel_guard_depth][1] =
+            lok_panel_guard_right;
+    }
+    lok_panel_guard_depth += 1;
     lok_panel_guard_left = left;
     lok_panel_guard_right = right;
 }
 
 void lok_panel_guard_end(void)
 {
-    lok_panel_guard_left = 0;
-    lok_panel_guard_right = 0;
+    if (lok_panel_guard_depth > 0) lok_panel_guard_depth -= 1;
+    if (lok_panel_guard_depth > 0 && lok_panel_guard_depth < 8) {
+        lok_panel_guard_left =
+            lok_panel_guard_stack[lok_panel_guard_depth][0];
+        lok_panel_guard_right =
+            lok_panel_guard_stack[lok_panel_guard_depth][1];
+    } else {
+        lok_panel_guard_left = 0;
+        lok_panel_guard_right = 0;
+    }
 }
 
 void lok_panel_text(sr_canvas *canvas, float x, float y,

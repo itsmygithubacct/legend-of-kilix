@@ -81,18 +81,27 @@ static bool lok_demo_enter_stage(lok_demo *demo, lok_game *game)
     demo->escape_time = 0.0f;
     demo->last_x = game->player_x;
     demo->last_y = game->player_y;
+    demo->alive_last = (int)game->enemy_count;
+    demo->stages_entered += 1;
     return true;
 }
 
-bool lok_demo_start(lok_demo *demo, lok_game *game)
+bool lok_demo_start_at(lok_demo *demo, lok_game *game, size_t stage)
 {
-    if (demo == NULL || game == NULL) return false;
+    if (demo == NULL || game == NULL || stage >= LOK_DEMO_STAGE_COUNT)
+        return false;
     (void)memset(demo, 0, sizeof *demo);
-    demo->seed = UINT32_C(0x4b1d5eed);
+    demo->seed = UINT32_C(0x4b1d5eed) ^ (uint32_t)(stage * 0x9e3779b9u);
+    demo->stage = stage;
     lok_game_init(game);
     lok_demo_equip(game);
     demo->active = lok_demo_enter_stage(demo, game);
     return demo->active;
+}
+
+bool lok_demo_start(lok_demo *demo, lok_game *game)
+{
+    return lok_demo_start_at(demo, game, 0u);
 }
 
 static int lok_demo_nearest_enemy(const lok_game *game)
@@ -250,12 +259,15 @@ bool lok_demo_advance(lok_demo *demo, lok_game *game, float seconds)
     /* The tour is a showcase, not a challenge: Kilix never goes down. */
     game->vitality = game->maximum_vitality;
     game->knockout_timer = 0.0f;
-    if (game->rifle_charge < 3) game->rifle_charge = game->maximum_rifle_charge;
+    if (game->rifle_charge < game->maximum_rifle_charge / 2)
+        game->rifle_charge = game->maximum_rifle_charge;
     game->minigame_kind = LOK_MINIGAME_NONE;
     game->transit_active = false;
     game->inventory_active = false;
     for (index = 0u; index < game->enemy_count; ++index)
         if (game->enemies[index].alive) ++alive;
+    if (alive < demo->alive_last) demo->defeated += demo->alive_last - alive;
+    demo->alive_last = alive;
     if (demo->stage_time >= lok_demo_stages[demo->stage].seconds ||
         (alive == 0 && game->enemy_count > 0u &&
          demo->stage_time > 2.5f &&

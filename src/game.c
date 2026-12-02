@@ -757,7 +757,7 @@ const char *lok_game_boss_title(int boss_atlas_index)
     case 2: return "BELLOWS COLOSSUS - EQUAL WEIGHT";
     case 3: return "FURNACE CHOIR - FINAL NOTE";
     case 4: return "AURORA CROWN ROC - FROZEN FLIGHT";
-    case 5: return "NULL HEARTH SOVEREIGN";
+    case 5: return "NULL HEARTH SOVEREIGN - LAST CHARTER";
     default: return "SIGNAL KNOT - HOLD STILL";
     }
 }
@@ -912,6 +912,7 @@ bool lok_game_enter_room(lok_game *game, size_t room_index,
     game->enemy_attack_cooldown =
         LOK_ENEMY_INITIAL_COOLDOWN_SECONDS;
     game->enemy_combat_active = false;
+    game->enemy_awareness_delay = LOK_ENEMY_AWARENESS_DELAY_SECONDS;
     game->enemy_count = 0u;
     if (!lok_game_room_cleared(game, room_index)) {
         for (enemy_index = 0u;
@@ -1557,6 +1558,7 @@ static void lok_recover_from_knockout(lok_game *game)
         game, room_index,
         (float)LOK_ROOM_WIDTH * 0.5f,
         (float)LOK_ROOM_HEIGHT * 0.55f);
+    game->enemy_awareness_delay = LOK_ENEMY_RECOVERY_GRACE_SECONDS;
 }
 
 static bool lok_try_enemy_step(lok_game *game, size_t enemy_index,
@@ -1582,19 +1584,118 @@ static bool lok_try_enemy_step(lok_game *game, size_t enemy_index,
     return false;
 }
 
+float lok_difficulty_scale_speed(lok_difficulty difficulty, float speed)
+{
+    switch (difficulty) {
+    case LOK_DIFFICULTY_STORY: return speed * 0.8f;
+    case LOK_DIFFICULTY_HARD: return speed * 1.2f;
+    case LOK_DIFFICULTY_NORMAL:
+    default: return speed;
+    }
+}
+
+/*
+ * Before the overhaul enemies stood where the room put them and only fought
+ * back once struck, so any encounter could be walked past. Now an encounter
+ * wakes when Kilix comes close, melee enemies close the gap, and ranged ones
+ * hold a firing band and drift sideways. Guardians keep their arenas.
+ * Nobody moves while winding up an attack, so every attack stays readable.
+ */
+static void lok_enemy_pursue(lok_game *game, size_t index, float seconds)
+{
+    lok_enemy *enemy = &game->enemies[index];
+    float dx = game->player_x - enemy->x;
+    float dy = game->player_y - enemy->y;
+    float distance = sqrtf(dx * dx + dy * dy);
+    float speed;
+    float move_x = 0.0f;
+    float move_y = 0.0f;
+    bool ranged = lok_game_enemy_is_ranged(game, (int)index);
+    if (enemy->boss || enemy->hurt_timer > 0.0f ||
+        fabsf(enemy->knockback_x) + fabsf(enemy->knockback_y) > 4.0f ||
+        distance < 0.001f)
+        return;
+    if (game->enemy_attack_actor == (int)index &&
+        game->enemy_attack_timer > 0.0f)
+        return;
+    dx /= distance;
+    dy /= distance;
+    if (ranged) {
+        speed = LOK_ENEMY_RANGED_SPEED;
+        if (distance < LOK_ENEMY_RANGED_NEAR) {
+            move_x = -dx;
+            move_y = -dy;
+        } else if (distance > LOK_ENEMY_RANGED_FAR) {
+            move_x = dx;
+            move_y = dy;
+        } else {
+            /* Strafe: each enemy picks a side from its key and flips it
+               every few seconds, so pairs do not move in lockstep. */
+            uint64_t beat = (game->simulation_tick / UINT64_C(150)) +
+                            enemy->stable_key;
+            float side = (beat & UINT64_C(1)) != 0u ? 1.0f : -1.0f;
+            move_x = -dy * side * 0.6f;
+            move_y = dx * side * 0.6f;
+        }
+    } else {
+        speed = LOK_ENEMY_MELEE_SPEED;
+        if (distance <= LOK_ENEMY_MELEE_REACH) return;
+        move_x = dx;
+        move_y = dy;
+    }
+    speed = lok_difficulty_scale_speed(game->difficulty, speed) * seconds;
+    move_x *= speed;
+    move_y *= speed;
+    /* Axis by axis, so an enemy slides along a wall instead of sticking. */
+    if (move_x != 0.0f) (void)lok_try_enemy_step(game, index, move_x, 0.0f);
+    if (move_y != 0.0f) (void)lok_try_enemy_step(game, index, 0.0f, move_y);
+    enemy->x = lok_clampf(enemy->x, 24.0f, (float)LOK_ROOM_WIDTH - 24.0f);
+    enemy->y = lok_clampf(enemy->y, 40.0f, (float)LOK_ROOM_HEIGHT - 12.0f);
+}
+
+static void lok_update_enemy_awareness(lok_game *game, float seconds)
+{
+    size_t index;
+    if (game->enemy_awareness_delay > 0.0f) {
+        game->enemy_awareness_delay =
+            lok_timer_advance(game->enemy_awareness_delay, seconds);
+        return;
+    }
+    if (game->enemy_combat_active || game->vitality <= 0) return;
+    for (index = 0u; index < game->enemy_count; ++index) {
+        const lok_enemy *enemy = &game->enemies[index];
+        float dx;
+        float dy;
+        float radius = enemy->boss ? LOK_ENEMY_BOSS_AWARENESS_RADIUS :
+                                     LOK_ENEMY_AWARENESS_RADIUS;
+        if (!enemy->alive) continue;
+        dx = game->player_x - enemy->x;
+        dy = game->player_y - enemy->y;
+        if (dx * dx + dy * dy <= radius * radius) {
+            game->enemy_combat_active = true;
+            game->enemy_attack_cooldown = lok_difficulty_scale_cooldown(
+                game->difficulty, LOK_ENEMY_INITIAL_COOLDOWN_SECONDS);
+            return;
+        }
+    }
+}
+
 static void lok_update_enemy_motion(lok_game *game, float seconds)
 {
     size_t index;
     float decay = lok_clampf(1.0f - seconds * 9.0f, 0.0f, 1.0f);
+    lok_update_enemy_awareness(game, seconds);
     for (index = 0u; index < game->enemy_count; ++index) {
         lok_enemy *enemy = &game->enemies[index];
         float step_x;
         float step_y;
+        bool knocked;
         enemy->hurt_timer =
             lok_timer_advance(enemy->hurt_timer, seconds);
         enemy->invulnerability_timer =
             lok_timer_advance(enemy->invulnerability_timer, seconds);
         if (!enemy->alive) continue;
+        knocked = enemy->knockback_x != 0.0f || enemy->knockback_y != 0.0f;
         step_x = enemy->knockback_x * seconds;
         step_y = enemy->knockback_y * seconds;
         if (step_x != 0.0f &&
@@ -1607,6 +1708,9 @@ static void lok_update_enemy_motion(lok_game *game, float seconds)
             enemy->knockback_y = 0.0f;
         else
             enemy->knockback_y *= decay;
+        if (!knocked && game->enemy_combat_active && game->vitality > 0 &&
+            game->knockout_timer <= 0.0f)
+            lok_enemy_pursue(game, index, seconds);
     }
 }
 

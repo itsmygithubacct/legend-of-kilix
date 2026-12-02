@@ -33,11 +33,16 @@ typedef struct lok_demo {
     int escape_x;
     int escape_y;
     float escape_time;
+    /* Tallies for --demo-test. */
     int defeated;
+    int alive_last;
+    int stages_entered;
 } lok_demo;
 
 /* Prepares the game for the first stage. False if a showcase room is gone. */
 bool lok_demo_start(lok_demo *demo, lok_game *game);
+/* Starts the tour at a later stage: snapshots of a single showcase room. */
+bool lok_demo_start_at(lok_demo *demo, lok_game *game, size_t stage);
 /* The pilot's input for this tick. */
 void lok_demo_pilot(lok_demo *demo, const lok_game *game, lok_input *input,
                     float seconds);

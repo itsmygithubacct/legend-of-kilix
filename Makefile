@@ -51,11 +51,12 @@ LDLIBS := $(KILIX_ASSETS_LDLIBS) $(KILIX_WORLD_LDLIBS) \
 BIN := legend-of-kilix
 BUILD_DIR := build
 TEST_BIN := $(BUILD_DIR)/test-game
+OVERHAUL_TEST_BIN := $(BUILD_DIR)/test-overhaul
 
 GAME_SOURCES := src/main.c src/game.c src/save.c src/world.c src/generated_world.c \
 	src/cinematic.c src/render.c src/assets.c src/audio.c src/terminal.c \
 	src/settings.c src/shell.c src/fx.c src/render_ui.c \
-	src/demo.c src/app.c
+	src/demo.c src/app.c src/showcase.c
 GAME_OBJECTS := $(patsubst src/%.c,$(BUILD_DIR)/%.o,$(GAME_SOURCES))
 TEST_OBJECTS := $(BUILD_DIR)/tests/test_game.o $(BUILD_DIR)/game.o \
 	$(BUILD_DIR)/save.o \
@@ -63,7 +64,9 @@ TEST_OBJECTS := $(BUILD_DIR)/tests/test_game.o $(BUILD_DIR)/game.o \
 	$(BUILD_DIR)/cinematic.o $(BUILD_DIR)/render.o $(BUILD_DIR)/assets.o \
 	$(BUILD_DIR)/audio.o $(BUILD_DIR)/settings.o \
 	$(BUILD_DIR)/shell.o $(BUILD_DIR)/fx.o $(BUILD_DIR)/render_ui.o \
-	$(BUILD_DIR)/demo.o
+	$(BUILD_DIR)/demo.o $(BUILD_DIR)/showcase.o
+OVERHAUL_TEST_OBJECTS := $(BUILD_DIR)/tests/test_overhaul.o \
+	$(filter-out $(BUILD_DIR)/tests/test_game.o,$(TEST_OBJECTS))
 DEPENDENCIES := $(GAME_OBJECTS:.o=.d) $(TEST_OBJECTS:.o=.d)
 
 .PHONY: all audio clean compiler-check graphics performance release \
@@ -90,7 +93,16 @@ $(TEST_BIN): $(TEST_OBJECTS) $(GRAPHICS_MANIFEST) $(CINEMATIC_INDEX) \
 		$(KILIX_GAME_KIT_LIB) \
 		$(LDLIBS)
 
-$(BUILD_DIR)/%.o: src/%.c src/legend_of_kilix.h src/settings.h src/shell.h src/fx.h src/demo.h src/app.h \
+$(OVERHAUL_TEST_BIN): $(OVERHAUL_TEST_OBJECTS) $(GRAPHICS_MANIFEST) \
+	$(CINEMATIC_INDEX) $(KILIX_UI_LIB) \
+	$(KILIX_WORLD_LIBS) $(KILIX_TD_LIBS) $(KILIX_ASSETS_LIB) \
+	$(KILIX_GAME_KIT_LIB)
+	$(CC) $(LDFLAGS) -o $@ $(OVERHAUL_TEST_OBJECTS) $(KILIX_UI_LIB) \
+		$(KILIX_WORLD_LIBS) $(KILIX_TD_LIBS) $(KILIX_ASSETS_LIB) \
+		$(KILIX_GAME_KIT_LIB) \
+		$(LDLIBS)
+
+$(BUILD_DIR)/%.o: src/%.c src/legend_of_kilix.h src/settings.h src/shell.h src/fx.h src/demo.h src/app.h src/showcase.h \
 	$(KILIX_ASSETS_ROOT)/include/kilix_assets.h \
 	$(KILIX_UI_ROOT)/include/kilix_ui.h \
 	$(KILIX_WORLD_ROOT)/include/kilix_world.h \
@@ -101,7 +113,8 @@ $(BUILD_DIR)/%.o: src/%.c src/legend_of_kilix.h src/settings.h src/shell.h src/f
 $(BUILD_DIR)/world.o $(BUILD_DIR)/generated_world.o: \
 	src/world.h src/generated_world.h
 
-$(BUILD_DIR)/tests/%.o: tests/%.c src/legend_of_kilix.h
+$(BUILD_DIR)/tests/%.o: tests/%.c src/legend_of_kilix.h src/settings.h \
+	src/shell.h src/fx.h src/demo.h src/showcase.h
 	@mkdir -p $(dir $@)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 
@@ -117,8 +130,10 @@ $(WORLD_SOURCE): $(WORLD_SLICE) $(CAMPAIGN_BUILDER) $(ROOM_AUTHOR)
 $(GENERATED_WORLD): $(WORLD_SOURCE) tools/compile_world.py
 	$(PYTHON) tools/compile_world.py $(WORLD_SOURCE) $(GENERATED_WORLD)
 
-test: $(BIN) $(TEST_BIN)
+test: $(BIN) $(TEST_BIN) $(OVERHAUL_TEST_BIN)
 	$(TEST_BIN)
+	$(OVERHAUL_TEST_BIN)
+	./$(BIN) --selftest
 	./$(BIN) --route-test
 	./$(BIN) --layout-test
 	./$(BIN) --smoke-test

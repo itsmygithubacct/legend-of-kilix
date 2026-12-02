@@ -40,6 +40,16 @@
 #define LOK_ENEMY_ATTACK_IMPACT_SECONDS 0.14f
 #define LOK_ENEMY_INITIAL_COOLDOWN_SECONDS 1.15f
 #define LOK_ENEMY_RECOVERY_SECONDS 0.95f
+/* Enemy movement once an encounter is awake (pixels, pixels per second). */
+#define LOK_ENEMY_AWARENESS_RADIUS 132.0f
+#define LOK_ENEMY_MELEE_SPEED 44.0f
+#define LOK_ENEMY_MELEE_REACH 58.0f
+#define LOK_ENEMY_RANGED_SPEED 34.0f
+#define LOK_ENEMY_RANGED_NEAR 118.0f
+#define LOK_ENEMY_RANGED_FAR 210.0f
+#define LOK_ENEMY_BOSS_AWARENESS_RADIUS 240.0f
+#define LOK_ENEMY_AWARENESS_DELAY_SECONDS 0.6f
+#define LOK_ENEMY_RECOVERY_GRACE_SECONDS 2.5f
 #define LOK_ENEMY_HURT_SECONDS 0.18f
 #define LOK_PLAYER_INVULNERABILITY_SECONDS 0.72f
 #define LOK_ATTACK_MOVEMENT_LOCK_SECONDS 0.10f
@@ -421,6 +431,8 @@ typedef struct lok_game {
      * Normal, which is the campaign exactly as it was tuned.
      */
     lok_difficulty difficulty;
+    /* Seconds before a quiet encounter can notice Kilix (entry, recovery). */
+    float enemy_awareness_delay;
     /* Sparks lost to the most recent Hard knockout, for the overlay. */
     int knockout_spark_loss;
 } lok_game;
@@ -514,6 +526,7 @@ int lok_difficulty_scale_damage(lok_difficulty difficulty, int damage,
                                 bool boss);
 float lok_difficulty_scale_cooldown(lok_difficulty difficulty,
                                     float seconds);
+float lok_difficulty_scale_speed(lok_difficulty difficulty, float speed);
 int lok_difficulty_knockout_spark_loss(lok_difficulty difficulty,
                                        int sparks);
 bool lok_game_enter_room(lok_game *game, size_t room_index,

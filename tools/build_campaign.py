@@ -319,12 +319,22 @@ def populate_surface(value: dict[str, Any], sequence: int,
     value["enemies"] = [
         enemy((region_index * 3 + sequence) % len(STANDARD_ENEMIES), 0)
     ]
-    if sequence % 4 == 2:
+    # Embercross is the tutorial basin and stays light; past it, most
+    # fields hold a pair and every third a trio, so the tools and the
+    # laser have something to do between the lairs.
+    if sequence % 4 == 2 or (region_index > 0 and sequence % 5 != 4):
         value["enemies"].append(
             enemy((region_index * 3 + sequence + 7) %
                   len(STANDARD_ENEMIES), 1))
+    if region_index > 1 and sequence % 3 == 2:
+        value["enemies"].append(
+            enemy((region_index * 5 + sequence + 3) %
+                  len(STANDARD_ENEMIES), 2))
     if sequence == 9:
         value["enemies"] = [elite(region_index)]
+        if region_index > 0:
+            value["enemies"].append(
+                enemy((region_index * 3 + 5) % len(STANDARD_ENEMIES), 1))
     if sequence % 5 == 1:
         value["pickups"].append(
             pickup(f"{value['id']}-sparks", "sparks", 368, 112))

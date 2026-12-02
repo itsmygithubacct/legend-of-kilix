@@ -5975,11 +5975,21 @@
         {
           "archetype": "copperjaw-crab",
           "position": [
-            272.0,
+            240.0,
             48.0
           ],
           "vitality": 2,
           "atlas_index": 3,
+          "ranged": false
+        },
+        {
+          "archetype": "kiln-hound",
+          "position": [
+            272.0,
+            80.0
+          ],
+          "vitality": 3,
+          "atlas_index": 10,
           "ranged": false
         }
       ],
@@ -6010,13 +6020,13 @@
         ],
         "structure": [
           "wmmmmvmmmmvkkkkk",
-          "o....z....nmvkkk",
-          "o....z....z.nwmv",
-          "s...........ns.r",
-          "............z...",
-          ".....pyy........",
+          "o....z....rmmmmv",
+          "o....z.........n",
+          "s..............r",
+          "................",
+          "....ylyyy.......",
           ".....z..........",
-          "llq.ytlyy.x.plll",
+          "llq.ytlyyyy.plll",
           "kko..no.....nkkk",
           "kko.pto..plltkkk",
           "kkultko..nkkkkkk"
@@ -6026,7 +6036,7 @@
           ".).).).....)....",
           "....)...........",
           "..............).",
-          "....[...........",
+          "....)...........",
           "......).........",
           "..........).)...",
           "...............)",
@@ -6036,12 +6046,12 @@
         ],
         "decoration_high": [
           "{......_......{.",
-          "...._..{....._..",
+          "......_._...._..",
           "....._....._{...",
-          ".....{..........",
           "................",
           "................",
-          "......{_........",
+          "................",
+          "....{.{.........",
           "{......_......{.",
           "......{......_..",
           "....._......{...",
@@ -6049,14 +6059,14 @@
         ],
         "collision": [
           "################",
-          "#.o..#.o.o######",
-          "#....#....#.####",
-          "#...........##.#",
-          "............#...",
-          ".....###........",
+          "#.o..#...o######",
+          "#.o..#...o.o.o.#",
+          "#..........o...#",
+          "................",
+          "....#####.......",
           ".....#..........",
-          "###.#####.#.####",
-          "###..##.....####",
+          "###.#######.####",
+          "###.o##.....####",
           "###.###..#######",
           "#######..#######"
         ],
@@ -6065,67 +6075,67 @@
             "atlas_index": 20,
             "position": [
               368.0,
-              122.0
+              90.0
             ],
             "footprint": [
-              0.0,
-              0.0
+              13.0,
+              7.0
             ],
             "kind": "landmark"
           },
           {
-            "atlas_index": 12,
+            "atlas_index": 4,
+            "position": [
+              144.0,
+              282.0
+            ],
+            "footprint": [
+              10.0,
+              6.0
+            ],
+            "kind": "plug"
+          },
+          {
+            "atlas_index": 26,
             "position": [
               80.0,
               58.0
             ],
             "footprint": [
-              5.0,
-              4.0
+              10.0,
+              6.0
             ],
-            "kind": "sign"
+            "kind": "pump"
           },
           {
-            "atlas_index": 9,
+            "atlas_index": 1,
             "position": [
               304.0,
               58.0
             ],
             "footprint": [
-              7.0,
-              5.0
+              9.0,
+              6.0
             ],
-            "kind": "anchor"
+            "kind": "cache"
           },
           {
-            "atlas_index": 9,
+            "atlas_index": 0,
             "position": [
-              240.0,
-              58.0
+              432.0,
+              90.0
             ],
             "footprint": [
-              7.0,
+              9.0,
               5.0
             ],
-            "kind": "anchor"
-          },
-          {
-            "atlas_index": 31,
-            "position": [
-              368.0,
-              282.0
-            ],
-            "footprint": [
-              0.0,
-              0.0
-            ],
-            "kind": "marker"
+            "kind": "crate"
           },
           {
             "atlas_index": 186,
             "position": [
-              336.0,
-              122.0
+              144.0,
+              58.0
             ],
             "footprint": [
               0.0,
@@ -6162,7 +6172,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "sootbloom-canopy-day",
-        "signature": "779d5a9b",
+        "signature": "55284f09",
         "duplicate_of": null
       }
     },
@@ -6204,6 +6214,16 @@
           "vitality": 3,
           "atlas_index": 4,
           "ranged": false
+        },
+        {
+          "archetype": "cinder-carriage",
+          "position": [
+            240.0,
+            240.0
+          ],
+          "vitality": 4,
+          "atlas_index": 11,
+          "ranged": true
         }
       ],
       "npcs": [],
@@ -6718,6 +6738,16 @@
           ],
           "vitality": 2,
           "atlas_index": 6,
+          "ranged": true
+        },
+        {
+          "archetype": "aurora-moth",
+          "position": [
+            208.0,
+            144.0
+          ],
+          "vitality": 3,
+          "atlas_index": 13,
           "ranged": true
         }
       ],
@@ -7234,6 +7264,16 @@
           "vitality": 4,
           "atlas_index": 8,
           "ranged": true
+        },
+        {
+          "archetype": "echo-husk",
+          "position": [
+            208.0,
+            272.0
+          ],
+          "vitality": 2,
+          "atlas_index": 15,
+          "ranged": false
         }
       ],
       "npcs": [],
@@ -7262,14 +7302,14 @@
           "2010000112000305"
         ],
         "structure": [
-          "kkkkwms..nkkkkkk",
-          "kkkws....nkkkkkk",
-          "kkko.....nmvkkkk",
-          "mmms.....z.rmmmm",
+          "kwmmvms..nkkkkkk",
+          "ko..z....nkkkkkk",
+          "ko.......nmvkkkk",
+          "ms.......z.rmmmm",
           "................",
           "................",
-          "...x........z...",
-          "q.z...x..x.ytq.p",
+          "............z...",
+          "q.z........ytq.p",
           "o.z.........nult",
           "o.nllq......nkkk",
           "ultkkulllllltkkk"
@@ -7283,33 +7323,33 @@
           "......[)........",
           "................",
           ")....)........).",
-          "......)).....)..",
+          "......[).....)..",
           "......).).......",
           ".).........)...."
         ],
         "decoration_high": [
           "{.............{.",
-          "............._..",
-          "....{.......{...",
-          "..........__....",
-          "..._............",
+          ".._{.{......._..",
+          "............{...",
+          "..........._....",
+          "........._......",
           "................",
           "................",
-          "{..{............",
+          "{...............",
           "............._..",
           "....._......{...",
           "....{......_...."
         ],
         "collision": [
           "#######..#######",
-          "#####....#######",
-          "####.....#######",
-          "####o....#.#####",
-          "....o...........",
-          ".........o......",
-          "...#...o....#...",
-          "#.#...#..#o###.#",
-          "#.#...o.....####",
+          "##.o#....#######",
+          "##.oo....#######",
+          "##..o....#.#####",
+          "......o.........",
+          "................",
+          "....o.o.o...#...",
+          "#.#.o.....o###.#",
+          "#.#.......o.####",
           "#.####......####",
           "################"
         ],
@@ -7318,7 +7358,7 @@
             "atlas_index": 18,
             "position": [
               144.0,
-              122.0
+              90.0
             ],
             "footprint": [
               13.0,
@@ -7327,70 +7367,70 @@
             "kind": "landmark"
           },
           {
-            "atlas_index": 7,
-            "position": [
-              304.0,
-              186.0
-            ],
-            "footprint": [
-              7.0,
-              5.0
-            ],
-            "kind": "beacon"
-          },
-          {
-            "atlas_index": 31,
-            "position": [
-              48.0,
-              282.0
-            ],
-            "footprint": [
-              0.0,
-              0.0
-            ],
-            "kind": "marker"
-          },
-          {
-            "atlas_index": 31,
-            "position": [
-              112.0,
-              282.0
-            ],
-            "footprint": [
-              0.0,
-              0.0
-            ],
-            "kind": "marker"
-          },
-          {
-            "atlas_index": 9,
+            "atlas_index": 0,
             "position": [
               208.0,
-              282.0
+              218.0
             ],
             "footprint": [
-              7.0,
+              9.0,
               5.0
             ],
-            "kind": "anchor"
+            "kind": "crate"
           },
           {
-            "atlas_index": 12,
+            "atlas_index": 0,
+            "position": [
+              272.0,
+              218.0
+            ],
+            "footprint": [
+              9.0,
+              5.0
+            ],
+            "kind": "crate"
+          },
+          {
+            "atlas_index": 1,
+            "position": [
+              144.0,
+              218.0
+            ],
+            "footprint": [
+              9.0,
+              6.0
+            ],
+            "kind": "cache"
+          },
+          {
+            "atlas_index": 26,
             "position": [
               336.0,
               250.0
             ],
             "footprint": [
-              5.0,
-              4.0
+              10.0,
+              6.0
             ],
-            "kind": "sign"
+            "kind": "pump"
+          },
+          {
+            "atlas_index": 4,
+            "position": [
+              112.0,
+              58.0
+            ],
+            "footprint": [
+              10.0,
+              6.0
+            ],
+            "kind": "plug"
           },
           {
             "atlas_index": 20,
             "position": [
-              240.0,
-              218.0
+              208.0,
+              154.0
             ],
             "footprint": [
               9.0,
@@ -7402,7 +7442,7 @@
             "atlas_index": 186,
             "position": [
               176.0,
-              250.0
+              218.0
             ],
             "footprint": [
               0.0,
@@ -7439,7 +7479,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "sootbloom-canopy-day",
-        "signature": "c8863273",
+        "signature": "74357241",
         "duplicate_of": null
       }
     },
@@ -7723,6 +7763,16 @@
           "vitality": 3,
           "atlas_index": 10,
           "ranged": false
+        },
+        {
+          "archetype": "signal-mimic",
+          "position": [
+            304.0,
+            176.0
+          ],
+          "vitality": 4,
+          "atlas_index": 17,
+          "ranged": true
         }
       ],
       "npcs": [],
@@ -7966,6 +8016,16 @@
           "vitality": 4,
           "atlas_index": 11,
           "ranged": true
+        },
+        {
+          "archetype": "ash-hopper",
+          "position": [
+            304.0,
+            80.0
+          ],
+          "vitality": 2,
+          "atlas_index": 0,
+          "ranged": false
         }
       ],
       "npcs": [],
@@ -7984,24 +8044,24 @@
           "1420074223030210",
           "3003061021420640",
           "0070077000002513",
-          "1350376374000032",
+          "13503763<4000032",
           "MMR00Q=======&MM",
           "88V==T5452053O89",
-          "NNT2000020023+NN",
-          "4730005050120Y03",
+          "NNT2000020023SNN",
+          "4730005050120503",
           "5000062406120003",
           "0000300051066660",
           "6560041710021240"
         ],
         "structure": [
-          "wmmmmmvkwmvkkkkk",
-          "o.....nws.nkkkkk",
-          "o..z.pto..rvkkkk",
-          "s..rymms...rmmmm",
+          "wmmvkkkkwmmvkkkk",
+          "o..nkkkws..nmmvk",
+          "o..nkkko...z..nk",
+          "s..rmmms...z..rm",
           "................",
           "................",
-          "......z....pq...",
-          "q.....z.yylto.yl",
+          "......z.z..pq...",
+          "q.....z.rylto.yl",
           "o.....z...nko..n",
           "o.....z...nko..n",
           "ullllltllltkullt"
@@ -8021,12 +8081,12 @@
         ],
         "decoration_high": [
           "{......_......{.",
-          ".{.{.{{......_..",
-          "....._......{...",
+          ".{....{..{..._..",
+          "....._..{.......",
           "....{......_....",
-          "..._{_..........",
+          "....{_{.........",
           "................",
-          "................",
+          "........{.......",
           "{.............{.",
           "......{.........",
           "............{...",
@@ -8034,15 +8094,15 @@
         ],
         "collision": [
           "################",
-          "#.....###.######",
-          "#..#.###..######",
-          "#..#####...#####",
-          ".....o..o.......",
+          "#..######..#####",
+          "#..#####...#..##",
+          "#..#####~..#..##",
+          ".....o..o.o.....",
           ".....o..........",
-          "......#....##...",
-          "#.....#.#####.##",
+          "....o.#.#..##...",
+          "#...o.#.#####.##",
           "#.....#...###..#",
-          "#....o#o..###..#",
+          "#.....#...###..#",
           "################"
         ],
         "props": [
@@ -8059,45 +8119,45 @@
             "kind": "landmark"
           },
           {
-            "atlas_index": 9,
+            "atlas_index": 26,
             "position": [
-              176.0,
-              314.0
+              144.0,
+              218.0
             ],
             "footprint": [
-              7.0,
-              5.0
+              10.0,
+              6.0
             ],
-            "kind": "anchor"
+            "kind": "pump"
           },
           {
-            "atlas_index": 9,
-            "position": [
-              240.0,
-              314.0
-            ],
-            "footprint": [
-              7.0,
-              5.0
-            ],
-            "kind": "anchor"
-          },
-          {
-            "atlas_index": 7,
+            "atlas_index": 0,
             "position": [
               272.0,
               154.0
             ],
             "footprint": [
-              7.0,
+              9.0,
               5.0
             ],
-            "kind": "beacon"
+            "kind": "crate"
+          },
+          {
+            "atlas_index": 0,
+            "position": [
+              336.0,
+              154.0
+            ],
+            "footprint": [
+              9.0,
+              5.0
+            ],
+            "kind": "crate"
           },
           {
             "atlas_index": 186,
             "position": [
-              176.0,
+              304.0,
               282.0
             ],
             "footprint": [
@@ -8127,7 +8187,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "sootbloom-canopy-day",
-        "signature": "5328d792",
+        "signature": "fb5c5401",
         "duplicate_of": null
       }
     },
@@ -8168,6 +8228,16 @@
           ],
           "vitality": 8,
           "atlas_index": 19,
+          "ranged": true
+        },
+        {
+          "archetype": "bellows-bat",
+          "position": [
+            272.0,
+            80.0
+          ],
+          "vitality": 4,
+          "atlas_index": 8,
           "ranged": true
         }
       ],
@@ -8238,12 +8308,12 @@
         "collision": [
           "################",
           "#######...####o#",
-          "#######........#",
+          "#######.......o#",
           "#..#..#........#",
           "...#.....#......",
           "...##...........",
           "....o.~~~.......",
-          "#...o...o.o....#",
+          "#...o.o.o......#",
           "#........#####.#",
           "#####...######.#",
           "################"
@@ -8262,19 +8332,31 @@
             "kind": "landmark"
           },
           {
-            "atlas_index": 20,
+            "atlas_index": 1,
             "position": [
               464.0,
               58.0
             ],
             "footprint": [
               9.0,
-              5.0
+              6.0
             ],
-            "kind": "shrub"
+            "kind": "cache"
           },
           {
-            "atlas_index": 18,
+            "atlas_index": 0,
+            "position": [
+              208.0,
+              250.0
+            ],
+            "footprint": [
+              9.0,
+              5.0
+            ],
+            "kind": "crate"
+          },
+          {
+            "atlas_index": 0,
             "position": [
               272.0,
               250.0
@@ -8283,25 +8365,13 @@
               9.0,
               5.0
             ],
-            "kind": "tree"
-          },
-          {
-            "atlas_index": 18,
-            "position": [
-              336.0,
-              250.0
-            ],
-            "footprint": [
-              9.0,
-              5.0
-            ],
-            "kind": "tree"
+            "kind": "crate"
           },
           {
             "atlas_index": 186,
             "position": [
-              464.0,
-              314.0
+              208.0,
+              186.0
             ],
             "footprint": [
               0.0,
@@ -8330,7 +8400,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "sootbloom-canopy-day",
-        "signature": "180090f9",
+        "signature": "81ea0ef7",
         "duplicate_of": null
       }
     },
@@ -8615,6 +8685,16 @@
           "vitality": 4,
           "atlas_index": 14,
           "ranged": false
+        },
+        {
+          "archetype": "copperjaw-crab",
+          "position": [
+            208.0,
+            144.0
+          ],
+          "vitality": 2,
+          "atlas_index": 3,
+          "ranged": false
         }
       ],
       "npcs": [],
@@ -8847,6 +8927,16 @@
           "vitality": 2,
           "atlas_index": 15,
           "ranged": false
+        },
+        {
+          "archetype": "pump-leech",
+          "position": [
+            240.0,
+            80.0
+          ],
+          "vitality": 3,
+          "atlas_index": 4,
+          "ranged": false
         }
       ],
       "npcs": [],
@@ -8875,55 +8965,55 @@
           "0122227701250040"
         ],
         "structure": [
-          "kkkkkwmmvmvkwmmv",
-          "kkkwmo..z.rvo..n",
-          "kkws.z.....rs..n",
-          "mms...........ym",
+          "wmmmmmmmvkkkkwmv",
+          "o.......rmmvws.n",
+          "o..........rs..n",
+          "s.............ym",
           "................",
           "................",
           "...z........z...",
-          "lq.nllq.....z.pl",
+          "lq.nllq..x..z.pl",
           "ws.nkko....ptltk",
           "o..nkko...ptkkkk",
           "ulltkkullltkkkkk"
         ],
         "decoration_low": [
-          "................",
+          ".......)........",
           ").)..).....)....",
-          "..)..)).........",
-          ".....).{........",
-          ".....)..)./.....",
-          "...../..........",
+          "..{.............",
+          ".....[.{........",
+          "........)./.....",
+          "...../......)...",
           "...........)....",
           "................",
           ".....)........))",
           "................",
-          "........)......."
+          "...)....)......."
         ],
         "decoration_high": [
           "{......_......{.",
-          "......_{.{...{_.",
-          "....._..{...{...",
+          ".{.{........._..",
+          "..........{.{_..",
           "................",
           "................",
           "................",
           "................",
           "{.............{.",
-          "......{......_..",
+          "......{.._..._..",
           "....._......{...",
           "....{......_...."
         ],
         "collision": [
           "################",
-          "######..#.###..#",
-          "####.#....o##..#",
-          "###.......o...##",
-          "......o.........",
-          ".......o........",
-          "...#........#...",
-          "##.####..o.o#.##",
+          "#.o.....######.#",
+          "#.........o##..#",
+          "#.........o...##",
+          "................",
+          "....o...........",
+          "...#oo......#...",
+          "##.####..#..#.##",
           "##.####....#####",
-          "#..####...######",
+          "#..####o..######",
           "################"
         ],
         "props": [
@@ -8940,58 +9030,58 @@
             "kind": "landmark"
           },
           {
-            "atlas_index": 18,
-            "position": [
-              304.0,
-              250.0
-            ],
-            "footprint": [
-              9.0,
-              5.0
-            ],
-            "kind": "tree"
-          },
-          {
-            "atlas_index": 18,
-            "position": [
-              368.0,
-              250.0
-            ],
-            "footprint": [
-              9.0,
-              5.0
-            ],
-            "kind": "tree"
-          },
-          {
-            "atlas_index": 19,
-            "position": [
-              208.0,
-              154.0
-            ],
-            "footprint": [
-              9.0,
-              5.0
-            ],
-            "kind": "growth"
-          },
-          {
-            "atlas_index": 9,
+            "atlas_index": 1,
             "position": [
               240.0,
+              314.0
+            ],
+            "footprint": [
+              9.0,
+              6.0
+            ],
+            "kind": "cache"
+          },
+          {
+            "atlas_index": 4,
+            "position": [
+              176.0,
+              218.0
+            ],
+            "footprint": [
+              10.0,
+              6.0
+            ],
+            "kind": "plug"
+          },
+          {
+            "atlas_index": 26,
+            "position": [
+              144.0,
               186.0
             ],
             "footprint": [
-              7.0,
+              10.0,
+              6.0
+            ],
+            "kind": "pump"
+          },
+          {
+            "atlas_index": 0,
+            "position": [
+              80.0,
+              58.0
+            ],
+            "footprint": [
+              9.0,
               5.0
             ],
-            "kind": "anchor"
+            "kind": "crate"
           },
           {
             "atlas_index": 186,
             "position": [
               176.0,
-              186.0
+              122.0
             ],
             "footprint": [
               0.0,
@@ -9020,7 +9110,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "sootbloom-canopy-day",
-        "signature": "b92f74d0",
+        "signature": "d423cf6c",
         "duplicate_of": null
       }
     },
@@ -9065,6 +9155,16 @@
           ],
           "vitality": 3,
           "atlas_index": 16,
+          "ranged": true
+        },
+        {
+          "archetype": "current-skater",
+          "position": [
+            272.0,
+            272.0
+          ],
+          "vitality": 4,
+          "atlas_index": 5,
           "ranged": true
         }
       ],
@@ -9271,11 +9371,21 @@
         {
           "archetype": "glasswing-kite",
           "position": [
-            336.0,
-            272.0
+            240.0,
+            304.0
           ],
           "vitality": 2,
           "atlas_index": 6,
+          "ranged": true
+        },
+        {
+          "archetype": "aurora-moth",
+          "position": [
+            208.0,
+            240.0
+          ],
+          "vitality": 3,
+          "atlas_index": 13,
           "ranged": true
         }
       ],
@@ -9297,7 +9407,7 @@
           "6100611OVR006400",
           "00QMMMMU8VMMMMR0",
           "MMUXNNNNNNNNNWVM",
-          "8abh?6???????hbb",
+          "8abh????????4hbb",
           "NNNT070141100SNN",
           "76771000740?0?01",
           "06015000600????0",
@@ -9305,34 +9415,34 @@
           "4430003000000500"
         ],
         "structure": [
-          "kkwmmmo..rvmmmmv",
-          "kko...z...z....n",
-          "kwmyy.z...z....n",
-          "ms.............r",
+          "wmmmmmo..rvmmmmv",
+          "o.....z...z....n",
+          "o.....z...z....n",
+          "my.............r",
           "................",
-          ".....x..........",
-          "......x...x.....",
+          "............x...",
+          "................",
           "ly.z....z.....yl",
-          "o..z....z......n",
           "o..z....nq.....n",
+          "o..z....no.....n",
           "ulltlllltulllllt"
         ],
         "decoration_low": [
           ".............../",
           "/././....../....",
-          ".//./...../.....",
+          "./..../.../.....",
           "//.........../..",
           "...........|/...",
           ".../............",
-          ".........../....",
-          "......././......",
+          "................",
+          "...../././......",
           "././..../.......",
           "..../../........",
-          "................"
+          "..../..........."
         ],
         "decoration_high": [
           "{.............{.",
-          "...{.{{....{....",
+          ".._._.{..{......",
           "................",
           "................",
           "................",
@@ -9345,15 +9455,15 @@
         ],
         "collision": [
           "#######..#######",
-          "###...#...#....#",
-          "#####.#...#....#",
-          "##....o........#",
-          "......o.........",
+          "#.....#...#....#",
+          "#.....#...#....#",
+          "##....o..o.....#",
+          "......o..o......",
           "....#########...",
-          ".....o#...#.....",
-          "##.#....#..#o###",
-          "#o.#....#..#####",
-          "#..#....##.o####",
+          "..........o.....",
+          "##.#....#..#.###",
+          "#..#..o.##.#####",
+          "#..#..o.##..####",
           "################"
         ],
         "props": [
@@ -9370,58 +9480,46 @@
             "kind": "landmark"
           },
           {
-            "atlas_index": 12,
+            "atlas_index": 0,
             "position": [
-              176.0,
+              336.0,
               218.0
-            ],
-            "footprint": [
-              5.0,
-              4.0
-            ],
-            "kind": "sign"
-          },
-          {
-            "atlas_index": 29,
-            "position": [
-              368.0,
-              314.0
-            ],
-            "footprint": [
-              13.0,
-              6.0
-            ],
-            "kind": "platform"
-          },
-          {
-            "atlas_index": 9,
-            "position": [
-              48.0,
-              282.0
-            ],
-            "footprint": [
-              7.0,
-              5.0
-            ],
-            "kind": "anchor"
-          },
-          {
-            "atlas_index": 20,
-            "position": [
-              400.0,
-              250.0
             ],
             "footprint": [
               9.0,
               5.0
             ],
-            "kind": "shrub"
+            "kind": "crate"
+          },
+          {
+            "atlas_index": 26,
+            "position": [
+              208.0,
+              282.0
+            ],
+            "footprint": [
+              10.0,
+              6.0
+            ],
+            "kind": "pump"
+          },
+          {
+            "atlas_index": 1,
+            "position": [
+              304.0,
+              122.0
+            ],
+            "footprint": [
+              9.0,
+              6.0
+            ],
+            "kind": "cache"
           },
           {
             "atlas_index": 282,
             "position": [
-              240.0,
-              282.0
+              112.0,
+              122.0
             ],
             "footprint": [
               0.0,
@@ -9432,7 +9530,7 @@
           {
             "atlas_index": 280,
             "position": [
-              400.0,
+              368.0,
               122.0
             ],
             "footprint": [
@@ -9470,7 +9568,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "copperwash-delta-day",
-        "signature": "2119fbbf",
+        "signature": "69006ee9",
         "duplicate_of": null
       }
     },
@@ -9520,6 +9618,16 @@
           ],
           "vitality": 3,
           "atlas_index": 7,
+          "ranged": false
+        },
+        {
+          "archetype": "blackfrost-ram",
+          "position": [
+            272.0,
+            112.0
+          ],
+          "vitality": 4,
+          "atlas_index": 14,
           "ranged": false
         }
       ],
@@ -10106,6 +10214,16 @@
           "vitality": 2,
           "atlas_index": 9,
           "ranged": false
+        },
+        {
+          "archetype": "null-eye",
+          "position": [
+            272.0,
+            272.0
+          ],
+          "vitality": 3,
+          "atlas_index": 16,
+          "ranged": true
         }
       ],
       "npcs": [],
@@ -10597,6 +10715,26 @@
           "vitality": 4,
           "atlas_index": 11,
           "ranged": true
+        },
+        {
+          "archetype": "ash-hopper",
+          "position": [
+            144.0,
+            80.0
+          ],
+          "vitality": 2,
+          "atlas_index": 0,
+          "ranged": false
+        },
+        {
+          "archetype": "ash-hopper",
+          "position": [
+            176.0,
+            112.0
+          ],
+          "vitality": 2,
+          "atlas_index": 0,
+          "ranged": false
         }
       ],
       "npcs": [],
@@ -10666,14 +10804,14 @@
         "collision": [
           "#######..#######",
           "#....o......####",
-          "##..........####",
+          "##...o......####",
           "##.....#....####",
           ".......###o.....",
           "..........o.....",
           "......o.........",
           "#..#.oo###..#.##",
-          "#..#...####.#.##",
-          "#..#.o.######.##",
+          "#..#.o.####.#.##",
+          "#..#...######.##",
           "################"
         ],
         "props": [
@@ -10690,52 +10828,40 @@
             "kind": "landmark"
           },
           {
-            "atlas_index": 29,
+            "atlas_index": 1,
             "position": [
               208.0,
               218.0
             ],
             "footprint": [
-              13.0,
+              9.0,
               6.0
             ],
-            "kind": "platform"
+            "kind": "cache"
           },
           {
-            "atlas_index": 9,
+            "atlas_index": 5,
             "position": [
               176.0,
               250.0
             ],
             "footprint": [
-              7.0,
-              5.0
+              10.0,
+              6.0
             ],
-            "kind": "anchor"
+            "kind": "block"
           },
           {
-            "atlas_index": 9,
-            "position": [
-              176.0,
-              314.0
-            ],
-            "footprint": [
-              7.0,
-              5.0
-            ],
-            "kind": "anchor"
-          },
-          {
-            "atlas_index": 12,
+            "atlas_index": 26,
             "position": [
               176.0,
               58.0
             ],
             "footprint": [
-              5.0,
-              4.0
+              10.0,
+              6.0
             ],
-            "kind": "sign"
+            "kind": "pump"
           },
           {
             "atlas_index": 282,
@@ -10790,7 +10916,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "copperwash-delta-day",
-        "signature": "a2b9fdd5",
+        "signature": "6062643d",
         "duplicate_of": null
       }
     },
@@ -11131,6 +11257,16 @@
           "vitality": 3,
           "atlas_index": 13,
           "ranged": true
+        },
+        {
+          "archetype": "relay-wisp",
+          "position": [
+            176.0,
+            112.0
+          ],
+          "vitality": 4,
+          "atlas_index": 2,
+          "ranged": true
         }
       ],
       "npcs": [],
@@ -11398,6 +11534,26 @@
           "vitality": 4,
           "atlas_index": 14,
           "ranged": false
+        },
+        {
+          "archetype": "copperjaw-crab",
+          "position": [
+            240.0,
+            112.0
+          ],
+          "vitality": 2,
+          "atlas_index": 3,
+          "ranged": false
+        },
+        {
+          "archetype": "copperjaw-crab",
+          "position": [
+            272.0,
+            144.0
+          ],
+          "vitality": 2,
+          "atlas_index": 3,
+          "ranged": false
         }
       ],
       "npcs": [],
@@ -11601,6 +11757,16 @@
           "vitality": 9,
           "atlas_index": 20,
           "ranged": false
+        },
+        {
+          "archetype": "cinder-carriage",
+          "position": [
+            304.0,
+            80.0
+          ],
+          "vitality": 4,
+          "atlas_index": 11,
+          "ranged": true
         }
       ],
       "npcs": [],
@@ -11671,10 +11837,10 @@
           "################",
           "#...####...#...#",
           "#......#...#.o.#",
-          "#..o..o#...#~~.#",
-          "...........##...",
+          "#..o..o#o..#~~.#",
+          "......o.o..##...",
           "................",
-          "........o.......",
+          "................",
           "#.........o....#",
           "#....##.o.#.##o#",
           "#....###########",
@@ -11694,67 +11860,67 @@
             "kind": "landmark"
           },
           {
-            "atlas_index": 21,
+            "atlas_index": 26,
             "position": [
               272.0,
               282.0
             ],
             "footprint": [
-              6.0,
-              5.0
+              10.0,
+              6.0
             ],
-            "kind": "bollard"
+            "kind": "pump"
           },
           {
-            "atlas_index": 21,
-            "position": [
-              272.0,
-              218.0
-            ],
-            "footprint": [
-              6.0,
-              5.0
-            ],
-            "kind": "bollard"
-          },
-          {
-            "atlas_index": 12,
+            "atlas_index": 5,
             "position": [
               208.0,
               122.0
             ],
             "footprint": [
-              5.0,
-              4.0
+              10.0,
+              6.0
             ],
-            "kind": "sign"
+            "kind": "block"
           },
           {
-            "atlas_index": 29,
+            "atlas_index": 5,
+            "position": [
+              272.0,
+              122.0
+            ],
+            "footprint": [
+              10.0,
+              6.0
+            ],
+            "kind": "block"
+          },
+          {
+            "atlas_index": 0,
             "position": [
               112.0,
               122.0
             ],
             "footprint": [
-              13.0,
-              6.0
+              9.0,
+              5.0
             ],
-            "kind": "platform"
+            "kind": "crate"
           },
           {
-            "atlas_index": 19,
+            "atlas_index": 1,
             "position": [
               432.0,
               90.0
             ],
             "footprint": [
               9.0,
-              5.0
+              6.0
             ],
-            "kind": "growth"
+            "kind": "cache"
           },
           {
-            "atlas_index": 20,
+            "atlas_index": 19,
             "position": [
               464.0,
               282.0
@@ -11763,7 +11929,7 @@
               9.0,
               5.0
             ],
-            "kind": "shrub"
+            "kind": "growth"
           },
           {
             "atlas_index": 282,
@@ -11810,7 +11976,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "copperwash-delta-day",
-        "signature": "d8fd9d58",
+        "signature": "90e5936b",
         "duplicate_of": null
       }
     },
@@ -12062,6 +12228,26 @@
           "vitality": 4,
           "atlas_index": 17,
           "ranged": true
+        },
+        {
+          "archetype": "glasswing-kite",
+          "position": [
+            304.0,
+            80.0
+          ],
+          "vitality": 2,
+          "atlas_index": 6,
+          "ranged": true
+        },
+        {
+          "archetype": "glasswing-kite",
+          "position": [
+            176.0,
+            80.0
+          ],
+          "vitality": 2,
+          "atlas_index": 6,
+          "ranged": true
         }
       ],
       "npcs": [],
@@ -12261,6 +12447,16 @@
           ],
           "vitality": 2,
           "atlas_index": 0,
+          "ranged": false
+        },
+        {
+          "archetype": "shard-roller",
+          "position": [
+            240.0,
+            80.0
+          ],
+          "vitality": 3,
+          "atlas_index": 7,
           "ranged": false
         }
       ],
@@ -12493,6 +12689,16 @@
           "vitality": 3,
           "atlas_index": 1,
           "ranged": false
+        },
+        {
+          "archetype": "bellows-bat",
+          "position": [
+            272.0,
+            112.0
+          ],
+          "vitality": 4,
+          "atlas_index": 8,
+          "ranged": true
         }
       ],
       "npcs": [],
@@ -12716,6 +12922,16 @@
           "vitality": 2,
           "atlas_index": 9,
           "ranged": false
+        },
+        {
+          "archetype": "null-eye",
+          "position": [
+            112.0,
+            80.0
+          ],
+          "vitality": 3,
+          "atlas_index": 16,
+          "ranged": true
         }
       ],
       "npcs": [],
@@ -12746,15 +12962,15 @@
         "structure": [
           "wmmmmms..nkkkkkk",
           "o........rvkkkkk",
-          "o.........rmmvmv",
-          "s.......z....z.r",
+          "o.........rvmvmv",
+          "s.......z..z.z.r",
           "........z.......",
           "................",
           ".....z..pq..z...",
-          "lq..po..no.po..p",
-          "kullto..no.nuq.n",
-          "kkkkko..nultkult",
-          "kkkkkulltkkkkkkk"
+          "lq...z..no.po..p",
+          "ko...z..nultuq.n",
+          "ko...z..nkkkkult",
+          "kullltlltkkkkkkk"
         ],
         "decoration_low": [
           ".........]....].",
@@ -12773,7 +12989,7 @@
           "{.............{.",
           ".....{_......_..",
           "........._..{...",
-          "................",
+          "..........._....",
           "................",
           "................",
           "........{.......",
@@ -12785,14 +13001,14 @@
         "collision": [
           "#######..#######",
           "#o.......#######",
-          "#o.o......######",
-          "#.......#....#.#",
+          "#o........######",
+          "#.......#..#.#.#",
           "........#.......",
           ".........o......",
           ".....#..##..#...",
-          "##..##..##.##..#",
-          "######..##.###.#",
-          "######..########",
+          "##.o.#..##.##..#",
+          "##.o.#..######.#",
+          "##.o.#..########",
           "################"
         ],
         "props": [
@@ -12809,46 +13025,46 @@
             "kind": "landmark"
           },
           {
-            "atlas_index": 29,
+            "atlas_index": 1,
             "position": [
               48.0,
               58.0
             ],
             "footprint": [
-              13.0,
+              9.0,
               6.0
             ],
-            "kind": "platform"
+            "kind": "cache"
           },
           {
-            "atlas_index": 12,
+            "atlas_index": 5,
             "position": [
               112.0,
-              90.0
+              314.0
             ],
             "footprint": [
-              5.0,
-              4.0
+              10.0,
+              6.0
             ],
-            "kind": "sign"
+            "kind": "block"
           },
           {
-            "atlas_index": 31,
+            "atlas_index": 5,
             "position": [
-              336.0,
-              122.0
+              112.0,
+              250.0
             ],
             "footprint": [
-              0.0,
-              0.0
+              10.0,
+              6.0
             ],
-            "kind": "marker"
+            "kind": "block"
           },
           {
             "atlas_index": 378,
             "position": [
-              368.0,
-              218.0
+              336.0,
+              122.0
             ],
             "footprint": [
               0.0,
@@ -12859,8 +13075,8 @@
           {
             "atlas_index": 379,
             "position": [
-              144.0,
-              58.0
+              112.0,
+              122.0
             ],
             "footprint": [
               0.0,
@@ -12897,7 +13113,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "glasswind-mesa-day",
-        "signature": "a3474722",
+        "signature": "67968936",
         "duplicate_of": null
       }
     },
@@ -12948,6 +13164,16 @@
           "vitality": 3,
           "atlas_index": 10,
           "ranged": false
+        },
+        {
+          "archetype": "signal-mimic",
+          "position": [
+            272.0,
+            112.0
+          ],
+          "vitality": 4,
+          "atlas_index": 17,
+          "ranged": true
         }
       ],
       "npcs": [],
@@ -13486,6 +13712,16 @@
           "vitality": 2,
           "atlas_index": 12,
           "ranged": true
+        },
+        {
+          "archetype": "soot-sprig",
+          "position": [
+            272.0,
+            112.0
+          ],
+          "vitality": 3,
+          "atlas_index": 1,
+          "ranged": false
         }
       ],
       "npcs": [],
@@ -13977,6 +14213,26 @@
           "vitality": 4,
           "atlas_index": 14,
           "ranged": false
+        },
+        {
+          "archetype": "copperjaw-crab",
+          "position": [
+            304.0,
+            240.0
+          ],
+          "vitality": 2,
+          "atlas_index": 3,
+          "ranged": false
+        },
+        {
+          "archetype": "current-skater",
+          "position": [
+            176.0,
+            272.0
+          ],
+          "vitality": 4,
+          "atlas_index": 5,
+          "ranged": true
         }
       ],
       "npcs": [],
@@ -13996,7 +14252,7 @@
           "0044002OP7300300",
           "347000Q%T0003100",
           "050347@306620335",
-          "MMR300@(03400QMM",
+          "MMR300@503400QMM",
           "8aV===-======U89",
           "NNT400Y001306SNN",
           "0204403005707536",
@@ -14005,13 +14261,13 @@
           "5030067350540504"
         ],
         "structure": [
-          "wmmmmms..nkkkkkk",
-          "o........rvkkkkk",
-          "o.........nkkkkk",
-          "my.x......nkwmmm",
-          "........yymms...",
+          "wmmmmms..rvkkkkk",
+          "o.........nmmvkk",
+          "o.........z..nkk",
+          "my.x......z..rmm",
+          "............x...",
           "................",
-          ".......z.x......",
+          ".......py.......",
           "ly.....z.......p",
           "o......z..plq..n",
           "o......nlltko..n",
@@ -14022,8 +14278,8 @@
           "]...............",
           "../.............",
           "]...........]...",
-          "..........].....",
-          "....|../..|.....",
+          ".......|..].....",
+          "......./..|.....",
           "................",
           "..].............",
           "....].......]...",
@@ -14032,12 +14288,12 @@
         ],
         "decoration_high": [
           "{.............{.",
-          ".{_..._......_..",
+          ".{...{......._..",
           "............{...",
-          "..........._....",
-          "..........{.....",
           "................",
           "................",
+          "................",
+          "........{.......",
           "{......_........",
           "................",
           "............{...",
@@ -14045,15 +14301,15 @@
         ],
         "collision": [
           "#######..#######",
-          "#........#######",
           "#.........######",
-          "##.#.....o######",
-          ".......~#####...",
+          "#.........#..###",
+          "##.#......#..###",
+          "............#...",
           "................",
-          "......o#.#......",
-          "##..o.o#.......#",
-          "#...o..#..###..#",
-          "#......######..#",
+          "......o##.......",
+          "##....o#....o..#",
+          "#......#..###..#",
+          "#.o.o..######..#",
           "################"
         ],
         "props": [
@@ -14070,46 +14326,46 @@
             "kind": "landmark"
           },
           {
-            "atlas_index": 29,
+            "atlas_index": 1,
             "position": [
-              144.0,
+              400.0,
               250.0
             ],
             "footprint": [
-              13.0,
+              9.0,
               6.0
             ],
-            "kind": "platform"
+            "kind": "cache"
           },
           {
-            "atlas_index": 31,
+            "atlas_index": 9,
             "position": [
-              432.0,
+              80.0,
               314.0
             ],
             "footprint": [
-              0.0,
-              0.0
+              7.0,
+              5.0
             ],
-            "kind": "marker"
+            "kind": "anchor"
           },
           {
-            "atlas_index": 12,
+            "atlas_index": 9,
             "position": [
-              304.0,
-              122.0
+              144.0,
+              314.0
             ],
             "footprint": [
-              5.0,
-              4.0
+              7.0,
+              5.0
             ],
-            "kind": "sign"
+            "kind": "anchor"
           },
           {
             "atlas_index": 378,
             "position": [
-              176.0,
-              90.0
+              144.0,
+              122.0
             ],
             "footprint": [
               0.0,
@@ -14120,7 +14376,7 @@
           {
             "atlas_index": 379,
             "position": [
-              80.0,
+              144.0,
               90.0
             ],
             "footprint": [
@@ -14158,7 +14414,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "glasswind-mesa-day",
-        "signature": "33f9b72d",
+        "signature": "99b86df6",
         "duplicate_of": null
       }
     },
@@ -14466,6 +14722,16 @@
           "vitality": 3,
           "atlas_index": 16,
           "ranged": true
+        },
+        {
+          "archetype": "current-skater",
+          "position": [
+            272.0,
+            112.0
+          ],
+          "vitality": 4,
+          "atlas_index": 5,
+          "ranged": true
         }
       ],
       "npcs": [],
@@ -14487,62 +14753,62 @@
           "1370030100004010",
           "MMR6443200064QMM",
           "bbV=======&==U9b",
-          "NNT3263700@04SNN",
-          "0027130650@00012",
+          "NNT32637((@04SNN",
+          "00271306((@00012",
           "6061207Q&=T00103",
           "2051501OP0507004",
           "6005410OP5151070"
         ],
         "structure": [
           "wmmvmmvkwmmmmmmv",
-          "o..z..nmo......n",
-          "o..ny.z.z......n",
-          "s..z..z........r",
-          "...z.....x......",
+          "o..z..nms......n",
+          "o..z..z........n",
+          "s..z..z......x.r",
+          "...z......x.....",
           "................",
           "...........z....",
-          "lq....z....z.z.p",
-          "kulq.po....nlo.n",
-          "kkkulto..pltkult",
-          "kkkkkko..nkkkkkk"
+          "lq.........z.z.p",
+          "kuly.......nlo.n",
+          "kko......pltkult",
+          "kkulllq..nkkkkkk"
         ],
         "decoration_low": [
           ".....]].........",
           "............]...",
           "]]....]......]..",
-          ".].].....].....]",
-          "................",
+          ".].]......]....]",
+          "............/...",
           ".........../....",
           "................",
-          "........./......",
-          "......].........",
+          "................",
+          "......|.........",
           "................",
           "].....]........."
         ],
         "decoration_high": [
           "{......_......{.",
-          ".{.._.{.........",
-          "......._........",
+          ".{_..{{.........",
           "................",
-          "..._............",
+          "................",
+          "..._......{.....",
           "................",
           "................",
           "{...............",
-          "......{......_..",
-          "....._......{...",
+          "............._..",
+          "............{...",
           "....{......_...."
         ],
         "collision": [
           "################",
           "#..#..###......#",
-          "#..##.#.#.o....#",
-          "#..#..#..oo....#",
-          "...#....o#o.....",
+          "#..#..#o...o.o.#",
+          "#..#o.#o.....#.#",
+          "...#......#.....",
           "..........o.....",
-          "...........#....",
-          "##....#...o#o#.#",
-          "####.##....###.#",
-          "#######..#######",
+          ".....o..~~o#....",
+          "##...o..~~.#o#.#",
+          "####.......###.#",
+          "###......#######",
           "#######..#######"
         ],
         "props": [
@@ -14550,7 +14816,7 @@
             "atlas_index": 31,
             "position": [
               336.0,
-              154.0
+              186.0
             ],
             "footprint": [
               13.0,
@@ -14559,52 +14825,64 @@
             "kind": "landmark"
           },
           {
-            "atlas_index": 29,
+            "atlas_index": 1,
             "position": [
-              336.0,
+              240.0,
               90.0
             ],
             "footprint": [
-              13.0,
+              9.0,
               6.0
             ],
-            "kind": "platform"
+            "kind": "cache"
           },
           {
-            "atlas_index": 12,
+            "atlas_index": 0,
             "position": [
-              272.0,
-              154.0
+              368.0,
+              90.0
             ],
             "footprint": [
-              5.0,
-              4.0
+              9.0,
+              5.0
             ],
-            "kind": "sign"
+            "kind": "crate"
           },
           {
-            "atlas_index": 22,
+            "atlas_index": 0,
             "position": [
-              304.0,
+              432.0,
+              90.0
+            ],
+            "footprint": [
+              9.0,
+              5.0
+            ],
+            "kind": "crate"
+          },
+          {
+            "atlas_index": 5,
+            "position": [
+              176.0,
+              218.0
+            ],
+            "footprint": [
+              10.0,
+              6.0
+            ],
+            "kind": "block"
+          },
+          {
+            "atlas_index": 9,
+            "position": [
+              144.0,
               122.0
             ],
             "footprint": [
-              6.0,
+              7.0,
               5.0
             ],
-            "kind": "mast"
-          },
-          {
-            "atlas_index": 25,
-            "position": [
-              336.0,
-              250.0
-            ],
-            "footprint": [
-              8.0,
-              5.0
-            ],
-            "kind": "crystal"
+            "kind": "anchor"
           },
           {
             "atlas_index": 25,
@@ -14621,20 +14899,8 @@
           {
             "atlas_index": 378,
             "position": [
-              432.0,
+              272.0,
               90.0
-            ],
-            "footprint": [
-              0.0,
-              0.0
-            ],
-            "kind": "animated"
-          },
-          {
-            "atlas_index": 379,
-            "position": [
-              240.0,
-              218.0
             ],
             "footprint": [
               0.0,
@@ -14671,7 +14937,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "glasswind-mesa-day",
-        "signature": "47cc38be",
+        "signature": "85345944",
         "duplicate_of": null
       }
     },
@@ -14712,6 +14978,26 @@
           ],
           "vitality": 4,
           "atlas_index": 17,
+          "ranged": true
+        },
+        {
+          "archetype": "glasswing-kite",
+          "position": [
+            272.0,
+            272.0
+          ],
+          "vitality": 2,
+          "atlas_index": 6,
+          "ranged": true
+        },
+        {
+          "archetype": "bellows-bat",
+          "position": [
+            208.0,
+            80.0
+          ],
+          "vitality": 4,
+          "atlas_index": 8,
           "ranged": true
         }
       ],
@@ -14785,8 +15071,8 @@
           "#####...#.....o#",
           "#.###...#......#",
           "...##..##.......",
-          "......o.o.#.....",
-          "...#.##.o.......",
+          "....o...o.#.....",
+          "...#o##.o.......",
           "######...o.....#",
           "######o..o..#..#",
           "########....#..#",
@@ -14806,64 +15092,64 @@
             "kind": "landmark"
           },
           {
+            "atlas_index": 5,
+            "position": [
+              144.0,
+              186.0
+            ],
+            "footprint": [
+              10.0,
+              6.0
+            ],
+            "kind": "block"
+          },
+          {
+            "atlas_index": 9,
+            "position": [
+              400.0,
+              58.0
+            ],
+            "footprint": [
+              7.0,
+              5.0
+            ],
+            "kind": "anchor"
+          },
+          {
+            "atlas_index": 1,
+            "position": [
+              304.0,
+              250.0
+            ],
+            "footprint": [
+              9.0,
+              6.0
+            ],
+            "kind": "cache"
+          },
+          {
+            "atlas_index": 0,
+            "position": [
+              464.0,
+              90.0
+            ],
+            "footprint": [
+              9.0,
+              5.0
+            ],
+            "kind": "crate"
+          },
+          {
             "atlas_index": 25,
             "position": [
               208.0,
-              186.0
+              282.0
             ],
             "footprint": [
               8.0,
               5.0
             ],
             "kind": "crystal"
-          },
-          {
-            "atlas_index": 20,
-            "position": [
-              400.0,
-              58.0
-            ],
-            "footprint": [
-              9.0,
-              5.0
-            ],
-            "kind": "shrub"
-          },
-          {
-            "atlas_index": 29,
-            "position": [
-              304.0,
-              250.0
-            ],
-            "footprint": [
-              13.0,
-              6.0
-            ],
-            "kind": "platform"
-          },
-          {
-            "atlas_index": 22,
-            "position": [
-              464.0,
-              90.0
-            ],
-            "footprint": [
-              6.0,
-              5.0
-            ],
-            "kind": "mast"
-          },
-          {
-            "atlas_index": 12,
-            "position": [
-              208.0,
-              282.0
-            ],
-            "footprint": [
-              5.0,
-              4.0
-            ],
-            "kind": "sign"
           },
           {
             "atlas_index": 378,
@@ -14898,7 +15184,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "glasswind-mesa-day",
-        "signature": "8c53ab1a",
+        "signature": "066b1e45",
         "duplicate_of": null
       }
     },
@@ -14949,6 +15235,16 @@
           "vitality": 10,
           "atlas_index": 21,
           "ranged": true
+        },
+        {
+          "archetype": "blackfrost-ram",
+          "position": [
+            208.0,
+            80.0
+          ],
+          "vitality": 4,
+          "atlas_index": 14,
+          "ranged": false
         }
       ],
       "npcs": [],
@@ -15454,6 +15750,26 @@
           "vitality": 4,
           "atlas_index": 2,
           "ranged": true
+        },
+        {
+          "archetype": "rail-tick",
+          "position": [
+            272.0,
+            240.0
+          ],
+          "vitality": 2,
+          "atlas_index": 9,
+          "ranged": false
+        },
+        {
+          "archetype": "cinder-carriage",
+          "position": [
+            304.0,
+            272.0
+          ],
+          "vitality": 4,
+          "atlas_index": 11,
+          "ranged": true
         }
       ],
       "npcs": [],
@@ -15678,6 +15994,16 @@
           "vitality": 2,
           "atlas_index": 3,
           "ranged": false
+        },
+        {
+          "archetype": "kiln-hound",
+          "position": [
+            240.0,
+            240.0
+          ],
+          "vitality": 3,
+          "atlas_index": 10,
+          "ranged": false
         }
       ],
       "npcs": [],
@@ -15749,11 +16075,11 @@
           "#..#..#..#######",
           "##.#..#....#####",
           "##.#o.#.#o...###",
-          "....o...oo......",
-          ".........#......",
+          "....o...o.......",
+          "........o#......",
           "...#............",
           "####....o.o....#",
-          "#####..o.......#",
+          "#####.o.o.o....#",
           "########.......#",
           "################"
         ],
@@ -15771,69 +16097,69 @@
             "kind": "landmark"
           },
           {
-            "atlas_index": 20,
+            "atlas_index": 5,
             "position": [
               272.0,
               250.0
             ],
             "footprint": [
-              9.0,
-              5.0
+              10.0,
+              6.0
             ],
-            "kind": "shrub"
+            "kind": "block"
           },
           {
-            "atlas_index": 20,
+            "atlas_index": 5,
             "position": [
               336.0,
               250.0
             ],
             "footprint": [
-              9.0,
-              5.0
+              10.0,
+              6.0
             ],
-            "kind": "shrub"
+            "kind": "block"
           },
           {
-            "atlas_index": 25,
+            "atlas_index": 0,
             "position": [
-              240.0,
+              208.0,
               282.0
             ],
             "footprint": [
-              8.0,
+              9.0,
               5.0
             ],
-            "kind": "crystal"
+            "kind": "crate"
           },
           {
-            "atlas_index": 29,
+            "atlas_index": 9,
             "position": [
               304.0,
               122.0
             ],
             "footprint": [
-              13.0,
-              6.0
+              7.0,
+              5.0
             ],
-            "kind": "platform"
+            "kind": "anchor"
           },
           {
-            "atlas_index": 12,
+            "atlas_index": 1,
             "position": [
               272.0,
               154.0
             ],
             "footprint": [
-              5.0,
-              4.0
+              9.0,
+              6.0
             ],
-            "kind": "sign"
+            "kind": "cache"
           },
           {
             "atlas_index": 378,
             "position": [
-              432.0,
+              400.0,
               314.0
             ],
             "footprint": [
@@ -15875,7 +16201,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "glasswind-mesa-day",
-        "signature": "defc2f2a",
+        "signature": "c9d922a7",
         "duplicate_of": null
       }
     },
@@ -15937,6 +16263,16 @@
           "vitality": 3,
           "atlas_index": 4,
           "ranged": false
+        },
+        {
+          "archetype": "cinder-carriage",
+          "position": [
+            304.0,
+            80.0
+          ],
+          "vitality": 4,
+          "atlas_index": 11,
+          "ranged": true
         }
       ],
       "npcs": [],
@@ -16204,6 +16540,16 @@
           "vitality": 2,
           "atlas_index": 12,
           "ranged": true
+        },
+        {
+          "archetype": "soot-sprig",
+          "position": [
+            208.0,
+            176.0
+          ],
+          "vitality": 3,
+          "atlas_index": 1,
+          "ranged": false
         }
       ],
       "npcs": [],
@@ -16226,19 +16572,19 @@
           "MUMMMMMMUVMMMMMM",
           "9aaXNNNNNNNNNW88",
           "NNNT676350005SNN",
-          "0406730003600210",
+          "0406>>0003600210",
           "1000042360665201",
           "0006006030541001",
           "5165506032711307"
         ],
         "structure": [
-          "wmmvkko..rmmmmmv",
-          "o..nkko........n",
-          "o..rmms........n",
+          "wmmvmms..rmmmmmv",
+          "o..z...........n",
+          "o..z...........n",
           "s.GGGGGG..GGGGGr",
           "................",
           "................",
-          ".......z..z.....",
+          ".......z..z.x...",
           "lq.....z..z..z.p",
           "ws....ptq.nlltlt",
           "o....ptkultkkkkk",
@@ -16259,8 +16605,8 @@
         ],
         "decoration_high": [
           "{.............{.",
-          ".._...{..{_.....",
-          "....._..........",
+          ".._._{..........",
+          "................",
           "....{......_....",
           "................",
           "................",
@@ -16272,13 +16618,13 @@
         ],
         "collision": [
           "#######..#######",
-          "#..####........#",
-          "#..####.....o..#",
+          "#..#...........#",
+          "#..#...........#",
           "#.######..######",
           ".......o........",
-          ".......o........",
-          "....o..#..#.....",
-          "##.....#..#.o#.#",
+          ".......o.o......",
+          ".......#..#.#...",
+          "##..~~.#..#.o#.#",
           "##....###.######",
           "#....###########",
           "################"
@@ -16297,46 +16643,46 @@
             "kind": "landmark"
           },
           {
-            "atlas_index": 23,
+            "atlas_index": 0,
             "position": [
-              144.0,
-              218.0
+              304.0,
+              186.0
             ],
             "footprint": [
-              6.0,
+              9.0,
               5.0
             ],
-            "kind": "mast"
+            "kind": "crate"
           },
           {
-            "atlas_index": 29,
+            "atlas_index": 33,
             "position": [
-              400.0,
+              144.0,
               90.0
             ],
             "footprint": [
-              13.0,
-              6.0
+              0.0,
+              0.0
             ],
-            "kind": "platform"
+            "kind": "vent"
           },
           {
-            "atlas_index": 9,
+            "atlas_index": 27,
             "position": [
               400.0,
               250.0
             ],
             "footprint": [
-              7.0,
-              5.0
+              11.0,
+              7.0
             ],
-            "kind": "anchor"
+            "kind": "kiln"
           },
           {
             "atlas_index": 474,
             "position": [
-              144.0,
-              314.0
+              208.0,
+              250.0
             ],
             "footprint": [
               0.0,
@@ -16348,7 +16694,7 @@
             "atlas_index": 473,
             "position": [
               144.0,
-              186.0
+              314.0
             ],
             "footprint": [
               0.0,
@@ -16385,7 +16731,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "cinderrail-barrens-day",
-        "signature": "2e49248a",
+        "signature": "e4b1df58",
         "duplicate_of": null
       }
     },
@@ -16434,6 +16780,16 @@
           ],
           "vitality": 3,
           "atlas_index": 13,
+          "ranged": true
+        },
+        {
+          "archetype": "relay-wisp",
+          "position": [
+            336.0,
+            112.0
+          ],
+          "vitality": 4,
+          "atlas_index": 2,
           "ranged": true
         }
       ],
@@ -16940,6 +17296,16 @@
           ],
           "vitality": 2,
           "atlas_index": 15,
+          "ranged": false
+        },
+        {
+          "archetype": "pump-leech",
+          "position": [
+            272.0,
+            208.0
+          ],
+          "vitality": 3,
+          "atlas_index": 4,
           "ranged": false
         }
       ],
@@ -17477,6 +17843,26 @@
           "vitality": 4,
           "atlas_index": 17,
           "ranged": true
+        },
+        {
+          "archetype": "glasswing-kite",
+          "position": [
+            208.0,
+            144.0
+          ],
+          "vitality": 2,
+          "atlas_index": 6,
+          "ranged": true
+        },
+        {
+          "archetype": "kiln-hound",
+          "position": [
+            400.0,
+            80.0
+          ],
+          "vitality": 3,
+          "atlas_index": 10,
+          "ranged": false
         }
       ],
       "npcs": [],
@@ -18022,6 +18408,16 @@
           "vitality": 3,
           "atlas_index": 1,
           "ranged": false
+        },
+        {
+          "archetype": "bellows-bat",
+          "position": [
+            144.0,
+            80.0
+          ],
+          "vitality": 4,
+          "atlas_index": 8,
+          "ranged": true
         }
       ],
       "npcs": [],
@@ -18093,12 +18489,12 @@
           "#...........####",
           "#..........#####",
           "##.#o.....o.#.##",
-          "....o.o.o.......",
-          "................",
-          "................",
+          "....o...o.o.....",
+          "..........o.....",
+          "..........o.....",
           "####.#.#...~~~.#",
           "###..#.....~~~.#",
-          "###o.#.......o.#",
+          "###..#.......o.#",
           "#######..#######"
         ],
         "props": [
@@ -18115,64 +18511,64 @@
             "kind": "landmark"
           },
           {
-            "atlas_index": 12,
+            "atlas_index": 28,
             "position": [
               336.0,
               122.0
             ],
             "footprint": [
-              5.0,
-              4.0
+              11.0,
+              6.0
             ],
-            "kind": "sign"
+            "kind": "cart"
           },
           {
-            "atlas_index": 23,
+            "atlas_index": 28,
+            "position": [
+              336.0,
+              186.0
+            ],
+            "footprint": [
+              11.0,
+              6.0
+            ],
+            "kind": "cart"
+          },
+          {
+            "atlas_index": 33,
             "position": [
               112.0,
               314.0
             ],
             "footprint": [
-              6.0,
-              5.0
+              0.0,
+              0.0
             ],
-            "kind": "mast"
+            "kind": "vent"
           },
           {
-            "atlas_index": 9,
+            "atlas_index": 0,
             "position": [
               272.0,
               154.0
             ],
             "footprint": [
-              7.0,
+              9.0,
               5.0
             ],
-            "kind": "anchor"
+            "kind": "crate"
           },
           {
-            "atlas_index": 9,
-            "position": [
-              208.0,
-              154.0
-            ],
-            "footprint": [
-              7.0,
-              5.0
-            ],
-            "kind": "anchor"
-          },
-          {
-            "atlas_index": 29,
+            "atlas_index": 18,
             "position": [
               432.0,
               314.0
             ],
             "footprint": [
-              13.0,
-              6.0
+              9.0,
+              5.0
             ],
-            "kind": "platform"
+            "kind": "tree"
           },
           {
             "atlas_index": 474,
@@ -18223,7 +18619,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "cinderrail-barrens-day",
-        "signature": "803ad4e5",
+        "signature": "24b217b5",
         "duplicate_of": null
       }
     },
@@ -18273,6 +18669,26 @@
           ],
           "vitality": 4,
           "atlas_index": 2,
+          "ranged": true
+        },
+        {
+          "archetype": "rail-tick",
+          "position": [
+            272.0,
+            112.0
+          ],
+          "vitality": 2,
+          "atlas_index": 9,
+          "ranged": false
+        },
+        {
+          "archetype": "aurora-moth",
+          "position": [
+            304.0,
+            144.0
+          ],
+          "vitality": 3,
+          "atlas_index": 13,
           "ranged": true
         }
       ],
@@ -18521,6 +18937,16 @@
           "vitality": 11,
           "atlas_index": 22,
           "ranged": false
+        },
+        {
+          "archetype": "signal-mimic",
+          "position": [
+            240.0,
+            112.0
+          ],
+          "vitality": 4,
+          "atlas_index": 17,
+          "ranged": true
         }
       ],
       "npcs": [],
@@ -18982,6 +19408,26 @@
           "vitality": 4,
           "atlas_index": 5,
           "ranged": true
+        },
+        {
+          "archetype": "frost-siphon",
+          "position": [
+            240.0,
+            240.0
+          ],
+          "vitality": 2,
+          "atlas_index": 12,
+          "ranged": true
+        },
+        {
+          "archetype": "null-eye",
+          "position": [
+            176.0,
+            80.0
+          ],
+          "vitality": 3,
+          "atlas_index": 16,
+          "ranged": true
         }
       ],
       "npcs": [],
@@ -19224,11 +19670,21 @@
         {
           "archetype": "glasswing-kite",
           "position": [
-            464.0,
+            432.0,
             304.0
           ],
           "vitality": 2,
           "atlas_index": 6,
+          "ranged": true
+        },
+        {
+          "archetype": "aurora-moth",
+          "position": [
+            304.0,
+            112.0
+          ],
+          "vitality": 3,
+          "atlas_index": 13,
           "ranged": true
         }
       ],
@@ -19299,14 +19755,14 @@
         "collision": [
           "################",
           "#.....######...#",
-          "#....####o#....#",
+          "#....####.#....#",
           "#...~#.o.......#",
-          ".........o......",
           "................",
-          ".......o........",
+          "................",
+          ".....o.o........",
           "########..#.####",
           "#########.#....#",
-          "########..#....#",
+          "########o.#...o#",
           "################"
         ],
         "props": [
@@ -19323,7 +19779,7 @@
             "kind": "landmark"
           },
           {
-            "atlas_index": 20,
+            "atlas_index": 0,
             "position": [
               240.0,
               122.0
@@ -19332,37 +19788,61 @@
               9.0,
               5.0
             ],
-            "kind": "shrub"
+            "kind": "crate"
           },
           {
-            "atlas_index": 9,
+            "atlas_index": 28,
             "position": [
-              304.0,
-              154.0
+              176.0,
+              218.0
             ],
             "footprint": [
-              7.0,
+              11.0,
+              6.0
+            ],
+            "kind": "cart"
+          },
+          {
+            "atlas_index": 33,
+            "position": [
+              272.0,
+              250.0
+            ],
+            "footprint": [
+              0.0,
+              0.0
+            ],
+            "kind": "vent"
+          },
+          {
+            "atlas_index": 18,
+            "position": [
+              464.0,
+              314.0
+            ],
+            "footprint": [
+              9.0,
               5.0
             ],
-            "kind": "anchor"
+            "kind": "tree"
           },
           {
-            "atlas_index": 12,
+            "atlas_index": 20,
             "position": [
-              304.0,
-              90.0
+              272.0,
+              314.0
             ],
             "footprint": [
-              5.0,
-              4.0
+              9.0,
+              5.0
             ],
-            "kind": "sign"
+            "kind": "shrub"
           },
           {
             "atlas_index": 474,
             "position": [
               304.0,
-              186.0
+              154.0
             ],
             "footprint": [
               0.0,
@@ -19391,7 +19871,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "cinderrail-barrens-day",
-        "signature": "765c75e9",
+        "signature": "7e9a01d9",
         "duplicate_of": null
       }
     },
@@ -19436,6 +19916,16 @@
           ],
           "vitality": 3,
           "atlas_index": 7,
+          "ranged": false
+        },
+        {
+          "archetype": "blackfrost-ram",
+          "position": [
+            272.0,
+            80.0
+          ],
+          "vitality": 4,
+          "atlas_index": 14,
           "ranged": false
         }
       ],
@@ -19708,6 +20198,16 @@
           "vitality": 2,
           "atlas_index": 15,
           "ranged": false
+        },
+        {
+          "archetype": "pump-leech",
+          "position": [
+            400.0,
+            80.0
+          ],
+          "vitality": 3,
+          "atlas_index": 4,
+          "ranged": false
         }
       ],
       "npcs": [],
@@ -19725,10 +20225,10 @@
         "ground": [
           "2520660OP7000373",
           "5307230OP7033000",
-          "6470735S%=R13464",
+          "647073(S%=R13464",
           "4700512560@07007",
           "MM&=======*00QMM",
-          "88P(127571S==U88",
+          "88P6127571S==U88",
           "NNT1020052133SNN",
           "4500217206064060",
           "0633507030020040",
@@ -19736,25 +20236,25 @@
           "6731421400017005"
         ],
         "structure": [
-          "kkkkkko..nkkwmmv",
-          "kkkwmms..rmvo..n",
-          "kkko.......no..n",
-          "mmms.......ro..r",
-          "............z...",
-          "....z...........",
-          "...yo..z..z.....",
-          "q...z..z.po....p",
-          "o...z.ptltuly..n",
+          "kkkkkko..rmmmmmv",
+          "kkwmmms........n",
+          "kko............n",
+          "mmmy...........r",
+          "................",
+          "....z...z.......",
+          "....z..po.z.....",
+          "q...z..nulo....p",
+          "o...z.ptkkuly..n",
           "o...z.nkkkko...n",
           "ullltltkkkkulllt"
         ],
         "decoration_low": [
           ".../........./..",
           "./.......//.....",
-          "/...../......../",
+          "/............../",
           "................",
           "......../.......",
-          "....././........",
+          "...../././......",
           "..........//....",
           ".....././././...",
           "./.../.../......",
@@ -19763,12 +20263,12 @@
         ],
         "decoration_high": [
           "{.............{.",
-          "......{.........",
-          "....{_......{...",
-          "..........._....",
+          "......{..{.._{..",
           "................",
-          "............_...",
           "................",
+          "................",
+          "................",
+          "........{.......",
           "{......_........",
           "......{.........",
           "................",
@@ -19776,13 +20276,13 @@
         ],
         "collision": [
           "#######..#######",
-          "#######..####..#",
-          "####.o.....##..#",
-          "####......o##..#",
-          ".........oo.#...",
-          "...~#...........",
-          "...##..#..#.....",
-          "#...#.o#.##.o..#",
+          "#######.......o#",
+          "###...~....o...#",
+          "####......o....#",
+          "......o.o.o.....",
+          "....#.o.#.o.....",
+          "....#..##o#.....",
+          "#...#..####....#",
           "#...#.#######..#",
           "#...#.######...#",
           "################"
@@ -19792,7 +20292,7 @@
             "atlas_index": 24,
             "position": [
               336.0,
-              122.0
+              186.0
             ],
             "footprint": [
               13.0,
@@ -19801,58 +20301,70 @@
             "kind": "landmark"
           },
           {
-            "atlas_index": 12,
+            "atlas_index": 5,
             "position": [
-              176.0,
-              90.0
+              272.0,
+              154.0
             ],
             "footprint": [
-              5.0,
-              4.0
+              10.0,
+              6.0
             ],
-            "kind": "sign"
+            "kind": "block"
           },
           {
-            "atlas_index": 7,
+            "atlas_index": 5,
+            "position": [
+              208.0,
+              154.0
+            ],
+            "footprint": [
+              10.0,
+              6.0
+            ],
+            "kind": "block"
+          },
+          {
+            "atlas_index": 0,
             "position": [
               304.0,
-              154.0
+              218.0
+            ],
+            "footprint": [
+              9.0,
+              5.0
+            ],
+            "kind": "crate"
+          },
+          {
+            "atlas_index": 9,
+            "position": [
+              368.0,
+              90.0
             ],
             "footprint": [
               7.0,
               5.0
             ],
-            "kind": "beacon"
+            "kind": "anchor"
           },
           {
-            "atlas_index": 31,
+            "atlas_index": 1,
             "position": [
-              368.0,
-              218.0
+              336.0,
+              122.0
             ],
             "footprint": [
-              0.0,
-              0.0
+              9.0,
+              6.0
             ],
-            "kind": "marker"
-          },
-          {
-            "atlas_index": 31,
-            "position": [
-              304.0,
-              218.0
-            ],
-            "footprint": [
-              0.0,
-              0.0
-            ],
-            "kind": "marker"
+            "kind": "cache"
           },
           {
             "atlas_index": 25,
             "position": [
-              400.0,
-              250.0
+              464.0,
+              58.0
             ],
             "footprint": [
               8.0,
@@ -19861,22 +20373,10 @@
             "kind": "crystal"
           },
           {
-            "atlas_index": 20,
-            "position": [
-              208.0,
-              250.0
-            ],
-            "footprint": [
-              9.0,
-              5.0
-            ],
-            "kind": "shrub"
-          },
-          {
             "atlas_index": 570,
             "position": [
-              368.0,
-              250.0
+              240.0,
+              154.0
             ],
             "footprint": [
               0.0,
@@ -19913,7 +20413,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "frostline-crown-day",
-        "signature": "3d534aa9",
+        "signature": "a7f0d16b",
         "duplicate_of": null
       }
     },
@@ -19962,6 +20462,16 @@
           ],
           "vitality": 3,
           "atlas_index": 16,
+          "ranged": true
+        },
+        {
+          "archetype": "current-skater",
+          "position": [
+            272.0,
+            112.0
+          ],
+          "vitality": 4,
+          "atlas_index": 5,
           "ranged": true
         }
       ],
@@ -20445,6 +20955,16 @@
           "vitality": 2,
           "atlas_index": 0,
           "ranged": false
+        },
+        {
+          "archetype": "shard-roller",
+          "position": [
+            208.0,
+            144.0
+          ],
+          "vitality": 3,
+          "atlas_index": 7,
+          "ranged": false
         }
       ],
       "npcs": [],
@@ -20917,6 +21437,26 @@
           "vitality": 4,
           "atlas_index": 2,
           "ranged": true
+        },
+        {
+          "archetype": "rail-tick",
+          "position": [
+            176.0,
+            80.0
+          ],
+          "vitality": 2,
+          "atlas_index": 9,
+          "ranged": false
+        },
+        {
+          "archetype": "echo-husk",
+          "position": [
+            336.0,
+            80.0
+          ],
+          "vitality": 2,
+          "atlas_index": 15,
+          "ranged": false
         }
       ],
       "npcs": [],
@@ -21376,12 +21916,22 @@
         {
           "archetype": "pump-leech",
           "position": [
-            368.0,
+            336.0,
             48.0
           ],
           "vitality": 3,
           "atlas_index": 4,
           "ranged": false
+        },
+        {
+          "archetype": "cinder-carriage",
+          "position": [
+            368.0,
+            80.0
+          ],
+          "vitality": 4,
+          "atlas_index": 11,
+          "ranged": true
         }
       ],
       "npcs": [],
@@ -21410,11 +21960,11 @@
           "0372250OP0646040"
         ],
         "structure": [
-          "wmmmvkkkkwmmvkkk",
-          "o...nwmvko..nkkk",
-          "o...ro.rvs.ymvmv",
-          "s....z..z....z.r",
-          "................",
+          "wmmmvkkkkwmmmmmv",
+          "o...nwmvko.....n",
+          "o...ro.rvs.....n",
+          "s....z..z......r",
+          ".....z..........",
           "................",
           "...z..x.........",
           "lllty.......plll",
@@ -21426,8 +21976,8 @@
           "./....///.......",
           "................",
           "/......../...../",
-          "...././....../..",
-          "................",
+          "...././.........",
+          "....../.........",
           "....././|...|...",
           ".../.......)....",
           "............./..",
@@ -21437,8 +21987,8 @@
         ],
         "decoration_high": [
           "{......_......{.",
-          "...{..{....{._..",
-          "....._{.....{...",
+          "...{..{....{_...",
+          "....._..........",
           "................",
           "................",
           "................",
@@ -21450,15 +22000,15 @@
         ],
         "collision": [
           "################",
-          "#...######..####",
-          "#...##.###.#####",
-          "#....#..#....#.#",
+          "#o.o######.....#",
+          "#...##.###.....#",
+          "#...o#..#......#",
+          "....o#..........",
           "................",
-          "................",
-          "...#..#o........",
-          "#####....o..####",
+          "...#..#o..o.....",
+          "#####.....o.####",
           "####.......#####",
-          "####.o...#######",
+          "####.....#######",
           "#######..#######"
         ],
         "props": [
@@ -21475,58 +22025,58 @@
             "kind": "landmark"
           },
           {
-            "atlas_index": 31,
+            "atlas_index": 9,
             "position": [
               48.0,
               58.0
             ],
             "footprint": [
-              0.0,
-              0.0
+              7.0,
+              5.0
             ],
-            "kind": "marker"
+            "kind": "anchor"
           },
           {
-            "atlas_index": 31,
+            "atlas_index": 9,
             "position": [
               112.0,
               58.0
             ],
             "footprint": [
-              0.0,
-              0.0
-            ],
-            "kind": "marker"
-          },
-          {
-            "atlas_index": 12,
-            "position": [
-              176.0,
-              314.0
-            ],
-            "footprint": [
-              5.0,
-              4.0
-            ],
-            "kind": "sign"
-          },
-          {
-            "atlas_index": 7,
-            "position": [
-              304.0,
-              250.0
-            ],
-            "footprint": [
               7.0,
               5.0
             ],
-            "kind": "beacon"
+            "kind": "anchor"
+          },
+          {
+            "atlas_index": 1,
+            "position": [
+              336.0,
+              218.0
+            ],
+            "footprint": [
+              9.0,
+              6.0
+            ],
+            "kind": "cache"
+          },
+          {
+            "atlas_index": 5,
+            "position": [
+              144.0,
+              122.0
+            ],
+            "footprint": [
+              10.0,
+              6.0
+            ],
+            "kind": "block"
           },
           {
             "atlas_index": 570,
             "position": [
-              80.0,
-              90.0
+              176.0,
+              282.0
             ],
             "footprint": [
               0.0,
@@ -21563,7 +22113,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "frostline-crown-day",
-        "signature": "4a8a2ec7",
+        "signature": "42187a13",
         "duplicate_of": null
       }
     },
@@ -21599,12 +22149,32 @@
         {
           "archetype": "current-skater",
           "position": [
-            240.0,
-            48.0
+            400.0,
+            80.0
           ],
           "vitality": 4,
           "atlas_index": 5,
           "ranged": true
+        },
+        {
+          "archetype": "frost-siphon",
+          "position": [
+            208.0,
+            272.0
+          ],
+          "vitality": 2,
+          "atlas_index": 12,
+          "ranged": true
+        },
+        {
+          "archetype": "ash-hopper",
+          "position": [
+            240.0,
+            208.0
+          ],
+          "vitality": 2,
+          "atlas_index": 0,
+          "ranged": false
         }
       ],
       "npcs": [],
@@ -21633,17 +22203,17 @@
           "7732404505322100"
         ],
         "structure": [
-          "wmmmmvwmmmmvwmmv",
-          "o....no....rs..n",
-          "o....no........n",
-          "s....nuyyq..yyym",
-          "....yms..rq.....",
-          "..........z.....",
-          "......z.........",
-          "q...pltlq...x..p",
-          "o.z.nkkko......n",
-          "ultltkkkulllq..n",
-          "kkkkkkkkkkkkullt"
+          "wmmmmmmmmmvwmmvk",
+          "o.........rs..rv",
+          "o..............n",
+          "s.yq.plllllllyym",
+          "...z.rmmmmmms...",
+          "................",
+          "................",
+          "q..z....z...z..p",
+          "ullo....z..po..n",
+          "kkkulq.ptlltuq.n",
+          "kkkkkultkkkkkult"
         ],
         "decoration_low": [
           "............/...",
@@ -21660,28 +22230,28 @@
         ],
         "decoration_high": [
           "{......_......{.",
-          ".._{..{{........",
-          "....._..........",
+          ".._{.{..........",
           "................",
-          "..........{.....",
+          "..........._....",
+          "..._......{.....",
           "................",
           "................",
-          "{......_........",
-          "......{.........",
+          "{...............",
+          "................",
           "....._......{...",
           "....{......_...."
         ],
         "collision": [
           "################",
-          "#....##....##..#",
-          "#....##o.......#",
-          "#....#####..####",
-          "....###..##.....",
-          ".........o#.....",
-          "......#..oo.....",
-          "#...#####...#..#",
-          "#.#o#####....o.#",
-          "#############..#",
+          "#.........##..##",
+          "#...o.........o#",
+          "#.##o###########",
+          "...#.########...",
+          ".........o.o....",
+          ".........o......",
+          "#..#....#..o#..#",
+          "####....#..##..#",
+          "######.#######.#",
           "################"
         ],
         "props": [
@@ -21698,58 +22268,46 @@
             "kind": "landmark"
           },
           {
-            "atlas_index": 7,
+            "atlas_index": 0,
             "position": [
-              240.0,
+              368.0,
+              186.0
+            ],
+            "footprint": [
+              9.0,
+              5.0
+            ],
+            "kind": "crate"
+          },
+          {
+            "atlas_index": 0,
+            "position": [
+              368.0,
+              250.0
+            ],
+            "footprint": [
+              9.0,
+              5.0
+            ],
+            "kind": "crate"
+          },
+          {
+            "atlas_index": 1,
+            "position": [
+              144.0,
               90.0
             ],
             "footprint": [
-              7.0,
-              5.0
+              9.0,
+              6.0
             ],
-            "kind": "beacon"
-          },
-          {
-            "atlas_index": 31,
-            "position": [
-              240.0,
-              154.0
-            ],
-            "footprint": [
-              0.0,
-              0.0
-            ],
-            "kind": "marker"
-          },
-          {
-            "atlas_index": 31,
-            "position": [
-              240.0,
-              218.0
-            ],
-            "footprint": [
-              0.0,
-              0.0
-            ],
-            "kind": "marker"
-          },
-          {
-            "atlas_index": 12,
-            "position": [
-              112.0,
-              282.0
-            ],
-            "footprint": [
-              5.0,
-              4.0
-            ],
-            "kind": "sign"
+            "kind": "cache"
           },
           {
             "atlas_index": 25,
             "position": [
-              336.0,
-              218.0
+              464.0,
+              90.0
             ],
             "footprint": [
               8.0,
@@ -21758,21 +22316,9 @@
             "kind": "crystal"
           },
           {
-            "atlas_index": 20,
-            "position": [
-              432.0,
-              282.0
-            ],
-            "footprint": [
-              9.0,
-              5.0
-            ],
-            "kind": "shrub"
-          },
-          {
             "atlas_index": 570,
             "position": [
-              336.0,
+              144.0,
               282.0
             ],
             "footprint": [
@@ -21802,7 +22348,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "frostline-crown-day",
-        "signature": "d40e584f",
+        "signature": "23ab4e5f",
         "duplicate_of": null
       }
     },
@@ -21838,11 +22384,21 @@
         {
           "archetype": "null-rewriter",
           "position": [
-            272.0,
-            48.0
+            240.0,
+            272.0
           ],
           "vitality": 12,
           "atlas_index": 23,
+          "ranged": true
+        },
+        {
+          "archetype": "relay-wisp",
+          "position": [
+            304.0,
+            272.0
+          ],
+          "vitality": 4,
+          "atlas_index": 2,
           "ranged": true
         }
       ],
@@ -21863,26 +22419,26 @@
           "0316072045352000",
           "0005000106057412",
           "0207600007006074",
-          "MMi50700Z4003iMM",
-          "88i1400i%====U99",
-          "NN*6736@6((30SNN",
+          "MMi5070004003iMM",
+          "88i1400i=====U99",
+          "NN*6736@63530SNN",
           "02S====T01372101",
           "1530027003000330",
           "4231460613404771",
           "0700710200005003"
         ],
         "structure": [
-          "wmmmmmmvmvkkkkkk",
-          "o......z.nkkkkkk",
-          "o.....z..rmvkkkk",
-          "s.....ny...nwmmm",
-          "...pq.z...yms...",
-          "...rmy..........",
-          "............x...",
-          "q.............yl",
-          "o.pq.pq...x....n",
-          "o.nultulq......n",
-          "ultkkkkkullllllt"
+          "wmmmmmvkkkkwmmmv",
+          "o.....nwmvws...n",
+          "o.....no.rs...pt",
+          "s.....no......rm",
+          "...plltmyyyyy...",
+          "...rmms.........",
+          "............z...",
+          "q...........z.yl",
+          "o.plllq.....z..n",
+          "o.nkkkulq...z..n",
+          "ultkkkkkullltllt"
         ],
         "decoration_low": [
           "...../......../.",
@@ -21899,28 +22455,28 @@
         ],
         "decoration_high": [
           "{......_......{.",
-          ".{_{........._..",
-          "............{...",
-          "..........._....",
+          ".{_{..{.........",
+          "................",
+          "................",
           "..._......{.....",
           "................",
           "................",
           "{.............{.",
           "......{.........",
-          "....._..........",
+          "....._......{...",
           "....{......_...."
         ],
         "collision": [
           "################",
-          "#......#.#######",
-          "#.....#..#######",
-          "#.....##...#####",
-          "...##.#...###...",
-          "...###..........",
-          ".........~~.#...",
-          "#.....o...o...##",
-          "#.##.##...#...o#",
-          "#.#######o.....#",
+          "#.....######...#",
+          "#.....##.##...##",
+          "#.....##......##",
+          "...##########...",
+          "...####.........",
+          ".........o.o#...",
+          "#.....o.o...#.##",
+          "#.#####.o...#.o#",
+          "#.#######o..#..#",
           "################"
         ],
         "props": [
@@ -21937,70 +22493,70 @@
             "kind": "landmark"
           },
           {
-            "atlas_index": 7,
+            "atlas_index": 0,
             "position": [
               464.0,
               282.0
             ],
             "footprint": [
+              9.0,
+              5.0
+            ],
+            "kind": "crate"
+          },
+          {
+            "atlas_index": 9,
+            "position": [
+              304.0,
+              218.0
+            ],
+            "footprint": [
               7.0,
               5.0
             ],
-            "kind": "beacon"
+            "kind": "anchor"
           },
           {
-            "atlas_index": 31,
+            "atlas_index": 9,
             "position": [
               368.0,
               218.0
             ],
             "footprint": [
-              0.0,
-              0.0
+              7.0,
+              5.0
             ],
-            "kind": "marker"
+            "kind": "anchor"
           },
           {
-            "atlas_index": 31,
-            "position": [
-              368.0,
-              282.0
-            ],
-            "footprint": [
-              0.0,
-              0.0
-            ],
-            "kind": "marker"
-          },
-          {
-            "atlas_index": 24,
+            "atlas_index": 1,
             "position": [
               304.0,
               314.0
             ],
             "footprint": [
-              10.0,
+              9.0,
               6.0
             ],
-            "kind": "ruin"
+            "kind": "cache"
           },
           {
-            "atlas_index": 12,
+            "atlas_index": 5,
             "position": [
-              336.0,
+              272.0,
               250.0
             ],
             "footprint": [
-              5.0,
-              4.0
+              10.0,
+              6.0
             ],
-            "kind": "sign"
+            "kind": "block"
           },
           {
             "atlas_index": 570,
             "position": [
-              208.0,
-              186.0
+              400.0,
+              122.0
             ],
             "footprint": [
               0.0,
@@ -22029,7 +22585,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "frostline-crown-day",
-        "signature": "7ce1af6e",
+        "signature": "f0ab2167",
         "duplicate_of": null
       }
     },
@@ -22305,6 +22861,26 @@
           "vitality": 4,
           "atlas_index": 8,
           "ranged": true
+        },
+        {
+          "archetype": "echo-husk",
+          "position": [
+            272.0,
+            112.0
+          ],
+          "vitality": 2,
+          "atlas_index": 15,
+          "ranged": false
+        },
+        {
+          "archetype": "copperjaw-crab",
+          "position": [
+            240.0,
+            240.0
+          ],
+          "vitality": 2,
+          "atlas_index": 3,
+          "ranged": false
         }
       ],
       "npcs": [],
@@ -22553,6 +23129,16 @@
           "vitality": 2,
           "atlas_index": 9,
           "ranged": false
+        },
+        {
+          "archetype": "null-eye",
+          "position": [
+            208.0,
+            80.0
+          ],
+          "vitality": 3,
+          "atlas_index": 16,
+          "ranged": true
         }
       ],
       "npcs": [],
@@ -22763,11 +23349,21 @@
           "archetype": "kiln-hound",
           "position": [
             240.0,
-            112.0
+            272.0
           ],
           "vitality": 3,
           "atlas_index": 10,
           "ranged": false
+        },
+        {
+          "archetype": "signal-mimic",
+          "position": [
+            208.0,
+            240.0
+          ],
+          "vitality": 4,
+          "atlas_index": 17,
+          "ranged": true
         }
       ],
       "npcs": [],
@@ -22790,23 +23386,23 @@
           "MMR72601@5021+MM",
           "b9V=====T6537Oaa",
           "NNT5052040604SNN",
-          "13750417070(5045",
-          "05200500501(0050",
+          "1375041707005045",
+          "0520050050130050",
           "0005003000061200",
           "7551000507550060"
         ],
         "structure": [
-          "kkwmmvkkkkkkkkkk",
-          "wms..rmvwmvmvkkk",
-          "o......rs.z.rmvk",
-          "s.............rm",
+          "kkkkkkkkkkkkkkkk",
+          "wmmmmmvkkwmvkkkk",
+          "o.....rvms.rmmvk",
+          "s......z......rm",
           "................",
-          "................",
-          "................",
-          "ly.ylq.z.x..z..p",
-          "o...nultq...z..n",
-          "o.pltkkkulllo..n",
-          "ultkkkkkkkkkullt"
+          ".........z......",
+          "........po..x...",
+          "q...z...no.....p",
+          "o..yo...no..py.n",
+          "o...nllltuq.z..n",
+          "ullltkkkkkultllt"
         ],
         "decoration_low": [
           "/.../....././...",
@@ -22815,7 +23411,7 @@
           "./......./..../.",
           "................",
           "...../.....[....",
-          "..........[.....",
+          "........../.....",
           "............/...",
           "/.......//......",
           "......../.......",
@@ -22823,28 +23419,28 @@
         ],
         "decoration_high": [
           "{......_......{.",
-          "...._.{......_..",
-          "..{...{.....{...",
+          "......{......_..",
+          "._._._......{...",
           "................",
           "................",
-          "................",
-          "................",
-          "{......_........",
-          "......{.........",
+          "........._......",
+          "........{.......",
+          "{...............",
+          "............._..",
           "....._......{...",
           "....{......_...."
         ],
         "collision": [
           "################",
-          "###o.###########",
-          "#......##.#.####",
-          "#.......o.....##",
+          "################",
+          "#.....####.#####",
+          "#......#o.....##",
           "........o.......",
-          ".....o..........",
-          ".....o...o.o....",
-          "##.###.#.#.~#..#",
-          "#...#####..~#..#",
-          "#.###########..#",
+          ".........#......",
+          "........##..#...",
+          "#...#...##.o...#",
+          "#o.##...##..##.#",
+          "#o..#######o#..#",
           "################"
         ],
         "props": [
@@ -22861,58 +23457,46 @@
             "kind": "landmark"
           },
           {
-            "atlas_index": 20,
+            "atlas_index": 5,
             "position": [
-              368.0,
-              218.0
-            ],
-            "footprint": [
-              9.0,
-              5.0
-            ],
-            "kind": "shrub"
-          },
-          {
-            "atlas_index": 20,
-            "position": [
-              304.0,
-              218.0
-            ],
-            "footprint": [
-              9.0,
-              5.0
-            ],
-            "kind": "shrub"
-          },
-          {
-            "atlas_index": 24,
-            "position": [
-              176.0,
-              186.0
+              48.0,
+              282.0
             ],
             "footprint": [
               10.0,
               6.0
             ],
-            "kind": "ruin"
+            "kind": "block"
           },
           {
-            "atlas_index": 12,
+            "atlas_index": 9,
             "position": [
-              112.0,
-              58.0
+              368.0,
+              250.0
             ],
             "footprint": [
-              5.0,
-              4.0
+              7.0,
+              5.0
             ],
-            "kind": "sign"
+            "kind": "anchor"
+          },
+          {
+            "atlas_index": 9,
+            "position": [
+              368.0,
+              314.0
+            ],
+            "footprint": [
+              7.0,
+              5.0
+            ],
+            "kind": "anchor"
           },
           {
             "atlas_index": 570,
             "position": [
-              272.0,
-              218.0
+              336.0,
+              250.0
             ],
             "footprint": [
               0.0,
@@ -22941,7 +23525,7 @@
         ],
         "music_scene": "overworld",
         "ambient_scene": "frostline-crown-day",
-        "signature": "eb579924",
+        "signature": "33bf0aff",
         "duplicate_of": null
       }
     },
@@ -22998,6 +23582,16 @@
           "vitality": 2,
           "atlas_index": 0,
           "ranged": false
+        },
+        {
+          "archetype": "glasswing-kite",
+          "position": [
+            144.0,
+            112.0
+          ],
+          "vitality": 2,
+          "atlas_index": 6,
+          "ranged": true
         }
       ],
       "npcs": [],
@@ -25042,7 +25636,7 @@
         {
           "archetype": "current-skater",
           "position": [
-            272.0,
+            336.0,
             304.0
           ],
           "vitality": 5,
@@ -25065,33 +25659,33 @@
         "ground": [
           "0427200050064200",
           "7440503135070010",
-          "54601Q&#22Z0$=#7",
-          "73Q==%T0$=%R7450",
-          "MM*55700660@0QMM",
-          "8aV&=======-=U8a",
+          "54601Q&#22600027",
+          "73Q==%T0$==#7450",
+          "MM*5570066020QMM",
+          "8aV&=======&=U8a",
           "NNN*6510720@3SNN",
           "652Y1171007i0025",
-          "3120001Z<<<<0710",
-          "0003603S#0004506",
+          "31200013<<<<0710",
+          "0003603700004506",
           "2050051701200044"
         ],
         "structure": [
           "wmmmmvkwmvkkkkkk",
           "o....rms.rmmmmmv",
           "o..............n",
-          "s......x....py.r",
-          "...yyy......z...",
+          "s......z.......r",
+          ".......ryyyyy...",
           "................",
-          ".....z..........",
-          "lq..ymyyy.x.plll",
-          "ko..........nkkk",
-          "kuq.pq...plltkkk",
-          "kkultullltkkkkkk"
+          ".....x..yyy.z...",
+          "llq.........nlll",
+          "kko...x.....nkkk",
+          "kko.z......ptkkk",
+          "kkultlllllltkkkk"
         ],
         "decoration_low": [
           "))))).....)...).",
           ".........)).....",
-          "....../.{.../...",
+          "....../.{...)...",
           "................",
           "......))....)...",
           "........./..|...",
@@ -25106,25 +25700,25 @@
           ".{.{_.{......_..",
           "....._{...._....",
           "................",
-          "..._............",
+          "..........{.....",
           "................",
-          "................",
-          "{......_......{.",
-          "............._..",
-          "....._......{...",
+          "........{.......",
+          "{.............{.",
+          "......{......_..",
+          "............{...",
           "....{......_...."
         ],
         "collision": [
           "################",
           "#....###o#######",
-          "#..............#",
-          "#......#...o##.#",
-          "...###.o.o.o#...",
+          "#..........o...#",
+          "#......#...o...#",
+          "....o.o######...",
           "................",
-          ".....#..o.......",
-          "##..#####.#.####",
-          "##......~~~~####",
-          "###.##...#######",
+          ".....#..###.#...",
+          "###.o.......####",
+          "###...#.~~~~####",
+          "###.#......#####",
           "################"
         ],
         "props": [
@@ -25132,7 +25726,7 @@
             "atlas_index": 20,
             "position": [
               368.0,
-              122.0
+              90.0
             ],
             "footprint": [
               13.0,
@@ -25143,7 +25737,7 @@
           {
             "atlas_index": 18,
             "position": [
-              304.0,
+              208.0,
               154.0
             ],
             "footprint": [
@@ -25155,7 +25749,7 @@
           {
             "atlas_index": 18,
             "position": [
-              240.0,
+              144.0,
               154.0
             ],
             "footprint": [
@@ -25179,8 +25773,8 @@
           {
             "atlas_index": 9,
             "position": [
-              272.0,
-              218.0
+              144.0,
+              250.0
             ],
             "footprint": [
               7.0,
@@ -25191,7 +25785,7 @@
           {
             "atlas_index": 186,
             "position": [
-              176.0,
+              240.0,
               186.0
             ],
             "footprint": [
@@ -25221,7 +25815,7 @@
         ],
         "music_scene": "echo",
         "ambient_scene": "sootbloom-canopy-echo",
-        "signature": "a8a30eee",
+        "signature": "b08532ce",
         "duplicate_of": null
       }
     },
@@ -26164,8 +26758,8 @@
         {
           "archetype": "kiln-hound",
           "position": [
-            240.0,
-            304.0
+            336.0,
+            48.0
           ],
           "vitality": 4,
           "atlas_index": 10,
@@ -26187,28 +26781,28 @@
         "ground": [
           "0610610307000457",
           "00010307Z0604000",
-          "0675Q===%==#4600",
+          "0675Q===T0024600",
           "2010@40555401300",
-          "MM&=%========&MM",
-          "a8P<<<<110306O89",
+          "MM&=T54$==#6$&MM",
+          "a8P<<0<110306O89",
           "NN*0400500005+NN",
-          "00+MMMMM&===&*50",
-          "0$%NNNNNT400S%#3",
+          "00+MMMMMMMMMM*50",
+          "0$%NNNNNNNNNN%#3",
           "0100536040470105",
           "0004000007403503"
         ],
         "structure": [
-          "kkkkkkkwmvkkkkkk",
-          "wmmmmmms.rmmvkkk",
-          "o...........nkkk",
-          "my.......x.ymmmm",
-          "................",
-          "................",
-          "...x........x...",
-          "ly............yl",
+          "kkkkkkkwmmmvkwmv",
+          "wmmmmmms...nko.n",
+          "o..........nko.n",
+          "my...plyyyytms.r",
+          ".....ns....z....",
+          ".....z....po....",
+          "..........rmy...",
+          "q.............yl",
           "o..............n",
-          "o.plq.......pllt",
-          "ultkullllllltkkk"
+          "o.pllq......pllt",
+          "ultkkulllllltkkk"
         ],
         "decoration_low": [
           "...)........)..)",
@@ -26225,28 +26819,28 @@
         ],
         "decoration_high": [
           "{......_......{.",
-          "......{......_..",
-          "..._{.....{.{...",
+          "......{._...._..",
+          "._{...._....{...",
           "..........._....",
           "................",
           "................",
+          "....._..........",
+          "{........._...{.",
           "................",
-          "{..........._.{.",
-          "._..............",
-          "............{...",
+          "....._......{...",
           "....{......_...."
         ],
         "collision": [
           "################",
-          "########.#######",
-          "#...........####",
-          "##..o....#o#####",
-          "....o...........",
-          "...~~~~.........",
-          "...#........#...",
-          "##...o.o......##",
-          "#..............#",
-          "#.###.......####",
+          "########.o.###.#",
+          "#..........###.#",
+          "##.o.#########.#",
+          ".....##....#....",
+          "...~~#~...##....",
+          "..........###...",
+          "#.............##",
+          "#........o.....#",
+          "#.####......####",
           "################"
         ],
         "props": [
@@ -26254,19 +26848,19 @@
             "atlas_index": 18,
             "position": [
               144.0,
-              122.0
+              90.0
             ],
             "footprint": [
-              13.0,
-              7.0
+              0.0,
+              0.0
             ],
             "kind": "landmark"
           },
           {
             "atlas_index": 12,
             "position": [
-              336.0,
-              122.0
+              304.0,
+              58.0
             ],
             "footprint": [
               5.0,
@@ -26277,8 +26871,8 @@
           {
             "atlas_index": 9,
             "position": [
-              176.0,
-              250.0
+              112.0,
+              122.0
             ],
             "footprint": [
               7.0,
@@ -26287,22 +26881,22 @@
             "kind": "anchor"
           },
           {
-            "atlas_index": 9,
+            "atlas_index": 7,
             "position": [
-              240.0,
-              250.0
+              304.0,
+              282.0
             ],
             "footprint": [
               7.0,
               5.0
             ],
-            "kind": "anchor"
+            "kind": "beacon"
           },
           {
             "atlas_index": 186,
             "position": [
-              48.0,
-              90.0
+              336.0,
+              282.0
             ],
             "footprint": [
               0.0,
@@ -26331,7 +26925,7 @@
         ],
         "music_scene": "echo",
         "ambient_scene": "sootbloom-canopy-echo",
-        "signature": "e7622922",
+        "signature": "07ba4e7b",
         "duplicate_of": null
       }
     },
@@ -26833,7 +27427,7 @@
         {
           "archetype": "aurora-moth",
           "position": [
-            240.0,
+            272.0,
             48.0
           ],
           "vitality": 4,
@@ -26844,7 +27438,7 @@
           "archetype": "blackfrost-ram",
           "position": [
             208.0,
-            176.0
+            272.0
           ],
           "vitality": 5,
           "atlas_index": 14,
@@ -26865,75 +27459,75 @@
         "band": 2,
         "ground": [
           "1033130040300030",
-          "5203140QR0506500",
-          "5561107S%==&R370",
-          "37Z53000043OVMR5",
-          "MM*6$&MMR2QUb8VM",
-          "a9Vh7Oa8VMUb8h8b",
+          "5203140040506500",
+          "5Z;1107;;QR33370",
+          "3+MR3QMMMUVMMMR5",
+          "MUbV=U889a8bb8VM",
+          "a98h?Oa8888b8h8b",
           "NNWVMUXNNNNNNNNN",
-          "00SWNN*1473?2?01",
-          "110Y40Y4607$==#0",
+          "00OXNNT1473?2?01",
+          "1$%T4054607$==#0",
           "00300075020220?3",
           "0653271065001655"
         ],
         "structure": [
-          "kkwmmmmmmmvkwmmv",
-          "kws.......rms..n",
-          "ko.............n",
-          "ms.pyyyyyly....r",
-          "...z.....z......",
-          "....x...........",
+          "wmmmmvkwmmvmmmmv",
+          "o....nws..z....n",
+          "o..ylms........n",
+          "s...z..........r",
+          "................",
+          "................",
           "................",
           "ly......z.....yl",
-          "o.......z......n",
-          "o..plllltllllq.n",
-          "ulltkkkkkkkkkult"
+          "o.......nq.....n",
+          "ulq....ptulllq.n",
+          "kkulllltkkkkkult"
         ],
         "decoration_low": [
           "................",
-          "........|...../.",
-          "//.....|...|././",
+          "......../...../.",
+          "/|.........|././",
           "............|../",
           "................",
           "................",
           ".....|..........",
-          "......|......./.",
+          "......|.....|./.",
           "......../.......",
           "................",
           "./...../......//"
         ],
         "decoration_high": [
           "{......_......{.",
-          "...._........{..",
-          "..........._....",
+          "......{..{...._.",
+          "....._....{.....",
           "....{...........",
-          "..._............",
+          "................",
           "................",
           "................",
           "{.............{.",
           "................",
-          "....._......{...",
+          "............{...",
           "....{......_...."
         ],
         "collision": [
           "################",
-          "###o......###..#",
-          "##...o....o.o..#",
-          "##.########....#",
-          "...#.....#......",
-          "....#o..........",
-          ".....o..........",
-          "##.....o#..#.###",
-          "#...o..o#......#",
-          "#..#############",
+          "#....###..#....#",
+          "#.~####~~......#",
+          "#...#.o........#",
+          "....o.o...o.....",
+          "....#..o..o.....",
+          ".......o........",
+          "##......#..#.###",
+          "#...o...##.....#",
+          "###....#########",
           "################"
         ],
         "props": [
           {
             "atlas_index": 21,
             "position": [
-              176.0,
-              186.0
+              208.0,
+              122.0
             ],
             "footprint": [
               13.0,
@@ -26944,44 +27538,20 @@
           {
             "atlas_index": 0,
             "position": [
-              336.0,
-              90.0
-            ],
-            "footprint": [
-              9.0,
-              5.0
-            ],
-            "kind": "crate"
-          },
-          {
-            "atlas_index": 0,
-            "position": [
-              400.0,
-              90.0
-            ],
-            "footprint": [
-              9.0,
-              5.0
-            ],
-            "kind": "crate"
-          },
-          {
-            "atlas_index": 5,
-            "position": [
               144.0,
               282.0
             ],
             "footprint": [
-              10.0,
-              6.0
+              9.0,
+              5.0
             ],
-            "kind": "block"
+            "kind": "crate"
           },
           {
             "atlas_index": 1,
             "position": [
-              176.0,
-              90.0
+              336.0,
+              154.0
             ],
             "footprint": [
               9.0,
@@ -26993,7 +27563,7 @@
             "atlas_index": 26,
             "position": [
               240.0,
-              250.0
+              186.0
             ],
             "footprint": [
               10.0,
@@ -27004,8 +27574,8 @@
           {
             "atlas_index": 20,
             "position": [
-              112.0,
-              58.0
+              144.0,
+              154.0
             ],
             "footprint": [
               9.0,
@@ -27016,20 +27586,8 @@
           {
             "atlas_index": 282,
             "position": [
-              400.0,
-              122.0
-            ],
-            "footprint": [
-              0.0,
-              0.0
-            ],
-            "kind": "animated"
-          },
-          {
-            "atlas_index": 280,
-            "position": [
-              144.0,
-              250.0
+              368.0,
+              154.0
             ],
             "footprint": [
               0.0,
@@ -27058,7 +27616,7 @@
         ],
         "music_scene": "echo",
         "ambient_scene": "copperwash-delta-echo",
-        "signature": "65892ea0",
+        "signature": "3d94ad3e",
         "duplicate_of": null
       }
     },
@@ -28731,21 +29289,21 @@
           "wmmvkwmmmvkkwmmv",
           "o..rms...rmms..n",
           "uq.............n",
-          "ms..x...z..x...r",
-          "........z.......",
+          "ms..x...z..z...r",
+          "........z..z....",
           "...........z....",
-          "........yy.ry...",
+          ".....x..yy.ry...",
           "lq.............p",
-          "kulllq..pq.pq..n",
-          "kkkkko..nultullt",
-          "kkkkkulltkkkkkkk"
+          "ko...z..pllllq.n",
+          "ko...z..nkkkkult",
+          "kullltlltkkkkkkk"
         ],
         "decoration_low": [
           "..].............",
           "..]..../.....]..",
           "..]....|...|..].",
           "......].........",
-          ".........||]....",
+          ".........|]]....",
           "................",
           "................",
           ".../..........]]",
@@ -28755,28 +29313,28 @@
         ],
         "decoration_high": [
           "{......_......{.",
-          ".{_..........{..",
+          ".._..._......._.",
           "................",
           "....{......_....",
           "................",
           "................",
           "........{.......",
           "{...............",
-          "................",
+          "............._..",
           "....._......{...",
           "....{......_...."
         ],
         "collision": [
           "################",
           "#..###...####..#",
-          "##..........o..#",
-          "##..#..o#..#...#",
-          "...~~~~~#..o....",
+          "##.............#",
+          "##..#..o#.o#...#",
+          "...~~~~~#..#....",
           ".........o.#....",
-          "........##.##...",
-          "##.o.o.........#",
-          "######..##.##..#",
-          "######..########",
+          "....o#..##.##...",
+          "##..o....o.....#",
+          "##...#..######.#",
+          "##...#..########",
           "################"
         ],
         "props": [
@@ -28795,8 +29353,8 @@
           {
             "atlas_index": 29,
             "position": [
-              112.0,
-              250.0
+              144.0,
+              218.0
             ],
             "footprint": [
               13.0,
@@ -28807,8 +29365,8 @@
           {
             "atlas_index": 31,
             "position": [
-              304.0,
-              250.0
+              208.0,
+              58.0
             ],
             "footprint": [
               0.0,
@@ -28819,8 +29377,8 @@
           {
             "atlas_index": 31,
             "position": [
-              368.0,
-              250.0
+              272.0,
+              58.0
             ],
             "footprint": [
               0.0,
@@ -28831,8 +29389,8 @@
           {
             "atlas_index": 12,
             "position": [
-              400.0,
-              90.0
+              336.0,
+              122.0
             ],
             "footprint": [
               5.0,
@@ -28843,8 +29401,8 @@
           {
             "atlas_index": 20,
             "position": [
-              368.0,
-              154.0
+              240.0,
+              122.0
             ],
             "footprint": [
               9.0,
@@ -28855,8 +29413,8 @@
           {
             "atlas_index": 25,
             "position": [
-              240.0,
-              122.0
+              304.0,
+              250.0
             ],
             "footprint": [
               8.0,
@@ -28865,21 +29423,9 @@
             "kind": "crystal"
           },
           {
-            "atlas_index": 5,
-            "position": [
-              176.0,
-              250.0
-            ],
-            "footprint": [
-              10.0,
-              6.0
-            ],
-            "kind": "block"
-          },
-          {
             "atlas_index": 378,
             "position": [
-              272.0,
+              176.0,
               186.0
             ],
             "footprint": [
@@ -28909,7 +29455,7 @@
         ],
         "music_scene": "echo",
         "ambient_scene": "glasswind-mesa-echo",
-        "signature": "d3d5d3ed",
+        "signature": "b4feb7bf",
         "duplicate_of": null
       }
     },
@@ -29852,8 +30398,8 @@
         {
           "archetype": "bellows-bat",
           "position": [
-            304.0,
-            80.0
+            48.0,
+            48.0
           ],
           "vitality": 5,
           "atlas_index": 8,
@@ -29876,9 +30422,9 @@
           "0040042005550240",
           "0000570QR0006700",
           "000400Q%T0704400",
-          "2Z5020@032546300",
-          "MUR100Y(30200QMM",
-          "89V#1((((($&=Ua9",
+          "255020@032546300",
+          "MMR100Y130200QMM",
+          "89V=#((017$&=Ua9",
           "NN*70100730@1SNN",
           "60S========T4100",
           "6240013560077163",
@@ -29886,55 +30432,55 @@
           "0527443400004300"
         ],
         "structure": [
-          "wmmvkwmmmmmmvkkk",
-          "o..rms......nkkk",
-          "o...........nkkk",
-          "s.x.z.....z.nmmm",
-          "...yo...yymys...",
-          "....z...........",
-          "....ryyyyy..z...",
-          "lq..........z.yl",
-          "ko........yys..n",
-          "kuq............n",
-          "kkullllllllllllt"
+          "wmmvkwmmmmmvkkkk",
+          "o..rms.....rmvkk",
+          "o............nkk",
+          "myyly.......pmmm",
+          "...z........z...",
+          ".......ply......",
+          "....yyyms.......",
+          "ly............yl",
+          "o......x.......n",
+          "o..........pq..n",
+          "ulllllllllltullt"
         ],
         "decoration_low": [
           "]....].]..].....",
           ".].]......]...].",
-          "]......./...]...",
+          "]......./|..]...",
           ".............]..",
           "....]./..]..]...",
           "................",
-          "..........].]...",
-          "].......|...]...",
-          "..].......]....]",
+          "........../.]...",
+          "].......|.../...",
+          "../............]",
           ".........]...]..",
           "................"
         ],
         "decoration_high": [
           "{......_......{.",
-          ".._..._{....._..",
-          "............{...",
-          "....{...........",
-          "..._......{.....",
+          ".{_..._......_..",
           "................",
+          "....{...........",
+          "..._............",
+          "........._......",
           "........{.......",
           "{.............{.",
           "................",
-          "................",
+          "............{...",
           "....{......_...."
         ],
         "collision": [
           "################",
-          "#..###......####",
-          "#...........####",
-          "#.#.#.....#.####",
-          "...##..~#####...",
-          "....#~~~~~......",
-          "....######..#...",
-          "##.......o.o#.##",
-          "##........###..#",
-          "###............#",
+          "#..###.....#####",
+          "#............###",
+          "#####.......####",
+          "...#........#...",
+          ".....~~###......",
+          "....#####.......",
+          "##............##",
+          "#......#...o...#",
+          "#....o.....##..#",
           "################"
         ],
         "props": [
@@ -29942,7 +30488,7 @@
             "atlas_index": 22,
             "position": [
               368.0,
-              250.0
+              282.0
             ],
             "footprint": [
               13.0,
@@ -29953,8 +30499,8 @@
           {
             "atlas_index": 12,
             "position": [
-              304.0,
-              250.0
+              176.0,
+              314.0
             ],
             "footprint": [
               5.0,
@@ -29965,8 +30511,8 @@
           {
             "atlas_index": 31,
             "position": [
-              144.0,
-              90.0
+              400.0,
+              250.0
             ],
             "footprint": [
               0.0,
@@ -29977,8 +30523,8 @@
           {
             "atlas_index": 31,
             "position": [
-              208.0,
-              90.0
+              336.0,
+              250.0
             ],
             "footprint": [
               0.0,
@@ -29989,20 +30535,8 @@
           {
             "atlas_index": 378,
             "position": [
-              240.0,
-              58.0
-            ],
-            "footprint": [
-              0.0,
-              0.0
-            ],
-            "kind": "animated"
-          },
-          {
-            "atlas_index": 379,
-            "position": [
-              176.0,
-              250.0
+              208.0,
+              314.0
             ],
             "footprint": [
               0.0,
@@ -30031,7 +30565,7 @@
         ],
         "music_scene": "echo",
         "ambient_scene": "glasswind-mesa-echo",
-        "signature": "fd684741",
+        "signature": "a12d8b10",
         "duplicate_of": null
       }
     },
@@ -30329,52 +30863,52 @@
         "ground": [
           "0472005165560560",
           "5312760000700060",
-          "600770$=#3077145",
+          "6007706023077145",
           "6077703044046677",
           "MMR07040Z5005QMM",
           "a8V=====%====U88",
-          "NNT(50(((((01SNN",
-          "5351630200240650",
-          "67$====&==#11040",
-          "0006000Y10270730",
+          "NNT(5007(((01SNN",
+          "53516302((240650",
+          "6767521672011040",
+          "0006000710270730",
           "2020050006571105"
         ],
         "structure": [
           "kwmvmvkkwmmmmmmv",
           "ko.z.rmms......n",
           "ko.............n",
-          "ms.z..x........r",
-          "...z.....x......",
+          "ms.z..x......x.r",
+          "...z......x.....",
           "................",
-          "....pq.....z....",
-          "q...rmyyy..z.x.p",
-          "o..........nq..n",
-          "o.......plltullt",
-          "ullllllltkkkkkkk"
+          "....pyly...z....",
+          "ly..z.z....z.z.p",
+          "o..........nlo.n",
+          "uq......plltkult",
+          "kulllllltkkkkkkk"
         ],
         "decoration_low": [
           ".........]..]...",
           "...]]]..].......",
-          "..]...../...|...",
+          "..].....]...|...",
           ".]..............",
           "................",
           "............|...",
           "................",
-          ".....]...]......",
+          ".....]..........",
           "../..........]..",
-          "................",
+          ".......]........",
           "..]]............"
         ],
         "decoration_high": [
           "{......_......{.",
-          "......{..._..._.",
-          "..._............",
-          "................",
-          "..._............",
+          "......{..{...{_.",
           "................",
           "................",
-          "{......_........",
+          "..._......{.....",
           "................",
+          "................",
+          "{...............",
+          "............._..",
           "............{...",
           "....{......_...."
         ],
@@ -30382,13 +30916,13 @@
           "################",
           "##.#.####......#",
           "##.............#",
-          "##.#..#........#",
-          "...#.....#o.....",
+          "##.#..#......#.#",
+          "...#......#.....",
           "..........o.....",
-          "...~##~~~~~#....",
-          "#...#####..#.#.#",
-          "#..........##..#",
-          "#.....o.########",
+          "...~####~~~#....",
+          "##..#.#.~~.#.#.#",
+          "#..........###.#",
+          "##......########",
           "################"
         ],
         "props": [
@@ -30396,25 +30930,13 @@
             "atlas_index": 31,
             "position": [
               336.0,
-              154.0
+              186.0
             ],
             "footprint": [
               13.0,
               7.0
             ],
             "kind": "landmark"
-          },
-          {
-            "atlas_index": 25,
-            "position": [
-              208.0,
-              314.0
-            ],
-            "footprint": [
-              8.0,
-              5.0
-            ],
-            "kind": "crystal"
           },
           {
             "atlas_index": 378,
@@ -30431,8 +30953,8 @@
           {
             "atlas_index": 379,
             "position": [
-              80.0,
-              314.0
+              304.0,
+              186.0
             ],
             "footprint": [
               0.0,
@@ -30461,7 +30983,7 @@
         ],
         "music_scene": "echo",
         "ambient_scene": "glasswind-mesa-echo",
-        "signature": "1e5258e0",
+        "signature": "61262d93",
         "duplicate_of": null
       }
     },
@@ -30497,7 +31019,7 @@
         {
           "archetype": "cinder-carriage",
           "position": [
-            368.0,
+            176.0,
             48.0
           ],
           "vitality": 5,
@@ -30519,29 +31041,29 @@
         "band": 4,
         "ground": [
           "7100070331007041",
-          "0050745261006034",
-          "0267334$=#221030",
-          "1Z502040>>000542",
-          "MUMMMMMMMMMMMMMM",
+          "0050745QR1006034",
+          "0267334SVR221030",
+          "17502040jj000542",
+          "MMMMMMMMUVMMMMMM",
           "b998bb98a8ba88b8",
-          "NNNNNNNNNWNNNNNN",
-          "056600300Y202104",
-          "2$===#5023$===#4",
+          "NNNNNNNNNNNNNNNN",
+          "0566>>3000202104",
+          "200004502370$=#4",
           "4756030070037061",
           "6530007710040403"
         ],
         "structure": [
-          "wmmmvkkkkwmmmmmv",
-          "o...rmmmms.....n",
-          "o..............n",
-          "s.GGGGGG..GGGGym",
+          "kkkwmmmmmmmmmmmv",
+          "kkko...........n",
+          "kwms...........n",
+          "msGGGGGG..GGGGym",
           "................",
           "................",
           "................",
-          "ly.x.x.z..yyyyyl",
-          "o.....pty......n",
-          "o...plto..pllq.n",
-          "ullltkkulltkkult"
+          "ly.....x..z..yyl",
+          "o.........nq...n",
+          "o..plllllltulllt",
+          "ulltkkkkkkkkkkkk"
         ],
         "decoration_low": [
           ".......]........",
@@ -30552,34 +31074,34 @@
           "............|...",
           "................",
           ".]].............",
-          "].......]./|/...",
+          "].......].]]/...",
           ".]....]]].......",
           "................"
         ],
         "decoration_high": [
           "{......_......{.",
-          "......{..._.....",
-          "....{_..........",
+          ".......{...._{..",
+          "................",
           "....{......_....",
           "................",
           "................",
           "................",
           "{......_......{.",
-          "......{.........",
+          "................",
           "....._......{...",
           "....{......_...."
         ],
         "collision": [
           "################",
-          "#...######..o.o#",
-          "#..............#",
-          "#.######~~######",
-          ".......o.o......",
-          "......oo........",
-          "................",
-          "##.#.#.#..######",
-          "#.....###......#",
-          "#...####..####.#",
+          "####.....o.o...#",
+          "####...........#",
+          "########..######",
+          ".......o........",
+          ".....o.o........",
+          "....o......o....",
+          "##..~~.#..#o.###",
+          "#.........##...#",
+          "#..#############",
           "################"
         ],
         "props": [
@@ -30598,7 +31120,7 @@
           {
             "atlas_index": 18,
             "position": [
-              400.0,
+              304.0,
               58.0
             ],
             "footprint": [
@@ -30610,7 +31132,7 @@
           {
             "atlas_index": 18,
             "position": [
-              464.0,
+              368.0,
               58.0
             ],
             "footprint": [
@@ -30620,22 +31142,34 @@
             "kind": "tree"
           },
           {
-            "atlas_index": 9,
+            "atlas_index": 20,
             "position": [
-              304.0,
-              154.0
+              176.0,
+              186.0
             ],
             "footprint": [
-              7.0,
+              9.0,
               5.0
             ],
-            "kind": "anchor"
+            "kind": "shrub"
+          },
+          {
+            "atlas_index": 29,
+            "position": [
+              368.0,
+              218.0
+            ],
+            "footprint": [
+              13.0,
+              6.0
+            ],
+            "kind": "platform"
           },
           {
             "atlas_index": 23,
             "position": [
-              208.0,
-              186.0
+              144.0,
+              218.0
             ],
             "footprint": [
               6.0,
@@ -30646,8 +31180,8 @@
           {
             "atlas_index": 474,
             "position": [
-              464.0,
-              90.0
+              272.0,
+              58.0
             ],
             "footprint": [
               0.0,
@@ -30658,8 +31192,8 @@
           {
             "atlas_index": 473,
             "position": [
-              432.0,
-              58.0
+              272.0,
+              250.0
             ],
             "footprint": [
               0.0,
@@ -30688,7 +31222,7 @@
         ],
         "music_scene": "echo",
         "ambient_scene": "cinderrail-barrens-echo",
-        "signature": "ca0ffd9f",
+        "signature": "fec0acb4",
         "duplicate_of": null
       }
     },
@@ -32360,8 +32894,8 @@
         {
           "archetype": "soot-sprig",
           "position": [
-            48.0,
-            80.0
+            272.0,
+            48.0
           ],
           "vitality": 4,
           "atlas_index": 1,
@@ -32370,7 +32904,7 @@
         {
           "archetype": "relay-wisp",
           "position": [
-            272.0,
+            240.0,
             112.0
           ],
           "vitality": 5,
@@ -32393,28 +32927,28 @@
         "ground": [
           "3603600074126403",
           "5367006030014201",
-          "5$=#062QMMMMR000",
-          "5452(3QU9bXN%R15",
-          "MMR0Z1+NNN*46+MM",
-          "88V=%=T067S==Ua9",
-          "NNT0630004000SNN",
+          "5Q#706(QMMMR3000",
+          "5@52((QU9bX%=R15",
+          "MUMMMMUNNNT46+MM",
+          "888XNNT067552Oa9",
+          "NNNT630004000SNN",
           "4306021325000520",
           "7342012135420001",
           "0220104760000630",
           "0007600050000003"
         ],
         "structure": [
-          "kkkkkkkkkkkkwmmv",
-          "wmmmmmmmmmmms..n",
+          "kkkkkkkwmvkkwmmv",
+          "wmmmmmms.rmms..n",
           "o..............n",
-          "myyq.z.........r",
-          "...z.z......x...",
-          ".......yy.......",
-          "...yq.....z.....",
-          "q...z....po...yl",
-          "o.......ymo....n",
-          "o...z.....nllllt",
-          "ullltllllltkkkkk"
+          "s.yy...........r",
+          "................",
+          "........z.pyy...",
+          ".....x.po.z.....",
+          "lyy.x.ytuls...yl",
+          "o......nko.....n",
+          "o...z..nkulllllt",
+          "ullltlltkkkkkkkk"
         ],
         "decoration_low": [
           "../....../......",
@@ -32422,44 +32956,44 @@
           "/./../....../...",
           "......./|.......",
           "................",
-          "..........|.....",
+          "........../.....",
           "....../.........",
           "./..............",
-          "........./.../..",
+          ".....[.../.../..",
           "../.............",
-          "/...///...../..."
+          "/..././...../..."
         ],
         "decoration_high": [
           "{......_......{.",
-          "......{.........",
-          "..{.._{.........",
-          "................",
-          "..._............",
+          "......{._.......",
+          "..{.._..........",
           "................",
           "................",
-          "{.............{.",
+          "................",
+          "........{.......",
+          "{......_......{.",
           "................",
           "............{...",
           "....{......_...."
         ],
         "collision": [
           "################",
-          "#############..#",
-          "#..............#",
-          "####~#....o....#",
-          "...#.#....o.#...",
-          ".......##o......",
-          "...##....o#.....",
-          "#...#o.o.##...##",
-          "#....o.o###....#",
-          "#o..#.....######",
+          "########.####..#",
+          "#.....~........#",
+          "#.##~~o....o...#",
+          "......o....o....",
+          "........#.###...",
+          ".....#.##.#.....",
+          "###.#.#####...##",
+          "#......###o.o..#",
+          "#...#..#########",
           "################"
         ],
         "props": [
           {
             "atlas_index": 24,
             "position": [
-              336.0,
+              208.0,
               122.0
             ],
             "footprint": [
@@ -32471,8 +33005,8 @@
           {
             "atlas_index": 5,
             "position": [
-              240.0,
-              250.0
+              336.0,
+              282.0
             ],
             "footprint": [
               10.0,
@@ -32483,8 +33017,8 @@
           {
             "atlas_index": 5,
             "position": [
-              176.0,
-              250.0
+              400.0,
+              282.0
             ],
             "footprint": [
               10.0,
@@ -32495,8 +33029,8 @@
           {
             "atlas_index": 1,
             "position": [
-              304.0,
-              186.0
+              368.0,
+              122.0
             ],
             "footprint": [
               9.0,
@@ -32505,22 +33039,10 @@
             "kind": "cache"
           },
           {
-            "atlas_index": 9,
-            "position": [
-              48.0,
-              314.0
-            ],
-            "footprint": [
-              7.0,
-              5.0
-            ],
-            "kind": "anchor"
-          },
-          {
             "atlas_index": 570,
             "position": [
-              240.0,
-              122.0
+              304.0,
+              90.0
             ],
             "footprint": [
               0.0,
@@ -32549,7 +33071,7 @@
         ],
         "music_scene": "echo",
         "ambient_scene": "frostline-crown-echo",
-        "signature": "421d1702",
+        "signature": "d6387820",
         "duplicate_of": null
       }
     },
@@ -33914,7 +34436,7 @@
         {
           "archetype": "bellows-bat",
           "position": [
-            400.0,
+            368.0,
             272.0
           ],
           "vitality": 5,
@@ -33937,66 +34459,66 @@
         "ground": [
           "6400700316600000",
           "0200760077020032",
-          "1001004$=#1$=#10",
-          "370463000((((310",
+          "1001004$=#123210",
+          "370463000(((((10",
           "MMR0050167260Z60",
           "8aV====&=====*07",
           "NNT1760@20100Y05",
           "6100742@42205005",
-          "1710$==-=#0$==#1",
+          "1710700+=#0$==#1",
           "2606030Y20000070",
           "0077054250000050"
         ],
         "structure": [
-          "wmvkkkkkkkkkkkkk",
-          "o.rmmmmmmmmmmmmv",
-          "o..............n",
-          "my......x....yyt",
-          "...............n",
-          "..............pt",
-          "...plyy.......nk",
-          "q..ns........ymv",
-          "ullo...........n",
-          "kkko....pq.z.plt",
-          "kkkulllltultltkk"
+          "kkkkkkkkkwmmmmmv",
+          "wmmmmmmmms.....n",
+          "o.............pt",
+          "my...z..x.....nk",
+          ".....z........nk",
+          "..............nk",
+          "...plyy..yyyq.nk",
+          "q..ns.......rymv",
+          "o..z...........n",
+          "o.......z.z.pllt",
+          "ullllllltltltkkk"
         ],
         "decoration_low": [
           "................",
           ".././...//./....",
           "...//././.......",
           "../.............",
-          "......../.......",
-          ".............../",
+          "...../../.......",
+          "................",
           "...../..........",
-          "/..../....../...",
-          ".../../......|..",
+          "/..../.....//...",
+          ".../.........|..",
           "./..../....../..",
           "........./././.."
         ],
         "decoration_high": [
           "{......_......{.",
-          ".{....{......_..",
-          "..{.....{.......",
+          "......{..._{_...",
+          "................",
           "................",
           "................",
           "................",
           "..............._",
           "{.............{.",
           "................",
-          "................",
+          "............{...",
           "....{......_...."
         ],
         "collision": [
           "################",
-          "#.##############",
-          "#...o.o........#",
-          "##......#~~~~###",
-          "...............#",
+          "##########..o.o#",
+          "#.............##",
+          "##...#..#~~~~~##",
+          ".....#........##",
           "......o.......##",
-          "...####o......##",
-          "#..##..o...o.###",
-          "####...........#",
-          "####....##.#.###",
+          "...####o.####.##",
+          "#..##..o....####",
+          "#..#.o.........#",
+          "#.......#.#.####",
           "################"
         ],
         "props": [
@@ -34015,8 +34537,8 @@
           {
             "atlas_index": 25,
             "position": [
-              144.0,
-              90.0
+              464.0,
+              58.0
             ],
             "footprint": [
               8.0,
@@ -34027,8 +34549,8 @@
           {
             "atlas_index": 25,
             "position": [
-              208.0,
-              90.0
+              400.0,
+              58.0
             ],
             "footprint": [
               8.0,
@@ -34039,8 +34561,8 @@
           {
             "atlas_index": 20,
             "position": [
-              368.0,
-              250.0
+              176.0,
+              282.0
             ],
             "footprint": [
               9.0,
@@ -34063,7 +34585,7 @@
           {
             "atlas_index": 570,
             "position": [
-              208.0,
+              304.0,
               282.0
             ],
             "footprint": [
@@ -34085,7 +34607,7 @@
         ],
         "music_scene": "echo",
         "ambient_scene": "frostline-crown-echo",
-        "signature": "c0800d4a",
+        "signature": "9ff45855",
         "duplicate_of": null
       }
     },

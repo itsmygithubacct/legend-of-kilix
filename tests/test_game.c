@@ -1678,13 +1678,6 @@ static float lok_test_lane_progress(const lok_test_lane *lane,
            (y - lane->start_y) * lane->direction_y;
 }
 
-static float lok_test_lane_drift(const lok_test_lane *lane,
-                                 float x, float y)
-{
-    return (x - lane->start_x) * lane->direction_y -
-           (y - lane->start_y) * lane->direction_x;
-}
-
 /*
  * A minigame trigger only answers when nobody is in earshot, so the probe
  * has to stand on floor the authored room leaves outside every conversation.

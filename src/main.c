@@ -1,5 +1,6 @@
 #include "legend_of_kilix.h"
 #include "app.h"
+#include "showcase.h"
 
 #include "kilix_game_kit.h"
 
@@ -19,7 +20,9 @@ static void lok_print_usage(FILE *stream, const char *program)
                   "--room-snapshot ROOM_ID FILE | "
                   "--cinematic [SCENE|all] | "
                   "--cinematic-test | "
-                  "--cinematic-snapshot SCENE FILE]\n",
+                  "--cinematic-snapshot SCENE FILE | "
+                  "--screen-snapshot SCREEN FILE | --demo-test | "
+                  "--selftest]\n",
                   program);
 }
 
@@ -858,8 +861,18 @@ int main(int argc, char **argv)
     if (argc == 3 && strcmp(argv[1], "--snapshot") == 0) {
         return lok_headless_run(argv[2]);
     }
+    if (argc == 2 && (strcmp(argv[1], "--selftest") == 0 ||
+                      strcmp(argv[1], "--render-test") == 0)) {
+        return lok_showcase_selftest();
+    }
+    if (argc == 2 && strcmp(argv[1], "--demo-test") == 0) {
+        return lok_showcase_demo_test();
+    }
+    if (argc == 4 && strcmp(argv[1], "--screen-snapshot") == 0) {
+        return lok_showcase_snapshot(argv[2], argv[3]);
+    }
     if (argc == 3 && strcmp(argv[1], "--title-snapshot") == 0) {
-        return lok_ui_snapshot(true, argv[2]);
+        return lok_showcase_snapshot("title", argv[2]);
     }
     if (argc == 3 && strcmp(argv[1], "--map-snapshot") == 0) {
         return lok_ui_snapshot(false, argv[2]);

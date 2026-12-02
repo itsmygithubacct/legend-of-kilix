@@ -12,7 +12,7 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parent.parent
-EXCLUDED_TOP_LEVEL = {".git", "third_party"}
+EXCLUDED_TOP_LEVEL = {".git", ".briefs", "third_party"}
 FORBIDDEN_COMPONENTS = {
     "decomp",
     "decompilation",

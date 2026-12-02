@@ -424,10 +424,22 @@ void lok_ui_draw_hud(lok_renderer *renderer, const lok_game *game)
     if (canvas == NULL) return;
     lok_fill_opaque_rect_px(renderer, 0, 0, renderer->width,
                             renderer->hud_height, 0x070d14u);
-    /* Panel body with a lit top edge and a copper floor line. */
-    ki_td_soft_fill_rect(&renderer->backend, &view, 0.0f, 0.0f,
-                         (float)LOK_ROOM_WIDTH, LOK_HUD_LOGICAL_HEIGHT,
-                         0x0c1620u, 1.0f);
+    /* Panel body from the shared UI kit, then a lit top edge and a copper
+       floor line of our own. */
+    {
+        kilix_ui_style style;
+        kilix_ui_style_init(&style);
+        style.panel_color = 0x0c1620u;
+        style.border_color = 0x0c1620u;
+        style.accent_color = LOK_UI_COPPER;
+        style.text_color = LOK_UI_TEXT;
+        style.muted_color = LOK_UI_MUTED;
+        style.panel_alpha = 1.0f;
+        kilix_ui_draw_panel(&renderer->backend, &view,
+                            (ki_td_rect){0, 0, LOK_ROOM_WIDTH,
+                                         (int)LOK_HUD_LOGICAL_HEIGHT},
+                            &style, NULL);
+    }
     ki_td_soft_fill_rect(&renderer->backend, &view, 0.0f, 0.0f,
                          (float)LOK_ROOM_WIDTH, 1.0f, 0x23384au, 1.0f);
     ki_td_soft_fill_rect(&renderer->backend, &view, 0.0f,

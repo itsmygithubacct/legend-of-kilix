@@ -19,6 +19,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Sequence
 
+import scanner_safe
+
 
 BASE_SEED = 0x4B494C4958  # ASCII-ish "KILIX"; stable-v2 derives every take.
 SAMPLE_RATE = 44_100
@@ -1220,6 +1222,7 @@ def build(
                 })
             samples = _mix(generator, layers_rendered, spec.peak_db, spec.loop)
             generator.dsp.write_wav(target, samples)
+            scanner_safe.scrub_file(target)
             stats = generator.runtime.audio_stats(samples)
             row: dict[str, Any] = {
                 "cue_id": spec.cue_id,

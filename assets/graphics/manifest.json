@@ -355,7 +355,7 @@
       "height": 800,
       "mode": "RGB",
       "alpha_required": false,
-      "sha256": "e7b14011b04ecb37f397192202657875944409bed2e78fa463f06a1fde7705a1"
+      "sha256": "4140ea90c4a6019c1923e5c38594ce183ee488698637e9d64b48875a5ea90ca3"
     },
     {
       "path": "assets/graphics/backgrounds/hearthside/frostline-crown.png",
@@ -427,7 +427,7 @@
       "height": 800,
       "mode": "RGB",
       "alpha_required": false,
-      "sha256": "4faa7e5abe1819319e76d257269e3a2bb2566d7486a829d763cc6b5915b2de08"
+      "sha256": "7d425f7c6c9628e5df260cc9c7cdfe0054856c1cc5e104afda76f546b68b3faf"
     },
     {
       "path": "assets/graphics/backgrounds/echo/sootbloom-canopy.png",
@@ -499,7 +499,7 @@
       "height": 800,
       "mode": "RGB",
       "alpha_required": false,
-      "sha256": "e520bca1926b3c3d6544bf117c061ba6ecff02b3db3d71db98b622caa827b35f"
+      "sha256": "045231ddc096fde865ed4dfcc3a7b90f98bfcc115964334ee63df8ebd231d7a7"
     },
     {
       "path": "assets/graphics/cinematics/03-sootbloom-restored.png",
@@ -544,7 +544,7 @@
       "height": 800,
       "mode": "RGB",
       "alpha_required": false,
-      "sha256": "654bacb5378af9d3b3b0b2f9ffe2c7e1ff9ec842e2e8a35fc7bf760702ca5478"
+      "sha256": "aa9fa6c8ab0abde19ccc97efbd118cdd07bb02d2b51cc8590ba18b603ab34cd9"
     },
     {
       "path": "assets/graphics/cinematics/08-frostline-restored.png",
@@ -553,7 +553,7 @@
       "height": 800,
       "mode": "RGB",
       "alpha_required": false,
-      "sha256": "be8aa7ac9a5fccdd2beea5aead42bf3c9c38734640a8e83a35644535580d5845"
+      "sha256": "933e9e44dc6e04ce3af69307c67da3c023d881e5afd62631c51468a02a538206"
     },
     {
       "path": "assets/graphics/cinematics/09-null-hearth-confrontation.png",
@@ -742,7 +742,7 @@
       "height": 1040,
       "mode": "RGBA",
       "alpha_required": true,
-      "sha256": "f8b76b7da1e2a99ea5d1fa902e895be8c9f613cb72e505910df03956d17412d3"
+      "sha256": "35c8b4eae416d0699ca011bbe24e06e34893e75b0b0780c6d0c318b4197b402e"
     },
     {
       "path": "assets/graphics/portraits/dialogue-portraits-master.png",
@@ -760,7 +760,7 @@
       "height": 992,
       "mode": "RGB",
       "alpha_required": false,
-      "sha256": "01b50c55b4352e1b7916307d63d54bc6606915f80474531b8878098e8f124bbf"
+      "sha256": "2d776f3d4dd87d61689310a3fcb2115dde82b20865ccee0dd1927c5c8e4215e8"
     },
     {
       "path": "assets/graphics/source/backgrounds/echo/copperwash-delta.png",
@@ -769,7 +769,7 @@
       "height": 992,
       "mode": "RGB",
       "alpha_required": false,
-      "sha256": "cbcb01687c63bd731fe6603cf35664ec2769cbdcc849d70867937fef072896b9"
+      "sha256": "3626c27a78a82289ceca4c6a50c765fdee244af04ce9d82b25f88f8487298abc"
     },
     {
       "path": "assets/graphics/source/backgrounds/echo/embercross-basin.png",
@@ -778,7 +778,7 @@
       "height": 992,
       "mode": "RGB",
       "alpha_required": false,
-      "sha256": "5f42885e88cceb488933159f56a9fcd4de67ea828f44b6774e5af7893621a501"
+      "sha256": "5b4aac00c83f74b7a68ec996ae6771a6f32ffade8deae8976d09d9af8202188d"
     },
     {
       "path": "assets/graphics/source/backgrounds/echo/frostline-crown.png",
@@ -787,7 +787,7 @@
       "height": 992,
       "mode": "RGB",
       "alpha_required": false,
-      "sha256": "579a73817a0f989665187a422903a90877de59fabb515c5123db1c36ee1b957f"
+      "sha256": "d5e60230bb901ef88885bdb8500d4566082bb86a2ce68cb3ae49e1f4a97534a0"
     },
     {
       "path": "assets/graphics/source/backgrounds/echo/glasswind-mesa.png",
@@ -841,7 +841,7 @@
       "height": 992,
       "mode": "RGB",
       "alpha_required": false,
-      "sha256": "91a134a76c30b6e34c7a6a470387fa4f689aee75f3fe4e028d9e6de88ce7d585"
+      "sha256": "a76823011c4aa62b3d4a9a1dab92b7094137322f844a99dfeb04520e41273448"
     },
     {
       "path": "assets/graphics/source/backgrounds/hearthside/glasswind-mesa.png",
@@ -850,7 +850,7 @@
       "height": 992,
       "mode": "RGB",
       "alpha_required": false,
-      "sha256": "0ace25e6255ddc788d022ff5c261245d5449d4fb140c45e37726c60689a8c881"
+      "sha256": "123391bb3ddf85f25562110578a474ee153196e29dc142a2943225a9bcb31ea6"
     },
     {
       "path": "assets/graphics/source/backgrounds/hearthside/sootbloom-canopy.png",
@@ -868,7 +868,7 @@
       "height": 1040,
       "mode": "RGB",
       "alpha_required": false,
-      "sha256": "57ba7d5c1beb6827a41908f67ff29656ef460ba5cd40303beb076f67e2e762d6"
+      "sha256": "5fe5324564e3e333b5b655236e12e8a86d6fbeab40789419c059a5c9d6c95cff"
     },
     {
       "path": "assets/graphics/source/backgrounds/minigames/ember-range.png",
@@ -877,7 +877,7 @@
       "height": 1040,
       "mode": "RGB",
       "alpha_required": false,
-      "sha256": "86a88a1e79bcaefa3ceefd88073a0ebed3c6fabc99d4dcfd4efe21014b64adfa"
+      "sha256": "3fb9731175ac6fa3e4016cec18de4c8d0babdc24a19548ed6f44d198481600df"
     },
     {
       "path": "assets/graphics/source/backgrounds/minigames/relay-run.png",
@@ -922,7 +922,7 @@
       "height": 1037,
       "mode": "RGB",
       "alpha_required": false,
-      "sha256": "b502c1fb44c82f4d435c9a8deed499476e9f81d6643142226f9773cb5d57780f"
+      "sha256": "7844f8fe6b67aaa0d0717ea2bb6e9d83be3c15dbebb3ac85d0063aaf217fb9c1"
     },
     {
       "path": "assets/graphics/source/backgrounds/playable/hearthside/glasswind-mesa-master.png",
@@ -940,7 +940,7 @@
       "height": 1037,
       "mode": "RGB",
       "alpha_required": false,
-      "sha256": "99f45c96c308a1b70170e42558980283dd77f1fba508a6bcae85b1730a7fa83f"
+      "sha256": "3e3fa4a8f91dfa3e5c510c58ea5b166d9d6c35dcc1d7b6f4c7e644863503230f"
     },
     {
       "path": "assets/graphics/source/bosses/bosses-chroma.png",
@@ -949,7 +949,7 @@
       "height": 1039,
       "mode": "RGB",
       "alpha_required": false,
-      "sha256": "f1c3b980b7ad0ecaa8b9553b173219e7330a26f4b83a7313697616bb62334aab"
+      "sha256": "84070473a6eb6fd05993d4eb830f7211fb3f8fd72feff236317cbf8c4144d03d"
     },
     {
       "path": "assets/graphics/source/characters/kilix-actions-chroma.png",
@@ -1021,7 +1021,7 @@
       "height": 992,
       "mode": "RGB",
       "alpha_required": false,
-      "sha256": "62cc5b19eea2b65b5bb6aa509e09fe0958db92da3929bc2523836a075bffd311"
+      "sha256": "2d0680773c8777794e8356d7a3debdef29c8a5462a65ab7d8652985ed5193e83"
     },
     {
       "path": "assets/graphics/source/cinematics/03-sootbloom-restored-master.png",
@@ -1057,7 +1057,7 @@
       "height": 992,
       "mode": "RGB",
       "alpha_required": false,
-      "sha256": "e6915e7b2f1bb2223f8443e554b3abf98bc574a3c952af42758d552c267d676a"
+      "sha256": "eb06814d0889f15f880e81f70cfa886beee0721bf2432a063c5b1e3dbd96e9b6"
     },
     {
       "path": "assets/graphics/source/cinematics/07-cinderrail-restored-master.png",
@@ -1084,7 +1084,7 @@
       "height": 992,
       "mode": "RGB",
       "alpha_required": false,
-      "sha256": "e08aed5a6b69d3383c7122947467a111bcb9d0bd7605abef58f6473c889e4c72"
+      "sha256": "648493cc192bc84bdde6ce9eb89b1cac2ffe48936b6b9f61fa73b2d99110ef38"
     },
     {
       "path": "assets/graphics/source/cinematics/10-common-hearth-ignition-master.png",
@@ -1174,7 +1174,7 @@
       "height": 1086,
       "mode": "RGB",
       "alpha_required": false,
-      "sha256": "c238dec4ca8196866e58ae568a3d6a6fdcb508592c1ac5b89650c664b96e952b"
+      "sha256": "2e1b18248300dd6ecf6a5561d35d4a9b5608e8dd1477a4fde9e1910521846a22"
     },
     {
       "path": "assets/graphics/source/props/world-props-chroma.png",
@@ -1192,7 +1192,7 @@
       "height": 1040,
       "mode": "RGB",
       "alpha_required": false,
-      "sha256": "eb20c12e698d1e73454a105341482f661bafb82218b3e31fc590417dd7b04a21"
+      "sha256": "b953d3ab0239bd795822d34f1d36c2b5d2eb0aba3fb68510425c75425fa9ec5a"
     },
     {
       "path": "assets/graphics/source/tilesets/ground-surfaces-clean.png",
@@ -1210,7 +1210,7 @@
       "height": 1039,
       "mode": "RGB",
       "alpha_required": false,
-      "sha256": "f01f21a01aed4900e99546d7578e19ff1401d6e84889f693bd53c685f2cbebf5"
+      "sha256": "92418bbcf1ffd2efb823f5cc10bf7681e783b2d9e7b4ad634f0d50c66fd5fdd3"
     },
     {
       "path": "assets/graphics/source/tilesets/interiors-lairs-master.png",
@@ -1256,6 +1256,15 @@
       "mode": "RGBA",
       "alpha_required": true,
       "sha256": "8bdaf0e6db3c6064760d7f10afc6a059bc9531d50a303d44c212c0f9b9e300a5"
+    },
+    {
+      "path": "assets/graphics/ui/menu-icons-master.png",
+      "role": "retained authoring master",
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGBA",
+      "alpha_required": true,
+      "sha256": "b38d96c2a111b0d4a4c119d8b5e5f0a7ab4bc3337c442a99d3888632229f65d1"
     },
     {
       "path": "assets/graphics/ui/ui-kit-master.png",

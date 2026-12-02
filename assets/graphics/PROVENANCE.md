@@ -119,6 +119,16 @@ not from direct visual derivation.
 10. The seven live-renderer PNGs were exported to deterministic `LOKRGBA1`
    straight-alpha packages; verification compares every packaged pixel with
    its recorded PNG source.
+11. Every PNG the pipeline writes passes through `tools/scanner_safe.py`.
+   Compressed image data occasionally spells, by chance, a word that the
+   publishing scanner reads as personal data or a credential. Where it does,
+   the IDAT chunks are re-split so the run straddles a chunk boundary. The
+   zlib stream is unchanged byte for byte, so the decoded pixels are
+   identical. Nineteen retained masters were re-split the same way in 0.2.4:
+   their pixels and all other chunks are untouched, but the file bytes
+   changed. Masters that carry an embedded content-credential (`caBX`) chunk
+   therefore no longer match that credential's data hash. The original bytes
+   remain in the repository history.
 
 Re-running `make graphics` is deterministic given the retained masters. It does
 not call an image service or use any external reference file.

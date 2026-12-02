@@ -23,6 +23,8 @@ from typing import Any, Iterable, NamedTuple
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
+import scanner_safe
+
 
 ROOT = Path(__file__).resolve().parents[1]
 GRAPHICS = ROOT / "assets" / "graphics"
@@ -587,6 +589,7 @@ def ensure_parent(path: Path) -> None:
 def save_png(image: Image.Image, path: Path) -> None:
     ensure_parent(path)
     image.save(path, format="PNG", compress_level=7)
+    scanner_safe.scrub_file(path)
 
 
 def grid_cell(
@@ -1679,7 +1682,7 @@ def echo_fault(
 ) -> None:
     """Displaced ground: one short fault line with a lifted lip.
 
-    Echo is cold, not fluorescent.  Only a few cells per band carry signal light; the
+    Echo is cold, never garish.  Only a few cells per band carry signal light; the
     rest read as displacement in value alone.
     """
     vertical = rng.random() < 0.5

@@ -71,7 +71,8 @@ DEPENDENCIES := $(GAME_OBJECTS:.o=.d) $(TEST_OBJECTS:.o=.d)
 
 .PHONY: all audio clean compiler-check graphics performance release \
 	release-audit sanitize snapshot test test-deps test-top-down \
-	verify-audio verify-catalog verify-graphics verify-world world
+	verify-audio verify-catalog verify-graphics verify-scanner-bytes \
+	verify-world world
 
 all: $(BIN)
 
@@ -142,6 +143,7 @@ test: $(BIN) $(TEST_BIN) $(OVERHAUL_TEST_BIN)
 	$(MAKE) verify-audio
 	$(MAKE) verify-graphics
 	$(MAKE) release-audit
+	$(MAKE) verify-scanner-bytes
 	tools/check-dependencies.sh
 	NM=$(NM) tools/verify-link.sh $(BIN)
 
@@ -154,6 +156,9 @@ verify-audio:
 
 graphics:
 	$(PYTHON) tools/compile_graphics.py
+
+verify-scanner-bytes:
+	$(PYTHON) tools/scanner_safe.py check
 
 verify-graphics:
 	$(PYTHON) tools/verify_graphics.py $(GRAPHICS_MANIFEST)

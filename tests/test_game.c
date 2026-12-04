@@ -3355,6 +3355,57 @@ static void test_save_round_trip_and_recovery(void)
           "temporary secondary slots could not be deleted");
     (void)rmdir(app_directory);
     (void)rmdir(base_directory);
+
+    /* XDG_DATA_HOME itself is a symlink, the way a relocated data home is. */
+    {
+        char real_template[] = "/tmp/lok-save-real-XXXXXX";
+        char link_template[] = "/tmp/lok-save-link-XXXXXX";
+        char *real_home;
+        char *link_parent;
+        char linked_home[768];
+        const char *saved_xdg;
+        char saved_copy[768];
+        bool had_xdg;
+
+        real_home = mkdtemp(real_template);
+        link_parent = mkdtemp(link_template);
+        CHECK(real_home != NULL && link_parent != NULL,
+              "could not create symlinked data-home directories");
+        if (real_home == NULL || link_parent == NULL) return;
+        (void)snprintf(linked_home, sizeof linked_home, "%s/data",
+                       link_parent);
+        CHECK(symlink(real_home, linked_home) == 0,
+              "could not symlink the data home");
+        saved_xdg = getenv("XDG_DATA_HOME");
+        had_xdg = saved_xdg != NULL;
+        if (had_xdg) {
+            (void)snprintf(saved_copy, sizeof saved_copy, "%s", saved_xdg);
+        }
+        CHECK(setenv("XDG_DATA_HOME", linked_home, 1) == 0,
+              "could not point XDG_DATA_HOME at the symlink");
+        lok_game_init(&game);
+        game.sparks = 11;
+        game.vitality = 3;
+        CHECK(lok_game_save_slot(&game, 1u, NULL, error, sizeof error) ==
+                  LOK_SAVE_OK,
+              "save through a symlinked data home failed");
+        lok_game_init(&loaded);
+        CHECK(lok_game_load_slot(&loaded, 1u, NULL, error, sizeof error) ==
+                      LOK_SAVE_OK &&
+                  loaded.sparks == 11 && loaded.vitality == 3,
+              "load through a symlinked data home failed");
+        CHECK(lok_game_delete_slot(1u, NULL, error, sizeof error) ==
+                  LOK_SAVE_OK,
+              "delete through a symlinked data home failed");
+        if (had_xdg) (void)setenv("XDG_DATA_HOME", saved_copy, 1);
+        else (void)unsetenv("XDG_DATA_HOME");
+        (void)unlink(linked_home);
+        (void)rmdir(link_parent);
+        (void)snprintf(app_directory, sizeof app_directory,
+                       "%s/legend-of-kilix", real_home);
+        (void)rmdir(app_directory);
+        (void)rmdir(real_home);
+    }
 }
 
 static void test_render_is_deterministic_and_pure(void)

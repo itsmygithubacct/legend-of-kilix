@@ -16,9 +16,9 @@
 
 ### Changed
 
-- The SDK is advanced to kilix-game-sdk v0.7.0 (d86342a). Mouse reports are
-  mapped with the frame origin the terminal session now exports, instead of
-  a copy of its centring rule in the game.
+- The SDK is advanced to kilix-game-sdk 3fbbd92. Saves work when the
+  data directory is a symlink, and mouse reports stay mapped with the
+  frame origin the terminal session exports.
 - The packaged catalog row (`packaging/kilix-content.json`) matches the
   Kilix content catalog: description, `make all`, dependency hint, and the
   `kitty-mouse` capability. The release audit checks the capabilities and

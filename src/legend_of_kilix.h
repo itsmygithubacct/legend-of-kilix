@@ -637,6 +637,11 @@ void lok_layout_guard_reset(void);
 int lok_layout_guard_violations(const char **worst, int *overrun);
 bool lok_renderer_write_ppm(lok_renderer *renderer, const char *path);
 
+/* Raw joystick number restated in xpad order for this device name.
+ * -1 when that control is not one of the named buttons or axes. */
+int lok_gamepad_canonical_button(const char *device_name, int raw);
+int lok_gamepad_canonical_axis(const char *device_name, int raw);
+
 void lok_terminal_configure(int max_width, int max_height,
                             lok_transport_setting transport);
 bool lok_terminal_start(int *width, int *height);

@@ -378,9 +378,28 @@ static void lok_apply_key(lok_input *input, const kittykb_event *event,
 }
 
 /*
- * Linux js numbering as reported by the common xpad-style drivers:
- * buttons A B X Y LB RB BACK START, axes LX LY LT RX RY RT DPADX DPADY.
+ * Stored slots are xpad positions: buttons south east west north LB RB back
+ * start, axes LX LY LT RX RY RT d-pad X d-pad Y. A device name restates its
+ * raw js numbers into those slots; an unknown name stays on the xpad table.
  */
+int lok_gamepad_canonical_button(const char *device_name, int raw)
+{
+    return kittyin_pad_canonical_button(
+        kittyin_pad_layout_for_name(device_name), raw);
+}
+
+int lok_gamepad_canonical_axis(const char *device_name, int raw)
+{
+    return kittyin_pad_canonical_axis(
+        kittyin_pad_layout_for_name(device_name), raw);
+}
+
+static const char *lok_pad_device_name(uint8_t gamepad)
+{
+    if (gamepad >= KITTYIN_GAMEPAD_CAPACITY) return NULL;
+    return lok_gamepads.devices[gamepad].name;
+}
+
 static void lok_apply_gamepad_button(lok_input *input, uint8_t button)
 {
     input->any_pressed = true;
@@ -425,23 +444,34 @@ static void lok_poll_gamepads(lok_input *input)
     now_ms = (int64_t)now.tv_sec * 1000 + (int64_t)(now.tv_nsec / 1000000);
     kittyin_gamepads_poll(&lok_gamepads, now_ms);
     while (kittyin_gamepads_next(&lok_gamepads, &event)) {
+        const char *name = lok_pad_device_name(event.gamepad);
         if (event.initial) continue;
-        if (event.kind == KITTYIN_GAMEPAD_BUTTON && event.control < 16u) {
-            bool down = event.value != 0;
-            if (down && !lok_pad_buttons[event.control])
-                lok_apply_gamepad_button(input, event.control);
-            lok_pad_buttons[event.control] = down;
-        } else if (event.kind == KITTYIN_GAMEPAD_AXIS &&
-                   event.control < 8u) {
-            int16_t before = lok_pad_axes[event.control];
-            int16_t after = event.value;
-            bool was_neg = before < -LOK_PAD_DEAD_ZONE;
-            bool was_pos = before > LOK_PAD_DEAD_ZONE;
-            bool is_neg = after < -LOK_PAD_DEAD_ZONE;
-            bool is_pos = after > LOK_PAD_DEAD_ZONE;
-            lok_pad_axes[event.control] = after;
+        if (event.kind == KITTYIN_GAMEPAD_BUTTON) {
+            int slot = lok_gamepad_canonical_button(name, (int)event.control);
+            bool down;
+            if (slot < 0 || slot >= 16) continue;
+            down = event.value != 0;
+            if (down && !lok_pad_buttons[slot])
+                lok_apply_gamepad_button(input, (uint8_t)slot);
+            lok_pad_buttons[slot] = down;
+        } else if (event.kind == KITTYIN_GAMEPAD_AXIS) {
+            int slot = lok_gamepad_canonical_axis(name, (int)event.control);
+            int16_t before;
+            int16_t after;
+            bool was_neg;
+            bool was_pos;
+            bool is_neg;
+            bool is_pos;
+            if (slot < 0 || slot >= 8) continue;
+            before = lok_pad_axes[slot];
+            after = event.value;
+            was_neg = before < -LOK_PAD_DEAD_ZONE;
+            was_pos = before > LOK_PAD_DEAD_ZONE;
+            is_neg = after < -LOK_PAD_DEAD_ZONE;
+            is_pos = after > LOK_PAD_DEAD_ZONE;
+            lok_pad_axes[slot] = after;
             /* Stick and d-pad edges drive menus like arrow presses. */
-            if (event.control == 1u || event.control == 7u) {
+            if (slot == 1 || slot == 7) {
                 if (is_neg && !was_neg) {
                     input->menu_up_pressed = true;
                     input->any_pressed = true;
@@ -450,7 +480,7 @@ static void lok_poll_gamepads(lok_input *input)
                     input->menu_down_pressed = true;
                     input->any_pressed = true;
                 }
-            } else if (event.control == 0u || event.control == 6u) {
+            } else if (slot == 0 || slot == 6) {
                 if (is_neg && !was_neg) {
                     input->menu_left_pressed = true;
                     input->cinematic_previous_pressed = true;
@@ -460,10 +490,10 @@ static void lok_poll_gamepads(lok_input *input)
                     input->menu_right_pressed = true;
                     input->any_pressed = true;
                 }
-            } else if (event.control == 2u || event.control == 5u) {
+            } else if (slot == 2 || slot == 5) {
                 /* Triggers: tool cycling for pads without bumpers. */
                 if (is_pos && !was_pos) {
-                    if (event.control == 2u)
+                    if (slot == 2)
                         input->tool_previous_pressed = true;
                     else
                         input->tool_next_pressed = true;

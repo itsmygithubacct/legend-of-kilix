@@ -33,6 +33,12 @@
   data directory is a symlink, mouse reports stay mapped with the frame
   origin the terminal session exports, and eight-way movement uses the
   engine's acceleration-limited steering.
+- Gamepad buttons and axes are stored in xpad order after a lookup by
+  device name, so DualSense, DualShock 4, Switch Pro, 8BitDo and the
+  original Xbox pad share the same confirm, tool and menu slots. An
+  unknown name still uses the xpad table. Keyboard and stick movement
+  are unchanged. Switch ZL and ZR stay buttons, so they do not cycle
+  tools the way trigger axes do.
 - The packaged catalog row (`packaging/kilix-content.json`) matches the
   Kilix content catalog: description, `make all`, dependency hint, and the
   `kitty-mouse` capability. The release audit checks the capabilities and

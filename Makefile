@@ -66,7 +66,8 @@ TEST_OBJECTS := $(BUILD_DIR)/tests/test_game.o $(BUILD_DIR)/game.o \
 	$(BUILD_DIR)/shell.o $(BUILD_DIR)/fx.o $(BUILD_DIR)/render_ui.o \
 	$(BUILD_DIR)/demo.o $(BUILD_DIR)/showcase.o
 OVERHAUL_TEST_OBJECTS := $(BUILD_DIR)/tests/test_overhaul.o \
-	$(filter-out $(BUILD_DIR)/tests/test_game.o,$(TEST_OBJECTS))
+	$(filter-out $(BUILD_DIR)/tests/test_game.o,$(TEST_OBJECTS)) \
+	$(BUILD_DIR)/terminal.o
 DEPENDENCIES := $(GAME_OBJECTS:.o=.d) $(TEST_OBJECTS:.o=.d)
 
 .PHONY: all audio clean compiler-check graphics performance release \

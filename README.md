@@ -39,7 +39,9 @@ Kitty, Ghostty, WezTerm, Kilix and other terminals that implement it.
   demo that plays a tour of the game when the title sits idle.
 - **Keyboard, mouse and gamepad.** Every menu is clickable. In play, clicking
   aims and attacks, the right button uses the tool and the wheel cycles tools.
-  Linux gamepads work out of the box.
+  Linux gamepads work out of the box. DualSense, DualShock 4, Switch Pro
+  and 8BitDo pads are matched by device name into the same button slots as
+  an Xbox pad; any other name uses that Xbox layout.
 - **Three minigames** with records and practice modes: Ember Range, Circuit
   Weave and Relay Run.
 

@@ -787,8 +787,71 @@ static void test_screens_fit_vertically(void)
     }
 }
 
+/* Device names select a layout; stored slots stay xpad positions. */
+static void test_gamepad_layouts(void)
+{
+    CHECK(lok_gamepad_canonical_button(NULL, 0) == 0, "missing name is xpad");
+    CHECK(lok_gamepad_canonical_button("", 3) == 3, "empty name is xpad");
+    CHECK(lok_gamepad_canonical_axis("Unknown Pad", 6) == 6,
+          "unknown name keeps the xpad d-pad");
+    CHECK(lok_gamepad_canonical_button(
+              "Microsoft X-Box 360 pad", 3) == 3,
+          "xpad north stays inventory");
+    CHECK(lok_gamepad_canonical_button(
+              "Microsoft X-Box pad", 3) == 2,
+          "original Xbox west is the tool button");
+    CHECK(lok_gamepad_canonical_button(
+              "Microsoft X-Box pad", 4) == 3,
+          "original Xbox north is inventory");
+    CHECK(lok_gamepad_canonical_button(
+              "Microsoft X-Box pad", 5) < 0,
+          "original Xbox has no bumper in that slot");
+    CHECK(lok_gamepad_canonical_button(
+              "Sony Interactive Entertainment DualSense Wireless Controller",
+              2) == 3,
+          "DualSense triangle is inventory");
+    CHECK(lok_gamepad_canonical_button(
+              "Sony Interactive Entertainment DualSense Wireless Controller",
+              3) == 2,
+          "DualSense square is the tool button");
+    CHECK(lok_gamepad_canonical_button(
+              "Sony Interactive Entertainment Wireless Controller", 8) == 6,
+          "DualShock share is the map button");
+    CHECK(lok_gamepad_canonical_button(
+              "Sony Interactive Entertainment Wireless Controller", 6) < 0,
+          "DualShock digital trigger is not a named button");
+    CHECK(lok_gamepad_canonical_button(
+              "Nintendo Switch Pro Controller", 0) == 0,
+          "Switch south confirms");
+    CHECK(lok_gamepad_canonical_button(
+              "Nintendo Switch Pro Controller", 2) == 3,
+          "Switch north is inventory");
+    CHECK(lok_gamepad_canonical_button(
+              "Nintendo Switch Pro Controller", 5) == 4,
+          "Switch left bumper is previous tool");
+    CHECK(lok_gamepad_canonical_button(
+              "Pro Controller", 4) < 0,
+          "Switch capture is not a named button");
+    CHECK(lok_gamepad_canonical_axis(
+              "Nintendo Switch Pro Controller", 2) == 3,
+          "Switch right stick X lands on the right-stick slot");
+    CHECK(lok_gamepad_canonical_axis(
+              "Nintendo Switch Pro Controller", 4) == 6,
+          "Switch d-pad X lands on the d-pad slot");
+    CHECK(lok_gamepad_canonical_axis(
+              "Nintendo Switch Pro Controller", 6) < 0,
+          "Switch has no trigger axis");
+    CHECK(lok_gamepad_canonical_button(
+              "8BitDo Pro 2 Wired Controller", 2) == 2,
+          "8BitDo XInput keeps the xpad west button");
+    CHECK(lok_gamepad_canonical_button(
+              "8BitDo SN30 Pro", 2) == 3,
+          "8BitDo Switch mode uses the Pro Controller north button");
+}
+
 int main(void)
 {
+    test_gamepad_layouts();
     test_settings_text();
     test_settings_adjust();
     test_settings_disk();
@@ -809,7 +872,7 @@ int main(void)
                       checks);
         return 1;
     }
-    (void)printf("PASS: %d overhaul checks: settings text and disk, "
+    (void)printf("PASS: %d overhaul checks: gamepad layouts, settings text and disk, "
                  "difficulty, enemy AI, guardian titles, title/slot/settings/pause "
                  "flows, idle demo, slot summaries, effects, demo pilot, "
                  "hit testing, front-end layout at 640x400, rows on screen at "

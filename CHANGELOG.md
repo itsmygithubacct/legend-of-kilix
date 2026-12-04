@@ -7,6 +7,24 @@
 - Starting in a terminal that is still opening its tab no longer fails:
   the graphics probe waits three seconds and runs once more when the
   reply comes late, so `kilix games play` reaches the title screen.
+- Quitting restores the terminal reliably: the SDK now stops frame output
+  before it leaves the alternate screen and pops the keyboard flags, so a
+  frame still in flight can no longer swallow the restore.
+- The title menu fits short windows. At 1000×650 the Quit row ran off the
+  bottom, and at 1152×720 the save summary fell below the panel; the rows now
+  close up to fit.
+
+### Changed
+
+- The SDK is advanced to kilix-game-sdk v0.7.0 (d86342a). Mouse reports are
+  mapped with the frame origin the terminal session now exports, instead of
+  a copy of its centring rule in the game.
+- The packaged catalog row (`packaging/kilix-content.json`) matches the
+  Kilix content catalog: description, `make all`, dependency hint, and the
+  `kitty-mouse` capability. The release audit checks the capabilities and
+  the build command.
+- The old title renderer is gone; tests and the layout check draw the real
+  title screen.
 
 ## 0.2.4 — the overhaul
 

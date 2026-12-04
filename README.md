@@ -151,7 +151,8 @@ This builds the game and runs:
   transit, minigames, bosses, story triggers, saves and the render corpus;
 - the overhaul suite (`build/test-overhaul`): settings parsing and
   persistence, difficulty, enemy AI, menu flows, effects, the demo pilot,
-  mouse hit testing and front-end layout at 640×400;
+  mouse hit testing, front-end layout at 640×400, and every clickable row
+  on screen at eleven window sizes;
 - the deterministic self-test, a route test over all 212 rooms, a layout test
   across seven window sizes, and a smoke test;
 - the world, content catalog, audio, graphics, provenance, dependency-pin and
@@ -215,10 +216,11 @@ not material from any existing game or franchise.
 
 There are two pinned submodules under `third_party/`:
 
-- `kilix-game-sdk` provides the fixed-step clock, terminal session,
+- `kilix-game-sdk` (v0.7.0) provides the fixed-step clock, terminal session,
   framebuffer, keyboard, mouse and gamepad input, software raster, PCM mixer,
   state codecs, top-down engine, world queries, asset loading, UI kit and
-  validation tools.
+  validation tools. The terminal session reports where it placed the frame,
+  which the game subtracts from pixel mouse reports.
 - `kilix-content` is the content-catalog contract for the Kilix launcher.
 
 `third_party/kilix-game-kit`, `kilix-top-down-engine`, `kilix-world`,

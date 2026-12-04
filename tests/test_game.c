@@ -1,4 +1,7 @@
 #include "legend_of_kilix.h"
+#include "settings.h"
+#include "shell.h"
+#include "showcase.h"
 #include "world.h"
 
 #include "kilix_state.h"
@@ -3482,15 +3485,20 @@ static void test_render_is_deterministic_and_pure(void)
           defeat_start_hash != defeat_hold_hash,
           "knockout did not animate into its held downed pose");
     {
-        const bool empty_slots[3] = {false, false, false};
-        lok_render_title(&renderer, empty_slots, 1u, "");
+        lok_shell shell;
+        lok_settings settings;
+        /* A fresh install: no slots, so Continue and Load are disabled. */
+        lok_showcase_shell(&shell, &settings);
+        (void)memset(shell.slots, 0, sizeof shell.slots);
+        shell.last_slot = 0u;
+        lok_shell_open_title(&shell);
+        lok_render_shell(&renderer, &shell, &settings, NULL);
+        title_new_hash = lok_renderer_hash(&renderer);
+        /* Slots 1 and 3 saved, slot 3 played last. */
+        lok_showcase_shell(&shell, &settings);
+        lok_render_shell(&renderer, &shell, &settings, NULL);
+        title_continue_hash = lok_renderer_hash(&renderer);
     }
-    title_new_hash = lok_renderer_hash(&renderer);
-    {
-        const bool occupied_slots[3] = {true, false, true};
-        lok_render_title(&renderer, occupied_slots, 3u, "");
-    }
-    title_continue_hash = lok_renderer_hash(&renderer);
     CHECK(title_new_hash != 0u &&
           title_continue_hash != title_new_hash,
           "title save-slot states were not visibly distinct");
@@ -3752,8 +3760,11 @@ static void test_full_render_corpus(void)
     }
 
     {
-        const bool slots[3] = {true, false, true};
-        lok_render_title(&renderer, slots, 3u, "SLOT 3 READY");
+        lok_shell shell;
+        lok_settings settings;
+        lok_showcase_shell(&shell, &settings);
+        lok_shell_set_message(&shell, "SLOT 3 READY");
+        lok_render_shell(&renderer, &shell, &settings, NULL);
         CHECK(lok_renderer_hash(&renderer) != 0u,
               "three-slot title corpus frame was empty");
         aggregate ^= lok_renderer_hash(&renderer);

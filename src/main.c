@@ -237,8 +237,10 @@ static int lok_layout_test(void)
                 return 1;
             }
             if (surface == 7u) {
-                const bool slots[3] = {true, false, true};
-                lok_render_title(&renderer, slots, 1u, "");
+                lok_shell shell;
+                lok_settings settings;
+                lok_showcase_shell(&shell, &settings);
+                lok_render_shell(&renderer, &shell, &settings, NULL);
             } else if (surface == 1u) {
                 size_t room;
                 /*
@@ -300,13 +302,12 @@ static int lok_layout_test(void)
     return 0;
 }
 
-static int lok_ui_snapshot(bool title, const char *path)
+static int lok_map_snapshot(const char *path)
 {
     lok_game game;
     lok_renderer renderer;
     int snapshot_width;
     int snapshot_height;
-    const bool title_saves[3] = {true, false, true};
     uint64_t hash;
     size_t index;
     lok_game_init(&game);
@@ -317,15 +318,11 @@ static int lok_ui_snapshot(bool title, const char *path)
                       "legend-of-kilix: renderer initialization failed\n");
         return 1;
     }
-    if (title) {
-        lok_render_title(&renderer, title_saves, 1u, "");
-    } else {
-        for (index = 0u;
-             index < lok_world_room_count && index < 7u; ++index)
-            (void)lok_game_enter_room(
-                &game, index, 256.0f, 176.0f);
-        lok_render_map(&renderer, &game, false);
-    }
+    for (index = 0u;
+         index < lok_world_room_count && index < 7u; ++index)
+        (void)lok_game_enter_room(
+            &game, index, 256.0f, 176.0f);
+    lok_render_map(&renderer, &game, false);
     hash = lok_renderer_hash(&renderer);
     if (!lok_renderer_write_ppm(&renderer, path)) {
         (void)fprintf(stderr, "legend-of-kilix: could not write %s: %s\n",
@@ -333,8 +330,7 @@ static int lok_ui_snapshot(bool title, const char *path)
         lok_renderer_destroy(&renderer);
         return 1;
     }
-    (void)printf("PASS: ui=%s frame_hash=%016llx snapshot=%s\n",
-                 title ? "title" : "map",
+    (void)printf("PASS: ui=map frame_hash=%016llx snapshot=%s\n",
                  (unsigned long long)hash, path);
     lok_renderer_destroy(&renderer);
     return hash == 0u ? 1 : 0;
@@ -875,7 +871,7 @@ int main(int argc, char **argv)
         return lok_showcase_snapshot("title", argv[2]);
     }
     if (argc == 3 && strcmp(argv[1], "--map-snapshot") == 0) {
-        return lok_ui_snapshot(false, argv[2]);
+        return lok_map_snapshot(argv[2]);
     }
     if (argc == 3 &&
         strcmp(argv[1], "--inventory-snapshot") == 0) {

@@ -607,10 +607,6 @@ void lok_renderer_destroy(lok_renderer *renderer);
 bool lok_renderer_assets_ready(const lok_renderer *renderer);
 const char *lok_renderer_asset_error(const lok_renderer *renderer);
 void lok_render_frame(lok_renderer *renderer, const lok_game *game);
-void lok_render_title(lok_renderer *renderer,
-                      const bool has_saves[3],
-                      unsigned int selected_slot,
-                      const char *message);
 void lok_render_map(lok_renderer *renderer, const lok_game *game,
                     bool show_echo_layer);
 void lok_render_help(lok_renderer *renderer, const lok_game *game);

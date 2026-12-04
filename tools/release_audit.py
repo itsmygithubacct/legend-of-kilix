@@ -169,9 +169,18 @@ def audit_manifests() -> None:
     catalog = json.loads(
         (ROOT / "packaging/kilix-content.json").read_text(encoding="utf-8")
     )
-    source = catalog.get("content", [{}])[0].get("source", {})
+    entry = catalog.get("content", [{}])[0]
+    source = entry.get("source", {})
     if not re.fullmatch(r"[0-9a-f]{40}", str(source.get("ref", ""))):
         fail("release catalog source ref is not a full Git commit")
+    # The front end and play both read SGR pixel mouse reports, and the
+    # world compiler runs during the build, so the row must say so.
+    capabilities = entry.get("capabilities", [])
+    for capability in ("kitty-graphics", "kitty-keyboard", "kitty-mouse"):
+        if capability not in capabilities:
+            fail(f"release catalog lacks the {capability} capability")
+    if entry.get("build") != ["make", "all"]:
+        fail("release catalog build is not `make all`")
 
 
 def main() -> int:

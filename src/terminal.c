@@ -6,7 +6,6 @@
 #include <errno.h>
 #include <stdlib.h>
 #include <string.h>
-#include <sys/ioctl.h>
 #include <time.h>
 #include <unistd.h>
 
@@ -295,40 +294,14 @@ static void lok_apply_movement_key(lok_input *input, uint32_t key)
 }
 
 /*
- * The framebuffer is drawn at its native pixel size and centred on the cell
- * grid by kitty-framebuffer; mouse reports are window pixels. Recompute the
- * same centring here to translate. (SDK-CHANGES.md proposes exporting it.)
+ * The framebuffer is drawn at its native pixel size and placed on the cell
+ * grid by kitty-framebuffer; mouse reports are window pixels. The session
+ * reports where it put the frame, so subtract that to get a frame pixel.
  */
 static void lok_pointer_origin(int *origin_x, int *origin_y)
 {
-    struct winsize window;
-    int cell_width = kittyts_cell_width(&lok_session);
-    int cell_height = kittyts_cell_height(&lok_session);
-    int width = kittyts_width(&lok_session);
-    int height = kittyts_height(&lok_session);
-    int columns = 80;
-    int rows = 24;
-    int image_columns;
-    int image_rows;
-    int origin_column;
-    int origin_row;
-    *origin_x = 0;
-    *origin_y = 0;
-    if (cell_width <= 0 || cell_height <= 0) return;
-    if (ioctl(STDOUT_FILENO, TIOCGWINSZ, &window) == 0 &&
-        window.ws_col > 0 && window.ws_row > 0) {
-        columns = (int)window.ws_col;
-        rows = (int)window.ws_row;
-    }
-    rows = rows > 1 ? rows - 1 : 1;
-    image_columns = (width + cell_width - 1) / cell_width;
-    image_rows = (height + cell_height - 1) / cell_height;
-    origin_column = 1 + (columns - image_columns) / 2;
-    origin_row = 1 + (rows - image_rows) / 2;
-    if (origin_column < 1) origin_column = 1;
-    if (origin_row < 1) origin_row = 1;
-    *origin_x = (origin_column - 1) * cell_width;
-    *origin_y = (origin_row - 1) * cell_height;
+    *origin_x = kittyts_origin_x(&lok_session);
+    *origin_y = kittyts_origin_y(&lok_session);
 }
 
 static void lok_apply_mouse(lok_input *input, const kittyin_mouse_event *mouse)

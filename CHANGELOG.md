@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+### Field art, movement and audio
+
+- Regional terrain materials cover soil, paths, walls, water and hazards.
+  Six illustrated field props, directional Kilix strides and animated cast
+  atlases appear throughout the campaign. `--room-gallery DIRECTORY`
+  renders all 212 rooms for review.
+- Held keyboard and gamepad directions combine on both axes. Kilix
+  accelerates, brakes and slides using a foot collider. The room camera
+  eases through transitions with continuous acceleration.
+- Remastered action cues use short resonances and matched active levels.
+  Scene loops gain a tuned-metal accompaniment and enemy attacks pan
+  across the stereo field according to their position.
+
 ### Fixed
 
 - Starting in a terminal that is still opening its tab no longer fails:
@@ -16,9 +29,10 @@
 
 ### Changed
 
-- The SDK is advanced to kilix-game-sdk 3fbbd92. Saves work when the
-  data directory is a symlink, and mouse reports stay mapped with the
-  frame origin the terminal session exports.
+- The SDK is advanced to kilix-game-sdk ee27611. Saves work when the
+  data directory is a symlink, mouse reports stay mapped with the frame
+  origin the terminal session exports, and eight-way movement uses the
+  engine's acceleration-limited steering.
 - The packaged catalog row (`packaging/kilix-content.json`) matches the
   Kilix content catalog: description, `make all`, dependency hint, and the
   `kitty-mouse` capability. The release audit checks the capabilities and

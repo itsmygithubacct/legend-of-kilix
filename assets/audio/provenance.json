@@ -2234,7 +2234,10 @@
             "creature_foley_generator/sources/rubberduck_creature_attack_02.wav",
             "creature_foley_generator/sources/rubberduck_creature_attack_03.wav",
             "creature_foley_generator/sources/rubberduck_creature_attack_05.wav",
-            "creature_foley_generator/sources/rubberduck_creature_die_01.wav through rubberduck_creature_die_04.wav"
+            "creature_foley_generator/sources/rubberduck_creature_die_01.wav",
+            "creature_foley_generator/sources/rubberduck_creature_die_02.wav",
+            "creature_foley_generator/sources/rubberduck_creature_die_03.wav",
+            "creature_foley_generator/sources/rubberduck_creature_die_04.wav"
           ],
           "name": "CC0 creature attack and defeat cues",
           "owner_provenance": "generators/creature_foley_generator/sources/provenance.json",
@@ -2900,7 +2903,7 @@
     "code_license": "MIT",
     "name": "python-sound-generator",
     "repository": "https://github.com/itsmygithubacct/python-sound-generator",
-    "revision": "a714952b42e7de29a62b04b29ed3e85ce0031091"
+    "revision": "476ea448f9e60ac6a805a77c9d77806c6cf81280"
   },
   "policy": "Production audio uses an original MiniMax-generated instrumental suite, original procedural synthesis, and only the generator's catalogued CC0/public-domain recording inputs. No commercial reference-game audio is an input.",
   "recording_sources": {
@@ -2964,6 +2967,12 @@
       "sha256": "e17b21a01726e473ca67f9a7abe33f527d9db10a3359ea1e5fbdf9ad62142bc4",
       "storage": "provider-owned source file"
     },
+    "creature_foley_generator/sources/rubberduck_creature_attack_01.wav": {
+      "bytes": 16698,
+      "provenance_ledger": "generators/creature_foley_generator/sources/provenance.json",
+      "sha256": "6d342de5f10a4c62ff8e7484084a94b73c8197aafc769ab14aac928107c779bf",
+      "storage": "provider-owned source file"
+    },
     "creature_foley_generator/sources/rubberduck_creature_attack_02.wav": {
       "bytes": 60898,
       "provenance_ledger": "generators/creature_foley_generator/sources/provenance.json",
@@ -2976,22 +2985,16 @@
       "sha256": "609b8f5956dffc9496a793b7e152940ccff034475d70758f3d6d9679cfda1274",
       "storage": "provider-owned source file"
     },
+    "creature_foley_generator/sources/rubberduck_creature_die_01.wav": {
+      "bytes": 41694,
+      "provenance_ledger": "generators/creature_foley_generator/sources/provenance.json",
+      "sha256": "0c125aac5c6569373117adddc4568616cd68ddfaf6ca21a265eb98274d02e504",
+      "storage": "provider-owned source file"
+    },
     "creature_foley_generator/sources/rubberduck_creature_die_02.wav": {
       "bytes": 57956,
       "provenance_ledger": "generators/creature_foley_generator/sources/provenance.json",
       "sha256": "23e67b11055c3fc64a3c911f563cc95c436e41a2a8071c4b624b9e304c07bded",
-      "storage": "provider-owned source file"
-    },
-    "creature_foley_generator/sources/rubberduck_creature_die_03.wav": {
-      "bytes": 57956,
-      "provenance_ledger": "generators/creature_foley_generator/sources/provenance.json",
-      "sha256": "d9d4631d8abdf56fcc0a7b0422474ee1cf04ea0cb4c5fcb8a025b9d8aad96921",
-      "storage": "provider-owned source file"
-    },
-    "creature_foley_generator/sources/rubberduck_creature_die_04.wav": {
-      "bytes": 68992,
-      "provenance_ledger": "generators/creature_foley_generator/sources/provenance.json",
-      "sha256": "106e83d8e43e0f7460ea11e5b2d17b29d46eff11f1a10dea8383100e757538f4",
       "storage": "provider-owned source file"
     },
     "door_sound_generator/sources/laleksic_lock.wav": {
@@ -3012,10 +3015,10 @@
       "sha256": "16cfece8740d3549474fae1b2b36c5f2a0c496d11f93027790e61f353e2e7c15",
       "storage": "shared content-addressed asset catalog"
     },
-    "fire_sound_generator/sources/rubberduck_bang_08.wav": {
-      "bytes": 77076,
+    "fire_sound_generator/sources/rubberduck_bang_02.wav": {
+      "bytes": 78988,
       "provenance_ledger": "generators/fire_sound_generator/sources/provenance.json",
-      "sha256": "192a8133670027cb84ae5fdd1e27a64fa1ec8f8c58511732b54349395993620d",
+      "sha256": "ddfe698dc943a6a6e72c775acfd0e70f414505e04fb8dc8cf9fcadf4eb9e7e6a",
       "storage": "provider-owned source file"
     },
     "fire_sound_generator/sources/rubberduck_cannon_01.wav": {
@@ -3066,10 +3069,10 @@
       "sha256": "9263825db0997bdff65d3086d64ce30b54c709e53086a098b1d57d5adfe4495e",
       "storage": "provider-owned source file"
     },
-    "rpg_sound_generator/sources/mfearnley_cork_pop_02.wav": {
-      "bytes": 56526,
+    "rpg_sound_generator/sources/mfearnley_cork_pop_01.wav": {
+      "bytes": 54762,
       "provenance_ledger": "generators/rpg_sound_generator/sources/provenance.json",
-      "sha256": "7211776062a38e0dc817167a18ad95ea43b6f38a1dee2dce7cacea6582269559",
+      "sha256": "385669dae58f16f6b2231f309543eba47605901013d1da1753f1d1dfd7be5d2b",
       "storage": "provider-owned source file"
     },
     "rpg_sound_generator/sources/mfearnley_cork_pop_03.wav": {
@@ -3168,11 +3171,11 @@
       "sha256": "474e94769133608740e62790f009f19dda23e2c8500aefd728fddb82ffbbff2c",
       "storage": "shared from projectile_sounds/sources/rubberduck_splash_01.wav"
     },
-    "water_sounds_generator/sources/rubberduck_splash_02.wav": {
-      "bytes": 63394,
+    "water_sounds_generator/sources/rubberduck_splash_04.wav": {
+      "bytes": 89218,
       "provenance_ledger": "generators/projectile_sounds/sources/provenance.json",
-      "sha256": "82d98499cb38502fe814f01d7f6fd3892a351fc1faa12913611616d153072b9c",
-      "storage": "shared from projectile_sounds/sources/rubberduck_splash_02.wav"
+      "sha256": "316fd5cc63ed1fd4ce8949636aa13c9b5926e1bb40957c77f9874065a35c8974",
+      "storage": "shared from projectile_sounds/sources/rubberduck_splash_04.wav"
     },
     "water_sounds_generator/sources/rubberduck_splash_05.wav": {
       "bytes": 103906,
@@ -3186,6 +3189,12 @@
       "sha256": "f0fd67aa4819241feffc7eb33fc81eda689309bd6d95f71fe7e9109b76e1e35f",
       "storage": "shared from projectile_sounds/sources/rubberduck_splash_06.wav"
     },
+    "water_sounds_generator/sources/rubberduck_splash_07.wav": {
+      "bytes": 111188,
+      "provenance_ledger": "generators/projectile_sounds/sources/provenance.json",
+      "sha256": "96c05a4cd8df4e3d72b3c40b28d3e8d9ae5b5a1a7fb1f0b4c8fa4a43ae7b7aff",
+      "storage": "shared from projectile_sounds/sources/rubberduck_splash_07.wav"
+    },
     "water_sounds_generator/sources/rubberduck_splash_08.wav": {
       "bytes": 61194,
       "provenance_ledger": "generators/projectile_sounds/sources/provenance.json",
@@ -3197,12 +3206,6 @@
       "provenance_ledger": "generators/projectile_sounds/sources/provenance.json",
       "sha256": "2750bf5b5876468b7f6c9c00d206de027dbf19b4489ef3c7070feb00fb72ee33",
       "storage": "shared from projectile_sounds/sources/rubberduck_splash_10.wav"
-    },
-    "water_sounds_generator/sources/rubberduck_splash_11.wav": {
-      "bytes": 99520,
-      "provenance_ledger": "generators/projectile_sounds/sources/provenance.json",
-      "sha256": "e84f9d7ab63780a9a416c66b199af07d4646dc67eb7ddcf7c0367ebc20e27698",
-      "storage": "shared from projectile_sounds/sources/rubberduck_splash_11.wav"
     },
     "water_sounds_generator/sources/rubberduck_splash_12.wav": {
       "bytes": 69400,
@@ -3234,12 +3237,6 @@
       "sha256": "d1bbda260a6d34b61eea5ca22331261b2ace63d1f4fd1566ead2cf7778344661",
       "storage": "provider-owned source file"
     },
-    "wood_noise_generator/sources/rubberduck_break_wood_breaking_01.wav": {
-      "bytes": 26366,
-      "provenance_ledger": "generators/wood_noise_generator/sources/provenance.json",
-      "sha256": "57b6992167e0a3a60db23540f04a038eb88d89ecd03e11d0880d7e6601e2906e",
-      "storage": "shared content-addressed asset catalog"
-    },
     "wood_noise_generator/sources/rubberduck_break_wood_breaking_02.wav": {
       "bytes": 22008,
       "provenance_ledger": "generators/wood_noise_generator/sources/provenance.json",
@@ -3264,6 +3261,12 @@
       "sha256": "aafde164f5e7661eedfbd3d343b463e54d1532e1cf15c2ef40ebb00e2e29184e",
       "storage": "provider-owned source file"
     },
+    "wood_noise_generator/sources/rubberduck_wood_hit_02.wav": {
+      "bytes": 34050,
+      "provenance_ledger": "generators/wood_noise_generator/sources/provenance.json",
+      "sha256": "725829cf14aff70a7839d25dca4f7d61917bde40efad402cfa65e15b15355143",
+      "storage": "provider-owned source file"
+    },
     "wood_noise_generator/sources/rubberduck_wood_hit_03.wav": {
       "bytes": 35980,
       "provenance_ledger": "generators/wood_noise_generator/sources/provenance.json",
@@ -3280,6 +3283,12 @@
       "bytes": 27248,
       "provenance_ledger": "generators/wood_noise_generator/sources/provenance.json",
       "sha256": "ac192a3633672bb94de19d7e2e5ff676c45d38fd55b5991ff56de0840349a64b",
+      "storage": "provider-owned source file"
+    },
+    "wood_noise_generator/sources/rubberduck_wood_hit_06.wav": {
+      "bytes": 25096,
+      "provenance_ledger": "generators/wood_noise_generator/sources/provenance.json",
+      "sha256": "0d20a1d2e09598640df2c704390691e2b27aeedb80936073c2dae77fbb92ac35",
       "storage": "provider-owned source file"
     },
     "wood_noise_generator/sources/rubberduck_wood_hit_08.wav": {

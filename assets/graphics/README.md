@@ -1,6 +1,6 @@
 # Legend of Kilix graphics library
 
-This directory contains the complete first-pass visual library for the current
+This directory contains the production visual library for the current
 Legend of Kilix scope. It covers the player, cast, enemies, bosses, inventory,
 effects, props, terrain, interiors, UI, portraits, maps, title presentation,
 minigames, the six regions in both world layers, and eleven illustrated
@@ -11,11 +11,11 @@ cinematic scenes.
 | Family | Runtime contract | Coverage |
 | --- | --- | --- |
 | Kilix | `atlases/player.png`, 1024×512, 16×8 cells at 64×64 | 128 cells; down/left/right/up idle, walk, rifle-butt, rifle-fire, hurt, item-raise, defeat, and spare polish frames |
-| NPCs | `atlases/npcs.png`, 4×4 cells at 64×64 | 16 frontier residents and service roles |
-| Enemies | `atlases/enemies.png`, 6×4 cells at 64×64 | 18 standard archetypes and six regional elites |
+| NPCs | `atlases/npcs.png`, 4×16 cells at 64×64 | 16 frontier residents and service roles |
+| Enemies | `atlases/enemies.png`, 6×28 cells at 64×64 | 18 standard archetypes and six regional elites |
 | Bosses | `atlases/bosses.png`, 3×2 cells at 192×192 | Six main-complex bosses |
 | Items | `atlases/items.png`, 8×6 cells at 32×32 | 48 equipment, tool, key, reward, and pickup icons |
-| Props | `atlases/world-props.png`, 6×6 cells at 64×64 | 36 procedurally authored top-down doors, beacons, shops, natural props, machines, and venue devices; each is a 32×32 base cell enlarged 2×, small props (12–20)×(12–24) base and landmarks 24–28 base, all anchored on the `[32, 60]` foot offset |
+| Props | `atlases/world-props.png`, 6×6 cells at 64×64 | 36 top-down doors, beacons, shops, natural props, machines, and venue devices; each is a 32×32 base cell enlarged 2×, small props (12–20)×(12–24) base and landmarks 24–28 base, all anchored on the `[32, 60]` foot offset |
 | Effects | `effects/vfx.png`, 8×6 cells at 64×64 | 48 rifle, fire, scanner, tool, traversal, layer, and status effects |
 | Portraits | `portraits/dialogue-portraits.png`, 4×3 cells at 96×96 | Kilix expressions and ten recurring residents |
 | Circuit pieces | `atlases/minigames/circuit-pieces.png`, 4×4 cells at 48×48 | 16 rotatable, hot, blocked, node, and empty pieces |
@@ -28,9 +28,7 @@ cinematic scenes.
 
 Runtime atlas names and indices are in `atlases/index.json`. Player clips,
 durations, direction rows, and the nominal `[32, 60]` foot anchor are in
-`atlases/player.json`. The authored walk cells depict variations of one stride,
-so runtime walking inserts the planted idle contact between steps and derives
-the missing opposite footfall from the authored step's lower-body pixels.
+`atlases/player.json`. The walk cycle alternates planted, reaching and passing poses from the atlas.
 Rendering normalizes every frame to its lowest opaque foot pixel so trim and
 stride differences cannot make Kilix float. Simulation and collision must not
 derive state from sprite pixels.
@@ -44,6 +42,7 @@ The C renderer resolves these production PNGs from `manifest.json` through
 - `tilesets/hearthside-overworld.png`
 - `tilesets/echo-overworld.png`
 - `tilesets/interiors-lairs.png`
+- `tilesets/field-banks.png`
 - `atlases/world-props.png`
 - `atlases/npcs.png`
 - `atlases/enemies.png`

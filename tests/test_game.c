@@ -123,6 +123,27 @@ static void test_movement_and_validation(void)
           "position outside the shared room grid was accepted");
 }
 
+static void test_eight_way_steering(void)
+{
+    lok_game straight, diagonal;
+    lok_input input = {0};
+    lok_game_init(&straight);
+    diagonal = straight;
+    input.move_x = 1;
+    lok_game_update(&straight, &input, LOK_TICK_SECONDS);
+    input.move_y = 1;
+    lok_game_update(&diagonal, &input, LOK_TICK_SECONDS);
+    CHECK(straight.player_vx > 0 && straight.player_vx < 128 &&
+          fabsf(hypotf(diagonal.player_vx, diagonal.player_vy) -
+                straight.player_vx) < 0.001f,
+          "first diagonal step must accelerate at the cardinal rate");
+    input.move_x = input.move_y = 0;
+    for (int i = 0; i < 4; ++i)
+        lok_game_update(&diagonal, &input, LOK_TICK_SECONDS);
+    CHECK(diagonal.player_vx == 0 && diagonal.player_vy == 0,
+          "released movement must settle to rest");
+}
+
 static void test_combat_collision_tail(void)
 {
     lok_game game;
@@ -133,7 +154,7 @@ static void test_combat_collision_tail(void)
     lok_game_init(&game);
     (void)memset(&input, 0, sizeof input);
     enter_combat_room(&game);
-    game.player_x = game.enemies[0].x - 25.0f;
+    game.player_x = game.enemies[0].x - 24.0f;
     game.player_y = game.enemies[0].y;
     previous_x = game.player_x;
     (void)memset(&input, 0, sizeof input);
@@ -141,6 +162,15 @@ static void test_combat_collision_tail(void)
     lok_game_update(&game, &input, LOK_TICK_SECONDS);
     CHECK(game.player_x == previous_x,
           "player movement entered a live enemy feet box");
+    {
+        lok_game slide = game;
+        float start_y = slide.player_y;
+        input.move_y = 1;
+        lok_game_update(&slide, &input, LOK_TICK_SECONDS);
+        CHECK(slide.player_x == previous_x && slide.player_y > start_y,
+              "diagonal input must slide along a blocking actor");
+        input.move_y = 0;
+    }
     game.enemies[0].vitality = 0;
     game.enemies[0].alive = false;
     lok_game_update(&game, &input, LOK_TICK_SECONDS);
@@ -3930,8 +3960,11 @@ static void test_full_render_corpus(void)
               lok_renderer_assets_ready(&renderer),
               "failed resize was not transactional");
     }
-    CHECK(frame_count >= 72u && aggregate != 0u,
-          "full render corpus did not cover every required scene class");
+    printf("campaign corpus %zu frames, checksum %016llx\n",
+           frame_count, (unsigned long long)aggregate);
+    /* d71df94289bcaa71 was the corpus before the regional field art. */
+    CHECK(frame_count == 75u && aggregate == UINT64_C(0x6d92035519e6eaac),
+          "campaign render corpus differs from the reviewed frames");
     lok_renderer_destroy(&renderer);
 }
 
@@ -4128,6 +4161,7 @@ int main(void)
     test_attack_decision_table();
     test_movement_and_validation();
     test_boundary_collision_and_fallbacks();
+    test_eight_way_steering();
     test_combat_collision_tail();
     test_player_combat_hits_and_clear();
     test_enemy_retaliation();
@@ -4169,7 +4203,7 @@ int main(void)
         "NPC dialogue and shop economy, private atomic save migration, "
         "runtime graphics, full 1280x800 render corpus, atlas animation, "
         "render purity, "
-        "deterministic frame, resize, 112-variant semantic audio, "
+        "deterministic frame, resize, stereo semantic audio, "
         "cinematic index, lazy plates, transitions, triggers, letterbox, "
         "reduced motion, skip, and persistence\n");
     return 0;

@@ -1,6 +1,21 @@
 # Graphics provenance and clean-room record
 
-## Generation mode
+## Field art revision
+
+The built-in image generator produced four original masters. Exact prompts
+are in `prompts.json` and file hashes are in `manifest.json`.
+
+| Master | Runtime use |
+| --- | --- |
+| `source/terrain-master.png` | Six rows of regional materials. Each column supplies soil, path, stone, masonry, water or mineral fissures. The compiler samples cropped swatches into the room kit’s adjacency masks and retains sparse highlights on walkable ground. |
+| `source/props/field-banks.png` | Six regional outcrops cropped to transparent 64-pixel sprites. A cool value ramp supplies the Echo variants. The renderer places banks on adjacent solid terrain cells. |
+| `source/props/field-props.png` | Six transparent silhouettes cropped, scaled onto 32-pixel cells and aligned to the existing foot anchors. |
+| `source/characters/kilix-stride.png` | Four directions and two stride poses referenced to the original project model sheet. These supply contact and passing art in the player atlas. |
+
+The resident and enemy animation pages use pixel deformations of the original
+cast masters around their feet. All runtime frames are baked during compilation.
+
+## Original production history
 
 The raster masters were created on 2026-07-22 with OpenAI's built-in image
 generation tool, with a clean-ground refinement generated on 2026-07-26 and six

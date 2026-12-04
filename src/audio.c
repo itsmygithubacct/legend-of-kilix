@@ -482,6 +482,7 @@ bool lok_audio_init(lok_audio *audio, bool live)
     options.scenes = LOK_MUSIC_SCENES;
     options.scene_count =
         sizeof LOK_MUSIC_SCENES / sizeof LOK_MUSIC_SCENES[0];
+    options.mixer.output_channels = 2u;
     options.mixer.offline = !live;
     options.require_mixer = !live;
     error[0] = '\0';
@@ -510,6 +511,7 @@ bool lok_audio_init(lok_audio *audio, bool live)
     /* No scenes: music lives entirely in the first bank. */
     options.scenes = NULL;
     options.scene_count = 0u;
+    options.mixer.output_channels = 2u;
     options.mixer.offline = !live;
     options.require_mixer = !live;
     error[0] = '\0';
@@ -550,7 +552,7 @@ static kilix_game_audio *lok_audio_bank(lok_audio *audio, lok_audio_cue cue,
     return &audio->overflow;
 }
 
-void lok_audio_play(lok_audio *audio, lok_audio_cue cue)
+void lok_audio_play_pan(lok_audio *audio, lok_audio_cue cue, float pan)
 {
     kilix_game_audio_bus bus = KILIX_GAME_AUDIO_BUS_SFX;
     kilix_game_audio *bank;
@@ -571,7 +573,12 @@ void lok_audio_play(lok_audio *audio, lok_audio_cue cue)
         bus = KILIX_GAME_AUDIO_BUS_AMBIENCE;
     bank = lok_audio_bank(audio, cue, &local);
     if (bank == NULL) return;
-    (void)kilix_game_audio_play(bank, local, bus, 1.0f, 1.0f);
+    (void)kilix_game_audio_play_pan(bank, local, bus, 1.0f, 1.0f, pan);
+}
+
+void lok_audio_play(lok_audio *audio, lok_audio_cue cue)
+{
+    lok_audio_play_pan(audio, cue, 0.0f);
 }
 
 /*
@@ -669,7 +676,8 @@ void lok_audio_shutdown(lok_audio *audio)
 bool lok_audio_selftest(size_t *loaded_cues, size_t *loaded_variants)
 {
     lok_audio audio;
-    int16_t output[8192];
+    enum { frames = 8192 };
+    int16_t output[frames * 2];
     size_t index;
     bool nonzero = false;
     uint32_t cue;
@@ -698,19 +706,26 @@ bool lok_audio_selftest(size_t *loaded_cues, size_t *loaded_variants)
         if (loaded_cues) *loaded_cues = got_cues;
         if (loaded_variants) *loaded_variants = got_variants;
     }
-    if (0) {
+    lok_audio_play_pan(&audio, LOK_AUDIO_ENEMY_ATTACK, 1.0f);
+    pcmmix_mix_block(&audio.runtime.mixer, output, frames);
+    double left = 0, right = 0;
+    for (index = 0; index < frames; ++index) {
+        left += (double)output[index * 2] * output[index * 2];
+        right += (double)output[index * 2 + 1] * output[index * 2 + 1];
+    }
+    if (right <= left) {
+        lok_audio_shutdown(&audio);
+        return false;
     }
     for (cue = 0u; cue < LOK_AUDIO_CUE_COUNT; ++cue)
         lok_audio_play(&audio, (lok_audio_cue)cue);
     (void)memset(output, 0, sizeof output);
-    pcmmix_mix_block(&audio.runtime.mixer, output,
-                     sizeof output / sizeof output[0]);
+    pcmmix_mix_block(&audio.runtime.mixer, output, frames);
     for (index = 0u; index < sizeof output / sizeof output[0]; ++index)
         if (output[index] != 0) nonzero = true;
     if (audio.overflow_ready) {
         (void)memset(output, 0, sizeof output);
-        pcmmix_mix_block(&audio.overflow.mixer, output,
-                         sizeof output / sizeof output[0]);
+        pcmmix_mix_block(&audio.overflow.mixer, output, frames);
     }
     for (index = 0u; index < sizeof output / sizeof output[0]; ++index)
         if (output[index] != 0) nonzero = true;

@@ -1003,8 +1003,8 @@ void lok_ui_capture_transition(lok_renderer *renderer)
 
 static float lok_ui_ease(float t)
 {
-    return t < 0.5f ? 4.0f * t * t * t :
-                      1.0f - powf(-2.0f * t + 2.0f, 3.0f) / 2.0f;
+    /* Keep acceleration continuous as the room camera leaves and settles. */
+    return t * t * t * (t * (6.0f * t - 15.0f) + 10.0f);
 }
 
 void lok_ui_apply_transition(lok_renderer *renderer)

@@ -1,9 +1,8 @@
 # Legend of Kilix audio library
 
 This is the mastered production bank for Legend of Kilix. It contains 153
-logical cues, 381 WAV variations, 29 measured seamless loops, and 688.5 seconds
-of audio. All files are mono, 44,100 Hz, signed 16-bit PCM RIFF/WAVE—the strict
-transport format accepted by game-kit's `pcm-mixer`.
+logical cues, 381 WAV variations and 29 measured seamless loops. Source WAVs
+use mono, 44,100 Hz, signed 16-bit PCM. The SDK mixes stereo output.
 
 ## Coverage
 
@@ -31,7 +30,10 @@ The adaptive score is cut from an original four-minute MiniMax Music
 Roads prompt. It contains no supplied reference audio, vocals, lyrics, or
 quoted commercial melody. Phrase-aligned sections become distinct title,
 settlement, Echo, lair, overworld, boss, and minigame loops with measured
-sample-continuous joins.
+sample-continuous joins. An original struck-metal accompaniment changes its
+phrase offset for each scene. One-shot mastering matches the active section
+of each cue against its action-specific level target. Enemy attack cues use
+the SDK stereo pan according to the attacker’s horizontal distance.
 
 ## Runtime contract
 

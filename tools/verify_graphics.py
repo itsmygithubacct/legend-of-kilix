@@ -97,8 +97,9 @@ EXPECTED_COUNTS = {
 
 EXPECTED_DIMENSIONS = {
     "assets/graphics/atlases/player.png": (1024, 512),
-    "assets/graphics/atlases/npcs.png": (256, 256),
-    "assets/graphics/atlases/enemies.png": (384, 256),
+    "assets/graphics/tilesets/field-banks.png": (384, 128),
+    "assets/graphics/atlases/npcs.png": (256, 1024),
+    "assets/graphics/atlases/enemies.png": (384, 1792),
     "assets/graphics/atlases/bosses.png": (576, 384),
     "assets/graphics/atlases/items.png": (256, 192),
     "assets/graphics/atlases/world-props.png": (384, 384),
@@ -227,8 +228,8 @@ EXPECTED_RENDERER_PACKAGES = {
         "assets/graphics/atlases/world-props.png",
         (384, 384),
     ),
-    "npcs": ("assets/graphics/atlases/npcs.png", (256, 256)),
-    "enemies": ("assets/graphics/atlases/enemies.png", (384, 256)),
+    "npcs": ("assets/graphics/atlases/npcs.png", (256, 1024)),
+    "enemies": ("assets/graphics/atlases/enemies.png", (384, 1792)),
     "items": ("assets/graphics/atlases/items.png", (256, 192)),
     "vfx": ("assets/graphics/effects/vfx.png", (512, 384)),
 }

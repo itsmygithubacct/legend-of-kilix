@@ -27,7 +27,7 @@ static int start_terminal(kittyts_session *session, int input_fd,
 static kittyts_session lok_session;
 static bool lok_session_initialized;
 static bool lok_session_active;
-static uint32_t lok_last_movement_key;
+static int64_t lok_legacy_move_until[4];
 
 /* Requested before start: frame cap and transport from the settings. */
 static int lok_config_max_width;
@@ -197,8 +197,8 @@ bool lok_terminal_start(int *width, int *height)
         return false;
     }
     lok_session_active = true;
+    memset(lok_legacy_move_until, 0, sizeof lok_legacy_move_until);
     lok_load_bindings();
-    lok_last_movement_key = KITTYKB_KEY_NONE;
     lok_pointer_x = -1;
     lok_pointer_y = -1;
     if (!lok_gamepads_ready && getenv("LOK_NO_GAMEPAD") == NULL) {
@@ -257,40 +257,6 @@ static bool lok_movement_key_is_down(uint32_t key)
                lok_binding_down(lok_bindings.right);
     default:
         return kittyts_key_down(&lok_session, key);
-    }
-}
-
-static uint32_t lok_normalize_movement_key(uint32_t key)
-{
-    if (lok_binding_matches(key, lok_bindings.up)) {
-        return KITTYKB_KEY_UP;
-    }
-    if (lok_binding_matches(key, lok_bindings.down)) {
-        return KITTYKB_KEY_DOWN;
-    }
-    if (lok_binding_matches(key, lok_bindings.left)) {
-        return KITTYKB_KEY_LEFT;
-    }
-    if (lok_binding_matches(key, lok_bindings.right)) {
-        return KITTYKB_KEY_RIGHT;
-    }
-    if (key == KITTYKB_KEY_UP || key == KITTYKB_KEY_DOWN ||
-        key == KITTYKB_KEY_LEFT || key == KITTYKB_KEY_RIGHT) {
-        return key;
-    }
-    return KITTYKB_KEY_NONE;
-}
-
-static void lok_apply_movement_key(lok_input *input, uint32_t key)
-{
-    if (key == KITTYKB_KEY_UP) {
-        input->move_y = -1;
-    } else if (key == KITTYKB_KEY_DOWN) {
-        input->move_y = 1;
-    } else if (key == KITTYKB_KEY_LEFT) {
-        input->move_x = -1;
-    } else if (key == KITTYKB_KEY_RIGHT) {
-        input->move_x = 1;
     }
 }
 
@@ -371,11 +337,6 @@ static void lok_apply_mouse(lok_input *input, const kittyin_mouse_event *mouse)
 static void lok_apply_key(lok_input *input, const kittykb_event *event,
                           bool *quit_requested)
 {
-    uint32_t movement_key = lok_normalize_movement_key(event->key);
-    if (movement_key != KITTYKB_KEY_NONE &&
-        event->action != KITTYKB_ACTION_RELEASE) {
-        lok_last_movement_key = movement_key;
-    }
     if (event->action != KITTYKB_ACTION_PRESS) {
         /* Held arrows repeat menu steps, which long lists need. */
         if (event->action == KITTYKB_ACTION_REPEAT) {
@@ -546,9 +507,8 @@ static void lok_gamepad_movement(lok_input *input)
     int ax = x < 0 ? -x : x;
     int ay = y < 0 ? -y : y;
     if (input->move_x != 0 || input->move_y != 0) return;
-    /* One axis at a time, like the keyboard: the stronger one wins. */
-    if (ax > LOK_PAD_DEAD_ZONE && ax >= ay) input->move_x = x < 0 ? -1 : 1;
-    else if (ay > LOK_PAD_DEAD_ZONE) input->move_y = y < 0 ? -1 : 1;
+    if (ax > LOK_PAD_DEAD_ZONE) input->move_x = x < 0 ? -1 : 1;
+    if (ay > LOK_PAD_DEAD_ZONE) input->move_y = y < 0 ? -1 : 1;
 }
 
 bool lok_terminal_poll(lok_input *input, bool *quit_requested)
@@ -570,21 +530,33 @@ bool lok_terminal_poll(lok_input *input, bool *quit_requested)
             lok_apply_key(input, &event.data.key, quit_requested);
         else if (event.kind == KITTYIN_EVENT_MOUSE)
             lok_apply_mouse(input, &event.data.mouse);
+        else if (event.kind == KITTYIN_EVENT_FOCUS && !event.data.focus.focused) {
+            memset(lok_legacy_move_until, 0, sizeof lok_legacy_move_until);
+            input->menu_left_pressed = input->menu_right_pressed = false;
+            input->menu_up_pressed = input->menu_down_pressed = false;
+        }
+    }
+
+    if (kittyts_has_release_events(&lok_session)) {
+        input->move_x = (int)lok_movement_key_is_down(KITTYKB_KEY_RIGHT) -
+                        (int)lok_movement_key_is_down(KITTYKB_KEY_LEFT);
+        input->move_y = (int)lok_movement_key_is_down(KITTYKB_KEY_DOWN) -
+                        (int)lok_movement_key_is_down(KITTYKB_KEY_UP);
+    } else {
+        /* Legacy byte streams only report presses. Bridge ordinary repeat
+         * intervals, then brake when no further bytes arrive. */
+        int64_t now = kilix_game_monotonic_ns();
+        int64_t until = now + INT64_C(85000000);
+        if (input->menu_left_pressed) lok_legacy_move_until[LOK_DIRECTION_LEFT] = until;
+        if (input->menu_right_pressed) lok_legacy_move_until[LOK_DIRECTION_RIGHT] = until;
+        if (input->menu_up_pressed) lok_legacy_move_until[LOK_DIRECTION_UP] = until;
+        if (input->menu_down_pressed) lok_legacy_move_until[LOK_DIRECTION_DOWN] = until;
+        input->move_x = (lok_legacy_move_until[LOK_DIRECTION_RIGHT] > now) -
+                        (lok_legacy_move_until[LOK_DIRECTION_LEFT] > now);
+        input->move_y = (lok_legacy_move_until[LOK_DIRECTION_DOWN] > now) -
+                        (lok_legacy_move_until[LOK_DIRECTION_UP] > now);
     }
     lok_poll_gamepads(input);
-
-    if (lok_last_movement_key != KITTYKB_KEY_NONE &&
-        lok_movement_key_is_down(lok_last_movement_key)) {
-        lok_apply_movement_key(input, lok_last_movement_key);
-    } else if (lok_movement_key_is_down(KITTYKB_KEY_UP)) {
-        lok_apply_movement_key(input, KITTYKB_KEY_UP);
-    } else if (lok_movement_key_is_down(KITTYKB_KEY_DOWN)) {
-        lok_apply_movement_key(input, KITTYKB_KEY_DOWN);
-    } else if (lok_movement_key_is_down(KITTYKB_KEY_LEFT)) {
-        lok_apply_movement_key(input, KITTYKB_KEY_LEFT);
-    } else if (lok_movement_key_is_down(KITTYKB_KEY_RIGHT)) {
-        lok_apply_movement_key(input, KITTYKB_KEY_RIGHT);
-    }
     lok_gamepad_movement(input);
     input->cinematic_skip_held =
         lok_binding_down(lok_bindings.skip) || lok_pad_buttons[3];

@@ -19,8 +19,8 @@ surfaces; compilation turns each into phase-matched ground quadrants and
 wrap-seamless path/plaza tiles for both Hearthside and Echo.
 
 `assets/graphics/manifest.json` records dimensions, formats, roles, content
-totals, and SHA-256 for 45 runtime images, 58 retained source masters, and the
-eleven PNG atlases loaded through `kilix-assets`. Seven deterministic
+totals, and SHA-256 for 46 runtime images, the retained source masters, and the
+twelve PNG atlases loaded through `kilix-assets`. Seven deterministic
 `LOKRGBA1` interoperability exports are also retained and verified.
 `assets/graphics/PROVENANCE.md` records visual inputs, prompt families,
 processing, and the clean-room boundary. `tools/verify_graphics.py` validates
@@ -30,13 +30,15 @@ source PNGs.
 
 The production audio bank under `assets/audio/` was rendered with
 `python-sound-generator` revision
-`0814dc1ee401e7fae7e5a08ae0189660950619df`. Its adaptive score comes from the
+`476ea448f9e60ac6a805a77c9d77806c6cf81280`. Its adaptive score comes from the
 original Common Roads instrumental suite generated with MiniMax Music
 `music-2.5+`; the exact prompt, model, source hash, and no-reference-audio
 boundary are recorded in the production provenance ledger. The remaining bank
-combines original procedural synthesis with 66 exact recording inputs already
+combines original procedural synthesis with the recording inputs already
 bundled by the generator under CC0 1.0 or public-domain terms. No new Freesound
 download was required. No account credential is retained in the repository.
+
+The field mix adds an original tuned-metal part to each exploration and scene loop. Short reflections and active-signal level matching shape the one-shot bank.
 
 Every artifact records its generator layers, deterministic seeds, exact input
 recordings, checksum, level measurements, and loop measurements in

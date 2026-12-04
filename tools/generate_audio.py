@@ -15,14 +15,17 @@ import json
 import random
 import subprocess
 import sys
+import wave
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Sequence
 
+import numpy as np
+
 import scanner_safe
 
 
-BASE_SEED = 0x4B494C4958  # ASCII-ish "KILIX"; stable-v2 derives every take.
+BASE_SEED = 0x4845415254  # Stable field-bank seed ("HEART").
 SAMPLE_RATE = 44_100
 GAME_ROOT = Path(__file__).resolve().parents[1]
 MINIMAX_MUSIC_SOURCE = Path(
@@ -986,7 +989,22 @@ class SoundGenerator:
                 output[index] * ratio ** 0.5 +
                 decoded[frame_count + index] * (1.0 - ratio) ** 0.5
             )
-        return output
+        # Interlocking tuned-metal ostinato. Wrap note tails into the next phrase.
+        phrase = np.asarray(output)
+        beat = 60 / 104
+        motif = (0, 7, 10, 5, 3, 12, 7, 5)
+        voice = round(start_seconds / beat) % len(motif)
+        t = np.arange(round(beat * SAMPLE_RATE)) / SAMPLE_RATE
+        for pulse in range(round(seconds / beat) * 2):
+            if (pulse + voice) % 8 in (3, 6):
+                continue
+            pitch = 146.832 * 2 ** (motif[(pulse + voice) % 8] / 12)
+            phase = 2 * np.pi * pitch * t
+            strike = np.sin(phase + 1.6 * np.sin(2.01 * phase) * np.exp(-23 * t))
+            envelope = (1 - np.exp(-350 * t)) * np.exp(-11 * t)
+            at = round(pulse * beat * SAMPLE_RATE / 2)
+            phrase[(at + np.arange(len(t))) % frame_count] += 0.08 * strike * envelope
+        return phrase.tolist()
 
 
 def _filename(spec: CueSpec, variation: int) -> Path:
@@ -1010,9 +1028,21 @@ def _mix(
         generator.dsp.add_at(output, item.offset, samples, item.gain)
     if loop:
         return generator.loops.master(output, peak_db, drive=1.12)
-    return generator.dsp.master(
-        output, peak_db, drive=1.12, fade_in_ms=0.5, fade_out_ms=24.0
-    )
+    # A short resonant body follows the source transient, like a struck shell.
+    # Two damped reflections give the bank a shared acoustic space.
+    body = np.asarray(output)
+    for delay, gain in ((0.008, 0.24), (0.019, 0.13)):
+        offset = round(SAMPLE_RATE * delay)
+        if len(body) > offset:
+            body[offset:] += gain * body[:-offset].copy()
+    mastered = np.asarray(generator.dsp.master(
+        body.tolist(), peak_db, drive=1.4, fade_in_ms=1.0, fade_out_ms=28.0
+    ))
+    active = mastered[np.abs(mastered) > np.max(np.abs(mastered)) * 0.08]
+    if len(active):
+        target = 0.31 * 10 ** (peak_db / 20)
+        mastered *= min(1.0, target / np.sqrt(np.mean(active ** 2)))
+    return mastered.tolist()
 
 
 def _normalise_source(provider: str, source: str) -> str | None:
@@ -1034,8 +1064,12 @@ def _normalise_source(provider: str, source: str) -> str | None:
     return f"{owner}/sources/{source}" if owner else source
 
 
-def _seam_dict(generator: SoundGenerator, samples: list[float]) -> dict[str, Any]:
-    measured = generator.loops.seam(samples)
+def _seam_dict(generator: SoundGenerator, target: Path) -> dict[str, Any]:
+    # The delivered 16-bit waveform defines the wrap, including rounding at
+    # both ends of very quiet ambience loops.
+    with wave.open(str(target), "rb") as wav:
+        pcm = np.frombuffer(wav.readframes(wav.getnframes()), dtype="<i2")
+    measured = generator.loops.seam((pcm.astype(float) / 32767).tolist())
     return {
         "step_ratio": round(measured.step_ratio, 6),
         "level_ratio": round(measured.level_ratio, 6),
@@ -1237,7 +1271,7 @@ def build(
                 "layers": layer_rows,
             }
             if spec.loop:
-                row["seam"] = _seam_dict(generator, samples)
+                row["seam"] = _seam_dict(generator, target)
                 if not row["seam"]["seamless"]:
                     raise ValueError(
                         f"generated loop failed seam verification: {spec.cue_id}"

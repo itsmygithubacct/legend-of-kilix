@@ -98,6 +98,9 @@ Letter keys can be rebound through environment variables (`LOK_BIND_UP`,
 LOK_BIND_ATTACK=f LOK_BIND_TOOL=r ./legend-of-kilix
 ```
 
+Hold two directions to move diagonally. Kilix accelerates to the same speed in
+all eight directions and brakes on release. A free axis slides along walls.
+
 Arrows, Space, Enter, Tab and Escape always keep working.
 
 Cinematics: Space/Enter/Right advance, Left goes back, hold S to skip, M
@@ -169,6 +172,8 @@ These render production frames without opening a terminal:
 ./legend-of-kilix --demo-test             # the attract tour, twice
 ./legend-of-kilix --screen-snapshot title build/title.ppm
 ./legend-of-kilix --room-snapshot mosswire-square build/mosswire.ppm
+mkdir -p build/rooms
+./legend-of-kilix --room-gallery build/rooms   # one production frame per room
 ./legend-of-kilix --cinematic-snapshot opening-crash build/opening.ppm
 ./legend-of-kilix --smoke-test | --route-test | --layout-test
 ```
@@ -205,7 +210,8 @@ music, sounds and map layouts were made for it. It borrows genre conventions,
 not material from any existing game or franchise.
 
 - [Graphics provenance](assets/graphics/PROVENANCE.md) records how every image
-  was made, with prompts and hashes. The front-end icon prompts are in
+  was made, with hashes. The new terrain, outcrop, prop and stride prompts are in
+  [the field art prompt set](assets/graphics/prompts.json). The front-end icon prompts are in
   [assets/graphics/ui/prompts.json](assets/graphics/ui/prompts.json).
 - [Audio provenance](assets/audio/provenance.json) does the same for the
   mastered sound bank.

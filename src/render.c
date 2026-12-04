@@ -656,6 +656,34 @@ static void lok_draw_tile_layer(lok_renderer *renderer,
     }
 }
 
+/* Broad rocky or vegetated banks sit on pairs of connected cliff cells.
+ * A stable room-specific phase breaks up long runs without covering exits. */
+static void lok_draw_field_banks(lok_renderer *renderer, const lok_world_layers *layers)
+{
+    if (layers->page == LOK_TILE_PAGE_INTERIORS) return;
+    int frame = layers->band + (layers->page == LOK_TILE_PAGE_ECHO ? 6 : 0);
+    for (int row = 0; row < LOK_ROOM_ROWS; ++row) {
+        for (int col = 0; col + 1 < LOK_ROOM_COLUMNS; ++col) {
+            int i = row * LOK_ROOM_COLUMNS + col;
+            int slot = layers->structure[i] - layers->band * LOK_SURFACE_BAND_CELLS;
+            int next = layers->structure[i + 1] - layers->band * LOK_SURFACE_BAND_CELLS;
+            if (slot < 20 || slot >= 36 || next < 20 || next >= 36) continue;
+            uint32_t seed = layers->signature ^ ((uint32_t)i * UINT32_C(2654435761));
+            seed ^= seed >> 16;
+            seed *= UINT32_C(2246822519);
+            seed ^= seed >> 13;
+            if (seed % 8u != 0u) continue;
+            int width = 38 + (int)((seed >> 8) % 20u);
+            int height = row == 0 ? 32 : width * 4 / 5;
+            lok_draw_cell_resized(renderer, &renderer->world_view,
+                &renderer->assets->field_banks, 64, 64, frame, 6,
+                (float)(col * 32 + (64 - width) / 2),
+                (float)((row + 1) * 32 - height), width, height, 1.0f);
+            ++col;
+        }
+    }
+}
+
 /*
  * Ground, structure, and decoration_low never change while the room and the
  * world flags hold, so this runs inside the room background cache capture and
@@ -674,6 +702,7 @@ static void lok_draw_room_background(lok_renderer *renderer,
     page = lok_tile_page_asset(renderer->assets, layers->page);
     lok_draw_tile_layer(renderer, page, layers->ground);
     lok_draw_tile_layer(renderer, page, layers->structure);
+    lok_draw_field_banks(renderer, layers);
     lok_draw_tile_layer(renderer, page, layers->decoration_low);
 }
 
@@ -1188,18 +1217,11 @@ static void lok_draw_player(lok_renderer *renderer, const lok_game *game)
         direction = 0;
     }
     if (lok_player_uses_walk_cycle(game)) {
-        int phase = lok_player_walk_phase(game);
+        static const int contacts[] = {0, 4, 5, 6};
+        column = contacts[lok_player_walk_phase(game)];
         row = direction * 2;
-        if (phase == 3 &&
-            lok_player_opposite_step(
-                renderer->assets, direction, &frame)) {
-            /* The fourth phase is the generated opposite footfall. */
-        } else {
-            column = phase == 1 ? 4 : 0;
-            frame = lok_rgba_asset_cell(
-                &renderer->assets->player, LOK_PLAYER_CELL,
-                LOK_PLAYER_CELL, column, row);
-        }
+        frame = lok_rgba_asset_cell(&renderer->assets->player, LOK_PLAYER_CELL,
+                                    LOK_PLAYER_CELL, column, row);
     } else {
         int local_frame = lok_player_local_frame(game);
         column = local_frame % LOK_PLAYER_COLUMNS;
@@ -1322,8 +1344,14 @@ static void lok_draw_room_sprites(lok_renderer *renderer,
                                  sprite->index, 6, sprite->x, sprite->y,
                                  1.0f);
         } else if (sprite->kind == LOK_SCENE_NPC) {
+            int pose = renderer->options.reduced_motion ? 0 :
+                (int)((game->simulation_tick / 32u + (unsigned)sprite->index) % 2u);
+            if (!renderer->options.reduced_motion &&
+                (game->dialogue_active || game->shop_active) &&
+                hypotf(sprite->x - game->player_x, sprite->y - game->player_y) < 60.0f)
+                pose = 2 + (int)((game->simulation_tick / 16u) % 2u);
             lok_draw_foot_sprite(renderer, &renderer->assets->npcs,
-                                 sprite->index, 4, sprite->x, sprite->y,
+                                 sprite->index + pose * 16, 4, sprite->x, sprite->y,
                                  1.0f);
         } else if (sprite->kind == LOK_SCENE_PICKUP) {
             float bob = (float)((game->simulation_tick / UINT64_C(10)) &
@@ -1335,6 +1363,15 @@ static void lok_draw_room_sprites(lok_renderer *renderer,
         } else {
             const lok_enemy *enemy =
                 &game->enemies[sprite->actor_index];
+            int pose = 0;
+            if (enemy->hurt_timer > 0.0f) pose = 6;
+            else if (game->enemy_attack_actor == sprite->actor_index)
+                pose = game->enemy_attack_timer > LOK_ENEMY_ATTACK_IMPACT_SECONDS ? 4 : 5;
+            else if (!renderer->options.reduced_motion) {
+                static const int gait[] = {0, 2, 1, 3};
+                pose = gait[(game->simulation_tick / 9u + (unsigned)sprite->index) % 4u];
+            }
+            int enemy_frame = sprite->index + pose * 24;
             float alpha =
                 enemy->hurt_timer > 0.0f &&
                 ((game->simulation_tick / UINT64_C(2)) &
@@ -1348,7 +1385,7 @@ static void lok_draw_room_sprites(lok_renderer *renderer,
             } else {
                 lok_draw_foot_sprite(
                     renderer, &renderer->assets->enemies,
-                    sprite->index, 6, sprite->x, sprite->y, alpha);
+                    enemy_frame, 6, sprite->x, sprite->y, alpha);
             }
             if (renderer->fx != NULL) {
                 ki_td_rgba8 cell;
@@ -1361,7 +1398,7 @@ static void lok_draw_room_sprites(lok_renderer *renderer,
                     flash_y = sprite->y - 174.0f;
                 } else {
                     cell = lok_atlas_cell(&renderer->assets->enemies, 64, 64,
-                                          sprite->index, 6);
+                                          enemy_frame, 6);
                     flash_x = sprite->x - 32.0f;
                     flash_y = sprite->y - 60.0f;
                 }

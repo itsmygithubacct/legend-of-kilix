@@ -15,8 +15,8 @@
       "stride": 4096,
       "header_bytes": 16,
       "payload_bytes": 2097152,
-      "sha256": "bf32774708a76fa605edb85272697572406bfed49068ced2be4fa50a458aca7b",
-      "source_sha256": "065f71f24064e34abca7d0827abb8f78a5390f5fc1729cfbe6c4d680ea840515"
+      "sha256": "56cc813ea8dba218462d5a0c91312df8130ce891777f2f0fc896f3ba0afa1ea3",
+      "source_sha256": "08e0de35029dd4dceabf76888eeec23f1e46eddaec5a29c9d2a2a4a59cb6025b"
     },
     {
       "name": "hearthside-overworld",
@@ -29,8 +29,8 @@
       "stride": 4096,
       "header_bytes": 16,
       "payload_bytes": 2359296,
-      "sha256": "765e3b1793307e21b3997f28a563007aeb2fa1b7af4972aad4d6566644487a65",
-      "source_sha256": "f4398a6addd2e0c053d36c510ab326a0d4ba475e80bac5eb354f68e3f8b7ba66"
+      "sha256": "79fd1b047007c203f0298b6265ac667a05b43dec84a853246c8335bbce083d33",
+      "source_sha256": "a9f477a33c6e7bdc0759ff0ce6cc4c1451f54fd3d433c96cac4ec46b83550a1e"
     },
     {
       "name": "world-props",
@@ -43,8 +43,8 @@
       "stride": 1536,
       "header_bytes": 16,
       "payload_bytes": 589824,
-      "sha256": "63f4555e51d071a108dd3bc1b56fc0e3c3924719d928520b90899186e2353c8b",
-      "source_sha256": "6707237e9fad72d41b4ea0eb9edbdb8c04773574914aeb2cfcc2539bf3cfd9b4"
+      "sha256": "7dbfb07fc38392d94b4b652c97934c9f9bc83b6b1001bdf95196ef4857736915",
+      "source_sha256": "691190dae5df5adb231c128d4919415499833d002353997ff04cb9e9f0c58239"
     },
     {
       "name": "npcs",
@@ -53,12 +53,12 @@
       "format": "LOKRGBA1",
       "pixel_format": "straight-alpha RGBA8",
       "width": 256,
-      "height": 256,
+      "height": 1024,
       "stride": 1024,
       "header_bytes": 16,
-      "payload_bytes": 262144,
-      "sha256": "d767b54cba4abf0fb94b6c35f8efe283739348afc129148f38ffa1f7ff188d28",
-      "source_sha256": "a320ed306b2b3ac367a08af1b1385cde6050b5ad848c7f62872fcd0625571f4a"
+      "payload_bytes": 1048576,
+      "sha256": "6b30d36ab0c57f2d005ee47d0d0cecbded4e4f717ee7c93c72af13b53cfd8ffe",
+      "source_sha256": "7418dbdad7e81b22dd132a47b669fbe1ce30899790732dcfcaf8215c253a505e"
     },
     {
       "name": "enemies",
@@ -67,12 +67,12 @@
       "format": "LOKRGBA1",
       "pixel_format": "straight-alpha RGBA8",
       "width": 384,
-      "height": 256,
+      "height": 1792,
       "stride": 1536,
       "header_bytes": 16,
-      "payload_bytes": 393216,
-      "sha256": "f1080dc2c44bd82ca384a126f9622651ff96bd39aa0faf827957f9ca8482e8f0",
-      "source_sha256": "aa23508d3676dc7aa195ccfab0085cd33016a00f9caa9f770034ff72e22a351d"
+      "payload_bytes": 2752512,
+      "sha256": "bf51ee4f825d783e5d045ee769988e67e084ad1851698a2132b8b83293ca42f2",
+      "source_sha256": "dff64bd7598652b62fb230b0a29127ceb53cb1afaad4ea7e68b53a309f595954"
     },
     {
       "name": "items",

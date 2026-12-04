@@ -197,6 +197,9 @@ static bool lok_room_box_walkable(const lok_world_room *room,
                                   uint64_t world_flags,
                                   lok_collision_box box)
 {
+    /* Feet boxes are half-open, just like actor/prop overlap tests. */
+    box.right = nextafterf(box.right, box.left);
+    box.bottom = nextafterf(box.bottom, box.top);
     float width = box.right - box.left;
     float height = box.bottom - box.top;
     if (!lok_room_point_walkable(room, world_flags, box.left, box.top) ||
@@ -891,6 +894,7 @@ bool lok_game_enter_room(lok_game *game, size_t room_index,
         return false;
     room = &lok_world_rooms[room_index];
     if (room->enemy_count > LOK_MAX_ROOM_ENEMIES) return false;
+    game->player_vx = game->player_vy = 0.0f;
     game->current_room = room_index;
     /*
      * Authored geometry settles the spawn rather than refusing it.  A room
@@ -2929,7 +2933,6 @@ static void lok_update_player_position(lok_game *game,
                                        float seconds)
 {
     float decay = lok_clampf(1.0f - seconds * 11.0f, 0.0f, 1.0f);
-    float movement_step = LOK_PLAYER_SPEED * seconds;
     int move_x = input->move_x < 0 ? -1 : input->move_x > 0 ? 1 : 0;
     int move_y = input->move_y < 0 ? -1 : input->move_y > 0 ? 1 : 0;
     bool can_control =
@@ -2960,22 +2963,29 @@ static void lok_update_player_position(lok_game *game,
         game->hurt_animation_timer <= 0.0f &&
         game->item_raise_timer <= 0.0f;
     if (can_control) {
-        float step_x = movement_step * (float)move_x;
-        float step_y = movement_step * (float)move_y;
         float before_x = game->player_x;
         float before_y = game->player_y;
-        if (move_x != 0 &&
-            (lok_try_player_step(game, step_x, 0.0f) ||
-             (move_y == 0 && lok_try_player_corner_nudge(
-                  game, step_x, 0.0f)))) {
-            game->player_moving = true;
+        float rate = move_x || move_y ? 1800.0f : 2600.0f;
+        ki_td_steer(&game->player_vx, &game->player_vy, move_x, move_y,
+                    LOK_PLAYER_SPEED, rate * seconds);
+        float step_x = game->player_vx * seconds;
+        float step_y = game->player_vy * seconds;
+        int steps = (int)ceilf(fmaxf(fabsf(step_x), fabsf(step_y)) / LOK_TILE_SWEEP_STEP);
+        for (int i = 0; i < steps; ++i) {
+            float dx = step_x / (float)steps;
+            float dy = step_y / (float)steps;
+            if (dx != 0 && !lok_try_player_step(game, dx, 0.0f) &&
+                !(dy == 0 && lok_try_player_corner_nudge(game, dx, 0.0f))) {
+                game->player_vx = 0;
+                step_x = 0;
+            }
+            if (dy != 0 && !lok_try_player_step(game, 0.0f, dy) &&
+                !(dx == 0 && lok_try_player_corner_nudge(game, 0.0f, dy))) {
+                game->player_vy = 0;
+                step_y = 0;
+            }
         }
-        if (move_y != 0 &&
-            (lok_try_player_step(game, 0.0f, step_y) ||
-             (move_x == 0 && lok_try_player_corner_nudge(
-                  game, 0.0f, step_y)))) {
-            game->player_moving = true;
-        }
+        game->player_moving = game->player_x != before_x || game->player_y != before_y;
         /*
          * Footsteps are paced by ground covered, not by frames, so they stay
          * even whether Kilix is walking a straight line or sliding along a
@@ -2988,6 +2998,7 @@ static void lok_update_player_position(lok_game *game,
                 sqrtf(moved_x * moved_x + moved_y * moved_y);
         }
     }
+    if (!can_control) game->player_vx = game->player_vy = 0.0f;
     if (game->hurt_animation_timer > 0.0f) {
         float knockback_x = game->player_knockback_x * seconds;
         float knockback_y = game->player_knockback_y * seconds;
@@ -3165,8 +3176,9 @@ bool lok_game_validate(const lok_game *game, char *error, size_t error_size)
                  game->minigame_score < 0 ||
                  game->minigame_steps < 0))) {
         message = "world progression state is invalid";
-    } else if (!isfinite(game->player_x) || !isfinite(game->player_y)) {
-        message = "player position is not finite";
+    } else if (!isfinite(game->player_x) || !isfinite(game->player_y) ||
+               !isfinite(game->player_vx) || !isfinite(game->player_vy)) {
+        message = "player position or velocity is not finite";
     } else if (!lok_player_tile_position_walkable(game, 
                    game->player_x, game->player_y)) {
         message = "player position is outside the room grid";

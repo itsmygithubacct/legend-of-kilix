@@ -4,7 +4,7 @@
     "npcs": {
       "image": "atlases/npcs.png",
       "columns": 4,
-      "rows": 4,
+      "rows": 16,
       "cell_width": 64,
       "cell_height": 64,
       "entries": [
@@ -103,13 +103,301 @@
           "index": 15,
           "column": 3,
           "row": 3
+        },
+        {
+          "name": "ember_badger_blacksmith_breathe",
+          "index": 16,
+          "column": 0,
+          "row": 4
+        },
+        {
+          "name": "moth_beacon_keeper_breathe",
+          "index": 17,
+          "column": 1,
+          "row": 4
+        },
+        {
+          "name": "hare_courier_breathe",
+          "index": 18,
+          "column": 2,
+          "row": 4
+        },
+        {
+          "name": "pangolin_shopkeeper_breathe",
+          "index": 19,
+          "column": 3,
+          "row": 4
+        },
+        {
+          "name": "copper_otter_mechanic_breathe",
+          "index": 20,
+          "column": 0,
+          "row": 5
+        },
+        {
+          "name": "salamander_circuit_weaver_breathe",
+          "index": 21,
+          "column": 1,
+          "row": 5
+        },
+        {
+          "name": "goat_observatory_scholar_breathe",
+          "index": 22,
+          "column": 2,
+          "row": 5
+        },
+        {
+          "name": "crow_transit_conductor_breathe",
+          "index": 23,
+          "column": 3,
+          "row": 5
+        },
+        {
+          "name": "mosswire_herbalist_breathe",
+          "index": 24,
+          "column": 0,
+          "row": 6
+        },
+        {
+          "name": "tortoise_cartographer_breathe",
+          "index": 25,
+          "column": 1,
+          "row": 6
+        },
+        {
+          "name": "caravan_cook_breathe",
+          "index": 26,
+          "column": 2,
+          "row": 6
+        },
+        {
+          "name": "ember_range_operator_breathe",
+          "index": 27,
+          "column": 3,
+          "row": 6
+        },
+        {
+          "name": "vole_child_breathe",
+          "index": 28,
+          "column": 0,
+          "row": 7
+        },
+        {
+          "name": "frostline_warden_breathe",
+          "index": 29,
+          "column": 1,
+          "row": 7
+        },
+        {
+          "name": "service_clerk_robot_breathe",
+          "index": 30,
+          "column": 2,
+          "row": 7
+        },
+        {
+          "name": "lynx_echo_researcher_breathe",
+          "index": 31,
+          "column": 3,
+          "row": 7
+        },
+        {
+          "name": "ember_badger_blacksmith_left",
+          "index": 32,
+          "column": 0,
+          "row": 8
+        },
+        {
+          "name": "moth_beacon_keeper_left",
+          "index": 33,
+          "column": 1,
+          "row": 8
+        },
+        {
+          "name": "hare_courier_left",
+          "index": 34,
+          "column": 2,
+          "row": 8
+        },
+        {
+          "name": "pangolin_shopkeeper_left",
+          "index": 35,
+          "column": 3,
+          "row": 8
+        },
+        {
+          "name": "copper_otter_mechanic_left",
+          "index": 36,
+          "column": 0,
+          "row": 9
+        },
+        {
+          "name": "salamander_circuit_weaver_left",
+          "index": 37,
+          "column": 1,
+          "row": 9
+        },
+        {
+          "name": "goat_observatory_scholar_left",
+          "index": 38,
+          "column": 2,
+          "row": 9
+        },
+        {
+          "name": "crow_transit_conductor_left",
+          "index": 39,
+          "column": 3,
+          "row": 9
+        },
+        {
+          "name": "mosswire_herbalist_left",
+          "index": 40,
+          "column": 0,
+          "row": 10
+        },
+        {
+          "name": "tortoise_cartographer_left",
+          "index": 41,
+          "column": 1,
+          "row": 10
+        },
+        {
+          "name": "caravan_cook_left",
+          "index": 42,
+          "column": 2,
+          "row": 10
+        },
+        {
+          "name": "ember_range_operator_left",
+          "index": 43,
+          "column": 3,
+          "row": 10
+        },
+        {
+          "name": "vole_child_left",
+          "index": 44,
+          "column": 0,
+          "row": 11
+        },
+        {
+          "name": "frostline_warden_left",
+          "index": 45,
+          "column": 1,
+          "row": 11
+        },
+        {
+          "name": "service_clerk_robot_left",
+          "index": 46,
+          "column": 2,
+          "row": 11
+        },
+        {
+          "name": "lynx_echo_researcher_left",
+          "index": 47,
+          "column": 3,
+          "row": 11
+        },
+        {
+          "name": "ember_badger_blacksmith_right",
+          "index": 48,
+          "column": 0,
+          "row": 12
+        },
+        {
+          "name": "moth_beacon_keeper_right",
+          "index": 49,
+          "column": 1,
+          "row": 12
+        },
+        {
+          "name": "hare_courier_right",
+          "index": 50,
+          "column": 2,
+          "row": 12
+        },
+        {
+          "name": "pangolin_shopkeeper_right",
+          "index": 51,
+          "column": 3,
+          "row": 12
+        },
+        {
+          "name": "copper_otter_mechanic_right",
+          "index": 52,
+          "column": 0,
+          "row": 13
+        },
+        {
+          "name": "salamander_circuit_weaver_right",
+          "index": 53,
+          "column": 1,
+          "row": 13
+        },
+        {
+          "name": "goat_observatory_scholar_right",
+          "index": 54,
+          "column": 2,
+          "row": 13
+        },
+        {
+          "name": "crow_transit_conductor_right",
+          "index": 55,
+          "column": 3,
+          "row": 13
+        },
+        {
+          "name": "mosswire_herbalist_right",
+          "index": 56,
+          "column": 0,
+          "row": 14
+        },
+        {
+          "name": "tortoise_cartographer_right",
+          "index": 57,
+          "column": 1,
+          "row": 14
+        },
+        {
+          "name": "caravan_cook_right",
+          "index": 58,
+          "column": 2,
+          "row": 14
+        },
+        {
+          "name": "ember_range_operator_right",
+          "index": 59,
+          "column": 3,
+          "row": 14
+        },
+        {
+          "name": "vole_child_right",
+          "index": 60,
+          "column": 0,
+          "row": 15
+        },
+        {
+          "name": "frostline_warden_right",
+          "index": 61,
+          "column": 1,
+          "row": 15
+        },
+        {
+          "name": "service_clerk_robot_right",
+          "index": 62,
+          "column": 2,
+          "row": 15
+        },
+        {
+          "name": "lynx_echo_researcher_right",
+          "index": 63,
+          "column": 3,
+          "row": 15
         }
       ]
     },
     "enemies": {
       "image": "atlases/enemies.png",
       "columns": 6,
-      "rows": 4,
+      "rows": 28,
       "cell_width": 64,
       "cell_height": 64,
       "entries": [
@@ -256,6 +544,870 @@
           "index": 23,
           "column": 5,
           "row": 3
+        },
+        {
+          "name": "ash_hopper_breathe",
+          "index": 24,
+          "column": 0,
+          "row": 4
+        },
+        {
+          "name": "soot_sprig_breathe",
+          "index": 25,
+          "column": 1,
+          "row": 4
+        },
+        {
+          "name": "relay_wisp_breathe",
+          "index": 26,
+          "column": 2,
+          "row": 4
+        },
+        {
+          "name": "copperjaw_crab_breathe",
+          "index": 27,
+          "column": 3,
+          "row": 4
+        },
+        {
+          "name": "pump_leech_breathe",
+          "index": 28,
+          "column": 4,
+          "row": 4
+        },
+        {
+          "name": "current_skater_breathe",
+          "index": 29,
+          "column": 5,
+          "row": 4
+        },
+        {
+          "name": "glasswing_kite_breathe",
+          "index": 30,
+          "column": 0,
+          "row": 5
+        },
+        {
+          "name": "shard_roller_breathe",
+          "index": 31,
+          "column": 1,
+          "row": 5
+        },
+        {
+          "name": "bellows_bat_breathe",
+          "index": 32,
+          "column": 2,
+          "row": 5
+        },
+        {
+          "name": "rail_tick_breathe",
+          "index": 33,
+          "column": 3,
+          "row": 5
+        },
+        {
+          "name": "kiln_hound_breathe",
+          "index": 34,
+          "column": 4,
+          "row": 5
+        },
+        {
+          "name": "cinder_carriage_breathe",
+          "index": 35,
+          "column": 5,
+          "row": 5
+        },
+        {
+          "name": "frost_siphon_breathe",
+          "index": 36,
+          "column": 0,
+          "row": 6
+        },
+        {
+          "name": "aurora_moth_breathe",
+          "index": 37,
+          "column": 1,
+          "row": 6
+        },
+        {
+          "name": "blackfrost_ram_breathe",
+          "index": 38,
+          "column": 2,
+          "row": 6
+        },
+        {
+          "name": "echo_husk_breathe",
+          "index": 39,
+          "column": 3,
+          "row": 6
+        },
+        {
+          "name": "null_eye_breathe",
+          "index": 40,
+          "column": 4,
+          "row": 6
+        },
+        {
+          "name": "signal_mimic_breathe",
+          "index": 41,
+          "column": 5,
+          "row": 6
+        },
+        {
+          "name": "briar_bulwark_elite_breathe",
+          "index": 42,
+          "column": 0,
+          "row": 7
+        },
+        {
+          "name": "delta_coilguard_elite_breathe",
+          "index": 43,
+          "column": 1,
+          "row": 7
+        },
+        {
+          "name": "mesa_prismback_elite_breathe",
+          "index": 44,
+          "column": 2,
+          "row": 7
+        },
+        {
+          "name": "furnace_marshal_elite_breathe",
+          "index": 45,
+          "column": 3,
+          "row": 7
+        },
+        {
+          "name": "crown_howler_elite_breathe",
+          "index": 46,
+          "column": 4,
+          "row": 7
+        },
+        {
+          "name": "null_rewriter_elite_breathe",
+          "index": 47,
+          "column": 5,
+          "row": 7
+        },
+        {
+          "name": "ash_hopper_left",
+          "index": 48,
+          "column": 0,
+          "row": 8
+        },
+        {
+          "name": "soot_sprig_left",
+          "index": 49,
+          "column": 1,
+          "row": 8
+        },
+        {
+          "name": "relay_wisp_left",
+          "index": 50,
+          "column": 2,
+          "row": 8
+        },
+        {
+          "name": "copperjaw_crab_left",
+          "index": 51,
+          "column": 3,
+          "row": 8
+        },
+        {
+          "name": "pump_leech_left",
+          "index": 52,
+          "column": 4,
+          "row": 8
+        },
+        {
+          "name": "current_skater_left",
+          "index": 53,
+          "column": 5,
+          "row": 8
+        },
+        {
+          "name": "glasswing_kite_left",
+          "index": 54,
+          "column": 0,
+          "row": 9
+        },
+        {
+          "name": "shard_roller_left",
+          "index": 55,
+          "column": 1,
+          "row": 9
+        },
+        {
+          "name": "bellows_bat_left",
+          "index": 56,
+          "column": 2,
+          "row": 9
+        },
+        {
+          "name": "rail_tick_left",
+          "index": 57,
+          "column": 3,
+          "row": 9
+        },
+        {
+          "name": "kiln_hound_left",
+          "index": 58,
+          "column": 4,
+          "row": 9
+        },
+        {
+          "name": "cinder_carriage_left",
+          "index": 59,
+          "column": 5,
+          "row": 9
+        },
+        {
+          "name": "frost_siphon_left",
+          "index": 60,
+          "column": 0,
+          "row": 10
+        },
+        {
+          "name": "aurora_moth_left",
+          "index": 61,
+          "column": 1,
+          "row": 10
+        },
+        {
+          "name": "blackfrost_ram_left",
+          "index": 62,
+          "column": 2,
+          "row": 10
+        },
+        {
+          "name": "echo_husk_left",
+          "index": 63,
+          "column": 3,
+          "row": 10
+        },
+        {
+          "name": "null_eye_left",
+          "index": 64,
+          "column": 4,
+          "row": 10
+        },
+        {
+          "name": "signal_mimic_left",
+          "index": 65,
+          "column": 5,
+          "row": 10
+        },
+        {
+          "name": "briar_bulwark_elite_left",
+          "index": 66,
+          "column": 0,
+          "row": 11
+        },
+        {
+          "name": "delta_coilguard_elite_left",
+          "index": 67,
+          "column": 1,
+          "row": 11
+        },
+        {
+          "name": "mesa_prismback_elite_left",
+          "index": 68,
+          "column": 2,
+          "row": 11
+        },
+        {
+          "name": "furnace_marshal_elite_left",
+          "index": 69,
+          "column": 3,
+          "row": 11
+        },
+        {
+          "name": "crown_howler_elite_left",
+          "index": 70,
+          "column": 4,
+          "row": 11
+        },
+        {
+          "name": "null_rewriter_elite_left",
+          "index": 71,
+          "column": 5,
+          "row": 11
+        },
+        {
+          "name": "ash_hopper_right",
+          "index": 72,
+          "column": 0,
+          "row": 12
+        },
+        {
+          "name": "soot_sprig_right",
+          "index": 73,
+          "column": 1,
+          "row": 12
+        },
+        {
+          "name": "relay_wisp_right",
+          "index": 74,
+          "column": 2,
+          "row": 12
+        },
+        {
+          "name": "copperjaw_crab_right",
+          "index": 75,
+          "column": 3,
+          "row": 12
+        },
+        {
+          "name": "pump_leech_right",
+          "index": 76,
+          "column": 4,
+          "row": 12
+        },
+        {
+          "name": "current_skater_right",
+          "index": 77,
+          "column": 5,
+          "row": 12
+        },
+        {
+          "name": "glasswing_kite_right",
+          "index": 78,
+          "column": 0,
+          "row": 13
+        },
+        {
+          "name": "shard_roller_right",
+          "index": 79,
+          "column": 1,
+          "row": 13
+        },
+        {
+          "name": "bellows_bat_right",
+          "index": 80,
+          "column": 2,
+          "row": 13
+        },
+        {
+          "name": "rail_tick_right",
+          "index": 81,
+          "column": 3,
+          "row": 13
+        },
+        {
+          "name": "kiln_hound_right",
+          "index": 82,
+          "column": 4,
+          "row": 13
+        },
+        {
+          "name": "cinder_carriage_right",
+          "index": 83,
+          "column": 5,
+          "row": 13
+        },
+        {
+          "name": "frost_siphon_right",
+          "index": 84,
+          "column": 0,
+          "row": 14
+        },
+        {
+          "name": "aurora_moth_right",
+          "index": 85,
+          "column": 1,
+          "row": 14
+        },
+        {
+          "name": "blackfrost_ram_right",
+          "index": 86,
+          "column": 2,
+          "row": 14
+        },
+        {
+          "name": "echo_husk_right",
+          "index": 87,
+          "column": 3,
+          "row": 14
+        },
+        {
+          "name": "null_eye_right",
+          "index": 88,
+          "column": 4,
+          "row": 14
+        },
+        {
+          "name": "signal_mimic_right",
+          "index": 89,
+          "column": 5,
+          "row": 14
+        },
+        {
+          "name": "briar_bulwark_elite_right",
+          "index": 90,
+          "column": 0,
+          "row": 15
+        },
+        {
+          "name": "delta_coilguard_elite_right",
+          "index": 91,
+          "column": 1,
+          "row": 15
+        },
+        {
+          "name": "mesa_prismback_elite_right",
+          "index": 92,
+          "column": 2,
+          "row": 15
+        },
+        {
+          "name": "furnace_marshal_elite_right",
+          "index": 93,
+          "column": 3,
+          "row": 15
+        },
+        {
+          "name": "crown_howler_elite_right",
+          "index": 94,
+          "column": 4,
+          "row": 15
+        },
+        {
+          "name": "null_rewriter_elite_right",
+          "index": 95,
+          "column": 5,
+          "row": 15
+        },
+        {
+          "name": "ash_hopper_brace",
+          "index": 96,
+          "column": 0,
+          "row": 16
+        },
+        {
+          "name": "soot_sprig_brace",
+          "index": 97,
+          "column": 1,
+          "row": 16
+        },
+        {
+          "name": "relay_wisp_brace",
+          "index": 98,
+          "column": 2,
+          "row": 16
+        },
+        {
+          "name": "copperjaw_crab_brace",
+          "index": 99,
+          "column": 3,
+          "row": 16
+        },
+        {
+          "name": "pump_leech_brace",
+          "index": 100,
+          "column": 4,
+          "row": 16
+        },
+        {
+          "name": "current_skater_brace",
+          "index": 101,
+          "column": 5,
+          "row": 16
+        },
+        {
+          "name": "glasswing_kite_brace",
+          "index": 102,
+          "column": 0,
+          "row": 17
+        },
+        {
+          "name": "shard_roller_brace",
+          "index": 103,
+          "column": 1,
+          "row": 17
+        },
+        {
+          "name": "bellows_bat_brace",
+          "index": 104,
+          "column": 2,
+          "row": 17
+        },
+        {
+          "name": "rail_tick_brace",
+          "index": 105,
+          "column": 3,
+          "row": 17
+        },
+        {
+          "name": "kiln_hound_brace",
+          "index": 106,
+          "column": 4,
+          "row": 17
+        },
+        {
+          "name": "cinder_carriage_brace",
+          "index": 107,
+          "column": 5,
+          "row": 17
+        },
+        {
+          "name": "frost_siphon_brace",
+          "index": 108,
+          "column": 0,
+          "row": 18
+        },
+        {
+          "name": "aurora_moth_brace",
+          "index": 109,
+          "column": 1,
+          "row": 18
+        },
+        {
+          "name": "blackfrost_ram_brace",
+          "index": 110,
+          "column": 2,
+          "row": 18
+        },
+        {
+          "name": "echo_husk_brace",
+          "index": 111,
+          "column": 3,
+          "row": 18
+        },
+        {
+          "name": "null_eye_brace",
+          "index": 112,
+          "column": 4,
+          "row": 18
+        },
+        {
+          "name": "signal_mimic_brace",
+          "index": 113,
+          "column": 5,
+          "row": 18
+        },
+        {
+          "name": "briar_bulwark_elite_brace",
+          "index": 114,
+          "column": 0,
+          "row": 19
+        },
+        {
+          "name": "delta_coilguard_elite_brace",
+          "index": 115,
+          "column": 1,
+          "row": 19
+        },
+        {
+          "name": "mesa_prismback_elite_brace",
+          "index": 116,
+          "column": 2,
+          "row": 19
+        },
+        {
+          "name": "furnace_marshal_elite_brace",
+          "index": 117,
+          "column": 3,
+          "row": 19
+        },
+        {
+          "name": "crown_howler_elite_brace",
+          "index": 118,
+          "column": 4,
+          "row": 19
+        },
+        {
+          "name": "null_rewriter_elite_brace",
+          "index": 119,
+          "column": 5,
+          "row": 19
+        },
+        {
+          "name": "ash_hopper_strike",
+          "index": 120,
+          "column": 0,
+          "row": 20
+        },
+        {
+          "name": "soot_sprig_strike",
+          "index": 121,
+          "column": 1,
+          "row": 20
+        },
+        {
+          "name": "relay_wisp_strike",
+          "index": 122,
+          "column": 2,
+          "row": 20
+        },
+        {
+          "name": "copperjaw_crab_strike",
+          "index": 123,
+          "column": 3,
+          "row": 20
+        },
+        {
+          "name": "pump_leech_strike",
+          "index": 124,
+          "column": 4,
+          "row": 20
+        },
+        {
+          "name": "current_skater_strike",
+          "index": 125,
+          "column": 5,
+          "row": 20
+        },
+        {
+          "name": "glasswing_kite_strike",
+          "index": 126,
+          "column": 0,
+          "row": 21
+        },
+        {
+          "name": "shard_roller_strike",
+          "index": 127,
+          "column": 1,
+          "row": 21
+        },
+        {
+          "name": "bellows_bat_strike",
+          "index": 128,
+          "column": 2,
+          "row": 21
+        },
+        {
+          "name": "rail_tick_strike",
+          "index": 129,
+          "column": 3,
+          "row": 21
+        },
+        {
+          "name": "kiln_hound_strike",
+          "index": 130,
+          "column": 4,
+          "row": 21
+        },
+        {
+          "name": "cinder_carriage_strike",
+          "index": 131,
+          "column": 5,
+          "row": 21
+        },
+        {
+          "name": "frost_siphon_strike",
+          "index": 132,
+          "column": 0,
+          "row": 22
+        },
+        {
+          "name": "aurora_moth_strike",
+          "index": 133,
+          "column": 1,
+          "row": 22
+        },
+        {
+          "name": "blackfrost_ram_strike",
+          "index": 134,
+          "column": 2,
+          "row": 22
+        },
+        {
+          "name": "echo_husk_strike",
+          "index": 135,
+          "column": 3,
+          "row": 22
+        },
+        {
+          "name": "null_eye_strike",
+          "index": 136,
+          "column": 4,
+          "row": 22
+        },
+        {
+          "name": "signal_mimic_strike",
+          "index": 137,
+          "column": 5,
+          "row": 22
+        },
+        {
+          "name": "briar_bulwark_elite_strike",
+          "index": 138,
+          "column": 0,
+          "row": 23
+        },
+        {
+          "name": "delta_coilguard_elite_strike",
+          "index": 139,
+          "column": 1,
+          "row": 23
+        },
+        {
+          "name": "mesa_prismback_elite_strike",
+          "index": 140,
+          "column": 2,
+          "row": 23
+        },
+        {
+          "name": "furnace_marshal_elite_strike",
+          "index": 141,
+          "column": 3,
+          "row": 23
+        },
+        {
+          "name": "crown_howler_elite_strike",
+          "index": 142,
+          "column": 4,
+          "row": 23
+        },
+        {
+          "name": "null_rewriter_elite_strike",
+          "index": 143,
+          "column": 5,
+          "row": 23
+        },
+        {
+          "name": "ash_hopper_hurt",
+          "index": 144,
+          "column": 0,
+          "row": 24
+        },
+        {
+          "name": "soot_sprig_hurt",
+          "index": 145,
+          "column": 1,
+          "row": 24
+        },
+        {
+          "name": "relay_wisp_hurt",
+          "index": 146,
+          "column": 2,
+          "row": 24
+        },
+        {
+          "name": "copperjaw_crab_hurt",
+          "index": 147,
+          "column": 3,
+          "row": 24
+        },
+        {
+          "name": "pump_leech_hurt",
+          "index": 148,
+          "column": 4,
+          "row": 24
+        },
+        {
+          "name": "current_skater_hurt",
+          "index": 149,
+          "column": 5,
+          "row": 24
+        },
+        {
+          "name": "glasswing_kite_hurt",
+          "index": 150,
+          "column": 0,
+          "row": 25
+        },
+        {
+          "name": "shard_roller_hurt",
+          "index": 151,
+          "column": 1,
+          "row": 25
+        },
+        {
+          "name": "bellows_bat_hurt",
+          "index": 152,
+          "column": 2,
+          "row": 25
+        },
+        {
+          "name": "rail_tick_hurt",
+          "index": 153,
+          "column": 3,
+          "row": 25
+        },
+        {
+          "name": "kiln_hound_hurt",
+          "index": 154,
+          "column": 4,
+          "row": 25
+        },
+        {
+          "name": "cinder_carriage_hurt",
+          "index": 155,
+          "column": 5,
+          "row": 25
+        },
+        {
+          "name": "frost_siphon_hurt",
+          "index": 156,
+          "column": 0,
+          "row": 26
+        },
+        {
+          "name": "aurora_moth_hurt",
+          "index": 157,
+          "column": 1,
+          "row": 26
+        },
+        {
+          "name": "blackfrost_ram_hurt",
+          "index": 158,
+          "column": 2,
+          "row": 26
+        },
+        {
+          "name": "echo_husk_hurt",
+          "index": 159,
+          "column": 3,
+          "row": 26
+        },
+        {
+          "name": "null_eye_hurt",
+          "index": 160,
+          "column": 4,
+          "row": 26
+        },
+        {
+          "name": "signal_mimic_hurt",
+          "index": 161,
+          "column": 5,
+          "row": 26
+        },
+        {
+          "name": "briar_bulwark_elite_hurt",
+          "index": 162,
+          "column": 0,
+          "row": 27
+        },
+        {
+          "name": "delta_coilguard_elite_hurt",
+          "index": 163,
+          "column": 1,
+          "row": 27
+        },
+        {
+          "name": "mesa_prismback_elite_hurt",
+          "index": 164,
+          "column": 2,
+          "row": 27
+        },
+        {
+          "name": "furnace_marshal_elite_hurt",
+          "index": 165,
+          "column": 3,
+          "row": 27
+        },
+        {
+          "name": "crown_howler_elite_hurt",
+          "index": 166,
+          "column": 4,
+          "row": 27
+        },
+        {
+          "name": "null_rewriter_elite_hurt",
+          "index": 167,
+          "column": 5,
+          "row": 27
         }
       ]
     },
@@ -781,8 +1933,8 @@
           "column": 0,
           "row": 3,
           "size_class": "landmark",
-          "base_width": 24,
-          "base_height": 27
+          "base_width": 26,
+          "base_height": 28
         },
         {
           "name": "sootbloom_mushrooms",
@@ -790,8 +1942,8 @@
           "column": 1,
           "row": 3,
           "size_class": "small",
-          "base_width": 20,
-          "base_height": 18
+          "base_width": 17,
+          "base_height": 19
         },
         {
           "name": "glass_thicket_shrub",
@@ -799,8 +1951,8 @@
           "column": 2,
           "row": 3,
           "size_class": "small",
-          "base_width": 18,
-          "base_height": 17
+          "base_width": 16,
+          "base_height": 19
         },
         {
           "name": "canal_bollard",
@@ -808,8 +1960,8 @@
           "column": 3,
           "row": 3,
           "size_class": "small",
-          "base_width": 12,
-          "base_height": 16
+          "base_width": 16,
+          "base_height": 19
         },
         {
           "name": "mesa_wind_vane",
@@ -826,7 +1978,7 @@
           "column": 5,
           "row": 3,
           "size_class": "landmark",
-          "base_width": 24,
+          "base_width": 26,
           "base_height": 28
         },
         {
@@ -835,8 +1987,8 @@
           "column": 0,
           "row": 4,
           "size_class": "landmark",
-          "base_width": 24,
-          "base_height": 27
+          "base_width": 26,
+          "base_height": 28
         },
         {
           "name": "blackfrost_cluster",

@@ -17,7 +17,7 @@ static void lok_print_usage(FILE *stream, const char *program)
                   "--route-test | --layout-test | --performance-test | --snapshot FILE | "
                   "--title-snapshot FILE | --map-snapshot FILE | "
                   "--inventory-snapshot FILE | "
-                  "--room-snapshot ROOM_ID FILE | "
+                  "--room-gallery DIRECTORY | --room-snapshot ROOM_ID FILE | "
                   "--cinematic [SCENE|all] | "
                   "--cinematic-test | "
                   "--cinematic-snapshot SCENE FILE | "
@@ -395,12 +395,10 @@ static int lok_inventory_snapshot(const char *path)
  * volumes, then its exit lanes, then every cell, so a layout with no standable
  * cell fails loudly instead of producing a misleading picture.
  */
-static int lok_room_snapshot(const char *room_id, const char *path)
+static int lok_render_room_snapshot(lok_renderer *renderer, const char *room_id,
+                                    const char *path)
 {
     lok_game game;
-    lok_renderer renderer;
-    int snapshot_width;
-    int snapshot_height;
     const lok_world_room *room;
     const lok_world_layers *layers;
     size_t room_index;
@@ -448,6 +446,25 @@ static int lok_room_snapshot(const char *room_id, const char *path)
             room->id);
         return 1;
     }
+    lok_render_frame(renderer, &game);
+    hash = lok_renderer_hash(renderer);
+    if (!lok_renderer_write_ppm(renderer, path)) {
+        (void)fprintf(stderr, "legend-of-kilix: could not write %s: %s\n",
+                      path, strerror(errno));
+        return 1;
+    }
+    (void)printf(
+        "PASS: room=%s spawn=%.1f,%.1f frame_hash=%016llx snapshot=%s\n",
+        room->id, (double)game.player_x, (double)game.player_y,
+        (unsigned long long)hash, path);
+    return hash == 0u ? 1 : 0;
+}
+
+static int lok_room_snapshots(const char *room_id, const char *destination)
+{
+    lok_renderer renderer;
+    int snapshot_width, snapshot_height;
+    int result = 0;
     lok_snapshot_size(&snapshot_width, &snapshot_height);
     if (!lok_renderer_init(&renderer, snapshot_width,
                            snapshot_height)) {
@@ -457,20 +474,24 @@ static int lok_room_snapshot(const char *room_id, const char *path)
             lok_renderer_asset_error(&renderer));
         return 1;
     }
-    lok_render_frame(&renderer, &game);
-    hash = lok_renderer_hash(&renderer);
-    if (!lok_renderer_write_ppm(&renderer, path)) {
-        (void)fprintf(stderr, "legend-of-kilix: could not write %s: %s\n",
-                      path, strerror(errno));
-        lok_renderer_destroy(&renderer);
-        return 1;
+    if (room_id) {
+        result = lok_render_room_snapshot(&renderer, room_id, destination);
+    } else {
+        for (size_t i = 0; i < lok_world_room_count; ++i) {
+            const char *id = lok_world_room_at(i)->id;
+            char path[4096];
+            int n = snprintf(path, sizeof path, "%s/%s.ppm", destination, id);
+            if (n < 0 || (size_t)n >= sizeof path) {
+                (void)fprintf(stderr, "gallery output path exceeds buffer\n");
+                result = 1;
+                break;
+            }
+            result = lok_render_room_snapshot(&renderer, id, path);
+            if (result) break;
+        }
     }
-    (void)printf(
-        "PASS: room=%s spawn=%.1f,%.1f frame_hash=%016llx snapshot=%s\n",
-        room->id, (double)game.player_x, (double)game.player_y,
-        (unsigned long long)hash, path);
     lok_renderer_destroy(&renderer);
-    return hash == 0u ? 1 : 0;
+    return result;
 }
 
 static int lok_headless_run(const char *snapshot_path)
@@ -887,8 +908,10 @@ int main(int argc, char **argv)
         }
         return lok_interactive_run(argv[2], false, true);
     }
+    if (argc == 3 && strcmp(argv[1], "--room-gallery") == 0)
+        return lok_room_snapshots(NULL, argv[2]);
     if (argc == 4 && strcmp(argv[1], "--room-snapshot") == 0) {
-        return lok_room_snapshot(argv[2], argv[3]);
+        return lok_room_snapshots(argv[2], argv[3]);
     }
     if (argc == 4 &&
         strcmp(argv[1], "--cinematic-snapshot") == 0) {

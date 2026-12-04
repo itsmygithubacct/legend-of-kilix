@@ -17,11 +17,10 @@ typedef struct lok_runtime_assets {
     kilix_asset_cache cache;
     kilix_asset_manifest manifest;
     lok_rgba_asset player;
-    uint8_t *player_opposite_step_pixels;
-    ki_td_rgba8 player_opposite_steps[4];
     lok_rgba_asset hearthside_tiles;
     lok_rgba_asset echo_tiles;
     lok_rgba_asset interiors_tiles;
+    lok_rgba_asset field_banks;
     lok_rgba_asset world_props;
     lok_rgba_asset npcs;
     lok_rgba_asset enemies;
@@ -46,7 +45,4 @@ void lok_runtime_assets_destroy(lok_runtime_assets *assets);
 ki_td_rgba8 lok_rgba_asset_image(const lok_rgba_asset *asset);
 ki_td_rgba8 lok_rgba_asset_cell(const lok_rgba_asset *asset, int cell_width,
                                 int cell_height, int column, int row);
-bool lok_player_opposite_step(const lok_runtime_assets *assets, int direction,
-                              ki_td_rgba8 *image);
-
 #endif

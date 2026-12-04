@@ -607,8 +607,13 @@ static void lok_app_campaign_step(lok_app *app)
         game->last_attack != LOK_ATTACK_NONE)
         lok_audio_play(audio, game->last_attack == LOK_ATTACK_LASER ?
                        LOK_AUDIO_LASER : LOK_AUDIO_RIFLE_BUTT);
-    if (before.enemy_attack_timer <= 0.0f && game->enemy_attack_timer > 0.0f)
-        lok_audio_play(audio, LOK_AUDIO_ENEMY_ATTACK);
+    if (before.enemy_attack_timer <= 0.0f && game->enemy_attack_timer > 0.0f &&
+        game->enemy_attack_actor >= 0 &&
+        (size_t)game->enemy_attack_actor < game->enemy_count) {
+        float dx = game->enemies[game->enemy_attack_actor].x - game->player_x;
+        lok_audio_play_pan(audio, LOK_AUDIO_ENEMY_ATTACK,
+                           fmaxf(-0.85f, fminf(0.85f, dx / 200.0f)));
+    }
     if (before.tool_effect_timer <= 0.0f && game->tool_effect_timer > 0.0f)
         lok_audio_play(audio, lok_audio_cue_for_tool(before.selected_tool));
     if (game->vitality < before.vitality)

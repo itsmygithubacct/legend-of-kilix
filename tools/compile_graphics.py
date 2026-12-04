@@ -697,6 +697,7 @@ def compile_player() -> dict[str, Any]:
         (PLAYER_COLS * PLAYER_CELL, PLAYER_ROWS * PLAYER_CELL),
         (0, 0, 0, 0),
     )
+    stride = Image.open(SOURCE / "characters/kilix-stride.png").convert("RGBA")
     clips: dict[str, Any] = {}
     durations = {
         "idle": (180, 180, 180, 180),
@@ -712,7 +713,8 @@ def compile_player() -> dict[str, Any]:
     for direction_index, direction in enumerate(DIRECTIONS):
         source_column = SOURCE_DIRECTION_COLUMN[direction]
         idle = grid_cell(model, 4, 1, source_column, 0)
-        walk_a = grid_cell(actions, 4, 6, source_column, 0)
+        walk_a = grid_cell(stride, 4, 2, source_column, 0)
+        passing = grid_cell(stride, 4, 2, source_column, 1)
         walk_b = grid_cell(actions, 4, 6, source_column, 1)
         butt_anticipation = grid_cell(actions, 4, 6, source_column, 2)
         rifle_fire = grid_cell(actions, 4, 6, source_column, 3)
@@ -727,7 +729,7 @@ def compile_player() -> dict[str, Any]:
         sequence.extend(
             ("walk", pose, offset)
             for pose, offset in (
-                (walk_a, 0), (walk_a, -1), (walk_b, 0), (walk_b, -1),
+                (walk_a, 0), (passing, -1), (walk_b, 0), (walk_b, -1),
                 (walk_a, 0), (walk_a, -1), (walk_b, 0), (walk_b, -1),
             )
         )
@@ -813,6 +815,25 @@ def compile_player() -> dict[str, Any]:
     return metadata
 
 
+def actor_pose(sprite: Image.Image, pose: str) -> Image.Image:
+    # Deform around the planted foot. Upper-body lean and opposing leg swing
+    # keep limbs readable even on actors with very different silhouettes.
+    pixels = np.asarray(sprite)
+    y, x = np.indices(pixels.shape[:2])
+    height = np.clip((60 - y) / 60, 0, 1)
+    lean, stride, compress = {
+        "breathe": (1, 0, 1), "left": (2, 3, -1), "right": (-2, -3, -1),
+        "brace": (-4, 0, 4), "strike": (5, 2, -2), "hurt": (-5, -1, 3),
+    }[pose]
+    sx = np.rint(x - lean * height - stride * (1 - height) ** 4).astype(int)
+    sy = np.rint(y - compress * height -
+                 stride * np.sign(x - 32) * (1 - height) ** 4).astype(int)
+    valid = (sx >= 0) & (sx < 64) & (sy >= 0) & (sy < 64)
+    out = np.zeros_like(pixels)
+    out[valid] = pixels[sy[valid], sx[valid]]
+    return Image.fromarray(out)
+
+
 def compile_sprite_atlas(
     source: Path,
     output: Path,
@@ -849,6 +870,22 @@ def compile_sprite_atlas(
         )
         atlas.alpha_composite(fitted, (column * cell_width, row * cell_height))
         entries.append({"name": name, "index": index, "column": column, "row": row})
+    if output.stem in ("npcs", "enemies"):
+        poses = ("breathe", "left", "right")
+        if output.stem == "enemies":
+            poses += ("brace", "strike", "hurt")
+        animated = Image.new("RGBA", (atlas.width, atlas.height * (1 + len(poses))))
+        animated.paste(atlas)
+        for page, pose in enumerate(poses, 1):
+            for index, name in enumerate(names_list):
+                col, row = index % columns, index // columns
+                frame = actor_pose(grid_cell(atlas, columns, rows, col, row), pose)
+                dest_row = page * rows + row
+                animated.paste(frame, (col * cell_width, dest_row * cell_height))
+                entries.append(dict(name=f"{name}_{pose}", index=len(entries),
+                                    column=col, row=dest_row))
+        atlas = animated
+        rows *= len(poses) + 1
     save_png(atlas, output)
     return {
         "image": str(output.relative_to(GRAPHICS)),
@@ -3960,6 +3997,38 @@ if tuple(entry[0] for entry in PROP_BUILDERS) != PROP_NAMES:
     raise AssertionError("prop builder table does not match PROP_NAMES order")
 
 
+FIELD_PROPS = ("ember_tree", "sootbloom_mushrooms", "canal_bollard",
+               "glass_thicket_shrub", "rail_signal_mast", "frost_antenna_ruin")
+
+
+def field_prop(sheet: Image.Image, name: str, size_class: str) -> np.ndarray:
+    row, col = divmod(FIELD_PROPS.index(name), 3)
+    split = round(sheet.height * 0.422)
+    crop = sheet.crop((round(col * sheet.width / 3), split if row else 0,
+                       round((col + 1) * sheet.width / 3), sheet.height if row else split))
+    sprite = trim_alpha(harden_alpha(crop))
+    width, height = (26, 28) if size_class == "landmark" else (18, 19)
+    sprite = harden_alpha(sprite.resize((width, height), Image.Resampling.LANCZOS))
+    sprite = trim_alpha(sprite)
+    cell = Image.new("RGBA", (PROP_BASE, PROP_BASE))
+    cell.alpha_composite(sprite, ((PROP_BASE - sprite.width) // 2,
+                                 PROP_GROUND_Y + 1 - sprite.height))
+    return np.asarray(cell)
+
+
+def compile_field_banks() -> None:
+    sheet = Image.open(SOURCE / "props/field-banks.png").convert("RGBA")
+    atlas = Image.new("RGBA", (384, 128))
+    for region in range(6):
+        sprite = fit_sprite(grid_cell(sheet, 3, 2, region % 3, region // 3),
+                            64, 64, margin=1, bottom_margin=1)
+        atlas.paste(sprite, (region * 64, 0))
+        echo = ImageOps.colorize(sprite.convert("L"), "#131728", "#97c5cf")
+        echo.putalpha(sprite.getchannel("A"))
+        atlas.paste(harden_alpha(echo), (region * 64, 64))
+    save_png(atlas, GRAPHICS / "tilesets/field-banks.png")
+
+
 def compile_prop_atlas() -> dict[str, Any]:
     """Author 36 top-down props and expand each one exactly 2x with NEAREST."""
     output = GRAPHICS / "atlases" / "world-props.png"
@@ -3970,8 +4039,9 @@ def compile_prop_atlas() -> dict[str, Any]:
     )
     entries: list[dict[str, Any]] = []
     fingerprints: dict[bytes, str] = {}
+    sheet = Image.open(SOURCE / "props/field-props.png").convert("RGBA")
     for index, (name, size_class, builder) in enumerate(PROP_BUILDERS):
-        cell = builder()
+        cell = field_prop(sheet, name, size_class) if name in FIELD_PROPS else builder()
         if cell.shape != (PROP_BASE, PROP_BASE, 4):
             raise AssertionError(f"{name}: prop is not a {PROP_BASE}px cell")
         alpha = cell[..., 3]
@@ -4054,6 +4124,51 @@ def tile_page_entry(page_id: str, index: int) -> tuple[np.ndarray, str]:
     )
 
 
+def apply_material(cell: np.ndarray, master: Image.Image, page: str, index: int) -> None:
+    interior = page == "interiors-lairs"
+    band, slot = divmod(index, INTERIOR_SLOTS if interior else SURFACE_SLOTS)
+    if interior:
+        column = 0 if slot < 8 else 3 if slot < 30 else 5
+        if slot >= 38:
+            return
+    else:
+        if slot >= 80:
+            return
+        column = (0 if slot < 8 else 1 if slot < 20 else 2 if slot < 36 else
+                  3 if slot < 48 else 1 if slot < 72 else 4 if slot < 76 else 5)
+    tile = grid_cell(master, 6, 6, column, band % 6, inset=4)
+    # Offset the sample within a swatch for variants of a shared material.
+    side = min(tile.size) // 2
+    x = slot * 37 % (tile.width - side)
+    y = slot * 23 % (tile.height - side)
+    sample = np.asarray(tile.crop((x, y, x + side, y + side)).resize(
+        (BASE_TILE, BASE_TILE), Image.Resampling.BOX), dtype=float)
+    value = sample.mean(axis=2)
+    rgb = cell[..., :3].astype(float)
+    if slot < 8:
+        # Keep the floor quiet beneath actors. Only mineral inclusions show.
+        mask = value > np.percentile(value, 90)
+        if page == "hearthside-overworld":
+            rgb = rgb * 0.50 + sample.mean(axis=(0, 1)) * 0.50
+        rgb[mask] += 12
+    else:
+        relief = value - np.median(value)
+        road = not interior and (8 <= slot < 20 or 48 <= slot < 72)
+        rgb += (0.42 if road else 1.15) * relief[..., None]
+        if page == "hearthside-overworld":
+            rgb = rgb * 0.77 + sample * 0.23
+    cell[..., :3] = np.where(cell[..., 3:] > 0, np.clip(rgb, 0, 255), 0)
+    if not interior and 48 <= slot < 72:
+        name = SURFACE_SLOT_NAMES[slot]
+        road_mask = (mask_ellipse(8, 8, 5.6, 5.2) if name == "special_boundary"
+                     else transition_mask(name))
+        # Exposed corners of path tiles share the neighbouring soil material.
+        ground_slot = slot % 8
+        ground = surface_cell_art(page, band, ground_slot)
+        apply_material(ground, master, page, band * SURFACE_SLOTS + ground_slot)
+        cell[~road_mask] = ground[~road_mask]
+
+
 def compile_tile_page(page_id: str) -> dict[str, Any]:
     """Author 576 base cells and expand each one exactly 2x with NEAREST."""
     output = GRAPHICS / "tilesets" / f"{page_id}.png"
@@ -4062,8 +4177,10 @@ def compile_tile_page(page_id: str) -> dict[str, Any]:
     )
     entries: list[dict[str, Any]] = []
     fingerprints: dict[bytes, str] = {}
+    master = Image.open(SOURCE / "terrain-master.png").convert("RGB")
     for index in range(TILE_PAGE_CELLS):
         cell, name = tile_page_entry(page_id, index)
+        apply_material(cell, master, page_id, index)
         if cell.shape != (BASE_TILE, BASE_TILE, 4):
             raise AssertionError(f"{page_id}/{name}: cell is not 16x16 RGBA")
         unique = np.unique(cell.reshape(-1, 4), axis=0)
@@ -4527,6 +4644,7 @@ def write_manifest(
     atlas_index: dict[str, Any], renderer_bundle: dict[str, Any]
 ) -> None:
     runtime_specs: list[tuple[Path, str, bool]] = [
+        (GRAPHICS / "tilesets/field-banks.png", "regional bank silhouettes", True),
         (GRAPHICS / "atlases" / "player.png", "player animation atlas", True),
         (GRAPHICS / "atlases" / "npcs.png", "NPC atlas", True),
         (GRAPHICS / "atlases" / "enemies.png", "enemy and elite atlas", True),
@@ -4604,6 +4722,7 @@ def write_manifest(
             width,
             height,
         ) in (
+            ("field-banks", "assets/graphics/tilesets/field-banks.png", True, 6, 2, 384, 128),
             (
                 "player",
                 "assets/graphics/atlases/player.png",
@@ -4654,18 +4773,18 @@ def write_manifest(
                 "assets/graphics/atlases/npcs.png",
                 True,
                 4,
-                4,
+                16,
                 256,
-                256,
+                1024,
             ),
             (
                 "enemies",
                 "assets/graphics/atlases/enemies.png",
                 True,
                 6,
-                4,
+                28,
                 384,
-                256,
+                1792,
             ),
             (
                 "bosses",
@@ -4811,6 +4930,7 @@ def compile_all() -> None:
     )
     for name in TILE_PAGE_IDS:
         atlas_index["atlases"][name.replace("-", "_")] = compile_tile_page(name)
+    compile_field_banks()
     write_kit_layout()
     wordmark = compile_wordmark()
     compile_ui_kit()

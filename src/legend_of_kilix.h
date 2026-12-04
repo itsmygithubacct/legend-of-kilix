@@ -335,6 +335,7 @@ typedef struct lok_enemy {
 } lok_enemy;
 
 typedef struct lok_game {
+    float player_vx, player_vy;
     float player_x;
     float player_y;
     int vitality;
@@ -590,6 +591,7 @@ float lok_cinematic_plate_alpha(const lok_cinematic *cinematic);
 const char *lok_cinematic_error(const lok_cinematic *cinematic);
 
 bool lok_audio_init(lok_audio *audio, bool live);
+void lok_audio_play_pan(lok_audio *audio, lok_audio_cue cue, float pan);
 void lok_audio_play(lok_audio *audio, lok_audio_cue cue);
 bool lok_audio_set_scene(lok_audio *audio, lok_music_scene scene);
 void lok_audio_set_ambience(lok_audio *audio, lok_audio_cue cue);

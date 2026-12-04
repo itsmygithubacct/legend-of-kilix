@@ -743,6 +743,50 @@ static void test_screens_render(void)
     lok_renderer_destroy(&renderer);
 }
 
+/*
+ * The text guard measures width only. Check height too: at every window
+ * size the layout test covers, each front-end screen keeps every clickable
+ * row on screen (QUIT used to fall off the title at 1000x650).
+ */
+static void test_screens_fit_vertically(void)
+{
+    static const struct { int width; int height; } sizes[] = {
+        {640, 400}, {800, 500}, {960, 600}, {1000, 650}, {1024, 768},
+        {1152, 720}, {1280, 800}, {1366, 768}, {1600, 900}, {1600, 1000},
+        {1920, 1080},
+    };
+    size_t size_index;
+    for (size_index = 0u; size_index < sizeof sizes / sizeof sizes[0];
+         ++size_index) {
+        lok_renderer renderer;
+        size_t index;
+        if (!lok_renderer_init(&renderer, sizes[size_index].width,
+                               sizes[size_index].height)) {
+            CHECK(false, "renderer init");
+            continue;
+        }
+        for (index = 0u; index < lok_showcase_count(); ++index) {
+            size_t hit;
+            bool inside = true;
+            CHECK(lok_showcase_render(&renderer, lok_showcase_name(index)),
+                  "a showcase screen failed to render");
+            for (hit = 0u; hit < renderer.hit_count; ++hit) {
+                const lok_hit_rect *rect = &renderer.hits[hit];
+                inside &= rect->x >= 0 && rect->y >= 0 &&
+                          rect->x + rect->width <= renderer.width &&
+                          rect->y + rect->height <= renderer.height;
+            }
+            if (!inside)
+                (void)fprintf(stderr, "  %s at %dx%d: a row is off screen\n",
+                              lok_showcase_name(index),
+                              sizes[size_index].width,
+                              sizes[size_index].height);
+            CHECK(inside, "every clickable row must be on screen");
+        }
+        lok_renderer_destroy(&renderer);
+    }
+}
+
 int main(void)
 {
     test_settings_text();
@@ -759,6 +803,7 @@ int main(void)
     test_demo();
     test_hit_testing();
     test_screens_render();
+    test_screens_fit_vertically();
     if (failures != 0) {
         (void)fprintf(stderr, "FAIL: %d of %d overhaul checks\n", failures,
                       checks);
@@ -767,6 +812,7 @@ int main(void)
     (void)printf("PASS: %d overhaul checks: settings text and disk, "
                  "difficulty, enemy AI, guardian titles, title/slot/settings/pause "
                  "flows, idle demo, slot summaries, effects, demo pilot, "
-                 "hit testing, front-end layout at 640x400\n", checks);
+                 "hit testing, front-end layout at 640x400, rows on screen at "
+                 "11 sizes\n", checks);
     return 0;
 }

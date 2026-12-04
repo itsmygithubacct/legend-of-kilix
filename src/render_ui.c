@@ -1218,8 +1218,22 @@ static void lok_ui_render_title(lok_renderer *renderer,
     panel_y = renderer->height - panel_height - renderer->height / 40;
     if (panel_y < renderer->height * 2 / 5)
         panel_y = renderer->height * 2 / 5;
-    if (panel_y + panel_height > renderer->height - 2)
-        panel_height = renderer->height - 2 - panel_y;
+    /*
+     * Short windows at text scale 2 (1000x650, 1152x720) cannot hold eight
+     * full-height rows below the logo: QUIT and the detail line used to run
+     * off the bottom. Close the rows up first, down to the icon's own height,
+     * and only then lift the panel.
+     */
+    if (panel_y + panel_height > renderer->height - 2) {
+        int fit = (renderer->height - 2 - panel_y - 46 * scale) /
+                  LOK_TITLE_ITEM_COUNT;
+        int least = icon + 2 * scale;
+        row_height = fit > least ? fit : least;
+        panel_height = LOK_TITLE_ITEM_COUNT * row_height + 46 * scale;
+        if (panel_y + panel_height > renderer->height - 2)
+            panel_y = renderer->height - 2 - panel_height;
+        if (panel_y < 0) panel_y = 0;
+    }
     lok_ui_panel(renderer, panel_x, panel_y, panel_width, panel_height,
                  LOK_UI_COPPER, 1.0f);
     lok_panel_guard_begin(panel_x, panel_x + panel_width);
@@ -1233,7 +1247,8 @@ static void lok_ui_render_title(lok_renderer *renderer,
                    selected, enabled, enabled ? LOK_HIT_ROW(item) : -1);
         lok_ui_draw_menu_icon(renderer,
                               lok_ui_title_icon((lok_title_item)item),
-                              panel_x + 14 * scale, y + 3 * scale, icon,
+                              panel_x + 14 * scale,
+                              y + (row_height - 2 * scale - icon) / 2, icon,
                               enabled ? 1.0f : 0.3f);
         lok_ui_text(renderer, panel_x + 22 * scale + icon,
                     y + (row_height - 2 * scale - 16 * scale) / 2,

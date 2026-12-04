@@ -14,5 +14,11 @@
   "source/props/field-banks.png": {
     "tool": "OpenAI built-in image generation",
     "prompt": "Transparent sprite atlas for a top-down illustrated pixel-art adventure. Six isolated low irregular landscape clusters, arranged in exactly three columns by two rows. Each cluster fits entirely in its cell, with clear transparent margins between them. Orthographic view looking DOWN at the ground with slight south cliff face visible, earthy natural colors, large clustered pixels, simplified hand-pixelled silhouettes for a 48 pixel game. Row one: charcoal basalt boulders with red-gold scrub and a crumbling stone ledge; lush twisting fern bank with several large emerald leaves and moss-covered fallen trunk; dense riverside reeds growing around a green oxidized copper rock and pool. Row two: pale violet mesa crystal outcrop amongst peach crags; rusted mine-wheel half buried in coal scree with wiry copper weeds; pale blue frosted stone ledge with snow-tipped dwarf fir shrubs. Each is a low natural group of overlapping forms with broad footprint, feels like land, not framed tiles or upright collectible icons. No human characters, no text, no cell borders."
+  },
+  "ui/hud-icons.png": {
+    "tool": "tools/hud_icons.py",
+    "seed": 20261204,
+    "date": "2026-12-04",
+    "prompt": "Procedural HUD strip. See assets/graphics/ui/prompts.json."
   }
 }

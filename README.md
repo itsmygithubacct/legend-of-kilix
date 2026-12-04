@@ -216,6 +216,9 @@ not material from any existing game or franchise.
   was made, with hashes. The new terrain, outcrop, prop and stride prompts are in
   [the field art prompt set](assets/graphics/prompts.json). The front-end icon prompts are in
   [assets/graphics/ui/prompts.json](assets/graphics/ui/prompts.json).
+  The play HUD draws a six-cell strip from that same file (`ui/hud-icons.png`,
+  written by `tools/hud_icons.py`): vitality, sparks, keys, the charge cell,
+  the current map room and the map marker. Inventory item art is unchanged.
 - [Audio provenance](assets/audio/provenance.json) does the same for the
   mastered sound bank.
 - [ASSET-NOTICE.md](ASSET-NOTICE.md) describes the production boundary.

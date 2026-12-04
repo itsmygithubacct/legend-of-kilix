@@ -3962,8 +3962,9 @@ static void test_full_render_corpus(void)
     }
     printf("campaign corpus %zu frames, checksum %016llx\n",
            frame_count, (unsigned long long)aggregate);
-    /* d71df94289bcaa71 was the corpus before the regional field art. */
-    CHECK(frame_count == 75u && aggregate == UINT64_C(0x6d92035519e6eaac),
+    /* d71df94289bcaa71 was the corpus before the regional field art.
+     * 6d92035519e6eaac was that art before the procedural HUD icons. */
+    CHECK(frame_count == 75u && aggregate == UINT64_C(0xeeb7dd5d42f061bc),
           "campaign render corpus differs from the reviewed frames");
     lok_renderer_destroy(&renderer);
 }

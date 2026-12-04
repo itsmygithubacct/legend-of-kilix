@@ -843,6 +843,7 @@ def verify_manifest(path: Path) -> tuple[int, int, int]:
 UI_ASSETS = {
     # path under assets/graphics/ui: (width, height)
     "menu-icons.png": (384, 32),
+    "hud-icons.png": (192, 32),
 }
 
 
@@ -909,7 +910,7 @@ def main() -> int:
         f"{EXPECTED_COUNTS['terrain_tiles']} construction-kit cells, "
         f"{EXPECTED_COUNTS['world_props']} top-down props, "
         "12 paired landscapes, 11 cinematic scenes, "
-        f"{ui_count} front-end UI strip, "
+        f"{ui_count} front-end UI strips, "
         f"busiest {'/'.join(CALM_FAMILIES)} cell at "
         f"{contrast:.2f}/{CALM_MAD_LIMIT:.2f} MAD and "
         f"{coverage:.3f}/{CALM_COVERAGE_LIMIT:.2f} coverage"

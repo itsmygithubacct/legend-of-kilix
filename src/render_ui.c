@@ -296,30 +296,20 @@ static void lok_ui_back_button(lok_renderer *renderer, int x, int y)
 /* HUD                                                                  */
 /* ------------------------------------------------------------------ */
 
-static void lok_ui_item(lok_renderer *renderer, const ki_td_view *view,
-                        int index, float x, float y, float size, float alpha)
+/* Cells of ui/hud-icons.png: vitality, sparks, key, charge, beacon, map. */
+static void lok_ui_hud_icon(lok_renderer *renderer, const ki_td_view *view,
+                            int index, float x, float y, float size,
+                            uint32_t tint, float alpha)
 {
-    float pixels = size * view->scale;
-    if (fabsf(pixels - 32.0f) < 0.01f) {
-        /* Native size: a straight pixel copy, no resampling. */
-        ki_td_view screen = {renderer->width, renderer->height, 1.0f,
-                             0, 0, 0, 0};
-        lok_draw_cell(renderer, &screen, &renderer->assets->items, 32, 32,
-                      index, 8, (float)ki_td_screen_x(view, x),
-                      (float)ki_td_screen_y(view, y), alpha);
+    const kilix_asset_image *strip;
+    ki_td_rgba8 cell;
+    if (renderer == NULL || renderer->assets == NULL || index < 0 ||
+        index >= 6)
         return;
-    }
-    lok_draw_cell_resized(renderer, view, &renderer->assets->items, 32, 32,
-                          index, 8, x, y, (int)lroundf(pixels),
-                          (int)lroundf(pixels), alpha);
-}
-
-static void lok_ui_item_tinted(lok_renderer *renderer, const ki_td_view *view,
-                               int index, float x, float y, float size,
-                               uint32_t tint, float alpha)
-{
-    ki_td_rgba8 cell = lok_atlas_cell(&renderer->assets->items, 32, 32,
-                                      index, 8);
+    strip = renderer->assets->hud_icons;
+    if (!kilix_asset_image_is_valid(strip)) return;
+    cell = ki_td_rgba8_make(strip->pixels + (size_t)index * 32u * 4u, 32, 32);
+    cell.stride = strip->stride;
     ki_td_soft_rgba_tinted(&renderer->backend, view, x, y, &cell,
                            (int)lroundf(size * view->scale),
                            (int)lroundf(size * view->scale), tint, alpha);
@@ -387,7 +377,9 @@ static void lok_ui_minimap(lok_renderer *renderer, const ki_td_view *view,
         if (index == game->current_room) {
             float pulse = 0.6f + 0.4f * sinf(renderer->ui_time * 6.0f);
             ki_td_soft_fill_rect(&renderer->backend, view, x, y, cell_w,
-                                 cell_h, LOK_UI_GOLD, pulse);
+                                 cell_h, 0x1c2a36u, 0.95f);
+            lok_ui_hud_icon(renderer, view, 4, x + 3.0f, y, 8.0f,
+                            0xffffffu, pulse);
             continue;
         }
         if (!visited) {
@@ -473,13 +465,14 @@ void lok_ui_draw_hud(lok_renderer *renderer, const lok_game *game)
                 alpha = 0.55f + 0.45f *
                         (0.5f + 0.5f * sinf(renderer->ui_time * 9.0f));
             }
-            lok_ui_item(renderer, &view, 32, x, y, heart_size, alpha);
+            lok_ui_hud_icon(renderer, &view, 0, x, y, heart_size,
+                            0xffffffu, alpha);
         } else if (fading) {
-            lok_ui_item_tinted(renderer, &view, 32, x, y, heart_size,
-                               0xffffffu, 0.7f);
+            lok_ui_hud_icon(renderer, &view, 0, x, y, heart_size,
+                            0xffffffu, 0.7f);
         } else {
-            lok_ui_item_tinted(renderer, &view, 32, x, y, heart_size,
-                               0x2a3440u, 0.85f);
+            lok_ui_hud_icon(renderer, &view, 0, x, y, heart_size,
+                            0x2a3440u, 0.85f);
         }
     }
 
@@ -506,16 +499,16 @@ void lok_ui_draw_hud(lok_renderer *renderer, const lok_game *game)
                                                      0x3f7f8cu) :
                       0x1b2733u, 1.0f);
         }
-        ki_td_soft_fill_circle(
-            &renderer->backend, &view, bar_x + bar_w + 7.0f, bar_y + 2.0f,
-            3.0f, ready ? LOK_UI_GREEN :
-                  (game->beam_emitter_unlocked ? 0xffb347u : 0x3a4450u),
-            1.0f);
         if (ready)
             ki_td_soft_fill_circle(
                 &renderer->backend, &view, bar_x + bar_w + 7.0f,
                 bar_y + 2.0f, 6.0f, LOK_UI_GREEN,
                 0.18f + 0.12f * sinf(renderer->ui_time * 6.0f));
+        lok_ui_hud_icon(renderer, &view, 3, bar_x + bar_w + 2.0f,
+                        bar_y - 4.0f, 10.0f,
+                        ready ? 0xffffffu :
+                        (game->beam_emitter_unlocked ? 0xffb347u : 0x6a7380u),
+                        1.0f);
     }
 
     /* Equipped tool. */
@@ -575,9 +568,10 @@ void lok_ui_draw_hud(lok_renderer *renderer, const lok_game *game)
         if (room != NULL && room->site_index >= 0 &&
             room->site_index < LOK_LAIR_SITE_COUNT)
             keys = game->lair_keys[room->site_index];
-        lok_ui_item(renderer, &view, 34, 306.0f, 5.0f, 16.0f, 1.0f);
-        lok_ui_item(renderer, &view, 24, 306.0f, 24.0f, 16.0f,
-                    keys > 0 ? 1.0f : 0.35f);
+        lok_ui_hud_icon(renderer, &view, 1, 306.0f, 5.0f, 16.0f,
+                        0xffffffu, 1.0f);
+        lok_ui_hud_icon(renderer, &view, 2, 306.0f, 24.0f, 16.0f,
+                        0xffffffu, keys > 0 ? 1.0f : 0.35f);
         (void)snprintf(label, sizeof label, "%d", game->sparks);
         lok_ui_text(renderer, ki_td_screen_x(&view, 325.0f),
                     ki_td_screen_y(&view, 6.0f), label, LOK_UI_GOLD, 1.0f,
@@ -588,7 +582,8 @@ void lok_ui_draw_hud(lok_renderer *renderer, const lok_game *game)
                     keys > 0 ? LOK_UI_TEXT : LOK_UI_MUTED, 1.0f, text_scale);
     }
 
-    /* Minimap and the room name. */
+    /* Minimap and the room name. The marker sits in the gap before the map. */
+    lok_ui_hud_icon(renderer, &view, 5, 400.0f, 6.0f, 12.0f, 0xffffffu, 1.0f);
     lok_ui_minimap(renderer, &view, game, 424.0f, 6.0f);
     /* Below double scale the name would sit on the minimap; the area
        banner already names each room on arrival. */

@@ -34,6 +34,8 @@ typedef struct lok_runtime_assets {
     const kilix_asset_image *minigame_backgrounds[3];
     /* 12 cells of 32x32: menu, difficulty and audio icons. */
     const kilix_asset_image *menu_icons;
+    /* 6 cells of 32x32: vitality, sparks, key, charge, beacon, map. */
+    const kilix_asset_image *hud_icons;
     char root[4096];
     bool cache_ready;
     bool ready;

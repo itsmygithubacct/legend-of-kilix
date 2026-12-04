@@ -163,3 +163,16 @@ and processing record are in `ui/prompts.json`.
 
 SHA-256 of `ui/menu-icons.png` is
 `76281a912b169e1f159b3847373eda11643d21d4f226c51b92e88877352571e6`.
+
+## HUD icons
+
+`ui/hud-icons.png` is a 192×32 RGBA strip with six 32×32 play-HUD icons:
+vitality, sparks, a circuit key, a charge cell, a beacon and a map marker.
+`tools/hud_icons.py` authored every pixel on 2026-12-04 (recorded seed
+20261204; the drawing does not use it). The palette and the dark one-pixel
+outline match the menu-icon strip. No text or borrowed symbols. The master
+`ui/hud-icons-master.png` is the strip enlarged exactly 2×. The graphics
+manifest records the generator, seed and date.
+
+SHA-256 of `ui/hud-icons.png` is
+`ab05d777ddd5d57e2c7b2f1cb3b74f8ef02c5713cc359f769582db2824eaec0f`.

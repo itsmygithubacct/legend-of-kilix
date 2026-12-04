@@ -14,7 +14,7 @@
 #define LOK_ASSET_MANIFEST "assets/graphics/manifest.json"
 #define LOK_ASSET_MANIFEST_LIMIT (2u * 1024u * 1024u)
 #define LOK_ASSET_CACHE_LIMIT (32u * 1024u * 1024u)
-#define LOK_BITMAP_COUNT 7u
+#define LOK_BITMAP_COUNT 8u
 
 
 typedef struct lok_asset_spec {
@@ -236,6 +236,11 @@ bool lok_runtime_assets_load(lok_runtime_assets *assets, char *error,
             assets, &locator, &limits,
             "assets/graphics/ui/menu-icons.png",
             384u, 32u, &assets->menu_icons,
+            error, error_size) ||
+        !lok_bitmap_load(
+            assets, &locator, &limits,
+            "assets/graphics/ui/hud-icons.png",
+            192u, 32u, &assets->hud_icons,
             error, error_size)) {
         lok_runtime_assets_destroy(assets);
         return false;

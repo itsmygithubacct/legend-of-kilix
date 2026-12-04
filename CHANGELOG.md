@@ -35,6 +35,9 @@
   engine's acceleration-limited steering.
 - Choosing Quit on the title, with Enter or a click, asks first. Yes
   leaves; No stays. Q still quits immediately.
+- The play HUD draws procedural icons for vitality, sparks, keys, the
+  charge cell, the current map room and the map marker. `tools/hud_icons.py`
+  authors them. Inventory item art is unchanged.
 - Gamepad buttons and axes are stored in xpad order after a lookup by
   device name, so DualSense, DualShock 4, Switch Pro, 8BitDo and the
   original Xbox pad share the same confirm, tool and menu slots. An

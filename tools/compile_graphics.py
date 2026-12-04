@@ -4874,6 +4874,21 @@ def write_manifest(
             "cinematic_scenes": "assets/graphics/cinematics/index.json",
         },
         "compiler": "tools/compile_graphics.py",
+        "hud_icons": {
+            "path": "assets/graphics/ui/hud-icons.png",
+            "master": "assets/graphics/ui/hud-icons-master.png",
+            "generator": "tools/hud_icons.py",
+            "seed": 20261204,
+            "date": "2026-12-04",
+            "cells": [
+                "vitality",
+                "sparks",
+                "key",
+                "charge",
+                "beacon",
+                "map",
+            ],
+        },
     }
     (GRAPHICS / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     (GRAPHICS / "atlases" / "index.json").write_text(

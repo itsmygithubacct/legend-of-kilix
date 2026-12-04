@@ -212,8 +212,10 @@ static lok_shell_result lok_title_confirm(lok_shell *shell)
         return lok_result(LOK_SHELL_ACTION_GALLERY,
                           LOK_SHELL_SOUND_CONFIRM, 0u);
     case LOK_TITLE_QUIT:
-        return lok_result(LOK_SHELL_ACTION_QUIT,
-                          LOK_SHELL_SOUND_CONFIRM, 0u);
+        /* One click or Enter asks first. Escape already uses this prompt,
+         * and Yes is what actually leaves. */
+        lok_open_confirm(shell, LOK_CONFIRM_QUIT_GAME, 0u);
+        break;
     case LOK_TITLE_ITEM_COUNT:
     default:
         break;

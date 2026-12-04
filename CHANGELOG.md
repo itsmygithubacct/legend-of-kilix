@@ -33,6 +33,8 @@
   data directory is a symlink, mouse reports stay mapped with the frame
   origin the terminal session exports, and eight-way movement uses the
   engine's acceleration-limited steering.
+- Choosing Quit on the title, with Enter or a click, asks first. Yes
+  leaves; No stays. Q still quits immediately.
 - Gamepad buttons and axes are stored in xpad order after a lookup by
   device name, so DualSense, DualShock 4, Switch Pro, 8BitDo and the
   original Xbox pad share the same confirm, tool and menu slots. An

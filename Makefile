@@ -71,7 +71,7 @@ OVERHAUL_TEST_OBJECTS := $(BUILD_DIR)/tests/test_overhaul.o \
 DEPENDENCIES := $(GAME_OBJECTS:.o=.d) $(TEST_OBJECTS:.o=.d)
 
 .PHONY: all audio clean compiler-check graphics performance release \
-	release-audit sanitize snapshot test test-deps test-top-down \
+	release-audit sanitize snapshot test test-deps test-mouse test-top-down \
 	verify-audio verify-catalog verify-graphics verify-scanner-bytes \
 	verify-world world
 
@@ -147,6 +147,10 @@ test: $(BIN) $(TEST_BIN) $(OVERHAUL_TEST_BIN)
 	$(MAKE) verify-scanner-bytes
 	tools/check-dependencies.sh
 	NM=$(NM) tools/verify-link.sh $(BIN)
+	$(MAKE) test-mouse
+
+test-mouse: $(BIN)
+	$(PYTHON) tests/mouse_pty_test.py ./$(BIN)
 
 audio:
 	$(PYTHON) tools/generate_audio.py \

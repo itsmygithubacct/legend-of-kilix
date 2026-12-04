@@ -374,6 +374,23 @@ static void test_shell_title(void)
     CHECK(result.action == LOK_SHELL_ACTION_NEW_GAME && result.slot == 2u,
           "choosing yes starts the new journey in that slot");
 
+    /* Quit, from the row or from Escape, asks before leaving. */
+    lok_shell_open_title(&shell);
+    shell.title_cursor = LOK_TITLE_QUIT;
+    input = menu();
+    input.confirm = true;
+    result = lok_shell_handle(&shell, &settings, &input);
+    CHECK(shell.screen == LOK_SHELL_CONFIRM &&
+          shell.confirm == LOK_CONFIRM_QUIT_GAME &&
+          shell.confirm_cursor == 1 &&
+          result.action == LOK_SHELL_ACTION_NONE,
+          "quit asks before leaving, defaulting to no");
+    input = menu();
+    input.click = LOK_HIT_ROW(0);
+    result = lok_shell_handle(&shell, &settings, &input);
+    CHECK(result.action == LOK_SHELL_ACTION_QUIT,
+          "yes on the quit prompt leaves");
+
     /* Escape on the title asks before quitting. */
     lok_shell_open_title(&shell);
     input = menu();

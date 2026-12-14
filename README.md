@@ -163,6 +163,12 @@ This builds the game and runs:
 - the world, content catalog, audio, graphics, provenance, dependency-pin and
   link audits.
 
+Run `make test-mouse` for the title menu and quit dialog alone. The test
+runs on a private terminal at two sizes with shared memory and inline
+frames. Set `GAMES_LAUNCH_SMOKE` to the path of Kilix's
+`scripts/games-launch-smoke.py` to check the same interactions with the
+launcher's terminal emulator.
+
 `make sanitize` repeats the suites under ASan and UBSan. `make release` adds
 warning-as-error Clang builds and a frame-time benchmark.
 

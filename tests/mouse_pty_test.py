@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Headless mouse check: a fake Kitty pty, SGR pixel reports, both transports.
 
-The terminal class is the launch smoke's FakeKittyTerminal. This test
-adds frame capture and sends clicks in terminal pixels, which are the
-frame pixel plus the placement origin the session cursor reports.
+The test answers the game's terminal probes and sends clicks in terminal
+pixels, including the placement origin. Set GAMES_LAUNCH_SMOKE to test
+against the launcher's terminal emulator instead.
 """
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ import fcntl
 import importlib.util
 import os
 import pty
+import re
 import select
 import signal
 import struct
@@ -30,25 +31,85 @@ QUIT_ROW = 7
 NEW_GAME_ROW = 1
 
 
-def smoke_module():
+class ProbeTerminal:
+    """Only the terminal protocol used by this game's mouse test."""
+
+    csi = re.compile(rb"\x1b\[([<=>?]?)([0-9;:]*)([ -/]*)([@-~])")
+
+    def __init__(self, master):
+        self.master = master
+        self.pending = b""
+
+    def reply(self, data):
+        os.write(self.master, data)
+
+    def flush(self):
+        # Replies are immediate. The launcher can also queue delayed ones.
+        pass
+
+    def feed(self, data):
+        buf = self.pending + data
+        self.pending = b""
+        offset = 0
+        while (start := buf.find(b"\x1b", offset)) >= 0:
+            if buf.startswith(b"\x1b_G", start):
+                end = buf.find(b"\x1b\\", start + 3)
+                if end < 0:
+                    break
+                control, _, payload = buf[start + 3:end].partition(b";")
+                self._graphics(control, payload)
+                offset = end + 2
+            elif buf.startswith(b"\x1b[", start):
+                match = self.csi.match(buf, start)
+                if not match:
+                    if len(buf) - start < 64:
+                        break
+                    offset = start + 2
+                    continue
+                self._csi(*match.groups())
+                offset = match.end()
+            elif len(buf) - start < 3:
+                break
+            else:
+                offset = start + 1
+        else:
+            return
+        self.pending = buf[start:]
+
+    def _csi(self, private, params, intermediate, final):
+        if final == b"c" and not private:
+            self.reply(b"\x1b[?62;c")
+        elif final == b"u" and private == b"?":
+            self.reply(b"\x1b[?0u")
+
+    def _graphics(self, control, payload):
+        params = dict(field.split(b"=", 1) for field in control.split(b",")
+                      if b"=" in field)
+        if params.get(b"a") == b"q" and b"i" in params:
+            self.reply(b"\x1b_Gi=" + params[b"i"] + b";OK\x1b\\")
+        if params.get(b"t") == b"s" and payload:
+            # Kitty consumes each shared-memory frame after reading it.
+            name = base64.b64decode(payload).decode().lstrip("/")
+            if re.fullmatch(r"kilix-fb-\d+-\d+-\d+", name):
+                (Path("/dev/shm") / name).unlink(missing_ok=True)
+
+
+def terminal_base():
     override = os.environ.get("GAMES_LAUNCH_SMOKE")
-    if override:
-        path = Path(override)
-    else:
-        path = (Path(__file__).resolve().parents[2] /
-                "024-integration-kilix" / "scripts" /
-                "games-launch-smoke.py")
+    if not override:
+        return ProbeTerminal
+    path = Path(override)
     if not path.is_file():
         raise SystemExit(f"cannot find games-launch-smoke.py at {path}")
     spec = importlib.util.spec_from_file_location("games_launch_smoke", path)
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module
     spec.loader.exec_module(module)
-    return module
+    return module.FakeKittyTerminal
 
 
-class FrameTerminal(smoke_module().FakeKittyTerminal):
-    """FakeKittyTerminal that also keeps the latest placed frame."""
+class FrameTerminal(terminal_base()):
+    """Keep the latest placed frame and its cursor origin."""
 
     def __init__(self, master: int, pixel_w: int, pixel_h: int):
         super().__init__(master)

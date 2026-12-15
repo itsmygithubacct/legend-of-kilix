@@ -325,7 +325,8 @@ static void lok_apply_key(lok_input *input, const kittykb_event *event,
         return;
     }
     input->any_pressed = true;
-    if (lok_binding_matches(event->key, lok_bindings.quit)) {
+    if (kittyts_is_interrupt(event) ||
+        lok_binding_matches(event->key, lok_bindings.quit)) {
         *quit_requested = true;
     } else if (event->key == KITTYKB_KEY_ESCAPE) {
         input->cinematic_cancel_pressed = true;

@@ -459,6 +459,24 @@ def run_case(binary, pixel_w, pixel_h, transport):
             session.close()
 
 
+def check_interrupt(binary, key):
+    with tempfile.TemporaryDirectory(prefix="lok-interrupt-") as home:
+        session = Session(binary, 640, 400, "inline", home)
+        try:
+            if wait_frame(session, 0, 8.0) is None:
+                raise AssertionError("no frame before interrupt")
+            session.send(b"\x1b[99;5:3u")
+            session.pump(0.25)
+            if session.status is not None:
+                raise AssertionError("quit on key release")
+            session.send(key)
+            session.pump(5.0)
+            if session.status != 0:
+                raise AssertionError(f"Ctrl+C {key!r} failed with {session.status}")
+        finally:
+            session.close()
+
+
 def main():
     if len(sys.argv) != 2:
         raise SystemExit(f"usage: {sys.argv[0]} LEGEND-BINARY")
@@ -468,6 +486,8 @@ def main():
     for transport in ("shm", "inline"):
         for width, height in ((640, 400), (1600, 1000)):
             run_case(binary, width, height, transport)
+    for key in (b"\x03", b"\x1b[1089::99;5:1u"):
+        check_interrupt(binary, key)
     print("PASS: headless mouse at 640x400 and 1600x1000, shm and inline")
     return 0
 

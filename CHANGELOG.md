@@ -17,6 +17,8 @@
 
 ### Fixed
 
+- Normal exits no longer send redundant frame resets to Kitty. An
+  interrupted frame still triggers terminal recovery.
 - Starting in a terminal that is still opening its tab no longer fails:
   the graphics probe waits three seconds and runs once more when the
   reply comes late, so `kilix games play` reaches the title screen.
@@ -29,7 +31,7 @@
 
 ### Changed
 
-- The SDK is advanced to kilix-game-sdk ee27611. Saves work when the
+- The SDK is advanced to kilix-game-sdk 9630a79. Saves work when the
   data directory is a symlink, mouse reports stay mapped with the frame
   origin the terminal session exports, and eight-way movement uses the
   engine's acceleration-limited steering.

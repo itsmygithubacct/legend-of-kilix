@@ -768,7 +768,8 @@ static void test_screens_render(void)
 static void test_screens_fit_vertically(void)
 {
     static const struct { int width; int height; } sizes[] = {
-        {640, 400}, {800, 500}, {960, 600}, {1000, 650}, {1024, 768},
+        {600, 360}, {630, 378}, {640, 400}, {800, 500},
+        {960, 600}, {1000, 650}, {1024, 768},
         {1152, 720}, {1280, 800}, {1366, 768}, {1600, 900}, {1600, 1000},
         {1920, 1080},
     };
@@ -893,6 +894,6 @@ int main(void)
                  "difficulty, enemy AI, guardian titles, title/slot/settings/pause "
                  "flows, idle demo, slot summaries, effects, demo pilot, "
                  "hit testing, front-end layout at 640x400, rows on screen at "
-                 "11 sizes\n", checks);
+                 "13 sizes\n", checks);
     return 0;
 }

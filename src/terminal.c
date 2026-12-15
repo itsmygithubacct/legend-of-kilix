@@ -172,8 +172,9 @@ bool lok_terminal_start(int *width, int *height)
         lok_session_initialized = true;
     }
     kittyts_options_init(&options);
-    options.framebuffer.min_width = 640;
-    options.framebuffer.min_height = 400;
+    /* A 640 by 400 window loses partial cells and the prompt row. */
+    options.framebuffer.min_width = 600;
+    options.framebuffer.min_height = 360;
     options.framebuffer.max_width = lok_parse_dimension(
         getenv("KILIX_MAX_W"),
         lok_config_max_width > 0 ? lok_config_max_width : 1600, 640);

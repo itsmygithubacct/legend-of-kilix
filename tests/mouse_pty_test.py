@@ -389,6 +389,15 @@ def run_case(binary, pixel_w, pixel_h, transport):
             if frame is None:
                 raise AssertionError(f"{label}: no frame "
                                      f"(exit {session.status})")
+            # Leave the prompt row free. In a small window a frame larger
+            # than the grid used to scroll above its mouse targets.
+            usable_w = (pixel_w // CELL_W) * CELL_W
+            usable_h = (pixel_h // CELL_H - 1) * CELL_H
+            if (frame["origin"][0] + frame["w"] > usable_w or
+                    frame["origin"][1] + frame["h"] > usable_h):
+                raise AssertionError(
+                    f"{label}: frame {frame['w']}x{frame['h']} at "
+                    f"{frame['origin']} exceeds {usable_w}x{usable_h}")
             scale, rows, red_bar, yes = title_layout(frame["w"], frame["h"])
             before = [copper_in_row(frame, row) for row in rows]
             if before[NEW_GAME_ROW] <= before[QUIT_ROW]:

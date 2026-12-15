@@ -157,7 +157,7 @@ This builds the game and runs:
 - the overhaul suite (`build/test-overhaul`): settings parsing and
   persistence, difficulty, enemy AI, menu flows, effects, the demo pilot,
   mouse hit testing, front-end layout at 640×400, and every clickable row
-  on screen at eleven window sizes;
+  on screen at thirteen window sizes;
 - the deterministic self-test, a route test over all 212 rooms, a layout test
   across seven window sizes, and a smoke test;
 - the world, content catalog, audio, graphics, provenance, dependency-pin and

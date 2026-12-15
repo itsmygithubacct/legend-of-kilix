@@ -4,7 +4,7 @@ set -eu
 repository=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 game_sdk="$repository/third_party/kilix-game-sdk"
 content="$repository/third_party/kilix-content"
-expected_game_sdk=9630a794ce78b1a1160b9fc9bcf6d4f1110ba98a
+expected_game_sdk=234ef757d84fbc66a1996bdab35001ed0dc43848
 expected_content=014456a4c5a36dcd1384334b3b4605bf73e8b9b9
 
 git -C "$repository" submodule status --recursive |

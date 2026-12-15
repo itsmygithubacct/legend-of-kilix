@@ -470,9 +470,13 @@ def check_interrupt(binary, key):
             if session.status is not None:
                 raise AssertionError("quit on key release")
             session.send(key)
+            session.pump(0.5)
+            if session.status is not None:
+                raise AssertionError(f"Ctrl+C {key!r} closed the game")
+            session.send(b"q")
             session.pump(5.0)
             if session.status != 0:
-                raise AssertionError(f"Ctrl+C {key!r} failed with {session.status}")
+                raise AssertionError(f"Q after {key!r} failed with {session.status}")
         finally:
             session.close()
 
@@ -486,7 +490,7 @@ def main():
     for transport in ("shm", "inline"):
         for width, height in ((640, 400), (1600, 1000)):
             run_case(binary, width, height, transport)
-    for key in (b"\x03", b"\x1b[1089::99;5:1u"):
+    for key in (b"\x03", b"\x1b[99;5:1u\x1b[99;5:2u\x1b[99;5:3u", b"\x1b[1089::99;5:1u"):
         check_interrupt(binary, key)
     print("PASS: headless mouse at 640x400 and 1600x1000, shm and inline")
     return 0

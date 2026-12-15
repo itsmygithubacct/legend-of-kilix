@@ -142,7 +142,8 @@ Environment overrides:
 | `LOK_NO_MOUSE=1`, `LOK_NO_GAMEPAD=1` | Disable mouse reporting or gamepads |
 | `LOK_ASSET_ROOT` | Load assets from another project or package root |
 
-Normal quit, Ctrl-C and fatal signals all restore the terminal.
+Esc opens the pause menu during play. Ctrl+C leaves the game running.
+Q saves and quits. Normal exit and fatal signals restore the terminal.
 
 ## Testing
 

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Controls
+
+- Ctrl+C leaves the game running. Esc opens the pause menu during play
+  and Q saves and quits.
+
 ### Field art, movement and audio
 
 - Regional terrain materials cover soil, paths, walls, water and hazards.
